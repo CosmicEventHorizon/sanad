@@ -1,0 +1,726 @@
+{
+  "predictions": "../../ai/reports/ppocrv6_form1_starting_checkpoint_test_predictions.txt",
+  "metadata": "../../dataset/prepared/ppocrv6_recognition/shared_test.csv",
+  "overall": {
+    "samples": 132,
+    "characters": 1318,
+    "character_errors": 304,
+    "cer": 0.2306525037936267,
+    "exact_matches": 79,
+    "exact_match_accuracy": 0.5984848484848485,
+    "mean_confidence": 0.8412205488844351
+  },
+  "by_source_kind": {
+    "production_pipeline_yolo_crop": {
+      "samples": 132,
+      "characters": 1318,
+      "character_errors": 304,
+      "cer": 0.2306525037936267,
+      "exact_matches": 79,
+      "exact_match_accuracy": 0.5984848484848485,
+      "mean_confidence": 0.8412205488844351
+    }
+  },
+  "examples": [
+    {
+      "file_name": "images/test/01_000000__record_code.png",
+      "target": "S1-00000",
+      "prediction": "S1-00000",
+      "confidence": 0.9954433441162109,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000000__region.png",
+      "target": "South",
+      "prediction": "South",
+      "confidence": 0.9989836812019348,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000000__province.png",
+      "target": "Province A",
+      "prediction": "Province A",
+      "confidence": 0.9997378587722778,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000000__health_facility_name.png",
+      "target": "Clinic Atlas",
+      "prediction": "Clinic Atlas",
+      "confidence": 0.998267650604248,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000037__record_code.png",
+      "target": "S1-00037",
+      "prediction": "S1-00037",
+      "confidence": 0.9967512488365173,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000037__region.png",
+      "target": "Centre",
+      "prediction": "Centre",
+      "confidence": 0.888185977935791,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000037__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9912880659103394,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000037__health_facility_name.png",
+      "target": "Centre de santé Nour",
+      "prediction": "Centre de santé Nour",
+      "confidence": 0.9856778979301453,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000051__region.png",
+      "target": "South",
+      "prediction": "South",
+      "confidence": 0.9966901540756226,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000051__province.png",
+      "target": "Province A",
+      "prediction": "Province A",
+      "confidence": 0.9987093210220337,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000051__health_facility_name.png",
+      "target": "Clinic Atlas",
+      "prediction": "Clinic Atlas",
+      "confidence": 0.9893081784248352,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000067__record_code.png",
+      "target": "S1-00067",
+      "prediction": "S1-00067",
+      "confidence": 0.9998085498809814,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000067__region.png",
+      "target": "Nord",
+      "prediction": "Nord",
+      "confidence": 0.9784018993377686,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000067__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9913021922111511,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000067__health_facility_name.png",
+      "target": "Centre de santé Nour",
+      "prediction": "Centre de santé Nour",
+      "confidence": 0.997700572013855,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000067__other_risk_factor.png",
+      "target": "Maladie rénale",
+      "prediction": "Maladie rénale",
+      "confidence": 0.9375419020652771,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000087__record_code.png",
+      "target": "S1-00087",
+      "prediction": "S1-00087",
+      "confidence": 0.991186261177063,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000087__region.png",
+      "target": "Central",
+      "prediction": "Central",
+      "confidence": 0.9984284043312073,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000087__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9692708849906921,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000087__health_facility_name.png",
+      "target": "Health Centre Noor",
+      "prediction": "Health Centre Noor",
+      "confidence": 0.9546002149581909,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000096__record_code.png",
+      "target": "S1-00096",
+      "prediction": "202000",
+      "confidence": 0.6463328003883362,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000096__region.png",
+      "target": "Central",
+      "prediction": "C2",
+      "confidence": 0.5817924737930298,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000096__province.png",
+      "target": "Province A",
+      "prediction": "Proviace",
+      "confidence": 0.8706653118133545,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000096__health_facility_name.png",
+      "target": "Clinic Atlas",
+      "prediction": "CleicAas",
+      "confidence": 0.6199595332145691,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000097__record_code.png",
+      "target": "S1-00097",
+      "prediction": "S14000",
+      "confidence": 0.7885403037071228,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000097__region.png",
+      "target": "Centre",
+      "prediction": "2",
+      "confidence": 0.6850073933601379,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000097__province.png",
+      "target": "Province A",
+      "prediction": "Isece",
+      "confidence": 0.49305281043052673,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000097__health_facility_name.png",
+      "target": "Clinique Atlas",
+      "prediction": "C",
+      "confidence": 0.8660383224487305,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000103__record_code.png",
+      "target": "S1-00103",
+      "prediction": "S1-00103",
+      "confidence": 0.9995031356811523,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000103__region.png",
+      "target": "Sud",
+      "prediction": "Seal",
+      "confidence": 0.5843387246131897,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000103__province.png",
+      "target": "Province A",
+      "prediction": "Province A",
+      "confidence": 0.9714505076408386,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000103__health_facility_name.png",
+      "target": "Clinique Atlas",
+      "prediction": "Clinique Atlas",
+      "confidence": 0.9504543542861938,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000111__record_code.png",
+      "target": "S1-00111",
+      "prediction": "220",
+      "confidence": 0.5250082015991211,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000111__region.png",
+      "target": "Central",
+      "prediction": "2",
+      "confidence": 0.5619521737098694,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000111__province.png",
+      "target": "Province A",
+      "prediction": "",
+      "confidence": 0.0,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000111__health_facility_name.png",
+      "target": "Clinic Atlas",
+      "prediction": "20",
+      "confidence": 0.6914979219436646,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000156__record_code.png",
+      "target": "S1-00156",
+      "prediction": "20",
+      "confidence": 0.5529031753540039,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000156__region.png",
+      "target": "North",
+      "prediction": "Nirt",
+      "confidence": 0.7761987447738647,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000156__province.png",
+      "target": "Province A",
+      "prediction": "Presine",
+      "confidence": 0.6341821551322937,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000156__health_facility_name.png",
+      "target": "Clinic Atlas",
+      "prediction": "ConcAn",
+      "confidence": 0.5910314917564392,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000157__record_code.png",
+      "target": "S1-00157",
+      "prediction": "4",
+      "confidence": 0.17881444096565247,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000157__region.png",
+      "target": "Nord",
+      "prediction": "2",
+      "confidence": 0.5491649508476257,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000157__province.png",
+      "target": "Province A",
+      "prediction": "PrrsaA",
+      "confidence": 0.6608300805091858,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000157__health_facility_name.png",
+      "target": "Clinique Atlas",
+      "prediction": "2",
+      "confidence": 0.3651409149169922,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000198__record_code.png",
+      "target": "S1-00198",
+      "prediction": "S1-00198",
+      "confidence": 0.9962567090988159,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000198__region.png",
+      "target": "North",
+      "prediction": "North",
+      "confidence": 0.9999810457229614,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000198__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9715102910995483,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000198__health_facility_name.png",
+      "target": "Health Centre Noor",
+      "prediction": "Health Centre Noor",
+      "confidence": 0.9746224880218506,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000220__record_code.png",
+      "target": "S1-00220",
+      "prediction": "S1-00220",
+      "confidence": 0.9994409680366516,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000220__region.png",
+      "target": "Centre",
+      "prediction": "Centre",
+      "confidence": 0.9997491836547852,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000220__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9875743985176086,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000220__health_facility_name.png",
+      "target": "Centre de santé Nour",
+      "prediction": "Centre de santé Nour",
+      "confidence": 0.9961451292037964,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000222__record_code.png",
+      "target": "S1-00222",
+      "prediction": "S1-002222",
+      "confidence": 0.9235060214996338,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000222__region.png",
+      "target": "North",
+      "prediction": "Abr",
+      "confidence": 0.8912196159362793,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000222__province.png",
+      "target": "Province A",
+      "prediction": "Province A",
+      "confidence": 0.9426380395889282,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000222__health_facility_name.png",
+      "target": "Clinic Atlas",
+      "prediction": "Cxit Ates",
+      "confidence": 0.6426770687103271,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000243__record_code.png",
+      "target": "S1-00243",
+      "prediction": "S1-00243",
+      "confidence": 0.9692203402519226,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000243__region.png",
+      "target": "South",
+      "prediction": "South",
+      "confidence": 0.9993378520011902,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000243__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9837238192558289,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000243__health_facility_name.png",
+      "target": "Health Centre Noor",
+      "prediction": "Health CentreNoor",
+      "confidence": 0.9618586301803589,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000301__record_code.png",
+      "target": "S1-00301",
+      "prediction": "St-00301",
+      "confidence": 0.9393395185470581,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000301__region.png",
+      "target": "Sud",
+      "prediction": "Suud",
+      "confidence": 0.7068229913711548,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000301__province.png",
+      "target": "Province A",
+      "prediction": "Province A",
+      "confidence": 0.9910985827445984,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000301__health_facility_name.png",
+      "target": "Clinique Atlas",
+      "prediction": "Clinique Atlas",
+      "confidence": 0.9972622990608215,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000324__record_code.png",
+      "target": "S1-00324",
+      "prediction": "S1-00324",
+      "confidence": 0.994956374168396,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000324__region.png",
+      "target": "South",
+      "prediction": "Soiith",
+      "confidence": 0.9097827076911926,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000324__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9821313619613647,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000324__health_facility_name.png",
+      "target": "Health Centre Noor",
+      "prediction": "Health CentreNoor",
+      "confidence": 0.9886684417724609,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000366__region.png",
+      "target": "South",
+      "prediction": "South",
+      "confidence": 0.9998318552970886,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000366__province.png",
+      "target": "Province A",
+      "prediction": "Province A",
+      "confidence": 0.9860787391662598,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000366__health_facility_name.png",
+      "target": "Clinic Atlas",
+      "prediction": "Clinic Atlas",
+      "confidence": 0.9984633326530457,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000381__record_code.png",
+      "target": "S1-00381",
+      "prediction": "S1-00381",
+      "confidence": 0.9991765022277832,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000381__region.png",
+      "target": "North",
+      "prediction": "North",
+      "confidence": 0.9999890327453613,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000381__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9997130632400513,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000381__health_facility_name.png",
+      "target": "Health Centre Noor",
+      "prediction": "Health Centre Noor",
+      "confidence": 0.9997704029083252,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000382__record_code.png",
+      "target": "S1-00382",
+      "prediction": "S1-00382",
+      "confidence": 0.9999079704284668,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000382__region.png",
+      "target": "Nord",
+      "prediction": "Nord",
+      "confidence": 0.9997426271438599,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000382__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9850752949714661,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000382__health_facility_name.png",
+      "target": "Centre de santé Nour",
+      "prediction": "Centre de santé Nour",
+      "confidence": 0.9998706579208374,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000414__record_code.png",
+      "target": "S1-00414",
+      "prediction": "S1-00414",
+      "confidence": 0.9970182180404663,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000414__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9984776377677917,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000414__health_facility_name.png",
+      "target": "Health Centre Noor",
+      "prediction": "Health Centre Noor",
+      "confidence": 0.9998217821121216,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000414__other_risk_factor.png",
+      "target": "Renal disease",
+      "prediction": "Renal disease",
+      "confidence": 0.9869804978370667,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000421__record_code.png",
+      "target": "S1-00421",
+      "prediction": "S1-00421",
+      "confidence": 0.9998829364776611,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000421__region.png",
+      "target": "Centre",
+      "prediction": "Centre",
+      "confidence": 0.9999866485595703,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000421__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9904366731643677,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000421__health_facility_name.png",
+      "target": "Centre de santé Nour",
+      "prediction": "Centre de santé Nour",
+      "confidence": 0.990325927734375,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000430__record_code.png",
+      "target": "S1-00430",
+      "prediction": "",
+      "confidence": 0.0,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000430__region.png",
+      "target": "Centre",
+      "prediction": "",
+      "confidence": 0.0,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000430__province.png",
+      "target": "Province A",
+      "prediction": "",
+      "confidence": 0.0,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000430__health_facility_name.png",
+      "target": "Clinique Atlas",
+      "prediction": "",
+      "confidence": 0.0,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000460__record_code.png",
+      "target": "S1-00460",
+      "prediction": "S1-00460",
+      "confidence": 0.9710306525230408,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000460__region.png",
+      "target": "Sud",
+      "prediction": "Suia",
+      "confidence": 0.6782687902450562,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000460__province.png",
+      "target": "Province B",
+      "prediction": "Province B",
+      "confidence": 0.9558666944503784,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000460__health_facility_name.png",
+      "target": "Centre de santé Nour",
+      "prediction": "Centrede santé Nour",
+      "confidence": 0.9951854348182678,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000478__record_code.png",
+      "target": "S1-00478",
+      "prediction": "",
+      "confidence": 0.0,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000478__region.png",
+      "target": "Centre",
+      "prediction": "22",
+      "confidence": 0.714521586894989,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000478__province.png",
+      "target": "Province A",
+      "prediction": "24",
+      "confidence": 0.8326524496078491,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000478__health_facility_name.png",
+      "target": "Clinique Atlas",
+      "prediction": "2",
+      "confidence": 0.7541540861129761,
+      "source_kind": "production_pipeline_yolo_crop"
+    },
+    {
+      "file_name": "images/test/01_000486__record_code.png",
+      "target": "S1-00486",
+      "prediction": "S1-00486",
+      "confidence": 0.9961370229721069,
+      "source_kind": "production_pipeline_yolo_crop"
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "rules": {
+    "delivery_setting": {
+      "type": "enum",
+      "values": [
+        "SUPERVISED",
+        "HOME"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "facility_type": {
+      "type": "enum",
+      "values": [
+        "BIRTH_CENTER",
+        "MATERNITY_UNIT",
+        "PRIVATE_CLINIC",
+        "OTHER",
+        "NOT_APPLICABLE"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "other_facility_type": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "qualified_attendant_present": {
+      "type": "boolean",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "allowed_text": [
+        "0",
+        "1",
+        "checked",
+        "false",
+        "no",
+        "non",
+        "oui",
+        "true",
+        "unchecked",
+        "x",
+        "yes",
+        "لا",
+        "نعم"
+      ]
+    },
+    "other_attendant": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "delivery_date": {
+      "type": "date",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "formats": [
+        "YYYY-MM-DD",
+        "DD/MM/YYYY",
+        "DD-MM-YYYY",
+        "DD.MM.YYYY"
+      ],
+      "year_range": [
+        1900,
+        2100
+      ],
+      "ambiguous_two_digit_year": "review"
+    },
+    "delivery_mode": {
+      "type": "enum",
+      "values": [
+        "NON_INSTRUMENTAL_VAGINAL",
+        "INSTRUMENTAL_VAGINAL",
+        "PLANNED_CESAREAN",
+        "EMERGENCY_CESAREAN"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "instrument": {
+      "type": "enum",
+      "values": [
+        "FORCEPS",
+        "VACUUM",
+        "NONE"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "episiotomy": {
+      "type": "boolean",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "allowed_text": [
+        "0",
+        "1",
+        "checked",
+        "false",
+        "no",
+        "non",
+        "oui",
+        "true",
+        "unchecked",
+        "x",
+        "yes",
+        "لا",
+        "نعم"
+      ]
+    },
+    "cesarean_indication": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "complications_present": {
+      "type": "boolean",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "allowed_text": [
+        "0",
+        "1",
+        "checked",
+        "false",
+        "no",
+        "non",
+        "oui",
+        "true",
+        "unchecked",
+        "x",
+        "yes",
+        "لا",
+        "نعم"
+      ]
+    },
+    "complication_timing": {
+      "type": "array",
+      "items": {
+        "type": "enum",
+        "values": [
+          "DURING_DELIVERY",
+          "POSTPARTUM"
+        ]
+      },
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "complication_types": {
+      "type": "array",
+      "items": {
+        "type": "enum",
+        "values": [
+          "PREECLAMPSIA",
+          "ECLAMPSIA",
+          "HEMORRHAGE",
+          "INFECTION",
+          "OTHER"
+        ]
+      },
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "other_complication": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "newborn_status": {
+      "type": "enum",
+      "values": [
+        "ALIVE",
+        "STILLBORN",
+        "DIED_WITHIN_24_HOURS"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "newborn_sex": {
+      "type": "enum",
+      "values": [
+        "FEMALE",
+        "MALE",
+        "INDETERMINATE"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "birth_weight_g": {
+      "type": "double",
+      "unit": "g",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        200,
+        10000
+      ],
+      "unit_aliases": {
+        "g": 1,
+        "gr": 1,
+        "gram": 1,
+        "grams": 1,
+        "gramme": 1,
+        "grammes": 1,
+        "غ": 1,
+        "غرام": 1,
+        "جم": 1,
+        "kg": 1000,
+        "كغ": 1000,
+        "كجم": 1000
+      },
+      "unit_policy": {
+        "expected_unit": "g",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "9": "g",
+          "q": "g",
+          "k9": "kg",
+          "kq": "kg"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "head_circumference_cm": {
+      "type": "double",
+      "unit": "cm",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        15,
+        70
+      ],
+      "unit_aliases": {
+        "cm": 1,
+        "سم": 1,
+        "m": 100,
+        "م": 100,
+        "mm": 0.1
+      },
+      "unit_policy": {
+        "expected_unit": "cm",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "crn": "cm",
+          "rnrn": "mm"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "newborn_abnormality": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "gestational_age_weeks": {
+      "type": "double",
+      "unit": "weeks",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        0,
+        46
+      ],
+      "unit_aliases": {
+        "week": 1,
+        "weeks": 1,
+        "sem": 1,
+        "sem.": 1,
+        "semaine": 1,
+        "semaines": 1,
+        "sa": 1,
+        "أسبوع": 1,
+        "أسابيع": 1
+      },
+      "unit_policy": {
+        "expected_unit": "weeks",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "sern": "sem",
+          "sema1nes": "semaines",
+          "week5": "weeks"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    }
+  },
+  "aliases": {
+    "f": "FEMALE",
+    "female": "FEMALE",
+    "feminin": "FEMALE",
+    "fille": "FEMALE",
+    "انثى": "FEMALE",
+    "أنثى": "FEMALE",
+    "m": "MALE",
+    "male": "MALE",
+    "masculin": "MALE",
+    "garcon": "MALE",
+    "ذكر": "MALE",
+    "indet.": "INDETERMINATE",
+    "indetermine": "INDETERMINATE",
+    "غير محدد": "INDETERMINATE",
+    "negatif": "NEGATIVE",
+    "neg": "NEGATIVE",
+    "-": "NEGATIVE",
+    "سلبي": "NEGATIVE",
+    "positif": "POSITIVE",
+    "pos": "POSITIVE",
+    "+": "POSITIVE",
+    "إيجابي": "POSITIVE",
+    "aucun": "NONE",
+    "neant": "NONE",
+    "none": "NONE",
+    "لا شيء": "NONE",
+    "autre": "OTHER",
+    "autres": "OTHER",
+    "آخر": "OTHER",
+    "fixe": "FIXED",
+    "mobile": "MOBILE",
+    "vivant": "ALIVE",
+    "mort-ne": "STILLBORN",
+    "mort ne": "STILLBORN",
+    "normal": "NORMAL",
+    "normales": "NORMAL",
+    "طبيعي": "NORMAL",
+    "pale": "PALE",
+    "decolorees": "PALE",
+    "pilule": "PILL",
+    "diu": "IUD",
+    "voie basse": "NON_INSTRUMENTAL_VAGINAL"
+  },
+  "unknown": [
+    "inconnu",
+    "inconnu(e)",
+    "inconnue",
+    "n.d.",
+    "nd",
+    "unknown",
+    "غير معروف",
+    "غير معلوم"
+  ],
+  "not_applicable": [
+    "n/a",
+    "na",
+    "non applicable",
+    "not applicable",
+    "s/o",
+    "لا ينطبق"
+  ]
+}

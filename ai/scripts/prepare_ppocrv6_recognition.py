@@ -8,6 +8,7 @@ the production-shaped fiche-number set additionally feed the numeric specializat
 from __future__ import annotations
 
 import csv
+import argparse
 import hashlib
 import json
 import re
@@ -20,7 +21,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[2]
-FORM_SOURCE = Path("/home/anon/Documents/Projects/Poly-AI-Hackathon-The-Online-Midwife/synthetic_training_data")
+FORM_SOURCE = Path("/home/anon/Documents/Projects/DayOne-Challenge-PolyAIHackathon/data/forms")
 FICHE_SOURCE = ROOT / "dataset/prepared/fiche_numbers/trocr"
 OUTPUT = ROOT / "dataset/prepared/ppocrv6_recognition"
 DICTIONARY = ROOT / ".tools/PaddleOCR/ppocr/utils/dict/ppocrv6_dict.txt"
@@ -55,6 +56,12 @@ def safe_name(value: str) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--form-source", type=Path, default=FORM_SOURCE)
+    parser.add_argument("--form-id", action="append", help="Only include this form directory (repeatable)")
+    parser.add_argument("--skip-fiche", action="store_true", help="Exclude fiche-number crops")
+    args = parser.parse_args()
+    form_ids = set(args.form_id or [])
     if OUTPUT.exists():
         raise SystemExit(f"Refusing to overwrite prepared dataset: {OUTPUT}")
     if not DICTIONARY.exists():
@@ -89,8 +96,10 @@ def main() -> None:
         )
         groups[task][split].add(group)
 
-    for annotations in sorted(FORM_SOURCE.glob("*/annotations.jsonl")):
+    for annotations in sorted(args.form_source.glob("*/annotations.jsonl")):
         form_id = annotations.parent.name
+        if form_ids and form_id not in form_ids:
+            continue
         image_root = annotations.parent / "images"
         for line in annotations.read_text().splitlines():
             page = json.loads(line)
@@ -133,21 +142,22 @@ def main() -> None:
                         add("numeric", split, relative, number, group, "annotated_numeric_crop")
                         source_counts["annotated_numeric_crop"] += 1
 
-    for split in ("train", "val", "test"):
-        metadata_path = FICHE_SOURCE / split / "metadata.csv"
-        with metadata_path.open(newline="", encoding="utf-8") as handle:
-            for row in csv.DictReader(handle):
-                source = FICHE_SOURCE / split / row["file_name"]
-                name = safe_name(f"fiche__{split}__{Path(row['file_name']).name}")
-                relative = Path("images") / split / "fiche" / name
-                destination = OUTPUT / relative
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source, destination)
-                group = f"fiche:{row['group_key']}"
-                kind = row["source_kind"]
-                add("shared", split, relative, row["text"], group, kind)
-                add("numeric", split, relative, row["text"], group, kind)
-                source_counts[kind] += 1
+    if not args.skip_fiche:
+        for split in ("train", "val", "test"):
+            metadata_path = FICHE_SOURCE / split / "metadata.csv"
+            with metadata_path.open(newline="", encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    source = FICHE_SOURCE / split / row["file_name"]
+                    name = safe_name(f"fiche__{split}__{Path(row['file_name']).name}")
+                    relative = Path("images") / split / "fiche" / name
+                    destination = OUTPUT / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(source, destination)
+                    group = f"fiche:{row['group_key']}"
+                    kind = row["source_kind"]
+                    add("shared", split, relative, row["text"], group, kind)
+                    add("numeric", split, relative, row["text"], group, kind)
+                    source_counts[kind] += 1
 
     dictionary = {line.rstrip("\n") for line in DICTIONARY.read_text(encoding="utf-8").splitlines()}
     dictionary.add(" ")
@@ -186,7 +196,9 @@ def main() -> None:
                 writer.writerows(split_records)
 
     report = {
-        "source": str(FORM_SOURCE),
+        "source": str(args.form_source),
+        "form_ids": sorted(form_ids),
+        "fiche_included": not args.skip_fiche,
         "fiche_source": str(FICHE_SOURCE),
         "output": str(OUTPUT),
         "languages": ["en", "fr"],

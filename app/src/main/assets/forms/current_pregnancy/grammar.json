@@ -1,0 +1,809 @@
+{
+  "rules": {
+    "last_menstrual_period_date": {
+      "type": "date",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "formats": [
+        "YYYY-MM-DD",
+        "DD/MM/YYYY",
+        "DD-MM-YYYY",
+        "DD.MM.YYYY"
+      ],
+      "year_range": [
+        1900,
+        2100
+      ],
+      "ambiguous_two_digit_year": "review"
+    },
+    "expected_delivery_date": {
+      "type": "date",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "formats": [
+        "YYYY-MM-DD",
+        "DD/MM/YYYY",
+        "DD-MM-YYYY",
+        "DD.MM.YYYY"
+      ],
+      "year_range": [
+        1900,
+        2100
+      ],
+      "ambiguous_two_digit_year": "review"
+    },
+    "post_term_date": {
+      "type": "date",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "formats": [
+        "YYYY-MM-DD",
+        "DD/MM/YYYY",
+        "DD-MM-YYYY",
+        "DD.MM.YYYY"
+      ],
+      "year_range": [
+        1900,
+        2100
+      ],
+      "ambiguous_two_digit_year": "review"
+    },
+    "height_cm": {
+      "type": "double",
+      "unit": "cm",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        90,
+        230
+      ],
+      "unit_aliases": {
+        "cm": 1,
+        "سم": 1,
+        "m": 100,
+        "م": 100,
+        "mm": 0.1
+      },
+      "unit_policy": {
+        "expected_unit": "cm",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "crn": "cm",
+          "rnrn": "mm"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "blood_group": {
+      "type": "enum",
+      "values": [
+        "A",
+        "B",
+        "O",
+        "AB"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "rhesus_factor": {
+      "type": "enum",
+      "values": [
+        "POSITIVE",
+        "NEGATIVE"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "visits[].period": {
+      "type": "enum",
+      "values": [
+        "TRIMESTER_1_VISIT_1",
+        "TRIMESTER_1_VISIT_2",
+        "TRIMESTER_1_VISIT_3",
+        "TRIMESTER_2_VISIT_1",
+        "TRIMESTER_2_VISIT_2",
+        "TRIMESTER_2_VISIT_3",
+        "MONTH_7",
+        "MONTH_8",
+        "MONTH_9"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "visits[].appointment_date": {
+      "type": "date",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "formats": [
+        "YYYY-MM-DD",
+        "DD/MM/YYYY",
+        "DD-MM-YYYY",
+        "DD.MM.YYYY"
+      ],
+      "year_range": [
+        1900,
+        2100
+      ],
+      "ambiguous_two_digit_year": "review"
+    },
+    "visits[].attendance_date": {
+      "type": "date",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "formats": [
+        "YYYY-MM-DD",
+        "DD/MM/YYYY",
+        "DD-MM-YYYY",
+        "DD.MM.YYYY"
+      ],
+      "year_range": [
+        1900,
+        2100
+      ],
+      "ambiguous_two_digit_year": "review"
+    },
+    "visits[].follow_up_contacted": {
+      "type": "boolean",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "allowed_text": [
+        "0",
+        "1",
+        "checked",
+        "false",
+        "no",
+        "non",
+        "oui",
+        "true",
+        "unchecked",
+        "x",
+        "yes",
+        "لا",
+        "نعم"
+      ]
+    },
+    "visits[].gestational_age_weeks": {
+      "type": "double",
+      "unit": "weeks",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        0,
+        46
+      ],
+      "unit_aliases": {
+        "week": 1,
+        "weeks": 1,
+        "sem": 1,
+        "sem.": 1,
+        "semaine": 1,
+        "semaines": 1,
+        "sa": 1,
+        "أسبوع": 1,
+        "أسابيع": 1
+      },
+      "unit_policy": {
+        "expected_unit": "weeks",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "sern": "sem",
+          "sema1nes": "semaines",
+          "week5": "weeks"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].weight_kg": {
+      "type": "double",
+      "unit": "kg",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        20,
+        300
+      ],
+      "unit_aliases": {
+        "kg": 1,
+        "كغ": 1,
+        "كجم": 1,
+        "g": 0.001,
+        "غ": 0.001
+      },
+      "unit_policy": {
+        "expected_unit": "kg",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "k9": "kg",
+          "kq": "kg",
+          "9": "g",
+          "q": "g"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].systolic_bp_mmhg": {
+      "type": "double",
+      "unit": "mmHg",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        40,
+        300
+      ],
+      "unit_aliases": {
+        "mmhg": 1,
+        "mm hg": 1,
+        "cmhg": 10,
+        "سم زئبق": 10,
+        "ملم زئبق": 1
+      },
+      "unit_policy": {
+        "expected_unit": "mmHg",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "mmh9": "mmhg",
+          "mmhq": "mmhg",
+          "mrnhg": "mmhg",
+          "cmh9": "cmhg"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].diastolic_bp_mmhg": {
+      "type": "double",
+      "unit": "mmHg",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        20,
+        200
+      ],
+      "unit_aliases": {
+        "mmhg": 1,
+        "mm hg": 1,
+        "cmhg": 10,
+        "سم زئبق": 10,
+        "ملم زئبق": 1
+      },
+      "unit_policy": {
+        "expected_unit": "mmHg",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "mmh9": "mmhg",
+          "mmhq": "mmhg",
+          "mrnhg": "mmhg",
+          "cmh9": "cmhg"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].skeletal_abnormalities": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "visits[].conjunctiva_condition": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "visits[].breast_exam": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "visits[].edema": {
+      "type": "boolean",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "allowed_text": [
+        "0",
+        "1",
+        "checked",
+        "false",
+        "no",
+        "non",
+        "oui",
+        "true",
+        "unchecked",
+        "x",
+        "yes",
+        "لا",
+        "نعم"
+      ]
+    },
+    "visits[].active_fetal_movements": {
+      "type": "boolean",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "allowed_text": [
+        "0",
+        "1",
+        "checked",
+        "false",
+        "no",
+        "non",
+        "oui",
+        "true",
+        "unchecked",
+        "x",
+        "yes",
+        "لا",
+        "نعم"
+      ]
+    },
+    "visits[].fundal_height_cm": {
+      "type": "double",
+      "unit": "cm",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        0,
+        55
+      ],
+      "unit_aliases": {
+        "cm": 1,
+        "سم": 1,
+        "m": 100,
+        "م": 100,
+        "mm": 0.1
+      },
+      "unit_policy": {
+        "expected_unit": "cm",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "crn": "cm",
+          "rnrn": "mm"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].fetal_heart_rate_bpm": {
+      "type": "double",
+      "unit": "bpm",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        40,
+        250
+      ],
+      "unit_aliases": {
+        "bpm": 1,
+        "/min": 1,
+        "b/min": 1
+      },
+      "unit_policy": {
+        "expected_unit": "bpm",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "bprn": "bpm",
+          "b/rnin": "b/min",
+          "/rnin": "/min"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].speculum_exam": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "visits[].cervix_condition": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "visits[].fetal_presentation": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "visits[].pelvis_exam": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "visits[].glycosuria": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+    },
+    "visits[].albuminuria": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+    },
+    "visits[].rubella_result": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+    },
+    "visits[].toxoplasmosis_result": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+    },
+    "visits[].syphilis_result": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+    },
+    "visits[].hepatitis_b_surface_antigen_result": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+    },
+    "visits[].hiv_result": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+    },
+    "visits[].hemoglobin_g_dl": {
+      "type": "double",
+      "unit": "g/dL",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        2,
+        25
+      ],
+      "unit_aliases": {
+        "g/dl": 1,
+        "g/l": 0.1
+      },
+      "unit_policy": {
+        "expected_unit": "g/dL",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "9/dl": "g/dl",
+          "q/dl": "g/dl",
+          "g/d1": "g/dl",
+          "g/d|": "g/dl",
+          "g/1": "g/l",
+          "g/|": "g/l"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].platelets_per_ul": {
+      "type": "double",
+      "unit": "per uL",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        1000,
+        1500000
+      ],
+      "unit_aliases": {
+        "/ul": 1,
+        "/µl": 1,
+        "per ul": 1,
+        "k": 1000,
+        "x10^3/ul": 1000,
+        "10^3/ul": 1000,
+        "10^9/l": 1000,
+        "x10^9/l": 1000
+      },
+      "unit_policy": {
+        "expected_unit": "per uL",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "/u1": "/ul",
+          "/u|": "/ul",
+          "x10^3/u1": "x10^3/ul",
+          "10^9/1": "10^9/l"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].blood_glucose_g_l": {
+      "type": "double",
+      "unit": "g/L",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+      "ocr_sanity_range": [
+        0.1,
+        10
+      ],
+      "unit_aliases": {
+        "g/l": 1,
+        "mg/dl": 0.01,
+        "mmol/l": 0.18016
+      },
+      "unit_policy": {
+        "expected_unit": "g/L",
+        "unitless_field": false,
+        "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+        "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+        "ocr_substitutions": {
+          "9/l": "g/l",
+          "q/l": "g/l",
+          "g/1": "g/l",
+          "g/|": "g/l",
+          "mg/d1": "mg/dl",
+          "mg/d|": "mg/dl",
+          "mmol/1": "mmol/l",
+          "mmol/|": "mmol/l"
+        },
+        "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+        "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+        "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+        "numeric_edits": "Never drop or substitute numeric digits automatically.",
+        "version": "field-units-v1"
+      }
+    },
+    "visits[].irregular_antibody_screen_result": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+    },
+    "visits[].iron_given": {
+      "type": "boolean",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "allowed_text": [
+        "0",
+        "1",
+        "checked",
+        "false",
+        "no",
+        "non",
+        "oui",
+        "true",
+        "unchecked",
+        "x",
+        "yes",
+        "لا",
+        "نعم"
+      ]
+    },
+    "visits[].examiner_role": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 120,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    }
+  },
+  "aliases": {
+    "f": "FEMALE",
+    "female": "FEMALE",
+    "feminin": "FEMALE",
+    "fille": "FEMALE",
+    "انثى": "FEMALE",
+    "أنثى": "FEMALE",
+    "m": "MALE",
+    "male": "MALE",
+    "masculin": "MALE",
+    "garcon": "MALE",
+    "ذكر": "MALE",
+    "indet.": "INDETERMINATE",
+    "indetermine": "INDETERMINATE",
+    "غير محدد": "INDETERMINATE",
+    "negatif": "NEGATIVE",
+    "neg": "NEGATIVE",
+    "-": "NEGATIVE",
+    "سلبي": "NEGATIVE",
+    "positif": "POSITIVE",
+    "pos": "POSITIVE",
+    "+": "POSITIVE",
+    "إيجابي": "POSITIVE",
+    "aucun": "NONE",
+    "neant": "NONE",
+    "none": "NONE",
+    "لا شيء": "NONE",
+    "autre": "OTHER",
+    "autres": "OTHER",
+    "آخر": "OTHER",
+    "fixe": "FIXED",
+    "mobile": "MOBILE",
+    "vivant": "ALIVE",
+    "mort-ne": "STILLBORN",
+    "mort ne": "STILLBORN",
+    "normal": "NORMAL",
+    "normales": "NORMAL",
+    "طبيعي": "NORMAL",
+    "pale": "PALE",
+    "decolorees": "PALE",
+    "pilule": "PILL",
+    "diu": "IUD",
+    "voie basse": "NON_INSTRUMENTAL_VAGINAL"
+  },
+  "unknown": [
+    "inconnu",
+    "inconnu(e)",
+    "inconnue",
+    "n.d.",
+    "nd",
+    "unknown",
+    "غير معروف",
+    "غير معلوم"
+  ],
+  "not_applicable": [
+    "n/a",
+    "na",
+    "non applicable",
+    "not applicable",
+    "s/o",
+    "لا ينطبق"
+  ]
+}

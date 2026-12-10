@@ -2,54 +2,58 @@
   "schema_version": 1,
   "form_id": "pregnancy_monitoring",
   "template": "forms/pregnancy_monitoring/template.json",
+  "registration_template": "forms/pregnancy_monitoring/registration_template.jpg",
   "anchors": "forms/pregnancy_monitoring/anchors.json",
+  "supported_locales": [
+    "en",
+    "fr",
+    "ar"
+  ],
   "pipeline": {
     "anchor_detection": {
       "engine": "onnx_runtime",
       "architecture": "yolo11n_obb",
-      "model": "forms/pregnancy_monitoring/anchors.onnx",
-      "shared": false,
+      "model": "forms/pregnancy_monitoring/dayone_anchors.onnx",
       "input": {
-        "width": 960,
-        "height": 960,
-        "color_space": "rgb",
-        "normalization": "zero_to_one"
+        "width": 1280,
+        "height": 1280
       },
-      "confidence_threshold": 0.35,
-      "iou_threshold": 0.45
+      "confidence_threshold": 0.25,
+      "iou_threshold": 0.45,
+      "maximum_detections": 600
     },
     "handwriting_detection": {
       "engine": "onnx_runtime",
       "architecture": "yolo11n_obb",
-      "model": "models/handwriting.onnx",
-      "shared": true,
+      "model": "models/dayone/handwriting.onnx",
       "input": {
-        "width": 960,
-        "height": 960,
-        "color_space": "rgb",
-        "normalization": "zero_to_one"
+        "width": 1280,
+        "height": 1280
       },
       "confidence_threshold": 0.15,
       "iou_threshold": 0.45,
-      "maximum_detections": 150,
+      "maximum_detections": 600,
       "crop_padding": 0.15
     },
     "handwriting_recognition": {
-      "engine": "trocr",
-      "model_directory": "models/trocr",
-      "shared": true
+      "engine": "dayone_transformer",
+      "model_directory": "models/dayone/latin",
+      "arabic_model_directory": "models/dayone/arabic",
+      "script_model": "models/dayone/script.onnx"
     },
     "numeric_recognition": {
-      "engine": "trocr",
-      "model_directory": "models/trocr_numbers",
-      "shared": true
+      "engine": "dayone_transformer",
+      "model_directory": "models/dayone/numeric"
+    },
+    "date_recognition": {
+      "engine": "dayone_transformer",
+      "model_directory": "models/dayone/date"
     },
     "checkbox_recognition": {
-      "engine": "ink_density",
-      "minimum_ink_ratio": 0.12,
-      "adaptive_threshold_block_size": 21,
-      "adaptive_threshold_constant": 8
+      "model": "models/checkbox_linear.json",
+      "engine": "linear_classifier",
+      "minimum_ink_ratio": 0.08
     }
   },
-  "supported_locales": ["en", "fr"]
+  "grammar": "forms/pregnancy_monitoring/grammar.json"
 }

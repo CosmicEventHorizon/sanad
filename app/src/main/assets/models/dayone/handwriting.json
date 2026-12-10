@@ -1,0 +1,8 @@
+{
+  "size": 1280,
+  "classes": [
+    "handwriting_line"
+  ],
+  "max_det": 600,
+  "source_sha256": "36b455e82fe7725c218ce2ed7164bf5db2b3df6c753a866a1bea1624427cc8a0"
+}

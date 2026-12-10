@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "form_id": "late_postnatal_newborn",
+  "title_string_resource": "dayone_8_title",
+  "sections": [
+    {
+      "id": "fields",
+      "label_string_resource": "dayone_8_fields",
+      "fields": [
+        {
+          "id": "consultation_date",
+          "type": "text",
+          "label_string_resource": "dayone_8_consultation_date"
+        },
+        {
+          "id": "age_days",
+          "type": "numeric",
+          "label_string_resource": "dayone_8_age_days"
+        },
+        {
+          "id": "temperature_c",
+          "type": "numeric",
+          "label_string_resource": "dayone_8_temperature_c"
+        },
+        {
+          "id": "weight_g",
+          "type": "numeric",
+          "label_string_resource": "dayone_8_weight_g"
+        },
+        {
+          "id": "length_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_8_length_cm"
+        },
+        {
+          "id": "head_circumference_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_8_head_circumference_cm"
+        },
+        {
+          "id": "premature",
+          "type": "boolean",
+          "label_string_resource": "dayone_8_premature"
+        },
+        {
+          "id": "small_for_gestational_age",
+          "type": "boolean",
+          "label_string_resource": "dayone_8_small_for_gestational_age"
+        },
+        {
+          "id": "vitamin_d_supplementation",
+          "type": "boolean",
+          "label_string_resource": "dayone_8_vitamin_d_supplementation"
+        },
+        {
+          "id": "examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_8_examiner_role"
+        },
+        {
+          "id": "transferred",
+          "type": "boolean",
+          "label_string_resource": "dayone_8_transferred"
+        },
+        {
+          "id": "follow_up_date",
+          "type": "text",
+          "label_string_resource": "dayone_8_follow_up_date"
+        },
+        {
+          "id": "other_danger_sign",
+          "type": "text",
+          "label_string_resource": "dayone_8_other_danger_sign"
+        },
+        {
+          "id": "other_trauma_or_malformation",
+          "type": "text",
+          "label_string_resource": "dayone_8_other_trauma_or_malformation"
+        },
+        {
+          "id": "decision",
+          "type": "text",
+          "label_string_resource": "dayone_8_decision"
+        },
+        {
+          "id": "treatment",
+          "type": "text",
+          "label_string_resource": "dayone_8_treatment"
+        },
+        {
+          "id": "referral_facility",
+          "type": "text",
+          "label_string_resource": "dayone_8_referral_facility"
+        },
+        {
+          "id": "vaccination_status",
+          "type": "text",
+          "label_string_resource": "dayone_8_vaccination_status"
+        },
+        {
+          "id": "exclusive_breastfeeding_advice_given",
+          "type": "text",
+          "label_string_resource": "dayone_8_exclusive_breastfeeding_advice_given"
+        },
+        {
+          "id": "keep_warm_advice_given",
+          "type": "text",
+          "label_string_resource": "dayone_8_keep_warm_advice_given"
+        },
+        {
+          "id": "return_warning_signs_advice_given",
+          "type": "text",
+          "label_string_resource": "dayone_8_return_warning_signs_advice_given"
+        },
+        {
+          "id": "feeding_method",
+          "type": "single_choice",
+          "label_string_resource": "dayone_8_feeding_method",
+          "options": [
+            {
+              "id": "EXCLUSIVE_BREASTFEEDING",
+              "label_string_resource": "dayone_8_feeding_method_exclusive_breastfeeding"
+            },
+            {
+              "id": "FORMULA",
+              "label_string_resource": "dayone_8_feeding_method_formula"
+            },
+            {
+              "id": "MIXED",
+              "label_string_resource": "dayone_8_feeding_method_mixed"
+            }
+          ]
+        },
+        {
+          "id": "danger_signs",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_8_danger_signs",
+          "options": [
+            {
+              "id": "CONVULSIONS",
+              "label_string_resource": "dayone_8_danger_signs_convulsions"
+            },
+            {
+              "id": "REFUSAL_TO_FEED",
+              "label_string_resource": "dayone_8_danger_signs_refusal_to_feed"
+            },
+            {
+              "id": "HEMATEMESIS",
+              "label_string_resource": "dayone_8_danger_signs_hematemesis"
+            },
+            {
+              "id": "MELENA",
+              "label_string_resource": "dayone_8_danger_signs_melena"
+            },
+            {
+              "id": "DIARRHEA",
+              "label_string_resource": "dayone_8_danger_signs_diarrhea"
+            },
+            {
+              "id": "JAUNDICE",
+              "label_string_resource": "dayone_8_danger_signs_jaundice"
+            },
+            {
+              "id": "SUBCOSTAL_RETRACTIONS",
+              "label_string_resource": "dayone_8_danger_signs_subcostal_retractions"
+            },
+            {
+              "id": "COUGH",
+              "label_string_resource": "dayone_8_danger_signs_cough"
+            },
+            {
+              "id": "ABNORMAL_RESPIRATORY_RATE",
+              "label_string_resource": "dayone_8_danger_signs_abnormal_respiratory_rate"
+            },
+            {
+              "id": "FEVER",
+              "label_string_resource": "dayone_8_danger_signs_fever"
+            },
+            {
+              "id": "HYPOTHERMIA",
+              "label_string_resource": "dayone_8_danger_signs_hypothermia"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_8_danger_signs_other"
+            }
+          ]
+        },
+        {
+          "id": "trauma_or_malformations",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_8_trauma_or_malformations",
+          "options": [
+            {
+              "id": "CAPUT_OR_CEPHALOHEMATOMA",
+              "label_string_resource": "dayone_8_trauma_or_malformations_caput_or_cephalohematoma"
+            },
+            {
+              "id": "CONGENITAL_HIP_DISLOCATION",
+              "label_string_resource": "dayone_8_trauma_or_malformations_congenital_hip_dislocation"
+            },
+            {
+              "id": "REDUCED_LIMB_MOBILITY",
+              "label_string_resource": "dayone_8_trauma_or_malformations_reduced_limb_mobility"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_8_trauma_or_malformations_other"
+            }
+          ]
+        },
+        {
+          "id": "breastfeeding_evaluation",
+          "type": "single_choice",
+          "label_string_resource": "dayone_8_breastfeeding_evaluation",
+          "options": [
+            {
+              "id": "NORMAL",
+              "label_string_resource": "dayone_8_breastfeeding_evaluation_normal"
+            },
+            {
+              "id": "PROBLEMS",
+              "label_string_resource": "dayone_8_breastfeeding_evaluation_problems"
+            }
+          ]
+        },
+        {
+          "id": "vaccines_given_today",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_8_vaccines_given_today",
+          "options": [
+            {
+              "id": "BCG",
+              "label_string_resource": "dayone_8_vaccines_given_today_bcg"
+            },
+            {
+              "id": "HEPATITIS_B",
+              "label_string_resource": "dayone_8_vaccines_given_today_hepatitis_b"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_8_vaccines_given_today_other"
+            }
+          ]
+        },
+        {
+          "id": "complications_or_malformations",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_8_complications_or_malformations",
+          "options": [
+            {
+              "id": "JAUNDICE",
+              "label_string_resource": "dayone_8_complications_or_malformations_jaundice"
+            },
+            {
+              "id": "INFECTION",
+              "label_string_resource": "dayone_8_complications_or_malformations_infection"
+            },
+            {
+              "id": "CONJUNCTIVITIS",
+              "label_string_resource": "dayone_8_complications_or_malformations_conjunctivitis"
+            },
+            {
+              "id": "TRAUMA",
+              "label_string_resource": "dayone_8_complications_or_malformations_trauma"
+            },
+            {
+              "id": "MALFORMATION",
+              "label_string_resource": "dayone_8_complications_or_malformations_malformation"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_8_complications_or_malformations_other"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

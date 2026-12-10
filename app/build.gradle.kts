@@ -53,6 +53,7 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.4.1")
     implementation("androidx.camera:camera-view:1.4.1")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
+    implementation("org.opencv:opencv:4.13.0")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 
     testImplementation("junit:junit:4.13.2")
@@ -65,3 +66,16 @@ dependencies {
 }
 
 kapt { correctErrorTypes = true }
+
+// Stream the large frozen weights into the final APK, avoiding several copies
+// in AGP's merged/compressed asset intermediates. Debug builds remain installable
+// directly; release builds remain unsigned for the normal release-signing step.
+for (variant in listOf("Debug", "Release")) {
+    val packageModels = tasks.register<Exec>("bundle${variant}OcrModels") {
+        workingDir(rootProject.projectDir)
+        val apk = layout.buildDirectory.file("outputs/apk/${variant.lowercase()}/app-${variant.lowercase()}${if (variant == "Release") "-unsigned" else ""}.apk")
+        commandLine(listOf("python3", rootProject.file("ai/scripts/bundle_ocr_apk.py").absolutePath,
+            "--apk", apk.get().asFile.absolutePath) + if (variant == "Release") listOf("--unsigned") else listOf("--keystore", android.signingConfigs.getByName("debug").storeFile!!.absolutePath))
+    }
+    tasks.matching { it.name == "assemble$variant" }.configureEach { finalizedBy(packageModels) }
+}

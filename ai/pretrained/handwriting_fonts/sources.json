@@ -1,0 +1,37 @@
+[
+  {
+    "family": "homemadeapple",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/apache/homemadeapple/",
+    "license": "LICENSE.txt"
+  },
+  {
+    "family": "nothingyoucoulddo",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nothingyoucoulddo/",
+    "license": "OFL.txt"
+  },
+  {
+    "family": "gochihand",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/gochihand/",
+    "license": "OFL.txt"
+  },
+  {
+    "family": "coveredbyyourgrace",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/coveredbyyourgrace/",
+    "license": "OFL.txt"
+  },
+  {
+    "family": "justanotherhand",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/apache/justanotherhand/",
+    "license": "LICENSE.txt"
+  },
+  {
+    "family": "indieflower",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/indieflower/",
+    "license": "OFL.txt"
+  },
+  {
+    "family": "rocksalt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/apache/rocksalt/",
+    "license": "LICENSE.txt"
+  }
+]

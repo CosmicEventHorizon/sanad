@@ -12,7 +12,7 @@ import com.sanad.app.domain.service.IFieldExtractionService
 import com.sanad.app.domain.service.IFormClassificationService
 import com.sanad.app.domain.service.IFormRecognitionService
 import com.sanad.app.infrastructure.ocr.PlaceholderFieldExtractionService
-import com.sanad.app.infrastructure.ocr.PlaceholderFormClassificationService
+import com.sanad.app.infrastructure.ocr.OnDeviceFormClassificationService
 import com.sanad.app.infrastructure.ocr.PlaceholderFormRecognitionService
 import com.sanad.app.infrastructure.ocr.OnDeviceFormProcessingService
 import com.sanad.app.infrastructure.assets.AndroidFormAssetCatalog
@@ -30,7 +30,7 @@ class AppContainer(context: Context) {
     val patientRepository: IPatientRepository = PatientRepository(database.patientDao())
     val medicalRecordRepository: IMedicalRecordRepository = MedicalRecordRepository(database.medicalRecordDao())
 
-    val classificationService: IFormClassificationService = PlaceholderFormClassificationService()
+    val classificationService: IFormClassificationService = OnDeviceFormClassificationService(context.applicationContext)
     val recognitionService: IFormRecognitionService = PlaceholderFormRecognitionService()
     val extractionService: IFieldExtractionService = PlaceholderFieldExtractionService()
     val formProcessingService = OnDeviceFormProcessingService(context.applicationContext)

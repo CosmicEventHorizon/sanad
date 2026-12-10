@@ -1,0 +1,710 @@
+<resources>
+    <string name="dayone_1_form_number" translatable="false">N° de la fiche :</string>
+    <string name="dayone_1_region" translatable="false">Région :</string>
+    <string name="dayone_1_province" translatable="false">Province :</string>
+    <string name="dayone_1_health_facility_name" translatable="false">Nom de l\'établissement sanitaire :</string>
+    <string name="dayone_1_high_risk_pregnancy" translatable="false">Grossesse classée à risque :</string>
+    <string name="dayone_1_other_risk_factors" translatable="false">complication</string>
+    <string name="dayone_1_health_facility_type" translatable="false">health facility type</string>
+    <string name="dayone_1_health_facility_type_dr" translatable="false">dr</string>
+    <string name="dayone_1_health_facility_type_csc" translatable="false">csc</string>
+    <string name="dayone_1_health_facility_type_csu" translatable="false">csu</string>
+    <string name="dayone_1_health_facility_type_csca" translatable="false">csca</string>
+    <string name="dayone_1_health_facility_type_csua" translatable="false">csua</string>
+    <string name="dayone_1_health_facility_type_other" translatable="false">other</string>
+    <string name="dayone_1_facility_mobility" translatable="false">coverage mode</string>
+    <string name="dayone_1_facility_mobility_fixed" translatable="false">fixed</string>
+    <string name="dayone_1_facility_mobility_mobile" translatable="false">mobile</string>
+    <string name="dayone_1_risk_factors" translatable="false">risk factors</string>
+    <string name="dayone_1_risk_factors_anemia" translatable="false">anemia</string>
+    <string name="dayone_1_risk_factors_hypertension" translatable="false">hypertension</string>
+    <string name="dayone_1_risk_factors_diabetes" translatable="false">diabetes</string>
+    <string name="dayone_1_risk_factors_cardiopathy" translatable="false">cardiopathy</string>
+    <string name="dayone_1_risk_factors_metrorrhagia" translatable="false">metrorrhagia</string>
+    <string name="dayone_1_risk_factors_infection" translatable="false">infection</string>
+    <string name="dayone_1_risk_factors_preeclampsia" translatable="false">preeclampsia</string>
+    <string name="dayone_1_risk_factors_eclampsia" translatable="false">eclampsia</string>
+    <string name="dayone_1_risk_factors_other" translatable="false">other</string>
+    <string name="dayone_1_title" translatable="false">Pregnancy Postpartum Monitoring</string>
+    <string name="dayone_1_fields" translatable="false">Form fields</string>
+    <string name="dayone_2_age_years" translatable="false">Age :</string>
+    <string name="dayone_2_education_level" translatable="false">Niveau d\'instruction :</string>
+    <string name="dayone_2_occupation" translatable="false">Profession :</string>
+    <string name="dayone_2_spouse_occupation" translatable="false">Profession :</string>
+    <string name="dayone_2_consanguinity" translatable="false">Consanguinité</string>
+    <string name="dayone_2_desired_pregnancy" translatable="false">Grossesse désirée</string>
+    <string name="dayone_2_gravidity" translatable="false">Gestation :</string>
+    <string name="dayone_2_parity" translatable="false">Parité :</string>
+    <string name="dayone_2_living_children" translatable="false">Nombre d\'enfants vivants :</string>
+    <string name="dayone_2_rubella_vaccinated" translatable="false">Vaccinée contre la rubéole</string>
+    <string name="dayone_2_hepatitis_b_vaccinated" translatable="false">Vaccinée contre l\'hépatite B</string>
+    <string name="dayone_2_rubella_vaccination_date" translatable="false">Le</string>
+    <string name="dayone_2_hepatitis_b_vaccination_date" translatable="false">Le</string>
+    <string name="dayone_2_cervical_smear_or_via_result" translatable="false">Frottis cervical / IVA (moins de 3 ans) :</string>
+    <string name="dayone_2_tetanus_vaccination_dose" translatable="false">tetanus vaccination dose</string>
+    <string name="dayone_2_tetanus_vaccination_dose_1" translatable="false">1</string>
+    <string name="dayone_2_tetanus_vaccination_dose_2" translatable="false">2</string>
+    <string name="dayone_2_tetanus_vaccination_dose_3" translatable="false">3</string>
+    <string name="dayone_2_tetanus_vaccination_dose_4" translatable="false">4</string>
+    <string name="dayone_2_tetanus_vaccination_dose_5" translatable="false">5</string>
+    <string name="dayone_2_family_history_woman_family_hypertension" translatable="false">family history / woman family / hypertension</string>
+    <string name="dayone_2_family_history_woman_family_diabetes" translatable="false">family history / woman family / diabetes</string>
+    <string name="dayone_2_family_history_woman_family_hereditary_diseases" translatable="false">family history / woman family / hereditary diseases</string>
+    <string name="dayone_2_family_history_woman_family_malformations" translatable="false">family history / woman family / malformations</string>
+    <string name="dayone_2_family_history_woman_family_allergies" translatable="false">family history / woman family / allergies</string>
+    <string name="dayone_2_family_history_spouse_family_hypertension" translatable="false">family history / spouse family / hypertension</string>
+    <string name="dayone_2_family_history_spouse_family_diabetes" translatable="false">family history / spouse family / diabetes</string>
+    <string name="dayone_2_family_history_spouse_family_hereditary_diseases" translatable="false">family history / spouse family / hereditary diseases</string>
+    <string name="dayone_2_family_history_spouse_family_malformations" translatable="false">family history / spouse family / malformations</string>
+    <string name="dayone_2_family_history_spouse_family_allergies" translatable="false">family history / spouse family / allergies</string>
+    <string name="dayone_2_woman_history_medical" translatable="false">woman history / medical</string>
+    <string name="dayone_2_woman_history_surgical" translatable="false">woman history / surgical</string>
+    <string name="dayone_2_woman_history_gynecological" translatable="false">woman history / gynecological</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_0__count" translatable="false">previous pregnancy anomalies 1 / count</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_0__date" translatable="false">previous pregnancy anomalies 1 / date</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_0__place" translatable="false">previous pregnancy anomalies 1 / place</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_0__gestational_age_weeks" translatable="false">previous pregnancy anomalies 1 / gestational age weeks</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_0__nature" translatable="false">previous pregnancy anomalies 1 / nature</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_1__count" translatable="false">previous pregnancy anomalies 2 / count</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_1__date" translatable="false">previous pregnancy anomalies 2 / date</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_1__place" translatable="false">previous pregnancy anomalies 2 / place</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_1__gestational_age_weeks" translatable="false">previous pregnancy anomalies 2 / gestational age weeks</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_1__nature" translatable="false">previous pregnancy anomalies 2 / nature</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_2__count" translatable="false">previous pregnancy anomalies 3 / count</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_2__date" translatable="false">previous pregnancy anomalies 3 / date</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_2__place" translatable="false">previous pregnancy anomalies 3 / place</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_2__gestational_age_weeks" translatable="false">previous pregnancy anomalies 3 / gestational age weeks</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_2__nature" translatable="false">previous pregnancy anomalies 3 / nature</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_3__count" translatable="false">previous pregnancy anomalies 4 / count</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_3__date" translatable="false">previous pregnancy anomalies 4 / date</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_3__place" translatable="false">previous pregnancy anomalies 4 / place</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_3__gestational_age_weeks" translatable="false">previous pregnancy anomalies 4 / gestational age weeks</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_3__nature" translatable="false">previous pregnancy anomalies 4 / nature</string>
+    <string name="dayone_2_previous_pregnancy_anomalies_3__other_description" translatable="false">previous pregnancy anomalies 4 / other description</string>
+    <string name="dayone_2_previous_deliveries_0__date" translatable="false">previous deliveries 1 / date</string>
+    <string name="dayone_2_previous_deliveries_0__delivery_method" translatable="false">previous deliveries 1 / delivery method</string>
+    <string name="dayone_2_previous_deliveries_0__cesarean_indication" translatable="false">previous deliveries 1 / cesarean indication</string>
+    <string name="dayone_2_previous_deliveries_0__maternal_complication" translatable="false">previous deliveries 1 / maternal complication</string>
+    <string name="dayone_2_previous_deliveries_0__newborn_weight_g" translatable="false">previous deliveries 1 / newborn weight g</string>
+    <string name="dayone_2_previous_deliveries_0__newborn_complication" translatable="false">previous deliveries 1 / newborn complication</string>
+    <string name="dayone_2_previous_deliveries_0__delivery_number" translatable="false">previous deliveries 1 / delivery number</string>
+    <string name="dayone_2_previous_deliveries_1__date" translatable="false">previous deliveries 2 / date</string>
+    <string name="dayone_2_previous_deliveries_1__delivery_method" translatable="false">previous deliveries 2 / delivery method</string>
+    <string name="dayone_2_previous_deliveries_1__cesarean_indication" translatable="false">previous deliveries 2 / cesarean indication</string>
+    <string name="dayone_2_previous_deliveries_1__maternal_complication" translatable="false">previous deliveries 2 / maternal complication</string>
+    <string name="dayone_2_previous_deliveries_1__newborn_weight_g" translatable="false">previous deliveries 2 / newborn weight g</string>
+    <string name="dayone_2_previous_deliveries_1__newborn_complication" translatable="false">previous deliveries 2 / newborn complication</string>
+    <string name="dayone_2_previous_deliveries_1__delivery_number" translatable="false">previous deliveries 2 / delivery number</string>
+    <string name="dayone_2_previous_deliveries_2__date" translatable="false">previous deliveries 3 / date</string>
+    <string name="dayone_2_previous_deliveries_2__delivery_method" translatable="false">previous deliveries 3 / delivery method</string>
+    <string name="dayone_2_previous_deliveries_2__cesarean_indication" translatable="false">previous deliveries 3 / cesarean indication</string>
+    <string name="dayone_2_previous_deliveries_2__maternal_complication" translatable="false">previous deliveries 3 / maternal complication</string>
+    <string name="dayone_2_previous_deliveries_2__newborn_weight_g" translatable="false">previous deliveries 3 / newborn weight g</string>
+    <string name="dayone_2_previous_deliveries_2__newborn_complication" translatable="false">previous deliveries 3 / newborn complication</string>
+    <string name="dayone_2_previous_deliveries_2__delivery_number" translatable="false">previous deliveries 3 / delivery number</string>
+    <string name="dayone_2_previous_deliveries_3__date" translatable="false">previous deliveries 4 / date</string>
+    <string name="dayone_2_previous_deliveries_3__delivery_method" translatable="false">previous deliveries 4 / delivery method</string>
+    <string name="dayone_2_previous_deliveries_3__cesarean_indication" translatable="false">previous deliveries 4 / cesarean indication</string>
+    <string name="dayone_2_previous_deliveries_3__maternal_complication" translatable="false">previous deliveries 4 / maternal complication</string>
+    <string name="dayone_2_previous_deliveries_3__newborn_weight_g" translatable="false">previous deliveries 4 / newborn weight g</string>
+    <string name="dayone_2_previous_deliveries_3__newborn_complication" translatable="false">previous deliveries 4 / newborn complication</string>
+    <string name="dayone_2_previous_deliveries_3__delivery_number" translatable="false">previous deliveries 4 / delivery number</string>
+    <string name="dayone_2_previous_deliveries_4__date" translatable="false">previous deliveries 5 / date</string>
+    <string name="dayone_2_previous_deliveries_4__delivery_method" translatable="false">previous deliveries 5 / delivery method</string>
+    <string name="dayone_2_previous_deliveries_4__cesarean_indication" translatable="false">previous deliveries 5 / cesarean indication</string>
+    <string name="dayone_2_previous_deliveries_4__maternal_complication" translatable="false">previous deliveries 5 / maternal complication</string>
+    <string name="dayone_2_previous_deliveries_4__newborn_weight_g" translatable="false">previous deliveries 5 / newborn weight g</string>
+    <string name="dayone_2_previous_deliveries_4__newborn_complication" translatable="false">previous deliveries 5 / newborn complication</string>
+    <string name="dayone_2_previous_deliveries_4__delivery_number" translatable="false">previous deliveries 5 / delivery number</string>
+    <string name="dayone_2_title" translatable="false">Identification And History</string>
+    <string name="dayone_2_fields" translatable="false">Form fields</string>
+    <string name="dayone_3_last_menstrual_period_date" translatable="false">DDR :</string>
+    <string name="dayone_3_height_cm" translatable="false">Taille :</string>
+    <string name="dayone_3_expected_delivery_date" translatable="false">DATE PRÉVUE D\'ACCOUCHEMENT :</string>
+    <string name="dayone_3_post_term_date" translatable="false">DATE DE DÉPASSEMENT DE TERME :</string>
+    <string name="dayone_3_blood_group" translatable="false">blood group</string>
+    <string name="dayone_3_blood_group_a" translatable="false">A</string>
+    <string name="dayone_3_blood_group_b" translatable="false">B</string>
+    <string name="dayone_3_blood_group_o" translatable="false">O</string>
+    <string name="dayone_3_blood_group_ab" translatable="false">AB</string>
+    <string name="dayone_3_rhesus_factor" translatable="false">rhesus factor</string>
+    <string name="dayone_3_rhesus_factor_positive" translatable="false">POSITIVE</string>
+    <string name="dayone_3_rhesus_factor_negative" translatable="false">NEGATIVE</string>
+    <string name="dayone_3_visits_0__appointment_date" translatable="false">visits 1 / appointment date</string>
+    <string name="dayone_3_visits_0__attendance_date" translatable="false">visits 1 / attendance date</string>
+    <string name="dayone_3_visits_0__follow_up_contacted" translatable="false">visits 1 / follow up contacted</string>
+    <string name="dayone_3_visits_0__gestational_age_weeks" translatable="false">visits 1 / gestational age weeks</string>
+    <string name="dayone_3_visits_0__weight_kg" translatable="false">visits 1 / weight kg</string>
+    <string name="dayone_3_visits_0__systolic_bp_mmhg" translatable="false">visits 1 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_0__diastolic_bp_mmhg" translatable="false">visits 1 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_0__skeletal_abnormalities" translatable="false">visits 1 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_0__conjunctiva_condition" translatable="false">visits 1 / conjunctiva condition</string>
+    <string name="dayone_3_visits_0__breast_exam" translatable="false">visits 1 / breast exam</string>
+    <string name="dayone_3_visits_0__edema" translatable="false">visits 1 / edema</string>
+    <string name="dayone_3_visits_0__active_fetal_movements" translatable="false">visits 1 / active fetal movements</string>
+    <string name="dayone_3_visits_0__fundal_height_cm" translatable="false">visits 1 / fundal height cm</string>
+    <string name="dayone_3_visits_0__fetal_heart_rate_bpm" translatable="false">visits 1 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_0__speculum_exam" translatable="false">visits 1 / speculum exam</string>
+    <string name="dayone_3_visits_0__cervix_condition" translatable="false">visits 1 / cervix condition</string>
+    <string name="dayone_3_visits_0__fetal_presentation" translatable="false">visits 1 / fetal presentation</string>
+    <string name="dayone_3_visits_0__pelvis_exam" translatable="false">visits 1 / pelvis exam</string>
+    <string name="dayone_3_visits_0__glycosuria" translatable="false">visits 1 / glycosuria</string>
+    <string name="dayone_3_visits_0__albuminuria" translatable="false">visits 1 / albuminuria</string>
+    <string name="dayone_3_visits_0__rubella_result" translatable="false">visits 1 / rubella result</string>
+    <string name="dayone_3_visits_0__toxoplasmosis_result" translatable="false">visits 1 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_0__syphilis_result" translatable="false">visits 1 / syphilis result</string>
+    <string name="dayone_3_visits_0__hepatitis_b_surface_antigen_result" translatable="false">visits 1 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_0__hiv_result" translatable="false">visits 1 / hiv result</string>
+    <string name="dayone_3_visits_0__hemoglobin_g_dl" translatable="false">visits 1 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_0__platelets_per_ul" translatable="false">visits 1 / platelets per ul</string>
+    <string name="dayone_3_visits_0__blood_glucose_g_l" translatable="false">visits 1 / blood glucose g l</string>
+    <string name="dayone_3_visits_0__irregular_antibody_screen_result" translatable="false">visits 1 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_0__iron_given" translatable="false">visits 1 / iron given</string>
+    <string name="dayone_3_visits_0__examiner_role" translatable="false">visits 1 / examiner role</string>
+    <string name="dayone_3_visits_1__appointment_date" translatable="false">visits 2 / appointment date</string>
+    <string name="dayone_3_visits_1__attendance_date" translatable="false">visits 2 / attendance date</string>
+    <string name="dayone_3_visits_1__follow_up_contacted" translatable="false">visits 2 / follow up contacted</string>
+    <string name="dayone_3_visits_1__gestational_age_weeks" translatable="false">visits 2 / gestational age weeks</string>
+    <string name="dayone_3_visits_1__weight_kg" translatable="false">visits 2 / weight kg</string>
+    <string name="dayone_3_visits_1__systolic_bp_mmhg" translatable="false">visits 2 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_1__diastolic_bp_mmhg" translatable="false">visits 2 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_1__skeletal_abnormalities" translatable="false">visits 2 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_1__conjunctiva_condition" translatable="false">visits 2 / conjunctiva condition</string>
+    <string name="dayone_3_visits_1__breast_exam" translatable="false">visits 2 / breast exam</string>
+    <string name="dayone_3_visits_1__edema" translatable="false">visits 2 / edema</string>
+    <string name="dayone_3_visits_1__active_fetal_movements" translatable="false">visits 2 / active fetal movements</string>
+    <string name="dayone_3_visits_1__fundal_height_cm" translatable="false">visits 2 / fundal height cm</string>
+    <string name="dayone_3_visits_1__fetal_heart_rate_bpm" translatable="false">visits 2 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_1__speculum_exam" translatable="false">visits 2 / speculum exam</string>
+    <string name="dayone_3_visits_1__cervix_condition" translatable="false">visits 2 / cervix condition</string>
+    <string name="dayone_3_visits_1__fetal_presentation" translatable="false">visits 2 / fetal presentation</string>
+    <string name="dayone_3_visits_1__pelvis_exam" translatable="false">visits 2 / pelvis exam</string>
+    <string name="dayone_3_visits_1__glycosuria" translatable="false">visits 2 / glycosuria</string>
+    <string name="dayone_3_visits_1__albuminuria" translatable="false">visits 2 / albuminuria</string>
+    <string name="dayone_3_visits_1__rubella_result" translatable="false">visits 2 / rubella result</string>
+    <string name="dayone_3_visits_1__toxoplasmosis_result" translatable="false">visits 2 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_1__syphilis_result" translatable="false">visits 2 / syphilis result</string>
+    <string name="dayone_3_visits_1__hepatitis_b_surface_antigen_result" translatable="false">visits 2 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_1__hiv_result" translatable="false">visits 2 / hiv result</string>
+    <string name="dayone_3_visits_1__hemoglobin_g_dl" translatable="false">visits 2 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_1__platelets_per_ul" translatable="false">visits 2 / platelets per ul</string>
+    <string name="dayone_3_visits_1__blood_glucose_g_l" translatable="false">visits 2 / blood glucose g l</string>
+    <string name="dayone_3_visits_1__irregular_antibody_screen_result" translatable="false">visits 2 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_1__iron_given" translatable="false">visits 2 / iron given</string>
+    <string name="dayone_3_visits_1__examiner_role" translatable="false">visits 2 / examiner role</string>
+    <string name="dayone_3_visits_2__appointment_date" translatable="false">visits 3 / appointment date</string>
+    <string name="dayone_3_visits_2__attendance_date" translatable="false">visits 3 / attendance date</string>
+    <string name="dayone_3_visits_2__follow_up_contacted" translatable="false">visits 3 / follow up contacted</string>
+    <string name="dayone_3_visits_2__gestational_age_weeks" translatable="false">visits 3 / gestational age weeks</string>
+    <string name="dayone_3_visits_2__weight_kg" translatable="false">visits 3 / weight kg</string>
+    <string name="dayone_3_visits_2__systolic_bp_mmhg" translatable="false">visits 3 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_2__diastolic_bp_mmhg" translatable="false">visits 3 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_2__skeletal_abnormalities" translatable="false">visits 3 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_2__conjunctiva_condition" translatable="false">visits 3 / conjunctiva condition</string>
+    <string name="dayone_3_visits_2__breast_exam" translatable="false">visits 3 / breast exam</string>
+    <string name="dayone_3_visits_2__edema" translatable="false">visits 3 / edema</string>
+    <string name="dayone_3_visits_2__active_fetal_movements" translatable="false">visits 3 / active fetal movements</string>
+    <string name="dayone_3_visits_2__fundal_height_cm" translatable="false">visits 3 / fundal height cm</string>
+    <string name="dayone_3_visits_2__fetal_heart_rate_bpm" translatable="false">visits 3 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_2__speculum_exam" translatable="false">visits 3 / speculum exam</string>
+    <string name="dayone_3_visits_2__cervix_condition" translatable="false">visits 3 / cervix condition</string>
+    <string name="dayone_3_visits_2__fetal_presentation" translatable="false">visits 3 / fetal presentation</string>
+    <string name="dayone_3_visits_2__pelvis_exam" translatable="false">visits 3 / pelvis exam</string>
+    <string name="dayone_3_visits_2__glycosuria" translatable="false">visits 3 / glycosuria</string>
+    <string name="dayone_3_visits_2__albuminuria" translatable="false">visits 3 / albuminuria</string>
+    <string name="dayone_3_visits_2__rubella_result" translatable="false">visits 3 / rubella result</string>
+    <string name="dayone_3_visits_2__toxoplasmosis_result" translatable="false">visits 3 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_2__syphilis_result" translatable="false">visits 3 / syphilis result</string>
+    <string name="dayone_3_visits_2__hepatitis_b_surface_antigen_result" translatable="false">visits 3 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_2__hiv_result" translatable="false">visits 3 / hiv result</string>
+    <string name="dayone_3_visits_2__hemoglobin_g_dl" translatable="false">visits 3 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_2__platelets_per_ul" translatable="false">visits 3 / platelets per ul</string>
+    <string name="dayone_3_visits_2__blood_glucose_g_l" translatable="false">visits 3 / blood glucose g l</string>
+    <string name="dayone_3_visits_2__irregular_antibody_screen_result" translatable="false">visits 3 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_2__iron_given" translatable="false">visits 3 / iron given</string>
+    <string name="dayone_3_visits_2__examiner_role" translatable="false">visits 3 / examiner role</string>
+    <string name="dayone_3_visits_3__appointment_date" translatable="false">visits 4 / appointment date</string>
+    <string name="dayone_3_visits_3__attendance_date" translatable="false">visits 4 / attendance date</string>
+    <string name="dayone_3_visits_3__follow_up_contacted" translatable="false">visits 4 / follow up contacted</string>
+    <string name="dayone_3_visits_3__gestational_age_weeks" translatable="false">visits 4 / gestational age weeks</string>
+    <string name="dayone_3_visits_3__weight_kg" translatable="false">visits 4 / weight kg</string>
+    <string name="dayone_3_visits_3__systolic_bp_mmhg" translatable="false">visits 4 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_3__diastolic_bp_mmhg" translatable="false">visits 4 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_3__skeletal_abnormalities" translatable="false">visits 4 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_3__conjunctiva_condition" translatable="false">visits 4 / conjunctiva condition</string>
+    <string name="dayone_3_visits_3__breast_exam" translatable="false">visits 4 / breast exam</string>
+    <string name="dayone_3_visits_3__edema" translatable="false">visits 4 / edema</string>
+    <string name="dayone_3_visits_3__active_fetal_movements" translatable="false">visits 4 / active fetal movements</string>
+    <string name="dayone_3_visits_3__fundal_height_cm" translatable="false">visits 4 / fundal height cm</string>
+    <string name="dayone_3_visits_3__fetal_heart_rate_bpm" translatable="false">visits 4 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_3__speculum_exam" translatable="false">visits 4 / speculum exam</string>
+    <string name="dayone_3_visits_3__cervix_condition" translatable="false">visits 4 / cervix condition</string>
+    <string name="dayone_3_visits_3__fetal_presentation" translatable="false">visits 4 / fetal presentation</string>
+    <string name="dayone_3_visits_3__pelvis_exam" translatable="false">visits 4 / pelvis exam</string>
+    <string name="dayone_3_visits_3__glycosuria" translatable="false">visits 4 / glycosuria</string>
+    <string name="dayone_3_visits_3__albuminuria" translatable="false">visits 4 / albuminuria</string>
+    <string name="dayone_3_visits_3__rubella_result" translatable="false">visits 4 / rubella result</string>
+    <string name="dayone_3_visits_3__toxoplasmosis_result" translatable="false">visits 4 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_3__syphilis_result" translatable="false">visits 4 / syphilis result</string>
+    <string name="dayone_3_visits_3__hepatitis_b_surface_antigen_result" translatable="false">visits 4 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_3__hiv_result" translatable="false">visits 4 / hiv result</string>
+    <string name="dayone_3_visits_3__hemoglobin_g_dl" translatable="false">visits 4 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_3__platelets_per_ul" translatable="false">visits 4 / platelets per ul</string>
+    <string name="dayone_3_visits_3__blood_glucose_g_l" translatable="false">visits 4 / blood glucose g l</string>
+    <string name="dayone_3_visits_3__irregular_antibody_screen_result" translatable="false">visits 4 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_3__iron_given" translatable="false">visits 4 / iron given</string>
+    <string name="dayone_3_visits_3__examiner_role" translatable="false">visits 4 / examiner role</string>
+    <string name="dayone_3_visits_4__appointment_date" translatable="false">visits 5 / appointment date</string>
+    <string name="dayone_3_visits_4__attendance_date" translatable="false">visits 5 / attendance date</string>
+    <string name="dayone_3_visits_4__follow_up_contacted" translatable="false">visits 5 / follow up contacted</string>
+    <string name="dayone_3_visits_4__gestational_age_weeks" translatable="false">visits 5 / gestational age weeks</string>
+    <string name="dayone_3_visits_4__weight_kg" translatable="false">visits 5 / weight kg</string>
+    <string name="dayone_3_visits_4__systolic_bp_mmhg" translatable="false">visits 5 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_4__diastolic_bp_mmhg" translatable="false">visits 5 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_4__skeletal_abnormalities" translatable="false">visits 5 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_4__conjunctiva_condition" translatable="false">visits 5 / conjunctiva condition</string>
+    <string name="dayone_3_visits_4__breast_exam" translatable="false">visits 5 / breast exam</string>
+    <string name="dayone_3_visits_4__edema" translatable="false">visits 5 / edema</string>
+    <string name="dayone_3_visits_4__active_fetal_movements" translatable="false">visits 5 / active fetal movements</string>
+    <string name="dayone_3_visits_4__fundal_height_cm" translatable="false">visits 5 / fundal height cm</string>
+    <string name="dayone_3_visits_4__fetal_heart_rate_bpm" translatable="false">visits 5 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_4__speculum_exam" translatable="false">visits 5 / speculum exam</string>
+    <string name="dayone_3_visits_4__cervix_condition" translatable="false">visits 5 / cervix condition</string>
+    <string name="dayone_3_visits_4__fetal_presentation" translatable="false">visits 5 / fetal presentation</string>
+    <string name="dayone_3_visits_4__pelvis_exam" translatable="false">visits 5 / pelvis exam</string>
+    <string name="dayone_3_visits_4__glycosuria" translatable="false">visits 5 / glycosuria</string>
+    <string name="dayone_3_visits_4__albuminuria" translatable="false">visits 5 / albuminuria</string>
+    <string name="dayone_3_visits_4__rubella_result" translatable="false">visits 5 / rubella result</string>
+    <string name="dayone_3_visits_4__toxoplasmosis_result" translatable="false">visits 5 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_4__syphilis_result" translatable="false">visits 5 / syphilis result</string>
+    <string name="dayone_3_visits_4__hepatitis_b_surface_antigen_result" translatable="false">visits 5 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_4__hiv_result" translatable="false">visits 5 / hiv result</string>
+    <string name="dayone_3_visits_4__hemoglobin_g_dl" translatable="false">visits 5 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_4__platelets_per_ul" translatable="false">visits 5 / platelets per ul</string>
+    <string name="dayone_3_visits_4__blood_glucose_g_l" translatable="false">visits 5 / blood glucose g l</string>
+    <string name="dayone_3_visits_4__irregular_antibody_screen_result" translatable="false">visits 5 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_4__iron_given" translatable="false">visits 5 / iron given</string>
+    <string name="dayone_3_visits_4__examiner_role" translatable="false">visits 5 / examiner role</string>
+    <string name="dayone_3_visits_5__appointment_date" translatable="false">visits 6 / appointment date</string>
+    <string name="dayone_3_visits_5__attendance_date" translatable="false">visits 6 / attendance date</string>
+    <string name="dayone_3_visits_5__follow_up_contacted" translatable="false">visits 6 / follow up contacted</string>
+    <string name="dayone_3_visits_5__gestational_age_weeks" translatable="false">visits 6 / gestational age weeks</string>
+    <string name="dayone_3_visits_5__weight_kg" translatable="false">visits 6 / weight kg</string>
+    <string name="dayone_3_visits_5__systolic_bp_mmhg" translatable="false">visits 6 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_5__diastolic_bp_mmhg" translatable="false">visits 6 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_5__skeletal_abnormalities" translatable="false">visits 6 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_5__conjunctiva_condition" translatable="false">visits 6 / conjunctiva condition</string>
+    <string name="dayone_3_visits_5__breast_exam" translatable="false">visits 6 / breast exam</string>
+    <string name="dayone_3_visits_5__edema" translatable="false">visits 6 / edema</string>
+    <string name="dayone_3_visits_5__active_fetal_movements" translatable="false">visits 6 / active fetal movements</string>
+    <string name="dayone_3_visits_5__fundal_height_cm" translatable="false">visits 6 / fundal height cm</string>
+    <string name="dayone_3_visits_5__fetal_heart_rate_bpm" translatable="false">visits 6 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_5__speculum_exam" translatable="false">visits 6 / speculum exam</string>
+    <string name="dayone_3_visits_5__cervix_condition" translatable="false">visits 6 / cervix condition</string>
+    <string name="dayone_3_visits_5__fetal_presentation" translatable="false">visits 6 / fetal presentation</string>
+    <string name="dayone_3_visits_5__pelvis_exam" translatable="false">visits 6 / pelvis exam</string>
+    <string name="dayone_3_visits_5__glycosuria" translatable="false">visits 6 / glycosuria</string>
+    <string name="dayone_3_visits_5__albuminuria" translatable="false">visits 6 / albuminuria</string>
+    <string name="dayone_3_visits_5__rubella_result" translatable="false">visits 6 / rubella result</string>
+    <string name="dayone_3_visits_5__toxoplasmosis_result" translatable="false">visits 6 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_5__syphilis_result" translatable="false">visits 6 / syphilis result</string>
+    <string name="dayone_3_visits_5__hepatitis_b_surface_antigen_result" translatable="false">visits 6 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_5__hiv_result" translatable="false">visits 6 / hiv result</string>
+    <string name="dayone_3_visits_5__hemoglobin_g_dl" translatable="false">visits 6 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_5__platelets_per_ul" translatable="false">visits 6 / platelets per ul</string>
+    <string name="dayone_3_visits_5__blood_glucose_g_l" translatable="false">visits 6 / blood glucose g l</string>
+    <string name="dayone_3_visits_5__irregular_antibody_screen_result" translatable="false">visits 6 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_5__iron_given" translatable="false">visits 6 / iron given</string>
+    <string name="dayone_3_visits_5__examiner_role" translatable="false">visits 6 / examiner role</string>
+    <string name="dayone_3_visits_6__appointment_date" translatable="false">visits 7 / appointment date</string>
+    <string name="dayone_3_visits_6__attendance_date" translatable="false">visits 7 / attendance date</string>
+    <string name="dayone_3_visits_6__follow_up_contacted" translatable="false">visits 7 / follow up contacted</string>
+    <string name="dayone_3_visits_6__gestational_age_weeks" translatable="false">visits 7 / gestational age weeks</string>
+    <string name="dayone_3_visits_6__weight_kg" translatable="false">visits 7 / weight kg</string>
+    <string name="dayone_3_visits_6__systolic_bp_mmhg" translatable="false">visits 7 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_6__diastolic_bp_mmhg" translatable="false">visits 7 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_6__skeletal_abnormalities" translatable="false">visits 7 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_6__conjunctiva_condition" translatable="false">visits 7 / conjunctiva condition</string>
+    <string name="dayone_3_visits_6__breast_exam" translatable="false">visits 7 / breast exam</string>
+    <string name="dayone_3_visits_6__edema" translatable="false">visits 7 / edema</string>
+    <string name="dayone_3_visits_6__active_fetal_movements" translatable="false">visits 7 / active fetal movements</string>
+    <string name="dayone_3_visits_6__fundal_height_cm" translatable="false">visits 7 / fundal height cm</string>
+    <string name="dayone_3_visits_6__fetal_heart_rate_bpm" translatable="false">visits 7 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_6__speculum_exam" translatable="false">visits 7 / speculum exam</string>
+    <string name="dayone_3_visits_6__cervix_condition" translatable="false">visits 7 / cervix condition</string>
+    <string name="dayone_3_visits_6__fetal_presentation" translatable="false">visits 7 / fetal presentation</string>
+    <string name="dayone_3_visits_6__pelvis_exam" translatable="false">visits 7 / pelvis exam</string>
+    <string name="dayone_3_visits_6__glycosuria" translatable="false">visits 7 / glycosuria</string>
+    <string name="dayone_3_visits_6__albuminuria" translatable="false">visits 7 / albuminuria</string>
+    <string name="dayone_3_visits_6__rubella_result" translatable="false">visits 7 / rubella result</string>
+    <string name="dayone_3_visits_6__toxoplasmosis_result" translatable="false">visits 7 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_6__syphilis_result" translatable="false">visits 7 / syphilis result</string>
+    <string name="dayone_3_visits_6__hepatitis_b_surface_antigen_result" translatable="false">visits 7 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_6__hiv_result" translatable="false">visits 7 / hiv result</string>
+    <string name="dayone_3_visits_6__hemoglobin_g_dl" translatable="false">visits 7 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_6__platelets_per_ul" translatable="false">visits 7 / platelets per ul</string>
+    <string name="dayone_3_visits_6__blood_glucose_g_l" translatable="false">visits 7 / blood glucose g l</string>
+    <string name="dayone_3_visits_6__irregular_antibody_screen_result" translatable="false">visits 7 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_6__iron_given" translatable="false">visits 7 / iron given</string>
+    <string name="dayone_3_visits_6__examiner_role" translatable="false">visits 7 / examiner role</string>
+    <string name="dayone_3_visits_7__appointment_date" translatable="false">visits 8 / appointment date</string>
+    <string name="dayone_3_visits_7__attendance_date" translatable="false">visits 8 / attendance date</string>
+    <string name="dayone_3_visits_7__follow_up_contacted" translatable="false">visits 8 / follow up contacted</string>
+    <string name="dayone_3_visits_7__gestational_age_weeks" translatable="false">visits 8 / gestational age weeks</string>
+    <string name="dayone_3_visits_7__weight_kg" translatable="false">visits 8 / weight kg</string>
+    <string name="dayone_3_visits_7__systolic_bp_mmhg" translatable="false">visits 8 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_7__diastolic_bp_mmhg" translatable="false">visits 8 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_7__skeletal_abnormalities" translatable="false">visits 8 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_7__conjunctiva_condition" translatable="false">visits 8 / conjunctiva condition</string>
+    <string name="dayone_3_visits_7__breast_exam" translatable="false">visits 8 / breast exam</string>
+    <string name="dayone_3_visits_7__edema" translatable="false">visits 8 / edema</string>
+    <string name="dayone_3_visits_7__active_fetal_movements" translatable="false">visits 8 / active fetal movements</string>
+    <string name="dayone_3_visits_7__fundal_height_cm" translatable="false">visits 8 / fundal height cm</string>
+    <string name="dayone_3_visits_7__fetal_heart_rate_bpm" translatable="false">visits 8 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_7__speculum_exam" translatable="false">visits 8 / speculum exam</string>
+    <string name="dayone_3_visits_7__cervix_condition" translatable="false">visits 8 / cervix condition</string>
+    <string name="dayone_3_visits_7__fetal_presentation" translatable="false">visits 8 / fetal presentation</string>
+    <string name="dayone_3_visits_7__pelvis_exam" translatable="false">visits 8 / pelvis exam</string>
+    <string name="dayone_3_visits_7__glycosuria" translatable="false">visits 8 / glycosuria</string>
+    <string name="dayone_3_visits_7__albuminuria" translatable="false">visits 8 / albuminuria</string>
+    <string name="dayone_3_visits_7__rubella_result" translatable="false">visits 8 / rubella result</string>
+    <string name="dayone_3_visits_7__toxoplasmosis_result" translatable="false">visits 8 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_7__syphilis_result" translatable="false">visits 8 / syphilis result</string>
+    <string name="dayone_3_visits_7__hepatitis_b_surface_antigen_result" translatable="false">visits 8 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_7__hiv_result" translatable="false">visits 8 / hiv result</string>
+    <string name="dayone_3_visits_7__hemoglobin_g_dl" translatable="false">visits 8 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_7__platelets_per_ul" translatable="false">visits 8 / platelets per ul</string>
+    <string name="dayone_3_visits_7__blood_glucose_g_l" translatable="false">visits 8 / blood glucose g l</string>
+    <string name="dayone_3_visits_7__irregular_antibody_screen_result" translatable="false">visits 8 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_7__iron_given" translatable="false">visits 8 / iron given</string>
+    <string name="dayone_3_visits_7__examiner_role" translatable="false">visits 8 / examiner role</string>
+    <string name="dayone_3_visits_8__appointment_date" translatable="false">visits 9 / appointment date</string>
+    <string name="dayone_3_visits_8__attendance_date" translatable="false">visits 9 / attendance date</string>
+    <string name="dayone_3_visits_8__follow_up_contacted" translatable="false">visits 9 / follow up contacted</string>
+    <string name="dayone_3_visits_8__gestational_age_weeks" translatable="false">visits 9 / gestational age weeks</string>
+    <string name="dayone_3_visits_8__weight_kg" translatable="false">visits 9 / weight kg</string>
+    <string name="dayone_3_visits_8__systolic_bp_mmhg" translatable="false">visits 9 / systolic bp mmhg</string>
+    <string name="dayone_3_visits_8__diastolic_bp_mmhg" translatable="false">visits 9 / diastolic bp mmhg</string>
+    <string name="dayone_3_visits_8__skeletal_abnormalities" translatable="false">visits 9 / skeletal abnormalities</string>
+    <string name="dayone_3_visits_8__conjunctiva_condition" translatable="false">visits 9 / conjunctiva condition</string>
+    <string name="dayone_3_visits_8__breast_exam" translatable="false">visits 9 / breast exam</string>
+    <string name="dayone_3_visits_8__edema" translatable="false">visits 9 / edema</string>
+    <string name="dayone_3_visits_8__active_fetal_movements" translatable="false">visits 9 / active fetal movements</string>
+    <string name="dayone_3_visits_8__fundal_height_cm" translatable="false">visits 9 / fundal height cm</string>
+    <string name="dayone_3_visits_8__fetal_heart_rate_bpm" translatable="false">visits 9 / fetal heart rate bpm</string>
+    <string name="dayone_3_visits_8__speculum_exam" translatable="false">visits 9 / speculum exam</string>
+    <string name="dayone_3_visits_8__cervix_condition" translatable="false">visits 9 / cervix condition</string>
+    <string name="dayone_3_visits_8__fetal_presentation" translatable="false">visits 9 / fetal presentation</string>
+    <string name="dayone_3_visits_8__pelvis_exam" translatable="false">visits 9 / pelvis exam</string>
+    <string name="dayone_3_visits_8__glycosuria" translatable="false">visits 9 / glycosuria</string>
+    <string name="dayone_3_visits_8__albuminuria" translatable="false">visits 9 / albuminuria</string>
+    <string name="dayone_3_visits_8__rubella_result" translatable="false">visits 9 / rubella result</string>
+    <string name="dayone_3_visits_8__toxoplasmosis_result" translatable="false">visits 9 / toxoplasmosis result</string>
+    <string name="dayone_3_visits_8__syphilis_result" translatable="false">visits 9 / syphilis result</string>
+    <string name="dayone_3_visits_8__hepatitis_b_surface_antigen_result" translatable="false">visits 9 / hepatitis b surface antigen result</string>
+    <string name="dayone_3_visits_8__hiv_result" translatable="false">visits 9 / hiv result</string>
+    <string name="dayone_3_visits_8__hemoglobin_g_dl" translatable="false">visits 9 / hemoglobin g dl</string>
+    <string name="dayone_3_visits_8__platelets_per_ul" translatable="false">visits 9 / platelets per ul</string>
+    <string name="dayone_3_visits_8__blood_glucose_g_l" translatable="false">visits 9 / blood glucose g l</string>
+    <string name="dayone_3_visits_8__irregular_antibody_screen_result" translatable="false">visits 9 / irregular antibody screen result</string>
+    <string name="dayone_3_visits_8__iron_given" translatable="false">visits 9 / iron given</string>
+    <string name="dayone_3_visits_8__examiner_role" translatable="false">visits 9 / examiner role</string>
+    <string name="dayone_3_visits_0__period" translatable="false">visits 1 / period</string>
+    <string name="dayone_3_visits_1__period" translatable="false">visits 2 / period</string>
+    <string name="dayone_3_visits_2__period" translatable="false">visits 3 / period</string>
+    <string name="dayone_3_visits_3__period" translatable="false">visits 4 / period</string>
+    <string name="dayone_3_visits_4__period" translatable="false">visits 5 / period</string>
+    <string name="dayone_3_visits_5__period" translatable="false">visits 6 / period</string>
+    <string name="dayone_3_visits_6__period" translatable="false">visits 7 / period</string>
+    <string name="dayone_3_visits_7__period" translatable="false">visits 8 / period</string>
+    <string name="dayone_3_visits_8__period" translatable="false">visits 9 / period</string>
+    <string name="dayone_3_title" translatable="false">Current Pregnancy</string>
+    <string name="dayone_3_fields" translatable="false">Form fields</string>
+    <string name="dayone_4_qualified_attendant_present" translatable="false">Assisté par un personnel qualifié</string>
+    <string name="dayone_4_other_facility_type" translatable="false">place</string>
+    <string name="dayone_4_other_attendant" translatable="false">examiner</string>
+    <string name="dayone_4_delivery_date" translatable="false">Date de l\'accouchement :</string>
+    <string name="dayone_4_episiotomy" translatable="false">Avec épisiotomie</string>
+    <string name="dayone_4_cesarean_indication" translatable="false">cesarean indication</string>
+    <string name="dayone_4_complications_present" translatable="false">checkbox</string>
+    <string name="dayone_4_other_complication" translatable="false">complication</string>
+    <string name="dayone_4_newborn_sex" translatable="false">Sexe :</string>
+    <string name="dayone_4_birth_weight_g" translatable="false">Poids à la naissance :</string>
+    <string name="dayone_4_head_circumference_cm" translatable="false">Périmètre crânien à la naissance :</string>
+    <string name="dayone_4_newborn_abnormality" translatable="false">Anomalie à préciser :</string>
+    <string name="dayone_4_gestational_age_weeks" translatable="false">Âge gestationnel :</string>
+    <string name="dayone_4_delivery_setting" translatable="false">delivery setting</string>
+    <string name="dayone_4_delivery_setting_supervised" translatable="false">SUPERVISED</string>
+    <string name="dayone_4_delivery_setting_home" translatable="false">HOME</string>
+    <string name="dayone_4_facility_type" translatable="false">facility type</string>
+    <string name="dayone_4_facility_type_birth_center" translatable="false">BIRTH_CENTER</string>
+    <string name="dayone_4_facility_type_maternity_unit" translatable="false">MATERNITY_UNIT</string>
+    <string name="dayone_4_facility_type_private_clinic" translatable="false">PRIVATE_CLINIC</string>
+    <string name="dayone_4_facility_type_other" translatable="false">OTHER</string>
+    <string name="dayone_4_delivery_mode" translatable="false">delivery mode</string>
+    <string name="dayone_4_delivery_mode_non_instrumental_vaginal" translatable="false">NON_INSTRUMENTAL_VAGINAL</string>
+    <string name="dayone_4_delivery_mode_instrumental_vaginal" translatable="false">INSTRUMENTAL_VAGINAL</string>
+    <string name="dayone_4_delivery_mode_planned_cesarean" translatable="false">PLANNED_CESAREAN</string>
+    <string name="dayone_4_delivery_mode_emergency_cesarean" translatable="false">EMERGENCY_CESAREAN</string>
+    <string name="dayone_4_instrument" translatable="false">instrument</string>
+    <string name="dayone_4_instrument_forceps" translatable="false">FORCEPS</string>
+    <string name="dayone_4_instrument_vacuum" translatable="false">VACUUM</string>
+    <string name="dayone_4_instrument_other" translatable="false">OTHER</string>
+    <string name="dayone_4_complication_timing" translatable="false">complication timing</string>
+    <string name="dayone_4_complication_timing_during_delivery" translatable="false">DURING_DELIVERY</string>
+    <string name="dayone_4_complication_timing_postpartum" translatable="false">POSTPARTUM</string>
+    <string name="dayone_4_complication_types" translatable="false">complication types</string>
+    <string name="dayone_4_complication_types_preeclampsia" translatable="false">PREECLAMPSIA</string>
+    <string name="dayone_4_complication_types_eclampsia" translatable="false">ECLAMPSIA</string>
+    <string name="dayone_4_complication_types_hemorrhage" translatable="false">HEMORRHAGE</string>
+    <string name="dayone_4_complication_types_infection" translatable="false">INFECTION</string>
+    <string name="dayone_4_complication_types_other" translatable="false">OTHER</string>
+    <string name="dayone_4_newborn_status" translatable="false">newborn status</string>
+    <string name="dayone_4_newborn_status_alive" translatable="false">ALIVE</string>
+    <string name="dayone_4_newborn_status_stillborn" translatable="false">STILLBORN</string>
+    <string name="dayone_4_newborn_status_died_within_24_hours" translatable="false">DIED_WITHIN_24_HOURS</string>
+    <string name="dayone_4_title" translatable="false">Labor And Delivery</string>
+    <string name="dayone_4_fields" translatable="false">Form fields</string>
+    <string name="dayone_5_consultation_date" translatable="false">Date de la consultation :</string>
+    <string name="dayone_5_temperature_c" translatable="false">T°</string>
+    <string name="dayone_5_pulse_bpm" translatable="false">Pouls</string>
+    <string name="dayone_5_weight_kg" translatable="false">Poids</string>
+    <string name="dayone_5_uterine_globe_present" translatable="false">Présence du globe utérin</string>
+    <string name="dayone_5_cesarean_performed" translatable="false">Césarienne :</string>
+    <string name="dayone_5_cesarean_scar_condition" translatable="false">scar</string>
+    <string name="dayone_5_iron_prescribed" translatable="false">Fer</string>
+    <string name="dayone_5_vitamin_a_prescribed" translatable="false">Vitamine A</string>
+    <string name="dayone_5_other_treatment" translatable="false">treatment</string>
+    <string name="dayone_5_next_appointment_date" translatable="false">Prochain rendez-vous le</string>
+    <string name="dayone_5_wants_family_planning" translatable="false">Désire utiliser une méthode</string>
+    <string name="dayone_5_other_family_planning_method" translatable="false">contraception</string>
+    <string name="dayone_5_contraception_prescribed" translatable="false">Prescription faite</string>
+    <string name="dayone_5_family_planning_referral" translatable="false">Référée :</string>
+    <string name="dayone_5_reason_declined_family_planning" translatable="false">declined</string>
+    <string name="dayone_5_systolic_bp_mmhg" translatable="false">TA</string>
+    <string name="dayone_5_diastolic_bp_mmhg" translatable="false">TA</string>
+    <string name="dayone_5_medications_taken" translatable="false">medications taken</string>
+    <string name="dayone_5_visit_timing" translatable="false">visit timing</string>
+    <string name="dayone_5_visit_timing_day_7_to_8" translatable="false">DAY_7_TO_8</string>
+    <string name="dayone_5_visit_timing_after_day_8" translatable="false">AFTER_DAY_8</string>
+    <string name="dayone_5_conjunctiva_condition" translatable="false">conjunctiva condition</string>
+    <string name="dayone_5_conjunctiva_condition_normal" translatable="false">NORMAL</string>
+    <string name="dayone_5_conjunctiva_condition_pale" translatable="false">PALE</string>
+    <string name="dayone_5_lochia" translatable="false">lochia</string>
+    <string name="dayone_5_lochia_odorless" translatable="false">ODORLESS</string>
+    <string name="dayone_5_lochia_foul_smelling" translatable="false">FOUL_SMELLING</string>
+    <string name="dayone_5_lochia_clear" translatable="false">CLEAR</string>
+    <string name="dayone_5_lochia_bloody" translatable="false">BLOODY</string>
+    <string name="dayone_5_lochia_yellowish" translatable="false">YELLOWISH</string>
+    <string name="dayone_5_perineum_condition" translatable="false">perineum condition</string>
+    <string name="dayone_5_perineum_condition_normal" translatable="false">NORMAL</string>
+    <string name="dayone_5_perineum_condition_episiotomy" translatable="false">EPISIOTOMY</string>
+    <string name="dayone_5_perineum_condition_repaired" translatable="false">REPAIRED</string>
+    <string name="dayone_5_perineum_condition_tear" translatable="false">TEAR</string>
+    <string name="dayone_5_sphincter_condition" translatable="false">sphincter condition</string>
+    <string name="dayone_5_sphincter_condition_normal" translatable="false">NORMAL</string>
+    <string name="dayone_5_sphincter_condition_abnormal" translatable="false">ABNORMAL</string>
+    <string name="dayone_5_breast_condition" translatable="false">breast condition</string>
+    <string name="dayone_5_breast_condition_normal" translatable="false">NORMAL</string>
+    <string name="dayone_5_breast_condition_lymphangitis" translatable="false">LYMPHANGITIS</string>
+    <string name="dayone_5_breast_condition_mastitis_or_abscess" translatable="false">MASTITIS_OR_ABSCESS</string>
+    <string name="dayone_5_calf_findings" translatable="false">calf findings</string>
+    <string name="dayone_5_calf_findings_normal" translatable="false">NORMAL</string>
+    <string name="dayone_5_calf_findings_red" translatable="false">RED</string>
+    <string name="dayone_5_calf_findings_warm" translatable="false">WARM</string>
+    <string name="dayone_5_calf_findings_painful_dorsiflexion" translatable="false">PAINFUL_DORSIFLEXION</string>
+    <string name="dayone_5_complications" translatable="false">complications</string>
+    <string name="dayone_5_complications_hemorrhage" translatable="false">HEMORRHAGE</string>
+    <string name="dayone_5_complications_infection" translatable="false">INFECTION</string>
+    <string name="dayone_5_complications_eclampsia" translatable="false">ECLAMPSIA</string>
+    <string name="dayone_5_complications_phlebitis" translatable="false">PHLEBITIS</string>
+    <string name="dayone_5_complications_breast_complication" translatable="false">BREAST_COMPLICATION</string>
+    <string name="dayone_5_complications_anemia" translatable="false">ANEMIA</string>
+    <string name="dayone_5_complications_other" translatable="false">OTHER</string>
+    <string name="dayone_5_family_planning_method" translatable="false">family planning method</string>
+    <string name="dayone_5_family_planning_method_pill" translatable="false">PILL</string>
+    <string name="dayone_5_family_planning_method_iud" translatable="false">IUD</string>
+    <string name="dayone_5_family_planning_method_other" translatable="false">OTHER</string>
+    <string name="dayone_5_title" translatable="false">Early Postpartum Mother</string>
+    <string name="dayone_5_fields" translatable="false">Form fields</string>
+    <string name="dayone_6_consultation_date" translatable="false">Date de la consultation :</string>
+    <string name="dayone_6_age_days" translatable="false">Age</string>
+    <string name="dayone_6_temperature_c" translatable="false">Température</string>
+    <string name="dayone_6_weight_g" translatable="false">Poids</string>
+    <string name="dayone_6_length_cm" translatable="false">Taille</string>
+    <string name="dayone_6_head_circumference_cm" translatable="false">Périmètre crânien</string>
+    <string name="dayone_6_premature" translatable="false">Nouveau-né prématuré</string>
+    <string name="dayone_6_small_for_gestational_age" translatable="false">Nouveau-né hypotrophe</string>
+    <string name="dayone_6_vitamin_d_supplementation" translatable="false">Supplémentation en vitamine D</string>
+    <string name="dayone_6_examiner_role" translatable="false">Vu par :</string>
+    <string name="dayone_6_transferred" translatable="false">Transfert</string>
+    <string name="dayone_6_follow_up_date" translatable="false">Revenir pour une visite de suivi nécessaire le</string>
+    <string name="dayone_6_other_danger_sign" translatable="false">Autres à préciser :</string>
+    <string name="dayone_6_other_trauma_or_malformation" translatable="false">Autres à préciser :</string>
+    <string name="dayone_6_decision" translatable="false">Décision prise :</string>
+    <string name="dayone_6_treatment" translatable="false">Traitement prescrit :</string>
+    <string name="dayone_6_referral_facility" translatable="false">Préciser l\'établissement de référence :</string>
+    <string name="dayone_6_vaccination_status" translatable="false">vaccination status</string>
+    <string name="dayone_6_exclusive_breastfeeding_advice_given" translatable="false">exclusive breastfeeding advice given</string>
+    <string name="dayone_6_keep_warm_advice_given" translatable="false">keep warm advice given</string>
+    <string name="dayone_6_return_warning_signs_advice_given" translatable="false">return warning signs advice given</string>
+    <string name="dayone_6_feeding_method" translatable="false">feeding method</string>
+    <string name="dayone_6_feeding_method_exclusive_breastfeeding" translatable="false">EXCLUSIVE_BREASTFEEDING</string>
+    <string name="dayone_6_feeding_method_formula" translatable="false">FORMULA</string>
+    <string name="dayone_6_feeding_method_mixed" translatable="false">MIXED</string>
+    <string name="dayone_6_danger_signs" translatable="false">danger signs</string>
+    <string name="dayone_6_danger_signs_convulsions" translatable="false">CONVULSIONS</string>
+    <string name="dayone_6_danger_signs_refusal_to_feed" translatable="false">REFUSAL_TO_FEED</string>
+    <string name="dayone_6_danger_signs_hematemesis" translatable="false">HEMATEMESIS</string>
+    <string name="dayone_6_danger_signs_melena" translatable="false">MELENA</string>
+    <string name="dayone_6_danger_signs_diarrhea" translatable="false">DIARRHEA</string>
+    <string name="dayone_6_danger_signs_jaundice" translatable="false">JAUNDICE</string>
+    <string name="dayone_6_danger_signs_subcostal_retractions" translatable="false">SUBCOSTAL_RETRACTIONS</string>
+    <string name="dayone_6_danger_signs_cough" translatable="false">COUGH</string>
+    <string name="dayone_6_danger_signs_abnormal_respiratory_rate" translatable="false">ABNORMAL_RESPIRATORY_RATE</string>
+    <string name="dayone_6_danger_signs_fever" translatable="false">FEVER</string>
+    <string name="dayone_6_danger_signs_hypothermia" translatable="false">HYPOTHERMIA</string>
+    <string name="dayone_6_danger_signs_other" translatable="false">OTHER</string>
+    <string name="dayone_6_trauma_or_malformations" translatable="false">trauma or malformations</string>
+    <string name="dayone_6_trauma_or_malformations_caput_or_cephalohematoma" translatable="false">CAPUT_OR_CEPHALOHEMATOMA</string>
+    <string name="dayone_6_trauma_or_malformations_congenital_hip_dislocation" translatable="false">CONGENITAL_HIP_DISLOCATION</string>
+    <string name="dayone_6_trauma_or_malformations_reduced_limb_mobility" translatable="false">REDUCED_LIMB_MOBILITY</string>
+    <string name="dayone_6_trauma_or_malformations_other" translatable="false">OTHER</string>
+    <string name="dayone_6_breastfeeding_evaluation" translatable="false">breastfeeding evaluation</string>
+    <string name="dayone_6_breastfeeding_evaluation_normal" translatable="false">NORMAL</string>
+    <string name="dayone_6_breastfeeding_evaluation_problems" translatable="false">PROBLEMS</string>
+    <string name="dayone_6_vaccines_given_today" translatable="false">vaccines given today</string>
+    <string name="dayone_6_vaccines_given_today_bcg" translatable="false">BCG</string>
+    <string name="dayone_6_vaccines_given_today_hepatitis_b" translatable="false">HEPATITIS_B</string>
+    <string name="dayone_6_vaccines_given_today_other" translatable="false">OTHER</string>
+    <string name="dayone_6_complications_or_malformations" translatable="false">complications or malformations</string>
+    <string name="dayone_6_complications_or_malformations_jaundice" translatable="false">JAUNDICE</string>
+    <string name="dayone_6_complications_or_malformations_infection" translatable="false">INFECTION</string>
+    <string name="dayone_6_complications_or_malformations_conjunctivitis" translatable="false">CONJUNCTIVITIS</string>
+    <string name="dayone_6_complications_or_malformations_trauma" translatable="false">TRAUMA</string>
+    <string name="dayone_6_complications_or_malformations_malformation" translatable="false">MALFORMATION</string>
+    <string name="dayone_6_complications_or_malformations_other" translatable="false">OTHER</string>
+    <string name="dayone_6_title" translatable="false">Early Postnatal Newborn</string>
+    <string name="dayone_6_fields" translatable="false">Form fields</string>
+    <string name="dayone_7_consultation_date" translatable="false">Date de la consultation :</string>
+    <string name="dayone_7_temperature_c" translatable="false">T°</string>
+    <string name="dayone_7_pulse_bpm" translatable="false">Pouls</string>
+    <string name="dayone_7_weight_kg" translatable="false">Poids</string>
+    <string name="dayone_7_uterine_globe_present" translatable="false">Présence du globe utérin</string>
+    <string name="dayone_7_cesarean_performed" translatable="false">Césarienne :</string>
+    <string name="dayone_7_cesarean_scar_condition" translatable="false">scar</string>
+    <string name="dayone_7_iron_prescribed" translatable="false">Fer</string>
+    <string name="dayone_7_vitamin_a_prescribed" translatable="false">Vitamine A</string>
+    <string name="dayone_7_other_treatment" translatable="false">treatment</string>
+    <string name="dayone_7_next_appointment_date" translatable="false">Prochain rendez-vous le</string>
+    <string name="dayone_7_wants_family_planning" translatable="false">Désire utiliser une méthode</string>
+    <string name="dayone_7_other_family_planning_method" translatable="false">contraception</string>
+    <string name="dayone_7_contraception_prescribed" translatable="false">Prescription faite</string>
+    <string name="dayone_7_family_planning_referral" translatable="false">Référée :</string>
+    <string name="dayone_7_reason_declined_family_planning" translatable="false">declined</string>
+    <string name="dayone_7_systolic_bp_mmhg" translatable="false">TA</string>
+    <string name="dayone_7_diastolic_bp_mmhg" translatable="false">TA</string>
+    <string name="dayone_7_medications_taken" translatable="false">medications taken</string>
+    <string name="dayone_7_visit_timing" translatable="false">visit timing</string>
+    <string name="dayone_7_visit_timing_day_40_to_50" translatable="false">DAY_40_TO_50</string>
+    <string name="dayone_7_visit_timing_after_day_50" translatable="false">AFTER_DAY_50</string>
+    <string name="dayone_7_conjunctiva_condition" translatable="false">conjunctiva condition</string>
+    <string name="dayone_7_conjunctiva_condition_normal" translatable="false">NORMAL</string>
+    <string name="dayone_7_conjunctiva_condition_pale" translatable="false">PALE</string>
+    <string name="dayone_7_lochia" translatable="false">lochia</string>
+    <string name="dayone_7_lochia_odorless" translatable="false">ODORLESS</string>
+    <string name="dayone_7_lochia_foul_smelling" translatable="false">FOUL_SMELLING</string>
+    <string name="dayone_7_lochia_clear" translatable="false">CLEAR</string>
+    <string name="dayone_7_lochia_bloody" translatable="false">BLOODY</string>
+    <string name="dayone_7_lochia_yellowish" translatable="false">YELLOWISH</string>
+    <string name="dayone_7_perineum_condition" translatable="false">perineum condition</string>
+    <string name="dayone_7_perineum_condition_normal" translatable="false">NORMAL</string>
+    <string name="dayone_7_perineum_condition_episiotomy" translatable="false">EPISIOTOMY</string>
+    <string name="dayone_7_perineum_condition_repaired" translatable="false">REPAIRED</string>
+    <string name="dayone_7_perineum_condition_tear" translatable="false">TEAR</string>
+    <string name="dayone_7_sphincter_condition" translatable="false">sphincter condition</string>
+    <string name="dayone_7_sphincter_condition_normal" translatable="false">NORMAL</string>
+    <string name="dayone_7_sphincter_condition_abnormal" translatable="false">ABNORMAL</string>
+    <string name="dayone_7_breast_condition" translatable="false">breast condition</string>
+    <string name="dayone_7_breast_condition_normal" translatable="false">NORMAL</string>
+    <string name="dayone_7_breast_condition_lymphangitis" translatable="false">LYMPHANGITIS</string>
+    <string name="dayone_7_breast_condition_mastitis_or_abscess" translatable="false">MASTITIS_OR_ABSCESS</string>
+    <string name="dayone_7_calf_findings" translatable="false">calf findings</string>
+    <string name="dayone_7_calf_findings_normal" translatable="false">NORMAL</string>
+    <string name="dayone_7_calf_findings_red" translatable="false">RED</string>
+    <string name="dayone_7_calf_findings_warm" translatable="false">WARM</string>
+    <string name="dayone_7_calf_findings_painful_dorsiflexion" translatable="false">PAINFUL_DORSIFLEXION</string>
+    <string name="dayone_7_complications" translatable="false">complications</string>
+    <string name="dayone_7_complications_hemorrhage" translatable="false">HEMORRHAGE</string>
+    <string name="dayone_7_complications_infection" translatable="false">INFECTION</string>
+    <string name="dayone_7_complications_eclampsia" translatable="false">ECLAMPSIA</string>
+    <string name="dayone_7_complications_phlebitis" translatable="false">PHLEBITIS</string>
+    <string name="dayone_7_complications_breast_complication" translatable="false">BREAST_COMPLICATION</string>
+    <string name="dayone_7_complications_anemia" translatable="false">ANEMIA</string>
+    <string name="dayone_7_complications_other" translatable="false">OTHER</string>
+    <string name="dayone_7_family_planning_method" translatable="false">family planning method</string>
+    <string name="dayone_7_family_planning_method_pill" translatable="false">PILL</string>
+    <string name="dayone_7_family_planning_method_iud" translatable="false">IUD</string>
+    <string name="dayone_7_family_planning_method_other" translatable="false">OTHER</string>
+    <string name="dayone_7_title" translatable="false">Late Postpartum Mother</string>
+    <string name="dayone_7_fields" translatable="false">Form fields</string>
+    <string name="dayone_8_consultation_date" translatable="false">Date de la consultation :</string>
+    <string name="dayone_8_age_days" translatable="false">Age</string>
+    <string name="dayone_8_temperature_c" translatable="false">Température</string>
+    <string name="dayone_8_weight_g" translatable="false">Poids</string>
+    <string name="dayone_8_length_cm" translatable="false">Taille</string>
+    <string name="dayone_8_head_circumference_cm" translatable="false">Périmètre crânien</string>
+    <string name="dayone_8_premature" translatable="false">Nouveau-né prématuré</string>
+    <string name="dayone_8_small_for_gestational_age" translatable="false">Nouveau-né hypotrophe</string>
+    <string name="dayone_8_vitamin_d_supplementation" translatable="false">Supplémentation en vitamine D</string>
+    <string name="dayone_8_examiner_role" translatable="false">Vu par :</string>
+    <string name="dayone_8_transferred" translatable="false">Transfert</string>
+    <string name="dayone_8_follow_up_date" translatable="false">Revenir pour une visite de suivi nécessaire le</string>
+    <string name="dayone_8_other_danger_sign" translatable="false">Autres à préciser :</string>
+    <string name="dayone_8_other_trauma_or_malformation" translatable="false">Autres à préciser :</string>
+    <string name="dayone_8_decision" translatable="false">decision</string>
+    <string name="dayone_8_treatment" translatable="false">treatment</string>
+    <string name="dayone_8_referral_facility" translatable="false">referral facility</string>
+    <string name="dayone_8_vaccination_status" translatable="false">vaccination status</string>
+    <string name="dayone_8_exclusive_breastfeeding_advice_given" translatable="false">exclusive breastfeeding advice given</string>
+    <string name="dayone_8_keep_warm_advice_given" translatable="false">keep warm advice given</string>
+    <string name="dayone_8_return_warning_signs_advice_given" translatable="false">return warning signs advice given</string>
+    <string name="dayone_8_feeding_method" translatable="false">feeding method</string>
+    <string name="dayone_8_feeding_method_exclusive_breastfeeding" translatable="false">EXCLUSIVE_BREASTFEEDING</string>
+    <string name="dayone_8_feeding_method_formula" translatable="false">FORMULA</string>
+    <string name="dayone_8_feeding_method_mixed" translatable="false">MIXED</string>
+    <string name="dayone_8_danger_signs" translatable="false">danger signs</string>
+    <string name="dayone_8_danger_signs_convulsions" translatable="false">CONVULSIONS</string>
+    <string name="dayone_8_danger_signs_refusal_to_feed" translatable="false">REFUSAL_TO_FEED</string>
+    <string name="dayone_8_danger_signs_hematemesis" translatable="false">HEMATEMESIS</string>
+    <string name="dayone_8_danger_signs_melena" translatable="false">MELENA</string>
+    <string name="dayone_8_danger_signs_diarrhea" translatable="false">DIARRHEA</string>
+    <string name="dayone_8_danger_signs_jaundice" translatable="false">JAUNDICE</string>
+    <string name="dayone_8_danger_signs_subcostal_retractions" translatable="false">SUBCOSTAL_RETRACTIONS</string>
+    <string name="dayone_8_danger_signs_cough" translatable="false">COUGH</string>
+    <string name="dayone_8_danger_signs_abnormal_respiratory_rate" translatable="false">ABNORMAL_RESPIRATORY_RATE</string>
+    <string name="dayone_8_danger_signs_fever" translatable="false">FEVER</string>
+    <string name="dayone_8_danger_signs_hypothermia" translatable="false">HYPOTHERMIA</string>
+    <string name="dayone_8_danger_signs_other" translatable="false">OTHER</string>
+    <string name="dayone_8_trauma_or_malformations" translatable="false">trauma or malformations</string>
+    <string name="dayone_8_trauma_or_malformations_caput_or_cephalohematoma" translatable="false">CAPUT_OR_CEPHALOHEMATOMA</string>
+    <string name="dayone_8_trauma_or_malformations_congenital_hip_dislocation" translatable="false">CONGENITAL_HIP_DISLOCATION</string>
+    <string name="dayone_8_trauma_or_malformations_reduced_limb_mobility" translatable="false">REDUCED_LIMB_MOBILITY</string>
+    <string name="dayone_8_trauma_or_malformations_other" translatable="false">OTHER</string>
+    <string name="dayone_8_breastfeeding_evaluation" translatable="false">breastfeeding evaluation</string>
+    <string name="dayone_8_breastfeeding_evaluation_normal" translatable="false">NORMAL</string>
+    <string name="dayone_8_breastfeeding_evaluation_problems" translatable="false">PROBLEMS</string>
+    <string name="dayone_8_vaccines_given_today" translatable="false">vaccines given today</string>
+    <string name="dayone_8_vaccines_given_today_bcg" translatable="false">BCG</string>
+    <string name="dayone_8_vaccines_given_today_hepatitis_b" translatable="false">HEPATITIS_B</string>
+    <string name="dayone_8_vaccines_given_today_other" translatable="false">OTHER</string>
+    <string name="dayone_8_complications_or_malformations" translatable="false">complications or malformations</string>
+    <string name="dayone_8_complications_or_malformations_jaundice" translatable="false">JAUNDICE</string>
+    <string name="dayone_8_complications_or_malformations_infection" translatable="false">INFECTION</string>
+    <string name="dayone_8_complications_or_malformations_conjunctivitis" translatable="false">CONJUNCTIVITIS</string>
+    <string name="dayone_8_complications_or_malformations_trauma" translatable="false">TRAUMA</string>
+    <string name="dayone_8_complications_or_malformations_malformation" translatable="false">MALFORMATION</string>
+    <string name="dayone_8_complications_or_malformations_other" translatable="false">OTHER</string>
+    <string name="dayone_8_title" translatable="false">Late Postnatal Newborn</string>
+    <string name="dayone_8_fields" translatable="false">Form fields</string>
+</resources>

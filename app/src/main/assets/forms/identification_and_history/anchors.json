@@ -1,0 +1,3394 @@
+{
+  "classes": [
+    {
+      "class_id": 0,
+      "field_id": "age_years",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.1874856542342151,
+        -0.11157530625106793,
+        8.339145361575135,
+        0.8771731430346605
+      ],
+      "canonical_anchor": [
+        0.08416576138919378,
+        0.09480293539242551,
+        0.11939941269322911,
+        0.10801746283509027
+      ],
+      "ocr_route": "numeric",
+      "source_key": "age_years",
+      "schema_rule": {
+        "type": "double",
+        "unit": "years",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          8,
+          70
+        ],
+        "unit_aliases": {
+          "year": 1,
+          "years": 1,
+          "ans": 1,
+          "an": 1,
+          "سنة": 1,
+          "سنوات": 1
+        },
+        "unit_policy": {
+          "expected_unit": "years",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "an5": "ans",
+            "year5": "years"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 1,
+      "field_id": "education_level",
+      "field_type": "text",
+      "relative_crop": [
+        1.0515421019867843,
+        -0.0773816051935593,
+        3.017616908295895,
+        0.8809514788840501
+      ],
+      "canonical_anchor": [
+        0.08392989794416997,
+        0.12093404244398204,
+        0.21209341335661508,
+        0.13456796965996068
+      ],
+      "ocr_route": "auto",
+      "source_key": "education_level",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 120,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 2,
+      "field_id": "occupation",
+      "field_type": "text",
+      "relative_crop": [
+        1.0882999318149893,
+        -0.09674939830612395,
+        4.231956498648296,
+        0.878811376327801
+      ],
+      "canonical_anchor": [
+        0.5072547458498646,
+        0.12284435947541172,
+        0.5820658679718383,
+        0.13623752149741017
+      ],
+      "ocr_route": "auto",
+      "source_key": "occupation",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 120,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 3,
+      "field_id": "spouse_occupation",
+      "field_type": "text",
+      "relative_crop": [
+        1.0882999318149884,
+        -0.09675555345047948,
+        4.231956498648292,
+        0.8788058812782944
+      ],
+      "canonical_anchor": [
+        0.5067830445929686,
+        0.17510672763634988,
+        0.5815941667149425,
+        0.1884998805961233
+      ],
+      "ocr_route": "auto",
+      "source_key": "spouse_occupation",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 120,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 4,
+      "field_id": "consanguinity",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.23417327243540165,
+        0.1345934249641037,
+        -0.0769449507848996,
+        0.8459214420049996
+      ],
+      "canonical_anchor": [
+        0.10333774394429608,
+        0.20416971821990063,
+        0.18935693599760894,
+        0.2176134383952119
+      ],
+      "ocr_route": "auto",
+      "source_key": "consanguinity",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 5,
+      "field_id": "desired_pregnancy",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.17962034957023776,
+        0.13342349939659293,
+        -0.05901980629818948,
+        0.8385630986476416
+      ],
+      "canonical_anchor": [
+        0.5266626302997182,
+        0.20608003525133028,
+        0.6388069510955353,
+        0.2196416368495298
+      ],
+      "ocr_route": "auto",
+      "source_key": "desired_pregnancy",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 6,
+      "field_id": "gravidity",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.0959530232084929,
+        -0.09895372866371421,
+        1.8279791682161244,
+        0.8785641837836065
+      ],
+      "canonical_anchor": [
+        0.06391898719316477,
+        0.8489825876233785,
+        0.13276326912912392,
+        0.8623489345215819
+      ],
+      "ocr_route": "numeric",
+      "source_key": "gravidity",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          30
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 7,
+      "field_id": "parity",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.1422801954664634,
+        -0.107338241161264,
+        2.227736317927274,
+        0.8776376842484944
+      ],
+      "canonical_anchor": [
+        0.26550226366362334,
+        0.8498922900184593,
+        0.3119304890446473,
+        0.863157429987787
+      ],
+      "ocr_route": "numeric",
+      "source_key": "parity",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          30
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 8,
+      "field_id": "living_children",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.0406441773427604,
+        -0.06526288117771561,
+        1.350721158774795,
+        0.8822870662460475
+      ],
+      "canonical_anchor": [
+        0.4670855465423698,
+        0.8508019199157402,
+        0.6296122883278419,
+        0.8645910014860599
+      ],
+      "ocr_route": "numeric",
+      "source_key": "living_children",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          40
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 9,
+      "field_id": "rubella_vaccinated",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.1265124276218389,
+        0.1313679977683479,
+        -0.04156964090692039,
+        0.8256356813145752
+      ],
+      "canonical_anchor": [
+        0.08361630837501711,
+        0.9001482000028709,
+        0.24283704646623935,
+        0.9139222745285794
+      ],
+      "ocr_route": "auto",
+      "source_key": "rubella_vaccinated",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 10,
+      "field_id": "hepatitis_b_vaccinated",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.12114425806187057,
+        0.1310697200590279,
+        -0.03980575979950551,
+        0.8237332815215831
+      ],
+      "canonical_anchor": [
+        0.0834447713240907,
+        0.9191526283134939,
+        0.2497209318778488,
+        0.9329586018712263
+      ],
+      "ocr_route": "auto",
+      "source_key": "hepatitis_b_vaccinated",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 11,
+      "field_id": "rubella_vaccination_date",
+      "field_type": "text",
+      "relative_crop": [
+        1.351413119663124,
+        -0.11784080815213516,
+        8.500568629643425,
+        0.8764820444351324
+      ],
+      "canonical_anchor": [
+        0.5002217267618818,
+        0.9020281404560778,
+        0.5190195934684679,
+        0.9151685842093121
+      ],
+      "ocr_route": "date",
+      "source_key": "rubella_vaccination_date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 12,
+      "field_id": "hepatitis_b_vaccination_date",
+      "field_type": "text",
+      "relative_crop": [
+        1.3514131196631292,
+        -0.1178463253021994,
+        8.500568629643478,
+        0.8764765272850683
+      ],
+      "canonical_anchor": [
+        0.5000501897109555,
+        0.9210326412645008,
+        0.5188480564175415,
+        0.9341730850177351
+      ],
+      "ocr_route": "date",
+      "source_key": "hepatitis_b_vaccination_date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 13,
+      "field_id": "cervical_smear_or_via_result",
+      "field_type": "text",
+      "relative_crop": [
+        1.0281547360617083,
+        -0.040711501024719765,
+        1.7441275972502843,
+        0.8850000256822401
+      ],
+      "canonical_anchor": [
+        0.06309346513558142,
+        0.9404417522950266,
+        0.2977198029938496,
+        0.9545561314941898
+      ],
+      "ocr_route": "auto",
+      "source_key": "cervical_smear_or_via_result",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "May be a qualitative result, titre, numeric result, or narrative; do not force binary."
+      }
+    },
+    {
+      "class_id": 14,
+      "field_id": "tetanus_vaccination_dose",
+      "field_type": "single_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.14262585492969082,
+        0.8766578978160908,
+        0.1502157286043928,
+        0.8897477381048872
+      ],
+      "ocr_route": "numeric",
+      "source_key": "tetanus_vaccination_dose",
+      "schema_rule": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          1,
+          5
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      },
+      "options": [
+        {
+          "id": "1",
+          "relative_crop": [
+            -2.6539855317194383,
+            0.13824042535515219,
+            -0.872051631903163,
+            0.8687934424413708
+          ]
+        },
+        {
+          "id": "2",
+          "relative_crop": [
+            6.199182022046897,
+            0.16140234277643722,
+            7.981115921863171,
+            0.8919608983412305
+          ]
+        },
+        {
+          "id": "3",
+          "relative_crop": [
+            15.052351264454755,
+            0.18456426019772226,
+            16.83428347562951,
+            0.9151228157625155
+          ]
+        },
+        {
+          "id": "4",
+          "relative_crop": [
+            23.905517129579568,
+            0.20773171609759045,
+            25.687452718037363,
+            0.9382902716623838
+          ]
+        },
+        {
+          "id": "5",
+          "relative_crop": [
+            32.75868637198742,
+            0.23089917199745014,
+            34.54061858316217,
+            0.9614521890836687
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 19,
+      "field_id": "family_history.woman_family.hypertension",
+      "field_type": "text",
+      "relative_crop": [
+        6.033606012979947,
+        -0.3194494774848273,
+        10.879123080082334,
+        1.2189384792116238
+      ],
+      "canonical_anchor": [
+        0.07576470740526371,
+        0.28189252534631837,
+        0.10107310626120489,
+        0.29424627734671394
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.woman_family.hypertension",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 21,
+      "field_id": "family_history.woman_family.diabetes",
+      "field_type": "text",
+      "relative_crop": [
+        3.5131551264763403,
+        -0.31730074153530263,
+        6.330571938272309,
+        1.2109149099897412
+      ],
+      "canonical_anchor": [
+        0.0755502860916057,
+        0.3056481513568471,
+        0.11907678102982724,
+        0.3180841339869542
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.woman_family.diabetes",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 22,
+      "field_id": "family_history.woman_family.hereditary_diseases",
+      "field_type": "text",
+      "relative_crop": [
+        1.2778028483805346,
+        -0.30871141213709885,
+        2.3011172255575127,
+        1.1783266963910932
+      ],
+      "canonical_anchor": [
+        0.0753358647779477,
+        0.32940372299402576,
+        0.19517418751880833,
+        0.34218407017439056
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.woman_family.hereditary_diseases",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 23,
+      "field_id": "family_history.woman_family.malformations",
+      "field_type": "text",
+      "relative_crop": [
+        1.93569176336953,
+        -0.31316831455242444,
+        3.4837016378163126,
+        1.1955046674109964
+      ],
+      "canonical_anchor": [
+        0.07512144346428969,
+        0.3531593671290045,
+        0.15434075635227948,
+        0.3657564398708321
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.woman_family.malformations",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 24,
+      "field_id": "family_history.woman_family.allergies",
+      "field_type": "text",
+      "relative_crop": [
+        2.7032215181969543,
+        -0.31566229411184676,
+        4.862021024944319,
+        1.2052209580942523
+      ],
+      "canonical_anchor": [
+        0.07490702215063168,
+        0.37691493876618315,
+        0.13171279694083715,
+        0.3894108770769351
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.woman_family.allergies",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 19,
+      "field_id": "family_history.spouse_family.hypertension",
+      "field_type": "text",
+      "relative_crop": [
+        11.343761702955163,
+        -0.3194494774848273,
+        16.18927877005755,
+        1.2189384792116238
+      ],
+      "canonical_anchor": [
+        0.07576470740526371,
+        0.28189252534631837,
+        0.10107310626120489,
+        0.29424627734671394
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.spouse_family.hypertension",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 21,
+      "field_id": "family_history.spouse_family.diabetes",
+      "field_type": "text",
+      "relative_crop": [
+        6.600735194197949,
+        -0.31730074153530263,
+        9.418152005993917,
+        1.2109149099897412
+      ],
+      "canonical_anchor": [
+        0.0755502860916057,
+        0.3056481513568471,
+        0.11907678102982724,
+        0.3180841339869542
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.spouse_family.diabetes",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 22,
+      "field_id": "family_history.spouse_family.hereditary_diseases",
+      "field_type": "text",
+      "relative_crop": [
+        2.399243261725168,
+        -0.30871141213709885,
+        3.422557638902146,
+        1.1783266963910932
+      ],
+      "canonical_anchor": [
+        0.0753358647779477,
+        0.32940372299402576,
+        0.19517418751880833,
+        0.34218407017439056
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.spouse_family.hereditary_diseases",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 23,
+      "field_id": "family_history.spouse_family.malformations",
+      "field_type": "text",
+      "relative_crop": [
+        3.632140940845456,
+        -0.31316831455242444,
+        5.180150815292238,
+        1.1955046674109964
+      ],
+      "canonical_anchor": [
+        0.07512144346428969,
+        0.3531593671290045,
+        0.15434075635227948,
+        0.3657564398708321
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.spouse_family.malformations",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 24,
+      "field_id": "family_history.spouse_family.allergies",
+      "field_type": "text",
+      "relative_crop": [
+        5.069029196824203,
+        -0.31566229411184676,
+        7.227828703571568,
+        1.2052209580942523
+      ],
+      "canonical_anchor": [
+        0.07490702215063168,
+        0.37691493876618315,
+        0.13171279694083715,
+        0.3894108770769351
+      ],
+      "ocr_route": "auto",
+      "source_key": "family_history.spouse_family.allergies",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 26,
+      "field_id": "woman_history.medical",
+      "field_type": "text",
+      "relative_crop": [
+        -0.008101743583067367,
+        2.386601041315041,
+        1.8243890138404792,
+        5.037234712782793
+      ],
+      "canonical_anchor": [
+        0.5312550657515973,
+        0.2572663276282881,
+        0.5816750649415897,
+        0.2689174671994578
+      ],
+      "ocr_route": "auto",
+      "source_key": "woman_history.medical",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 27,
+      "field_id": "woman_history.surgical",
+      "field_type": "text",
+      "relative_crop": [
+        -0.006147798473831068,
+        2.330170810262533,
+        1.7730061540036703,
+        4.964820538670044
+      ],
+      "canonical_anchor": [
+        0.6404460373454514,
+        0.2577590951752569,
+        0.70654070877715,
+        0.2694809201014795
+      ],
+      "ocr_route": "auto",
+      "source_key": "woman_history.surgical",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 28,
+      "field_id": "woman_history.gynecological",
+      "field_type": "text",
+      "relative_crop": [
+        0.03501872033669279,
+        2.263752005588781,
+        1.7663483349072804,
+        4.879939506068587
+      ],
+      "canonical_anchor": [
+        0.7714751212319908,
+        0.2583503872324994,
+        0.8558904726189237,
+        0.27015493214858394
+      ],
+      "ocr_route": "auto",
+      "source_key": "woman_history.gynecological",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 29,
+      "field_id": "previous_pregnancy_anomalies[0].count",
+      "field_type": "numeric",
+      "relative_crop": [
+        3.1188829768274076,
+        -0.2901655095462411,
+        4.792445038736256,
+        1.3348282915943501
+      ],
+      "canonical_anchor": [
+        0.07422247601890496,
+        0.45357128512935274,
+        0.13444949474494758,
+        0.4652666302341055
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_pregnancy_anomalies[0].count",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          30
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 29,
+      "field_id": "previous_pregnancy_anomalies[0].date",
+      "field_type": "text",
+      "relative_crop": [
+        5.01558664699077,
+        -0.2901655095462411,
+        7.860642152235814,
+        1.3348282915943501
+      ],
+      "canonical_anchor": [
+        0.07422247601890496,
+        0.45357128512935274,
+        0.13444949474494758,
+        0.4652666302341055
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_pregnancy_anomalies[0].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 29,
+      "field_id": "previous_pregnancy_anomalies[0].place",
+      "field_type": "text",
+      "relative_crop": [
+        8.083783760490327,
+        -0.2901655095462411,
+        10.370985245099087,
+        1.3348282915943501
+      ],
+      "canonical_anchor": [
+        0.07422247601890496,
+        0.45357128512935274,
+        0.13444949474494758,
+        0.4652666302341055
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[0].place",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 29,
+      "field_id": "previous_pregnancy_anomalies[0].gestational_age_weeks",
+      "field_type": "numeric",
+      "relative_crop": [
+        10.5941268533536,
+        -0.2901655095462411,
+        14.080714482330368,
+        1.3348282915943501
+      ],
+      "canonical_anchor": [
+        0.07422247601890496,
+        0.45357128512935274,
+        0.13444949474494758,
+        0.4652666302341055
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_pregnancy_anomalies[0].gestational_age_weeks",
+      "schema_rule": {
+        "type": "double",
+        "unit": "weeks",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          46
+        ],
+        "unit_aliases": {
+          "week": 1,
+          "weeks": 1,
+          "sem": 1,
+          "sem.": 1,
+          "semaine": 1,
+          "semaines": 1,
+          "sa": 1,
+          "أسبوع": 1,
+          "أسابيع": 1
+        },
+        "unit_policy": {
+          "expected_unit": "weeks",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "sern": "sem",
+            "sema1nes": "semaines",
+            "week5": "weeks"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 29,
+      "field_id": "previous_pregnancy_anomalies[0].nature",
+      "field_type": "printed",
+      "relative_crop": [
+        -0.116670392099266,
+        -0.29016685795845065,
+        2.895741186398837,
+        1.3348268862570898
+      ],
+      "canonical_anchor": [
+        0.07422247601890496,
+        0.45357128512935274,
+        0.13444949474494758,
+        0.4652666302341055
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[0].nature",
+      "schema_rule": {
+        "type": "enum",
+        "values": [
+          "ABORTION",
+          "PRETERM_DELIVERY",
+          "INTRAUTERINE_FETAL_DEATH",
+          "OTHER"
+        ],
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "fixed_value": "ABORTION"
+    },
+    {
+      "class_id": 34,
+      "field_id": "previous_pregnancy_anomalies[1].count",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.3957723960061212,
+        -0.2820171368659572,
+        2.1438762311426927,
+        1.2975632388917693
+      ],
+      "canonical_anchor": [
+        0.07400805470524695,
+        0.47732689301543146,
+        0.20874022543844226,
+        0.48935848291683587
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_pregnancy_anomalies[1].count",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          30
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 34,
+      "field_id": "previous_pregnancy_anomalies[1].date",
+      "field_type": "text",
+      "relative_crop": [
+        2.2436234091609024,
+        -0.2820171368659572,
+        3.515399928893074,
+        1.2975632388917693
+      ],
+      "canonical_anchor": [
+        0.07400805470524695,
+        0.47732689301543146,
+        0.20874022543844226,
+        0.48935848291683587
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_pregnancy_anomalies[1].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 34,
+      "field_id": "previous_pregnancy_anomalies[1].place",
+      "field_type": "text",
+      "relative_crop": [
+        3.6151471069112833,
+        -0.2820171368659572,
+        4.637555681597931,
+        1.2975632388917693
+      ],
+      "canonical_anchor": [
+        0.07400805470524695,
+        0.47732689301543146,
+        0.20874022543844226,
+        0.48935848291683587
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[1].place",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 34,
+      "field_id": "previous_pregnancy_anomalies[1].gestational_age_weeks",
+      "field_type": "numeric",
+      "relative_crop": [
+        4.737302859616141,
+        -0.2820171368659572,
+        6.295852516150664,
+        1.2975632388917693
+      ],
+      "canonical_anchor": [
+        0.07400805470524695,
+        0.47732689301543146,
+        0.20874022543844226,
+        0.48935848291683587
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_pregnancy_anomalies[1].gestational_age_weeks",
+      "schema_rule": {
+        "type": "double",
+        "unit": "weeks",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          46
+        ],
+        "unit_aliases": {
+          "week": 1,
+          "weeks": 1,
+          "sem": 1,
+          "sem.": 1,
+          "semaine": 1,
+          "semaines": 1,
+          "sa": 1,
+          "أسبوع": 1,
+          "أسابيع": 1
+        },
+        "unit_policy": {
+          "expected_unit": "weeks",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "sern": "sem",
+            "sema1nes": "semaines",
+            "week5": "weeks"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 34,
+      "field_id": "previous_pregnancy_anomalies[1].nature",
+      "field_type": "printed",
+      "relative_crop": [
+        -0.050561707267147926,
+        -0.28201851676204026,
+        1.2960251365537576,
+        1.29756180366151
+      ],
+      "canonical_anchor": [
+        0.07400805470524695,
+        0.47732689301543146,
+        0.20874022543844226,
+        0.48935848291683587
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[1].nature",
+      "schema_rule": {
+        "type": "enum",
+        "values": [
+          "ABORTION",
+          "PRETERM_DELIVERY",
+          "INTRAUTERINE_FETAL_DEATH",
+          "OTHER"
+        ],
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "fixed_value": "PRETERM_DELIVERY"
+    },
+    {
+      "class_id": 35,
+      "field_id": "previous_pregnancy_anomalies[2].count",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.8331917215876266,
+        -0.28540716254788334,
+        2.8146238290979904,
+        1.3133828157400274
+      ],
+      "canonical_anchor": [
+        0.07379363339158894,
+        0.5010825009015102,
+        0.17649422049329463,
+        0.5129695301896064
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_pregnancy_anomalies[2].count",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          30
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 35,
+      "field_id": "previous_pregnancy_anomalies[2].date",
+      "field_type": "text",
+      "relative_crop": [
+        2.9454814434327057,
+        -0.28540716254788334,
+        4.613916026200325,
+        1.3133828157400274
+      ],
+      "canonical_anchor": [
+        0.07379363339158894,
+        0.5010825009015102,
+        0.17649422049329463,
+        0.5129695301896064
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_pregnancy_anomalies[2].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 35,
+      "field_id": "previous_pregnancy_anomalies[2].place",
+      "field_type": "text",
+      "relative_crop": [
+        4.74477364053504,
+        -0.28540716254788334,
+        6.086064187465872,
+        1.3133828157400274
+      ],
+      "canonical_anchor": [
+        0.07379363339158894,
+        0.5010825009015102,
+        0.17649422049329463,
+        0.5129695301896064
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[2].place",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 35,
+      "field_id": "previous_pregnancy_anomalies[2].gestational_age_weeks",
+      "field_type": "numeric",
+      "relative_crop": [
+        6.216921801800586,
+        -0.28540716254788334,
+        8.261572025780513,
+        1.3133828157400274
+      ],
+      "canonical_anchor": [
+        0.07379363339158894,
+        0.5010825009015102,
+        0.17649422049329463,
+        0.5129695301896064
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_pregnancy_anomalies[2].gestational_age_weeks",
+      "schema_rule": {
+        "type": "double",
+        "unit": "weeks",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          46
+        ],
+        "unit_aliases": {
+          "week": 1,
+          "weeks": 1,
+          "sem": 1,
+          "sem.": 1,
+          "semaine": 1,
+          "semaines": 1,
+          "sa": 1,
+          "أسبوع": 1,
+          "أسابيع": 1
+        },
+        "unit_policy": {
+          "expected_unit": "weeks",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "sern": "sem",
+            "sema1nes": "semaines",
+            "week5": "weeks"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 35,
+      "field_id": "previous_pregnancy_anomalies[2].nature",
+      "field_type": "printed",
+      "relative_crop": [
+        -0.06424371513949823,
+        -0.28540862923405486,
+        1.7023340004200227,
+        1.3133812930467492
+      ],
+      "canonical_anchor": [
+        0.07379363339158894,
+        0.5010825009015102,
+        0.17649422049329463,
+        0.5129695301896064
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[2].nature",
+      "schema_rule": {
+        "type": "enum",
+        "values": [
+          "ABORTION",
+          "PRETERM_DELIVERY",
+          "INTRAUTERINE_FETAL_DEATH",
+          "OTHER"
+        ],
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "fixed_value": "INTRAUTERINE_FETAL_DEATH"
+    },
+    {
+      "class_id": 36,
+      "field_id": "previous_pregnancy_anomalies[3].count",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.9733300440676178,
+        -0.2861484926597553,
+        3.0285858838840447,
+        1.3170169371286737
+      ],
+      "canonical_anchor": [
+        0.07357921207793093,
+        0.5248381087875889,
+        0.1690950574669627,
+        0.5366926953101608
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_pregnancy_anomalies[3].count",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          30
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 36,
+      "field_id": "previous_pregnancy_anomalies[3].date",
+      "field_type": "text",
+      "relative_crop": [
+        3.1692866625262357,
+        -0.2861484926597553,
+        4.963221590214162,
+        1.3170169371286737
+      ],
+      "canonical_anchor": [
+        0.07357921207793093,
+        0.5248381087875889,
+        0.1690950574669627,
+        0.5366926953101608
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_pregnancy_anomalies[3].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 36,
+      "field_id": "previous_pregnancy_anomalies[3].place",
+      "field_type": "text",
+      "relative_crop": [
+        5.103922368856352,
+        -0.2861484926597553,
+        6.546105349938803,
+        1.3170169371286737
+      ],
+      "canonical_anchor": [
+        0.07357921207793093,
+        0.5248381087875889,
+        0.1690950574669627,
+        0.5366926953101608
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[3].place",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 36,
+      "field_id": "previous_pregnancy_anomalies[3].gestational_age_weeks",
+      "field_type": "numeric",
+      "relative_crop": [
+        6.686806128580993,
+        -0.2861484926597553,
+        8.885255794865216,
+        1.3170169371286737
+      ],
+      "canonical_anchor": [
+        0.07357921207793093,
+        0.5248381087875889,
+        0.1690950574669627,
+        0.5366926953101608
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_pregnancy_anomalies[3].gestational_age_weeks",
+      "schema_rule": {
+        "type": "double",
+        "unit": "weeks",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          46
+        ],
+        "unit_aliases": {
+          "week": 1,
+          "weeks": 1,
+          "sem": 1,
+          "sem.": 1,
+          "semaine": 1,
+          "semaines": 1,
+          "sa": 1,
+          "أسبوع": 1,
+          "أسابيع": 1
+        },
+        "unit_policy": {
+          "expected_unit": "weeks",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "sern": "sem",
+            "sema1nes": "semaines",
+            "week5": "weeks"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 36,
+      "field_id": "previous_pregnancy_anomalies[3].nature",
+      "field_type": "printed",
+      "relative_crop": [
+        -0.0668312772897911,
+        -0.28615003356032453,
+        1.8326291505565246,
+        1.3170153400677125
+      ],
+      "canonical_anchor": [
+        0.07357921207793093,
+        0.5248381087875889,
+        0.1690950574669627,
+        0.5366926953101608
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[3].nature",
+      "schema_rule": {
+        "type": "enum",
+        "values": [
+          "ABORTION",
+          "PRETERM_DELIVERY",
+          "INTRAUTERINE_FETAL_DEATH",
+          "OTHER"
+        ],
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "fixed_value": "OTHER"
+    },
+    {
+      "class_id": 36,
+      "field_id": "previous_pregnancy_anomalies[3].other_description",
+      "field_type": "text",
+      "relative_crop": [
+        1.0411873056205598,
+        -0.18595219770857452,
+        1.8502167471106572,
+        1.3170153400677125
+      ],
+      "canonical_anchor": [
+        0.07357921207793093,
+        0.5248381087875889,
+        0.1690950574669627,
+        0.5366926953101608
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_pregnancy_anomalies[3].other_description",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 37,
+      "field_id": "previous_deliveries[0].date",
+      "field_type": "text",
+      "relative_crop": [
+        7.890412062048132,
+        -0.1542995979913091,
+        13.331218441978077,
+        2.396032702121047
+      ],
+      "canonical_anchor": [
+        0.07262664571241963,
+        0.6311889740705818,
+        0.09578351957526893,
+        0.6419011040109988
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_deliveries[0].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 39,
+      "field_id": "previous_deliveries[0].delivery_method",
+      "field_type": "text",
+      "relative_crop": [
+        1.8322757998416364,
+        -0.14940177664142296,
+        3.0936428787819104,
+        2.321060740158007
+      ],
+      "canonical_anchor": [
+        0.07232644946501049,
+        0.664446759863072,
+        0.17221177956104766,
+        0.6755052117943481
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[0].delivery_method",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 40,
+      "field_id": "previous_deliveries[0].cesarean_indication",
+      "field_type": "text",
+      "relative_crop": [
+        1.5091305905248662,
+        -0.1480393558533396,
+        2.546338241492843,
+        2.300861721623625
+      ],
+      "canonical_anchor": [
+        0.07202625962588928,
+        0.6977046181533622,
+        0.19349862529407633,
+        0.7088604346301112
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[0].cesarean_indication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 41,
+      "field_id": "previous_deliveries[0].maternal_complication",
+      "field_type": "text",
+      "relative_crop": [
+        1.9504373054799637,
+        -0.14963594784985546,
+        3.2887583023918765,
+        2.3266546630217775
+      ],
+      "canonical_anchor": [
+        0.07172606978676807,
+        0.7309624764436523,
+        0.16586795902181842,
+        0.7419949016647089
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[0].maternal_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 42,
+      "field_id": "previous_deliveries[0].newborn_weight_g",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.8239453411778583,
+        -0.14916051745154213,
+        3.073429298609176,
+        2.320346802626579
+      ],
+      "canonical_anchor": [
+        0.07142587994764685,
+        0.7642202622361425,
+        0.17226116182772575,
+        0.7752829915376218
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[0].newborn_weight_g",
+      "schema_rule": {
+        "type": "double",
+        "unit": "g",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          200,
+          10000
+        ],
+        "unit_aliases": {
+          "g": 1,
+          "gr": 1,
+          "gram": 1,
+          "grams": 1,
+          "gramme": 1,
+          "grammes": 1,
+          "غ": 1,
+          "غرام": 1,
+          "جم": 1,
+          "kg": 1000,
+          "كغ": 1000,
+          "كجم": 1000
+        },
+        "unit_policy": {
+          "expected_unit": "g",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "9": "g",
+            "q": "g",
+            "k9": "kg",
+            "kq": "kg"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 43,
+      "field_id": "previous_deliveries[0].newborn_complication",
+      "field_type": "text",
+      "relative_crop": [
+        1.458340642740108,
+        -0.147567777921909,
+        2.4557411149996535,
+        2.296536515760801
+      ],
+      "canonical_anchor": [
+        0.07112569010852564,
+        0.7974781205264326,
+        0.19744613065012337,
+        0.808655831338798
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[0].newborn_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 44,
+      "field_id": "previous_deliveries[0].delivery_number",
+      "field_type": "printed",
+      "relative_crop": [
+        2.5225483425956803,
+        -0.04259312543481608,
+        4.2648252901307515,
+        2.564637376498134
+      ],
+      "canonical_anchor": [
+        0.07292683555154084,
+        0.5979310795313916,
+        0.14524143609219528,
+        0.6088650164910746
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[0].delivery_number",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          1,
+          5
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      },
+      "fixed_value": "1"
+    },
+    {
+      "class_id": 37,
+      "field_id": "previous_deliveries[1].date",
+      "field_type": "text",
+      "relative_crop": [
+        13.766482952372472,
+        -0.1542995979913091,
+        19.207289332302416,
+        2.396032702121047
+      ],
+      "canonical_anchor": [
+        0.07262664571241963,
+        0.6311889740705818,
+        0.09578351957526893,
+        0.6419011040109988
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_deliveries[1].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 39,
+      "field_id": "previous_deliveries[1].delivery_method",
+      "field_type": "text",
+      "relative_crop": [
+        3.194552245097132,
+        -0.14940177664142296,
+        4.455919324037406,
+        2.321060740158007
+      ],
+      "canonical_anchor": [
+        0.07232644946501049,
+        0.664446759863072,
+        0.17221177956104766,
+        0.6755052117943481
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[1].delivery_method",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 40,
+      "field_id": "previous_deliveries[1].cesarean_indication",
+      "field_type": "text",
+      "relative_crop": [
+        2.629314853570281,
+        -0.1480393558533396,
+        3.666522504538259,
+        2.300861721623625
+      ],
+      "canonical_anchor": [
+        0.07202625962588928,
+        0.6977046181533622,
+        0.19349862529407633,
+        0.7088604346301112
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[1].cesarean_indication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 41,
+      "field_id": "previous_deliveries[1].maternal_complication",
+      "field_type": "text",
+      "relative_crop": [
+        3.395823982144829,
+        -0.14963594784985546,
+        4.734144979056742,
+        2.3266546630217775
+      ],
+      "canonical_anchor": [
+        0.07172606978676807,
+        0.7309624764436523,
+        0.16586795902181842,
+        0.7419949016647089
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[1].maternal_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 42,
+      "field_id": "previous_deliveries[1].newborn_weight_g",
+      "field_type": "numeric",
+      "relative_crop": [
+        3.1733880152036815,
+        -0.14916051745154213,
+        4.422871972635,
+        2.320346802626579
+      ],
+      "canonical_anchor": [
+        0.07142587994764685,
+        0.7642202622361425,
+        0.17226116182772575,
+        0.7752829915376218
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[1].newborn_weight_g",
+      "schema_rule": {
+        "type": "double",
+        "unit": "g",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          200,
+          10000
+        ],
+        "unit_aliases": {
+          "g": 1,
+          "gr": 1,
+          "gram": 1,
+          "grams": 1,
+          "gramme": 1,
+          "grammes": 1,
+          "غ": 1,
+          "غرام": 1,
+          "جم": 1,
+          "kg": 1000,
+          "كغ": 1000,
+          "كجم": 1000
+        },
+        "unit_policy": {
+          "expected_unit": "g",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "9": "g",
+            "q": "g",
+            "k9": "kg",
+            "kq": "kg"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 43,
+      "field_id": "previous_deliveries[1].newborn_complication",
+      "field_type": "text",
+      "relative_crop": [
+        2.535533152780417,
+        -0.147567777921909,
+        3.532933625039963,
+        2.296536515760801
+      ],
+      "canonical_anchor": [
+        0.07112569010852564,
+        0.7974781205264326,
+        0.19744613065012337,
+        0.808655831338798
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[1].newborn_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 44,
+      "field_id": "previous_deliveries[1].delivery_number",
+      "field_type": "printed",
+      "relative_crop": [
+        4.404207445933558,
+        -0.04259312543481608,
+        6.14648439346863,
+        2.564637376498134
+      ],
+      "canonical_anchor": [
+        0.07292683555154084,
+        0.5979310795313916,
+        0.14524143609219528,
+        0.6088650164910746
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[1].delivery_number",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          1,
+          5
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      },
+      "fixed_value": "2"
+    },
+    {
+      "class_id": 37,
+      "field_id": "previous_deliveries[2].date",
+      "field_type": "text",
+      "relative_crop": [
+        19.64255384269681,
+        -0.1542995979913091,
+        25.083360222626755,
+        2.396032702121047
+      ],
+      "canonical_anchor": [
+        0.07262664571241963,
+        0.6311889740705818,
+        0.09578351957526893,
+        0.6419011040109988
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_deliveries[2].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 39,
+      "field_id": "previous_deliveries[2].delivery_method",
+      "field_type": "text",
+      "relative_crop": [
+        4.556828690352628,
+        -0.14940177664142296,
+        5.8181957692929025,
+        2.321060740158007
+      ],
+      "canonical_anchor": [
+        0.07232644946501049,
+        0.664446759863072,
+        0.17221177956104766,
+        0.6755052117943481
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[2].delivery_method",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 40,
+      "field_id": "previous_deliveries[2].cesarean_indication",
+      "field_type": "text",
+      "relative_crop": [
+        3.749499116615697,
+        -0.1480393558533396,
+        4.786706767583674,
+        2.300861721623625
+      ],
+      "canonical_anchor": [
+        0.07202625962588928,
+        0.6977046181533622,
+        0.19349862529407633,
+        0.7088604346301112
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[2].cesarean_indication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 41,
+      "field_id": "previous_deliveries[2].maternal_complication",
+      "field_type": "text",
+      "relative_crop": [
+        4.841210658809695,
+        -0.14963594784985546,
+        6.179531655721608,
+        2.3266546630217775
+      ],
+      "canonical_anchor": [
+        0.07172606978676807,
+        0.7309624764436523,
+        0.16586795902181842,
+        0.7419949016647089
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[2].maternal_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 42,
+      "field_id": "previous_deliveries[2].newborn_weight_g",
+      "field_type": "numeric",
+      "relative_crop": [
+        4.522830689229505,
+        -0.14916051745154213,
+        5.772314646660823,
+        2.320346802626579
+      ],
+      "canonical_anchor": [
+        0.07142587994764685,
+        0.7642202622361425,
+        0.17226116182772575,
+        0.7752829915376218
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[2].newborn_weight_g",
+      "schema_rule": {
+        "type": "double",
+        "unit": "g",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          200,
+          10000
+        ],
+        "unit_aliases": {
+          "g": 1,
+          "gr": 1,
+          "gram": 1,
+          "grams": 1,
+          "gramme": 1,
+          "grammes": 1,
+          "غ": 1,
+          "غرام": 1,
+          "جم": 1,
+          "kg": 1000,
+          "كغ": 1000,
+          "كجم": 1000
+        },
+        "unit_policy": {
+          "expected_unit": "g",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "9": "g",
+            "q": "g",
+            "k9": "kg",
+            "kq": "kg"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 43,
+      "field_id": "previous_deliveries[2].newborn_complication",
+      "field_type": "text",
+      "relative_crop": [
+        3.612725662820727,
+        -0.147567777921909,
+        4.6101261350802725,
+        2.296536515760801
+      ],
+      "canonical_anchor": [
+        0.07112569010852564,
+        0.7974781205264326,
+        0.19744613065012337,
+        0.808655831338798
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[2].newborn_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 44,
+      "field_id": "previous_deliveries[2].delivery_number",
+      "field_type": "printed",
+      "relative_crop": [
+        6.285866549271436,
+        -0.04259312543481608,
+        8.028143496806507,
+        2.564637376498134
+      ],
+      "canonical_anchor": [
+        0.07292683555154084,
+        0.5979310795313916,
+        0.14524143609219528,
+        0.6088650164910746
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[2].delivery_number",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          1,
+          5
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      },
+      "fixed_value": "3"
+    },
+    {
+      "class_id": 37,
+      "field_id": "previous_deliveries[3].date",
+      "field_type": "text",
+      "relative_crop": [
+        25.51862473302115,
+        -0.1542995979913091,
+        30.959431112951094,
+        2.396032702121047
+      ],
+      "canonical_anchor": [
+        0.07262664571241963,
+        0.6311889740705818,
+        0.09578351957526893,
+        0.6419011040109988
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_deliveries[3].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 39,
+      "field_id": "previous_deliveries[3].delivery_method",
+      "field_type": "text",
+      "relative_crop": [
+        5.919105135608123,
+        -0.14940177664142296,
+        7.180472214548397,
+        2.321060740158007
+      ],
+      "canonical_anchor": [
+        0.07232644946501049,
+        0.664446759863072,
+        0.17221177956104766,
+        0.6755052117943481
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[3].delivery_method",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 40,
+      "field_id": "previous_deliveries[3].cesarean_indication",
+      "field_type": "text",
+      "relative_crop": [
+        4.869683379661112,
+        -0.1480393558533396,
+        5.906891030629089,
+        2.300861721623625
+      ],
+      "canonical_anchor": [
+        0.07202625962588928,
+        0.6977046181533622,
+        0.19349862529407633,
+        0.7088604346301112
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[3].cesarean_indication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 41,
+      "field_id": "previous_deliveries[3].maternal_complication",
+      "field_type": "text",
+      "relative_crop": [
+        6.286597335474561,
+        -0.14963594784985546,
+        7.624918332386473,
+        2.3266546630217775
+      ],
+      "canonical_anchor": [
+        0.07172606978676807,
+        0.7309624764436523,
+        0.16586795902181842,
+        0.7419949016647089
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[3].maternal_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 42,
+      "field_id": "previous_deliveries[3].newborn_weight_g",
+      "field_type": "numeric",
+      "relative_crop": [
+        5.872273363255328,
+        -0.14916051745154213,
+        7.121757320686646,
+        2.320346802626579
+      ],
+      "canonical_anchor": [
+        0.07142587994764685,
+        0.7642202622361425,
+        0.17226116182772575,
+        0.7752829915376218
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[3].newborn_weight_g",
+      "schema_rule": {
+        "type": "double",
+        "unit": "g",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          200,
+          10000
+        ],
+        "unit_aliases": {
+          "g": 1,
+          "gr": 1,
+          "gram": 1,
+          "grams": 1,
+          "gramme": 1,
+          "grammes": 1,
+          "غ": 1,
+          "غرام": 1,
+          "جم": 1,
+          "kg": 1000,
+          "كغ": 1000,
+          "كجم": 1000
+        },
+        "unit_policy": {
+          "expected_unit": "g",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "9": "g",
+            "q": "g",
+            "k9": "kg",
+            "kq": "kg"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 43,
+      "field_id": "previous_deliveries[3].newborn_complication",
+      "field_type": "text",
+      "relative_crop": [
+        4.689918172861036,
+        -0.147567777921909,
+        5.687318645120581,
+        2.296536515760801
+      ],
+      "canonical_anchor": [
+        0.07112569010852564,
+        0.7974781205264326,
+        0.19744613065012337,
+        0.808655831338798
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[3].newborn_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 44,
+      "field_id": "previous_deliveries[3].delivery_number",
+      "field_type": "printed",
+      "relative_crop": [
+        8.167525652609314,
+        -0.04259312543481608,
+        9.909802600144385,
+        2.564637376498134
+      ],
+      "canonical_anchor": [
+        0.07292683555154084,
+        0.5979310795313916,
+        0.14524143609219528,
+        0.6088650164910746
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[3].delivery_number",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          1,
+          5
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      },
+      "fixed_value": "4"
+    },
+    {
+      "class_id": 37,
+      "field_id": "previous_deliveries[4].date",
+      "field_type": "text",
+      "relative_crop": [
+        31.394695623345488,
+        -0.1542995979913091,
+        36.83550200327543,
+        2.396032702121047
+      ],
+      "canonical_anchor": [
+        0.07262664571241963,
+        0.6311889740705818,
+        0.09578351957526893,
+        0.6419011040109988
+      ],
+      "ocr_route": "date",
+      "source_key": "previous_deliveries[4].date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 39,
+      "field_id": "previous_deliveries[4].delivery_method",
+      "field_type": "text",
+      "relative_crop": [
+        7.28138158086362,
+        -0.14940177664142296,
+        8.542748659803895,
+        2.321060740158007
+      ],
+      "canonical_anchor": [
+        0.07232644946501049,
+        0.664446759863072,
+        0.17221177956104766,
+        0.6755052117943481
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[4].delivery_method",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 40,
+      "field_id": "previous_deliveries[4].cesarean_indication",
+      "field_type": "text",
+      "relative_crop": [
+        5.989867642706527,
+        -0.1480393558533396,
+        7.027075293674504,
+        2.300861721623625
+      ],
+      "canonical_anchor": [
+        0.07202625962588928,
+        0.6977046181533622,
+        0.19349862529407633,
+        0.7088604346301112
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[4].cesarean_indication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 41,
+      "field_id": "previous_deliveries[4].maternal_complication",
+      "field_type": "text",
+      "relative_crop": [
+        7.731984012139426,
+        -0.14963594784985546,
+        9.070305009051339,
+        2.3266546630217775
+      ],
+      "canonical_anchor": [
+        0.07172606978676807,
+        0.7309624764436523,
+        0.16586795902181842,
+        0.7419949016647089
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[4].maternal_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 42,
+      "field_id": "previous_deliveries[4].newborn_weight_g",
+      "field_type": "numeric",
+      "relative_crop": [
+        7.221716037281152,
+        -0.14916051745154213,
+        8.471199994712471,
+        2.320346802626579
+      ],
+      "canonical_anchor": [
+        0.07142587994764685,
+        0.7642202622361425,
+        0.17226116182772575,
+        0.7752829915376218
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[4].newborn_weight_g",
+      "schema_rule": {
+        "type": "double",
+        "unit": "g",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          200,
+          10000
+        ],
+        "unit_aliases": {
+          "g": 1,
+          "gr": 1,
+          "gram": 1,
+          "grams": 1,
+          "gramme": 1,
+          "grammes": 1,
+          "غ": 1,
+          "غرام": 1,
+          "جم": 1,
+          "kg": 1000,
+          "كغ": 1000,
+          "كجم": 1000
+        },
+        "unit_policy": {
+          "expected_unit": "g",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "9": "g",
+            "q": "g",
+            "k9": "kg",
+            "kq": "kg"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 43,
+      "field_id": "previous_deliveries[4].newborn_complication",
+      "field_type": "text",
+      "relative_crop": [
+        5.767110682901345,
+        -0.147567777921909,
+        6.76451115516089,
+        2.296536515760801
+      ],
+      "canonical_anchor": [
+        0.07112569010852564,
+        0.7974781205264326,
+        0.19744613065012337,
+        0.808655831338798
+      ],
+      "ocr_route": "auto",
+      "source_key": "previous_deliveries[4].newborn_complication",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 44,
+      "field_id": "previous_deliveries[4].delivery_number",
+      "field_type": "printed",
+      "relative_crop": [
+        10.049184755947191,
+        -0.04259312543481608,
+        11.791461703482263,
+        2.564637376498134
+      ],
+      "canonical_anchor": [
+        0.07292683555154084,
+        0.5979310795313916,
+        0.14524143609219528,
+        0.6088650164910746
+      ],
+      "ocr_route": "numeric",
+      "source_key": "previous_deliveries[4].delivery_number",
+      "schema_rule": {
+        "type": "integer",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          1,
+          5
+        ],
+        "unit_aliases": {},
+        "unit_policy": {
+          "expected_unit": null,
+          "unitless_field": true,
+          "missing_unit": "Count: numeric value only; unit suffixes rejected.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {},
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      },
+      "fixed_value": "5"
+    },
+    {
+      "class_id": 15,
+      "field_id": "_geometry_tetanus_vaccination_dose__2",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.20982027828374772,
+        0.8769610836159176,
+        0.21741013914187385,
+        0.8900509239047141
+      ]
+    },
+    {
+      "class_id": 16,
+      "field_id": "_geometry_tetanus_vaccination_dose__3",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.2770147016378046,
+        0.8772643419135446,
+        0.2846045496793549,
+        0.8903541822023411
+      ]
+    },
+    {
+      "class_id": 17,
+      "field_id": "_geometry_tetanus_vaccination_dose__4",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.34420911217528566,
+        0.8775675277133715,
+        0.35179896021683593,
+        0.890657368002168
+      ]
+    },
+    {
+      "class_id": 18,
+      "field_id": "_geometry_tetanus_vaccination_dose__5",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.41140354834591836,
+        0.8778707860109985,
+        0.4189933963874687,
+        0.8909606262997949
+      ]
+    },
+    {
+      "class_id": 20,
+      "field_id": "_geometry_family_history.woman_family.hypertension__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.2288818204049115,
+        0.25654028028519477,
+        0.327271263852796,
+        0.26759189929881577
+      ]
+    },
+    {
+      "class_id": 25,
+      "field_id": "_geometry_family_history.spouse_family.hypertension__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.3632706671130253,
+        0.25714672438264863,
+        0.419173905041477,
+        0.26800665921292616
+      ]
+    },
+    {
+      "class_id": 30,
+      "field_id": "_geometry_previous_pregnancy_anomalies[0].count__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.2592108629195442,
+        0.431837278397787,
+        0.3011290121649811,
+        0.443450048508278
+      ]
+    },
+    {
+      "class_id": 31,
+      "field_id": "_geometry_previous_pregnancy_anomalies[0].date__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.37680110058499977,
+        0.4323679260452842,
+        0.40173926060661364,
+        0.4439040659811178
+      ]
+    },
+    {
+      "class_id": 32,
+      "field_id": "_geometry_previous_pregnancy_anomalies[0].place__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5615857487879364,
+        0.43320179574150824,
+        0.5839134542773784,
+        0.44472615478483307
+      ]
+    },
+    {
+      "class_id": 33,
+      "field_id": "_geometry_previous_pregnancy_anomalies[0].gestational_age_weeks__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.7127732045387084,
+        0.4338840362889188,
+        0.827256447891135,
+        0.44582424271335486
+      ]
+    },
+    {
+      "class_id": 38,
+      "field_id": "_geometry_previous_deliveries[0].date__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.25619243114550966,
+        0.580940640106276,
+        0.3103049627319608,
+        0.5917924733073975
+      ]
+    },
+    {
+      "class_id": 45,
+      "field_id": "_geometry_previous_deliveries[1].date__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.3922611464478347,
+        0.5815546602238355,
+        0.4463736524011342,
+        0.592406493424957
+      ]
+    },
+    {
+      "class_id": 46,
+      "field_id": "_geometry_previous_deliveries[2].date__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5283298617501598,
+        0.582168680341395,
+        0.582442470236066,
+        0.5930205135425165
+      ]
+    },
+    {
+      "class_id": 47,
+      "field_id": "_geometry_previous_deliveries[3].date__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.664398577052485,
+        0.5827827367078546,
+        0.7185111342720877,
+        0.5936345336600761
+      ]
+    },
+    {
+      "class_id": 48,
+      "field_id": "_geometry_previous_deliveries[4].date__column",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.80046729235481,
+        0.5833967568254141,
+        0.8545798495744128,
+        0.5942485900265356
+      ]
+    }
+  ],
+  "detector_class_count": 49
+}

@@ -1,0 +1,1693 @@
+{
+  "classes": [
+    {
+      "class_id": 0,
+      "field_id": "consultation_date",
+      "field_type": "text",
+      "relative_crop": [
+        1.0444240377486937,
+        -0.056871305162433106,
+        1.952114326435339,
+        0.8837046817693733
+      ],
+      "canonical_anchor": [
+        0.5589064179772469,
+        0.085129608304536,
+        0.7069604772687774,
+        0.09902092989738226
+      ],
+      "ocr_route": "date",
+      "source_key": "consultation_date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 1,
+      "field_id": "age_days",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.2366641148148831,
+        -0.11120492753424593,
+        3.956715674518992,
+        0.8777259539209685
+      ],
+      "canonical_anchor": [
+        0.08134862675516598,
+        0.12519450253532058,
+        0.10913957712477039,
+        0.1384065922394585
+      ],
+      "ocr_route": "numeric",
+      "source_key": "age_days",
+      "schema_rule": {
+        "type": "double",
+        "unit": "days",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          0,
+          730
+        ],
+        "unit_aliases": {
+          "day": 1,
+          "days": 1,
+          "jour": 1,
+          "jours": 1,
+          "j": 1,
+          "يوم": 1,
+          "أيام": 1
+        },
+        "unit_policy": {
+          "expected_unit": "days",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "jour5": "jours",
+            "iour": "jour",
+            "iours": "jours",
+            "day5": "days"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 2,
+      "field_id": "temperature_c",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.0813937443158916,
+        -0.08657518259924757,
+        2.0168714346936927,
+        0.8804409210111543
+      ],
+      "canonical_anchor": [
+        0.32324562865048123,
+        0.1265607960751431,
+        0.4040523193131956,
+        0.1400723016935051
+      ],
+      "ocr_route": "numeric",
+      "source_key": "temperature_c",
+      "schema_rule": {
+        "type": "double",
+        "unit": "°C",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          25,
+          45
+        ],
+        "unit_aliases": {
+          "°c": 1,
+          "c": 1,
+          "℃": 1,
+          "celsius": 1,
+          "degc": 1,
+          "درجة": 1
+        },
+        "unit_policy": {
+          "expected_unit": "°C",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "°l": "°c",
+            "°|": "°c",
+            "°0": "°c",
+            "°o": "°c",
+            "0c": "°c",
+            "oc": "°c"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 3,
+      "field_id": "weight_g",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.1754203174394822,
+        -0.10661488964938026,
+        3.6395989892691856,
+        0.8782358928120086
+      ],
+      "canonical_anchor": [
+        0.6424153298550855,
+        0.12836359886909232,
+        0.6799090433246403,
+        0.14163042441227122
+      ],
+      "ocr_route": "numeric",
+      "source_key": "weight_g",
+      "schema_rule": {
+        "type": "double",
+        "unit": "g",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          200,
+          20000
+        ],
+        "unit_aliases": {
+          "g": 1,
+          "gr": 1,
+          "gram": 1,
+          "grams": 1,
+          "gramme": 1,
+          "grammes": 1,
+          "غ": 1,
+          "غرام": 1,
+          "جم": 1,
+          "kg": 1000,
+          "كغ": 1000,
+          "كجم": 1000
+        },
+        "unit_policy": {
+          "expected_unit": "g",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "9": "g",
+            "q": "g",
+            "k9": "kg",
+            "kq": "kg"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 4,
+      "field_id": "length_cm",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.182755383600691,
+        -0.10732235118496525,
+        3.283221841243431,
+        0.878153790631977
+      ],
+      "canonical_anchor": [
+        0.08105340974746732,
+        0.15132531959567688,
+        0.11704199581769498,
+        0.16458372633182447
+      ],
+      "ocr_route": "numeric",
+      "source_key": "length_cm",
+      "schema_rule": {
+        "type": "double",
+        "unit": "cm",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          20,
+          110
+        ],
+        "unit_aliases": {
+          "cm": 1,
+          "سم": 1,
+          "m": 100,
+          "م": 100,
+          "mm": 0.1
+        },
+        "unit_policy": {
+          "expected_unit": "cm",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "crn": "cm",
+            "rnrn": "mm"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 5,
+      "field_id": "head_circumference_cm",
+      "field_type": "numeric",
+      "relative_crop": [
+        1.0598312939763672,
+        -0.07350499164414703,
+        1.7474863735200334,
+        0.8818796624792438
+      ],
+      "canonical_anchor": [
+        0.32295041164278254,
+        0.1526916040732744,
+        0.4328788233768191,
+        0.16636760719995952
+      ],
+      "ocr_route": "numeric",
+      "source_key": "head_circumference_cm",
+      "schema_rule": {
+        "type": "double",
+        "unit": "cm",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
+        "ocr_sanity_range": [
+          15,
+          70
+        ],
+        "unit_aliases": {
+          "cm": 1,
+          "سم": 1,
+          "m": 100,
+          "م": 100,
+          "mm": 0.1
+        },
+        "unit_policy": {
+          "expected_unit": "cm",
+          "unitless_field": false,
+          "missing_unit": "Use declared schema unit; source=SCHEMA, not an observed OCR unit.",
+          "typography": "Case, whitespace, micro-sign variants and multiplication-sign variants.",
+          "ocr_substitutions": {
+            "crn": "cm",
+            "rnrn": "mm"
+          },
+          "substitution_action": "Record correction and NEEDS_REVIEW; never silently accept.",
+          "fused_digit_policy": "A trailing 9 in an out-of-range bare mass may suggest g; preserve original value and require manual confirmation.",
+          "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
+          "numeric_edits": "Never drop or substitute numeric digits automatically.",
+          "version": "field-units-v1"
+        }
+      }
+    },
+    {
+      "class_id": 6,
+      "field_id": "premature",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.14559538328926458,
+        0.1291154163555609,
+        -0.047665677811845275,
+        0.821351567309832
+      ],
+      "canonical_anchor": [
+        0.100916269822757,
+        0.17757009413549346,
+        0.23924068965481884,
+        0.19140648052034862
+      ],
+      "ocr_route": "auto",
+      "source_key": "premature",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 7,
+      "field_id": "small_for_gestational_age",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.13954869643445533,
+        0.12880025297996128,
+        -0.04568593825902967,
+        0.8193466949265489
+      ],
+      "canonical_anchor": [
+        0.3428132845346481,
+        0.178936387675316,
+        0.48713138887080326,
+        0.19280663053279648
+      ],
+      "ocr_route": "auto",
+      "source_key": "small_for_gestational_age",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 8,
+      "field_id": "vitamin_d_supplementation",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.10776735740682841,
+        0.12661102419651787,
+        -0.035281355673682735,
+        0.8053926441990373
+      ],
+      "canonical_anchor": [
+        0.09675638739689706,
+        0.5457774671327599,
+        0.28363489881826043,
+        0.5598881126952202
+      ],
+      "ocr_route": "auto",
+      "source_key": "vitamin_d_supplementation",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 9,
+      "field_id": "examiner_role",
+      "field_type": "text",
+      "relative_crop": [
+        1.1291002069812621,
+        -0.10031296863793226,
+        9.372364510921079,
+        0.8789311251657221
+      ],
+      "canonical_anchor": [
+        0.07498802290988563,
+        0.6881955167070455,
+        0.12593387979794923,
+        0.7015383018202312
+      ],
+      "ocr_route": "auto",
+      "source_key": "examiner_role",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 120,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 10,
+      "field_id": "transferred",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.37353414822665554,
+        0.13373418133669257,
+        -0.1222892669632788,
+        0.8506696477023674
+      ],
+      "canonical_anchor": [
+        0.09387129927781158,
+        0.8011470891915785,
+        0.1477871284666915,
+        0.8145066937943768
+      ],
+      "ocr_route": "auto",
+      "source_key": "transferred",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 11,
+      "field_id": "follow_up_date",
+      "field_type": "text",
+      "relative_crop": [
+        1.0240477160489836,
+        -0.005571445596475488,
+        1.5154007707437889,
+        0.8893556588408218
+      ],
+      "canonical_anchor": [
+        0.07257260462042685,
+        0.9019934140098519,
+        0.34607712810270075,
+        0.9165933109759784
+      ],
+      "ocr_route": "date",
+      "source_key": "follow_up_date",
+      "schema_rule": {
+        "type": "date",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "formats": [
+          "YYYY-MM-DD",
+          "DD/MM/YYYY",
+          "DD-MM-YYYY",
+          "DD.MM.YYYY"
+        ],
+        "year_range": [
+          1900,
+          2100
+        ],
+        "ambiguous_two_digit_year": "review"
+      }
+    },
+    {
+      "class_id": 12,
+      "field_id": "other_danger_sign",
+      "field_type": "text",
+      "relative_crop": [
+        1.0582432472232755,
+        -0.07218020431556615,
+        4.033380054002579,
+        0.8820195420768816
+      ],
+      "canonical_anchor": [
+        0.07908081696955653,
+        0.3259269097479237,
+        0.1920060709556398,
+        0.3396198954842715
+      ],
+      "ocr_route": "auto",
+      "source_key": "other_danger_sign",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 13,
+      "field_id": "other_trauma_or_malformation",
+      "field_type": "text",
+      "relative_crop": [
+        1.0582433673297695,
+        -0.07218039539587018,
+        4.0333809657599815,
+        0.8820218770185391
+      ],
+      "canonical_anchor": [
+        0.10121642762043864,
+        0.44839961831358227,
+        0.21414166878994606,
+        0.4620925678010301
+      ],
+      "ocr_route": "auto",
+      "source_key": "other_trauma_or_malformation",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 14,
+      "field_id": "decision",
+      "field_type": "text",
+      "relative_crop": [
+        -2.7298231194340916,
+        9.168145326316916,
+        5.552957428618662,
+        10.13666975216687
+      ],
+      "canonical_anchor": [
+        0.38845818643401336,
+        0.5996900574052081,
+        0.46552889650820084,
+        0.6131805205371043
+      ],
+      "ocr_route": "auto",
+      "source_key": "decision",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 15,
+      "field_id": "treatment",
+      "field_type": "text",
+      "relative_crop": [
+        0.029851295164606773,
+        -2.974395116613283,
+        2.5641118909122023,
+        -2.064866556643441
+      ],
+      "canonical_anchor": [
+        0.19802141547288807,
+        0.8017354088390187,
+        0.4300271352543501,
+        0.8161009204175699
+      ],
+      "ocr_route": "auto",
+      "source_key": "treatment",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 15,
+      "field_id": "referral_facility",
+      "field_type": "text",
+      "relative_crop": [
+        1.0363147889043662,
+        0.0022438069243915226,
+        3.0564825209431636,
+        0.9117723668942338
+      ],
+      "canonical_anchor": [
+        0.19802141547288807,
+        0.8017354088390187,
+        0.4300271352543501,
+        0.8161009204175699
+      ],
+      "ocr_route": "auto",
+      "source_key": "referral_facility",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 16,
+      "field_id": "vaccination_status",
+      "field_type": "text",
+      "relative_crop": [
+        -10.513920830751326,
+        -1.7250814809001196,
+        11.451477142100234,
+        -0.7323415436592382
+      ],
+      "canonical_anchor": [
+        0.43971221147965317,
+        0.5239577317526299,
+        0.4585260732728767,
+        0.5371191273700799
+      ],
+      "ocr_route": "auto",
+      "source_key": "vaccination_status",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 17,
+      "field_id": "exclusive_breastfeeding_advice_given",
+      "field_type": "text",
+      "relative_crop": [
+        1.0373018767641322,
+        0.042184121132579244,
+        1.1896890013752532,
+        1.2221677851608135
+      ],
+      "canonical_anchor": [
+        0.08308105612686155,
+        0.8640418306506489,
+        0.6232501400851739,
+        0.8801478694129027
+      ],
+      "ocr_route": "auto",
+      "source_key": "exclusive_breastfeeding_advice_given",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 17,
+      "field_id": "keep_warm_advice_given",
+      "field_type": "text",
+      "relative_crop": [
+        1.205238707968225,
+        0.042184121132579244,
+        1.357625832579346,
+        1.2221677851608135
+      ],
+      "canonical_anchor": [
+        0.08308105612686155,
+        0.8640418306506489,
+        0.6232501400851739,
+        0.8801478694129027
+      ],
+      "ocr_route": "auto",
+      "source_key": "keep_warm_advice_given",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 17,
+      "field_id": "return_warning_signs_advice_given",
+      "field_type": "text",
+      "relative_crop": [
+        1.370065597853723,
+        0.042184121132579244,
+        1.5224527224648443,
+        1.2221677851608135
+      ],
+      "canonical_anchor": [
+        0.08308105612686155,
+        0.8640418306506489,
+        0.6232501400851739,
+        0.8801478694129027
+      ],
+      "ocr_route": "auto",
+      "source_key": "return_warning_signs_advice_given",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 18,
+      "field_id": "feeding_method",
+      "field_type": "single_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.20813084852396624,
+        0.20430815276910422,
+        0.3404750284399818,
+        0.21811075517913409
+      ],
+      "ocr_route": "auto",
+      "source_key": "feeding_method",
+      "schema_rule": {
+        "type": "enum",
+        "values": [
+          "EXCLUSIVE_BREASTFEEDING",
+          "FORMULA",
+          "MIXED"
+        ],
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "options": [
+        {
+          "id": "EXCLUSIVE_BREASTFEEDING",
+          "relative_crop": [
+            -0.15217445409977537,
+            0.12943669850540812,
+            -0.04981959646202405,
+            0.8233672030317273
+          ]
+        },
+        {
+          "id": "FORMULA",
+          "relative_crop": [
+            1.6248411173446642,
+            0.22567776601807366,
+            1.7271959749824157,
+            0.9196082705443929
+          ]
+        },
+        {
+          "id": "MIXED",
+          "relative_crop": [
+            2.6402787250882884,
+            0.2806711610329501,
+            2.7426333890405172,
+            0.9746016655592693
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 31,
+      "field_id": "danger_signs",
+      "field_type": "multiple_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5262558834491353,
+        0.29939505298211727,
+        0.597804264228578,
+        0.31203836119592954
+      ],
+      "ocr_route": "auto",
+      "source_key": "danger_signs",
+      "schema_rule": {
+        "type": "array",
+        "items": {
+          "type": "enum",
+          "values": [
+            "CONVULSIONS",
+            "REFUSAL_TO_FEED",
+            "HEMATEMESIS",
+            "MELENA",
+            "DIARRHEA",
+            "JAUNDICE",
+            "SUBCOSTAL_RETRACTIONS",
+            "COUGH",
+            "ABNORMAL_RESPIRATORY_RATE",
+            "FEVER",
+            "HYPOTHERMIA",
+            "OTHER"
+          ]
+        },
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "options": [
+        {
+          "id": "CONVULSIONS",
+          "relative_crop": [
+            -6.144352482262382,
+            -3.4787903374938907,
+            -5.955024981692743,
+            -2.7212317387321643
+          ]
+        },
+        {
+          "id": "REFUSAL_TO_FEED",
+          "relative_crop": [
+            -3.2095542345993353,
+            -3.3849864460573147,
+            -3.020226823595496,
+            -2.6274278472955928
+          ]
+        },
+        {
+          "id": "HEMATEMESIS",
+          "relative_crop": [
+            -0.2747563451994871,
+            -3.2911768205360503,
+            -0.08542857593245057,
+            -2.5336182217743284
+          ]
+        },
+        {
+          "id": "MELENA",
+          "relative_crop": [
+            2.66004190246356,
+            -3.1973729290994743,
+            2.8493696717305963,
+            -2.4398143303377524
+          ]
+        },
+        {
+          "id": "DIARRHEA",
+          "relative_crop": [
+            -6.147728396370929,
+            -1.7877972943721416,
+            -5.958400895801291,
+            -1.0302386956104157
+          ]
+        },
+        {
+          "id": "JAUNDICE",
+          "relative_crop": [
+            -3.212930148707883,
+            -1.693993402935566,
+            -3.023602737704044,
+            -0.9364348041738442
+          ]
+        },
+        {
+          "id": "SUBCOSTAL_RETRACTIONS",
+          "relative_crop": [
+            -0.2781319010448363,
+            -1.6001837774143013,
+            -0.08880413177780144,
+            -0.8426251786525798
+          ]
+        },
+        {
+          "id": "COUGH",
+          "relative_crop": [
+            2.6566663466182088,
+            -1.5063798859777258,
+            2.8459941158852455,
+            -0.7488212872160038
+          ]
+        },
+        {
+          "id": "ABNORMAL_RESPIRATORY_RATE",
+          "relative_crop": [
+            -6.151104310479477,
+            -0.09679851716570442,
+            -5.961776809909839,
+            0.6607600815960217
+          ]
+        },
+        {
+          "id": "FEVER",
+          "relative_crop": [
+            -3.216306062816431,
+            -0.002994625729128564,
+            -3.026978651812592,
+            0.7545639730325976
+          ]
+        },
+        {
+          "id": "HYPOTHERMIA",
+          "relative_crop": [
+            -0.28150817341658163,
+            0.09081499979213581,
+            -0.09218040414954676,
+            0.8483735985538576
+          ]
+        },
+        {
+          "id": "OTHER",
+          "relative_crop": [
+            0.6276610058755294,
+            2.0614240469653735,
+            2.15380483708954,
+            3.0948436898556664
+          ],
+          "handwriting_presence": true
+        }
+      ]
+    },
+    {
+      "class_id": 35,
+      "field_id": "trauma_or_malformations",
+      "field_type": "multiple_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5578110108740956,
+        0.4794867837235479,
+        0.6333900509535789,
+        0.49296880086173783
+      ],
+      "ocr_route": "auto",
+      "source_key": "trauma_or_malformations",
+      "schema_rule": {
+        "type": "array",
+        "items": {
+          "type": "enum",
+          "values": [
+            "CAPUT_OR_CEPHALOHEMATOMA",
+            "CONGENITAL_HIP_DISLOCATION",
+            "REDUCED_LIMB_MOBILITY",
+            "OTHER"
+          ]
+        },
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "options": [
+        {
+          "id": "CAPUT_OR_CEPHALOHEMATOMA",
+          "relative_crop": [
+            -6.031095853196615,
+            -7.098459652245473,
+            -5.851865430688537,
+            -6.388033737621979
+          ]
+        },
+        {
+          "id": "CONGENITAL_HIP_DISLOCATION",
+          "relative_crop": [
+            -6.033936716038858,
+            -5.688865347956208,
+            -5.854706208741559,
+            -4.978434055962307
+          ]
+        },
+        {
+          "id": "REDUCED_LIMB_MOBILITY",
+          "relative_crop": [
+            -6.03677749409188,
+            -4.279262977611329,
+            -5.857546986794581,
+            -3.5688343743026305
+          ]
+        },
+        {
+          "id": "OTHER",
+          "relative_crop": [
+            0.35449185940291716,
+            -2.3501459492428114,
+            1.7325648991064664,
+            -1.3810147780430106
+          ],
+          "handwriting_presence": true
+        }
+      ]
+    },
+    {
+      "class_id": 36,
+      "field_id": "breastfeeding_evaluation",
+      "field_type": "single_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.4402221573988298,
+        0.47882263137725084,
+        0.4836692216083367,
+        0.49212315027300496
+      ],
+      "ocr_route": "auto",
+      "source_key": "breastfeeding_evaluation",
+      "schema_rule": {
+        "type": "enum",
+        "values": [
+          "NORMAL",
+          "PROBLEMS"
+        ],
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "options": [
+        {
+          "id": "NORMAL",
+          "relative_crop": [
+            -0.4635394665112267,
+            0.13432282610473306,
+            -0.151756151782112,
+            0.8544486294089753
+          ]
+        },
+        {
+          "id": "PROBLEMS",
+          "relative_crop": [
+            2.242945539589228,
+            0.18425714457023556,
+            2.5547294443041593,
+            0.9043829478744818
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 35,
+      "field_id": "vaccines_given_today",
+      "field_type": "multiple_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5578110108740956,
+        0.4794867837235479,
+        0.6333900509535789,
+        0.49296880086173783
+      ],
+      "ocr_route": "auto",
+      "source_key": "vaccines_given_today",
+      "schema_rule": {
+        "type": "array",
+        "items": {
+          "type": "enum",
+          "values": [
+            "BCG",
+            "HEPATITIS_B",
+            "OTHER"
+          ]
+        },
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "options": [
+        {
+          "id": "BCG",
+          "relative_crop": [
+            -3.162631491123583,
+            3.3888268997577558,
+            -2.9834006446694,
+            4.099258191751657
+          ]
+        },
+        {
+          "id": "HEPATITIS_B",
+          "relative_crop": [
+            -1.8290547562004638,
+            3.431052700918728,
+            -1.649823909746282,
+            4.1414839929126295
+          ]
+        },
+        {
+          "id": "OTHER",
+          "relative_crop": [
+            -0.11227481533538097,
+            3.200332576719674,
+            2.399374434446893,
+            4.345669415410347
+          ],
+          "handwriting_presence": true
+        }
+      ]
+    },
+    {
+      "class_id": 38,
+      "field_id": "complications_or_malformations",
+      "field_type": "multiple_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.11968372279489531,
+        0.5981719534720719,
+        0.15344146849249898,
+        0.6114177365287851
+      ],
+      "ocr_route": "auto",
+      "source_key": "complications_or_malformations",
+      "schema_rule": {
+        "type": "array",
+        "items": {
+          "type": "enum",
+          "values": [
+            "JAUNDICE",
+            "INFECTION",
+            "CONJUNCTIVITIS",
+            "TRAUMA",
+            "MALFORMATION",
+            "OTHER"
+          ]
+        },
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
+      "options": [
+        {
+          "id": "JAUNDICE",
+          "relative_crop": [
+            -0.5965863337171731,
+            0.13488062789399297,
+            -0.19531320890249626,
+            0.8579794861690337
+          ]
+        },
+        {
+          "id": "INFECTION",
+          "relative_crop": [
+            3.384343370490975,
+            0.1921858067058574,
+            3.785617064800544,
+            0.9152846649808981
+          ]
+        },
+        {
+          "id": "CONJUNCTIVITIS",
+          "relative_crop": [
+            7.365274403520537,
+            0.2494909855177218,
+            7.7665473385035835,
+            0.9725898437927541
+          ]
+        },
+        {
+          "id": "TRAUMA",
+          "relative_crop": [
+            -0.6037414675427779,
+            1.7489628145764176,
+            -0.202468342728101,
+            2.472064409488457
+          ]
+        },
+        {
+          "id": "MALFORMATION",
+          "relative_crop": [
+            3.3771882366653703,
+            1.806267993388282,
+            3.778461930974939,
+            2.5293695883003218
+          ]
+        },
+        {
+          "id": "OTHER",
+          "relative_crop": [
+            -0.6108966013683823,
+            3.363042264621843,
+            -0.20962347655370583,
+            4.086149332807881
+          ]
+        }
+      ]
+    },
+    {
+      "class_id": 19,
+      "field_id": "_geometry_feeding_method__FORMULA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.443308542657922,
+        0.2056364574616983,
+        0.49049158745595584,
+        0.2189580550928182
+      ]
+    },
+    {
+      "class_id": 20,
+      "field_id": "_geometry_feeding_method__MIXED",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.577695774477481,
+        0.2063955094282664,
+        0.6099483799591817,
+        0.2196328464912732
+      ]
+    },
+    {
+      "class_id": 21,
+      "field_id": "_geometry_danger_signs__CONVULSIONS",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.10677883434780804,
+        0.25426343250114075,
+        0.17553017047583844,
+        0.2668909180700912
+      ]
+    },
+    {
+      "class_id": 22,
+      "field_id": "_geometry_danger_signs__REFUSAL_TO_FEED",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.3167588776575811,
+        0.2554494965100284,
+        0.39603027070146146,
+        0.2681363577772233
+      ]
+    },
+    {
+      "class_id": 23,
+      "field_id": "_geometry_danger_signs__HEMATEMESIS",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5267389658253695,
+        0.256635488021116,
+        0.6080892074690902,
+        0.2693341664297197
+      ]
+    },
+    {
+      "class_id": 24,
+      "field_id": "_geometry_danger_signs__MELENA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.7367190283600064,
+        0.2578215520300037,
+        0.7914731833657251,
+        0.27036994249909485
+      ]
+    },
+    {
+      "class_id": 25,
+      "field_id": "_geometry_danger_signs__DIARRHEA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.10653728034311512,
+        0.2756432512305414,
+        0.15497936787622674,
+        0.288156045279806
+      ]
+    },
+    {
+      "class_id": 26,
+      "field_id": "_geometry_danger_signs__JAUNDICE",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.316517336469464,
+        0.27682931523942905,
+        0.34816523027029134,
+        0.2892472096684226
+      ]
+    },
+    {
+      "class_id": 27,
+      "field_id": "_geometry_danger_signs__SUBCOSTAL_RETRACTIONS",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5264974502704041,
+        0.27801530675051667,
+        0.6288625186417095,
+        0.29083268218225916
+      ]
+    },
+    {
+      "class_id": 28,
+      "field_id": "_geometry_danger_signs__COUGH",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.7364775128050409,
+        0.2792013707594043,
+        0.7646229183958364,
+        0.29159947328898306
+      ]
+    },
+    {
+      "class_id": 29,
+      "field_id": "_geometry_danger_signs__ABNORMAL_RESPIRATORY_RATE",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.10629573915499803,
+        0.297022997462142,
+        0.26535528317198975,
+        0.3101605956767242
+      ]
+    },
+    {
+      "class_id": 30,
+      "field_id": "_geometry_danger_signs__FEVER",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.3162757952813469,
+        0.29820906147102966,
+        0.35141354014843645,
+        0.31064669342608797
+      ]
+    },
+    {
+      "class_id": 32,
+      "field_id": "_geometry_trauma_or_malformations__CAPUT_OR_CEPHALOHEMATOMA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.12212597258585696,
+        0.38199859325268776,
+        0.376990965339365,
+        0.3964932596620356
+      ]
+    },
+    {
+      "class_id": 33,
+      "field_id": "_geometry_trauma_or_malformations__CONGENITAL_HIP_DISLOCATION",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.12191126930753066,
+        0.4010028403188105,
+        0.3260047810954481,
+        0.4152107054311437
+      ]
+    },
+    {
+      "class_id": 34,
+      "field_id": "_geometry_trauma_or_malformations__REDUCED_LIMB_MOBILITY",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.12169656602920437,
+        0.4200070873849333,
+        0.4231670630406352,
+        0.4347649933062781
+      ]
+    },
+    {
+      "class_id": 37,
+      "field_id": "_geometry_vaccines_given_today__BCG",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.3389217876149839,
+        0.5233884427777039,
+        0.368191001840973,
+        0.5366088516043981
+      ]
+    },
+    {
+      "class_id": 39,
+      "field_id": "_geometry_complications_or_malformations__INFECTION",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.25407095461445434,
+        0.59893100543864,
+        0.30501681791080587,
+        0.6122738630496257
+      ]
+    },
+    {
+      "class_id": 40,
+      "field_id": "_geometry_complications_or_malformations__TRAUMA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.11944218160677822,
+        0.6195517722014725,
+        0.19799119398707782,
+        0.633050500082575
+      ]
+    },
+    {
+      "class_id": 41,
+      "field_id": "_geometry_complications_or_malformations__MALFORMATION",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.25382941342633725,
+        0.6203108241680406,
+        0.33163930669502034,
+        0.63380541967454
+      ]
+    },
+    {
+      "class_id": 42,
+      "field_id": "_geometry_complications_or_malformations__OTHER",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.11920064041866114,
+        0.6409315909308732,
+        0.1581860366994959,
+        0.6542068805922084
+      ]
+    }
+  ],
+  "detector_class_count": 43
+}

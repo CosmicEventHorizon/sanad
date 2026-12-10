@@ -29,8 +29,9 @@ class ReviewViewModel(
             _state.value = _state.value.copy(
                 draft = draft.copy(
                     formFields = draft.formFields + (key to value),
-                    patientId = if (key == "form_number") value else draft.patientId,
-                    patientName = if (key == "patient_full_name") value else draft.patientName,
+                    patientId = if (key in setOf("form_number", "patientId")) value else draft.patientId,
+                    patientName = if (key in setOf("patient_full_name", "patientName")) value else draft.patientName,
+                    visitDate = if (key in setOf("visitDate", "consultation_date", "delivery_date")) value else draft.visitDate,
                     lowConfidenceKeys = draft.lowConfidenceKeys - key,
                 ),
                 error = null,

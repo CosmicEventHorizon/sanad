@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "files": {
+    "latin/encoder.onnx": {
+      "bytes": 344369151,
+      "sha256": "da1893485a0785646147642992fd52801b2b25bd3873fad225ec89a49069cc62"
+    },
+    "latin/decoder.int8.onnx": {
+      "bytes": 457353413,
+      "sha256": "37acc741e891c1433f9428eeb111488aafc2cf45a96e03acf647233f130ab590"
+    },
+    "arabic/encoder.int8.onnx": {
+      "bytes": 81967504,
+      "sha256": "ebdac8714690ee30ac09b012d4204216d2e416117c9d085ad1e81a51b4907885"
+    },
+    "arabic/decoder.int8.onnx": {
+      "bytes": 338934970,
+      "sha256": "f34dd6c0a41f77dcdfb4cf857c87b4cc525ddb4064cbadecfbba3eb8c58f853c"
+    },
+    "numeric/encoder.onnx": {
+      "bytes": 344369151,
+      "sha256": "1f9ff9fa8a45cafdb6f9325c8f7ae7df8d8e6563cb4f745e71cf5ae0c4022edc"
+    },
+    "numeric/decoder.int8.onnx": {
+      "bytes": 457353413,
+      "sha256": "04f57c4a9ef864edb5ebf6e78dc86b2cf0cac92d3fa01cccb400a092b77d09e5"
+    },
+    "date/encoder.onnx": {
+      "bytes": 344369151,
+      "sha256": "a8c7b9e8c97df3a57d53e9c9ed443d1a81c4e9ac7131be5b941cccf40315f6a7"
+    },
+    "date/decoder.int8.onnx": {
+      "bytes": 457353413,
+      "sha256": "0150ae159b0bd7ee02be480be2f78f6885f6429f2b13059f7b2f0f02986276ed"
+    }
+  }
+}

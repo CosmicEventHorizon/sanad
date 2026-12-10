@@ -1,0 +1,132 @@
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000000__health_facility_name.png	Clinic Atlas	0.998267650604248
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000000__province.png	Province A	0.9997378587722778
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000000__record_code.png	S1-00000	0.9954433441162109
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000000__region.png	South	0.9989836812019348
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000037__health_facility_name.png	Centre de santé Nour	0.9856778979301453
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000037__province.png	Province B	0.9912880659103394
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000037__record_code.png	S1-00037	0.9967512488365173
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000037__region.png	Centre	0.888185977935791
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000051__health_facility_name.png	Clinic Atlas	0.9893081784248352
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000051__province.png	Province A	0.9987093210220337
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000051__region.png	South	0.9966901540756226
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000067__health_facility_name.png	Centre de santé Nour	0.997700572013855
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000067__other_risk_factor.png	Maladie rénale	0.9375419020652771
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000067__province.png	Province B	0.9913021922111511
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000067__record_code.png	S1-00067	0.9998085498809814
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000067__region.png	Nord	0.9784018993377686
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000087__health_facility_name.png	Health Centre Noor	0.9546002149581909
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000087__province.png	Province B	0.9692708849906921
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000087__record_code.png	S1-00087	0.991186261177063
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000087__region.png	Central	0.9984284043312073
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000096__health_facility_name.png	CleicAas	0.6199595332145691
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000096__province.png	Proviace	0.8706653118133545
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000096__record_code.png	202000	0.6463328003883362
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000096__region.png	C2	0.5817924737930298
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000097__health_facility_name.png	C	0.8660383224487305
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000097__province.png	Isece	0.49305281043052673
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000097__record_code.png	S14000	0.7885403037071228
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000097__region.png	2	0.6850073933601379
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000103__health_facility_name.png	Clinique Atlas	0.9504543542861938
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000103__province.png	Province A	0.9714505076408386
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000103__record_code.png	S1-00103	0.9995031356811523
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000103__region.png	Seal	0.5843387246131897
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000111__health_facility_name.png	20	0.6914979219436646
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000111__province.png		0.0
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000111__record_code.png	220	0.5250082015991211
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000111__region.png	2	0.5619521737098694
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000156__health_facility_name.png	ConcAn	0.5910314917564392
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000156__province.png	Presine	0.6341821551322937
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000156__record_code.png	20	0.5529031753540039
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000156__region.png	Nirt	0.7761987447738647
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000157__health_facility_name.png	2	0.3651409149169922
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000157__province.png	PrrsaA	0.6608300805091858
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000157__record_code.png	4	0.17881444096565247
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000157__region.png	2	0.5491649508476257
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000198__health_facility_name.png	Health Centre Noor	0.9746224880218506
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000198__province.png	Province B	0.9715102910995483
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000198__record_code.png	S1-00198	0.9962567090988159
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000198__region.png	North	0.9999810457229614
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000220__health_facility_name.png	Centre de santé Nour	0.9961451292037964
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000220__province.png	Province B	0.9875743985176086
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000220__record_code.png	S1-00220	0.9994409680366516
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000220__region.png	Centre	0.9997491836547852
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000222__health_facility_name.png	Cxit Ates	0.6426770687103271
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000222__province.png	Province A	0.9426380395889282
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000222__record_code.png	S1-002222	0.9235060214996338
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000222__region.png	Abr	0.8912196159362793
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000243__health_facility_name.png	Health CentreNoor	0.9618586301803589
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000243__province.png	Province B	0.9837238192558289
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000243__record_code.png	S1-00243	0.9692203402519226
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000243__region.png	South	0.9993378520011902
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000301__health_facility_name.png	Clinique Atlas	0.9972622990608215
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000301__province.png	Province A	0.9910985827445984
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000301__record_code.png	St-00301	0.9393395185470581
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000301__region.png	Suud	0.7068229913711548
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000324__health_facility_name.png	Health CentreNoor	0.9886684417724609
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000324__province.png	Province B	0.9821313619613647
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000324__record_code.png	S1-00324	0.994956374168396
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000324__region.png	Soiith	0.9097827076911926
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000366__health_facility_name.png	Clinic Atlas	0.9984633326530457
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000366__province.png	Province A	0.9860787391662598
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000366__region.png	South	0.9998318552970886
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000381__health_facility_name.png	Health Centre Noor	0.9997704029083252
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000381__province.png	Province B	0.9997130632400513
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000381__record_code.png	S1-00381	0.9991765022277832
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000381__region.png	North	0.9999890327453613
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000382__health_facility_name.png	Centre de santé Nour	0.9998706579208374
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000382__province.png	Province B	0.9850752949714661
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000382__record_code.png	S1-00382	0.9999079704284668
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000382__region.png	Nord	0.9997426271438599
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000414__health_facility_name.png	Health Centre Noor	0.9998217821121216
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000414__other_risk_factor.png	Renal disease	0.9869804978370667
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000414__province.png	Province B	0.9984776377677917
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000414__record_code.png	S1-00414	0.9970182180404663
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000421__health_facility_name.png	Centre de santé Nour	0.990325927734375
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000421__province.png	Province B	0.9904366731643677
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000421__record_code.png	S1-00421	0.9998829364776611
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000421__region.png	Centre	0.9999866485595703
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000430__health_facility_name.png		0.0
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000430__province.png		0.0
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000430__record_code.png		0.0
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000430__region.png		0.0
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000460__health_facility_name.png	Centrede santé Nour	0.9951854348182678
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000460__province.png	Province B	0.9558666944503784
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000460__record_code.png	S1-00460	0.9710306525230408
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000460__region.png	Suia	0.6782687902450562
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000478__health_facility_name.png	2	0.7541540861129761
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000478__province.png	24	0.8326524496078491
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000478__record_code.png		0.0
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000478__region.png	22	0.714521586894989
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000486__health_facility_name.png	Health Centre Noor	0.9996617436408997
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000486__record_code.png	S1-00486	0.9961370229721069
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000486__region.png	Central	0.9999427795410156
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000504__health_facility_name.png	Clonl	0.5090251564979553
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000504__province.png	Fstae	0.6208634972572327
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000504__record_code.png	51-00504	0.9462189078330994
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000504__region.png	A	0.8668841123580933
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000513__health_facility_name.png	Health Centre Noor	0.9957026243209839
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000513__other_risk_factor.png	Renal disease	0.9799370169639587
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000513__province.png	ProvinceB	0.9937044978141785
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000513__record_code.png	S1-00513	0.9994395971298218
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000513__region.png	North	0.9999901056289673
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000537__health_facility_name.png	Health Centre Noor	0.9904457926750183
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000537__province.png	Province B	0.9287812113761902
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000538__health_facility_name.png	Centre de santé No	0.9879489541053772
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000538__record_code.png	S1-00538	0.9946756362915039
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000538__region.png	Centre	0.991581916809082
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000541__health_facility_name.png	Centre de santé Nour	0.9706031084060669
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000541__province.png	Province B	0.9984709620475769
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000541__record_code.png	S1-00541	0.9995335340499878
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000541__region.png	Su	0.7040628790855408
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000550__health_facility_name.png	elinique Atlas	0.9718859791755676
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000550__province.png	Province A	0.9848130345344543
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000550__record_code.png	S1-00550	0.9448283910751343
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000550__region.png	Suuc	0.734130322933197
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000559__health_facility_name.png	Centre de santé Nour	0.9991448521614075
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000559__province.png	Province B	0.9998310804367065
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000559__record_code.png	51-00559	0.9792262315750122
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000559__region.png	Sud	0.9772419929504395
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000561__health_facility_name.png		0.0
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000561__province.png	Precs	0.689766526222229
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000561__record_code.png	2	0.43164563179016113
+../../dataset/prepared/ppocrv6_recognition/images/test/01_000561__region.png	2	0.4720897972583771

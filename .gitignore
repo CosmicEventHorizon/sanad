@@ -13,9 +13,13 @@
 /.venv-paddle/
 /.tools/
 /ai/runs/
+/ai/model_packs/
 /runs/
 /dataset/
-/app/src/main/assets/models/
+/app/src/main/assets/models/**
+!/app/src/main/assets/models/**/
+!/app/src/main/assets/models/**/*.json
+!/app/src/main/assets/models/**/*.txt
 /app/src/main/assets/forms/*/*.onnx
 /Sanad-*.apk
 /yolo*.pt
@@ -24,6 +28,7 @@
 *.pth
 *.safetensors
 *.pdparams
+*.pdiparams
 *.tflite
 *.apk
 *.aab

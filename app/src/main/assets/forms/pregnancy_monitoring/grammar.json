@@ -1,0 +1,189 @@
+{
+  "rules": {
+    "record_code": {
+      "type": "string",
+      "description": "Non-personal code assigned by the midwife",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 40,
+      "allow_multiline": true,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-/ ]{0,39}$"
+    },
+    "region": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 120,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "province": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 120,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "health_facility_name": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    },
+    "health_facility_type": {
+      "type": "enum",
+      "values": [
+        "DR",
+        "CSC",
+        "CSU",
+        "CSCA",
+        "CSUA",
+        "OTHER"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "coverage_mode": {
+      "type": "enum",
+      "values": [
+        "FIXED",
+        "MOBILE"
+      ],
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "high_risk_pregnancy": {
+      "type": "boolean",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "allowed_text": [
+        "0",
+        "1",
+        "checked",
+        "false",
+        "no",
+        "non",
+        "oui",
+        "true",
+        "unchecked",
+        "x",
+        "yes",
+        "لا",
+        "نعم"
+      ]
+    },
+    "risk_factors": {
+      "type": "array",
+      "items": {
+        "type": "enum",
+        "values": [
+          "ANEMIA",
+          "HYPERTENSION",
+          "DIABETES",
+          "HEART_DISEASE",
+          "METRORRHAGIA",
+          "INFECTION",
+          "PREECLAMPSIA",
+          "ECLAMPSIA",
+          "OTHER"
+        ]
+      },
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+    },
+    "other_risk_factor": {
+      "type": "string",
+      "allow_blank": true,
+      "raw_text_preserved": true,
+      "invalid_action": "NEEDS_REVIEW; never silently repair",
+      "normalization": "Unicode digits, whitespace; explicit units only",
+      "max_length": 500,
+      "allow_multiline": true,
+      "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+    }
+  },
+  "aliases": {
+    "f": "FEMALE",
+    "female": "FEMALE",
+    "feminin": "FEMALE",
+    "fille": "FEMALE",
+    "انثى": "FEMALE",
+    "أنثى": "FEMALE",
+    "m": "MALE",
+    "male": "MALE",
+    "masculin": "MALE",
+    "garcon": "MALE",
+    "ذكر": "MALE",
+    "indet.": "INDETERMINATE",
+    "indetermine": "INDETERMINATE",
+    "غير محدد": "INDETERMINATE",
+    "negatif": "NEGATIVE",
+    "neg": "NEGATIVE",
+    "-": "NEGATIVE",
+    "سلبي": "NEGATIVE",
+    "positif": "POSITIVE",
+    "pos": "POSITIVE",
+    "+": "POSITIVE",
+    "إيجابي": "POSITIVE",
+    "aucun": "NONE",
+    "neant": "NONE",
+    "none": "NONE",
+    "لا شيء": "NONE",
+    "autre": "OTHER",
+    "autres": "OTHER",
+    "آخر": "OTHER",
+    "fixe": "FIXED",
+    "mobile": "MOBILE",
+    "vivant": "ALIVE",
+    "mort-ne": "STILLBORN",
+    "mort ne": "STILLBORN",
+    "normal": "NORMAL",
+    "normales": "NORMAL",
+    "طبيعي": "NORMAL",
+    "pale": "PALE",
+    "decolorees": "PALE",
+    "pilule": "PILL",
+    "diu": "IUD",
+    "voie basse": "NON_INSTRUMENTAL_VAGINAL"
+  },
+  "unknown": [
+    "inconnu",
+    "inconnu(e)",
+    "inconnue",
+    "n.d.",
+    "nd",
+    "unknown",
+    "غير معروف",
+    "غير معلوم"
+  ],
+  "not_applicable": [
+    "n/a",
+    "na",
+    "non applicable",
+    "not applicable",
+    "s/o",
+    "لا ينطبق"
+  ]
+}

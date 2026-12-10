@@ -1,53 +1,664 @@
 {
-  "schema_version": 2,
-  "form_id": "pregnancy_monitoring",
-  "coordinate_format": "oriented_bounding_box",
-  "model_output": "cx_cy_width_height_rotation_confidence_class",
-  "crop_coordinates": "anchor_local_xyxy",
   "classes": [
-    { "class_id": 0, "anchor_id": "form_number", "field_id": "form_number", "field_type": "text", "canonical_anchor": [0.084, 0.119, 0.176, 0.133], "relative_crop": [1.0823, -0.0644, 3.8213, 0.8689] },
-    { "class_id": 1, "anchor_id": "region", "field_id": "region", "field_type": "text", "canonical_anchor": [0.084, 0.160, 0.140, 0.174], "relative_crop": [1.1053, -0.0292, 6.8049, 0.9041] },
-    { "class_id": 2, "anchor_id": "province", "field_id": "province", "field_type": "text", "canonical_anchor": [0.537, 0.160, 0.611, 0.174], "relative_crop": [0.9753, 0.0419, 4.3804, 0.9752] },
-    { "class_id": 3, "anchor_id": "health_facility_name", "field_id": "health_facility_name", "field_type": "text", "canonical_anchor": [0.083, 0.202, 0.296, 0.218], "relative_crop": [1.0043, -0.0319, 3.1337, 0.7847] },
     {
-      "class_id": 4, "anchor_id": "health_facility_type", "field_id": "health_facility_type", "field_type": "single_choice",
-      "canonical_anchor": [0.083, 0.245, 0.300, 0.261],
-      "relative_crop": [0.3177, 2.3093, 3.5269, 5.3256],
+      "class_id": 0,
+      "field_id": "form_number",
+      "field_type": "text",
+      "relative_crop": [
+        1.0729782748243597,
+        -0.10959842721600077,
+        3.831882703318278,
+        0.8763265236344995
+      ],
+      "canonical_anchor": [
+        0.08557201531427013,
+        0.11955135533912223,
+        0.17690641438860574,
+        0.1328037266334153
+      ],
+      "ocr_route": "numeric",
+      "source_key": "record_code",
+      "schema_rule": {
+        "type": "string",
+        "description": "Non-personal code assigned by the midwife",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 40,
+        "allow_multiline": true,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-/ ]{0,39}$"
+      }
+    },
+    {
+      "class_id": 1,
+      "field_id": "region",
+      "field_type": "text",
+      "relative_crop": [
+        1.1238018539974064,
+        -0.11638364593811046,
+        7.052144599514232,
+        0.8755708689316593
+      ],
+      "canonical_anchor": [
+        0.08539333302231776,
+        0.1611242763088354,
+        0.13923270492807593,
+        0.17429609348504319
+      ],
+      "ocr_route": "auto",
+      "source_key": "region",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 120,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 2,
+      "field_id": "province",
+      "field_type": "text",
+      "relative_crop": [
+        1.1048968257041785,
+        -0.11461680599537072,
+        5.0704873751065,
+        0.8757677961793933
+      ],
+      "canonical_anchor": [
+        0.5389625443261276,
+        0.16209886423496478,
+        0.6025048715804735,
+        0.1752915607775882
+      ],
+      "ocr_route": "auto",
+      "source_key": "province",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 120,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 3,
+      "field_id": "health_facility_name",
+      "field_type": "text",
+      "relative_crop": [
+        1.0325098599424805,
+        -0.08951249350380719,
+        3.2447288592003187,
+        0.8785658556106289
+      ],
+      "canonical_anchor": [
+        0.0852146507303654,
+        0.20269719727854857,
+        0.2902436892462264,
+        0.2161938770967995
+      ],
+      "ocr_route": "auto",
+      "source_key": "health_facility_name",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 4,
+      "field_id": "high_risk_pregnancy",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.13648048851281047,
+        0.13343084848940895,
+        -0.06344812884428153,
+        0.8404309667982426
+      ],
+      "canonical_anchor": [
+        0.12584329223997345,
+        0.5211647902544397,
+        0.31041813309655136,
+        0.5346460461657291
+      ],
+      "ocr_route": "auto",
+      "source_key": "high_risk_pregnancy",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "allowed_text": [
+          "0",
+          "1",
+          "checked",
+          "false",
+          "no",
+          "non",
+          "oui",
+          "true",
+          "unchecked",
+          "x",
+          "yes",
+          "لا",
+          "نعم"
+        ]
+      }
+    },
+    {
+      "class_id": 5,
+      "field_id": "other_risk_factors",
+      "field_type": "text",
+      "relative_crop": [
+        0.4315262551129012,
+        -0.64404214385828,
+        1.4534103781082315,
+        0.7529937167919952
+      ],
+      "canonical_anchor": [
+        0.4864063808091771,
+        0.6644291428976588,
+        0.7412137502377475,
+        0.6780328475932398
+      ],
+      "ocr_route": "auto",
+      "source_key": "other_risk_factor",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "max_length": 500,
+        "allow_multiline": true,
+        "semantic_note": "Preserve narrative, negation, accents and Arabic; no medical autocorrection."
+      }
+    },
+    {
+      "class_id": 8,
+      "field_id": "health_facility_type",
+      "field_type": "single_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5418117203997336,
+        0.280885929641465,
+        0.5702377064686284,
+        0.29400313784978194
+      ],
+      "ocr_route": "auto",
+      "source_key": "health_facility_type",
+      "schema_rule": {
+        "type": "enum",
+        "values": [
+          "DR",
+          "CSC",
+          "CSU",
+          "CSCA",
+          "CSUA",
+          "OTHER"
+        ],
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
       "options": [
-        { "id": "dr", "relative_crop": [0.3184, 2.3093, 0.3805, 2.9054] },
-        { "id": "csc", "relative_crop": [1.4022, 2.3409, 1.4643, 2.9366] },
-        { "id": "csu", "relative_crop": [2.3311, 2.3680, 2.3933, 2.9637] },
-        { "id": "csca", "relative_crop": [0.3177, 4.5364, 0.3798, 5.1321] },
-        { "id": "csua", "relative_crop": [1.4015, 4.5680, 1.4636, 5.1637] },
-        { "id": "other", "relative_crop": [2.0550, 4.2120, 3.5269, 5.3256], "ink_threshold": 0.01, "trim_border": false }
+        {
+          "id": "dr",
+          "relative_crop": [
+            -13.710214310061522,
+            0.08103989056692423,
+            -13.236002575399851,
+            0.8076644605032235
+          ]
+        },
+        {
+          "id": "csc",
+          "relative_crop": [
+            -5.436656524977577,
+            0.11956807096569155,
+            -4.962445692066565,
+            0.846187113978968
+          ]
+        },
+        {
+          "id": "csu",
+          "relative_crop": [
+            1.6549631454505773,
+            0.15259143603277092,
+            2.1291739783615915,
+            0.8792104790460515
+          ]
+        },
+        {
+          "id": "csca",
+          "relative_crop": [
+            -13.715601819372097,
+            2.797616514445996,
+            -13.241390535585754,
+            3.5242410843822993
+          ]
+        },
+        {
+          "id": "csua",
+          "relative_crop": [
+            -5.442044485163482,
+            2.8361446948447635,
+            -4.9678336522524695,
+            3.56276373785804
+          ]
+        },
+        {
+          "id": "other",
+          "relative_crop": [
+            -0.444841635463071,
+            2.401921153203418,
+            10.78361279141115,
+            3.7602177079450896
+          ],
+          "handwriting_presence": true
+        }
       ]
     },
     {
-      "class_id": 5, "anchor_id": "facility_mobility", "field_id": "facility_mobility", "field_type": "single_choice",
-      "canonical_anchor": [0.166, 0.379, 0.447, 0.396],
-      "relative_crop": [-0.0511, 0.2301, 0.8339, 0.8205],
+      "class_id": 11,
+      "field_id": "facility_mobility",
+      "field_type": "single_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.17180294360860432,
+        0.3810545631492812,
+        0.19724549997205987,
+        0.3941653915511934
+      ],
+      "ocr_route": "auto",
+      "source_key": "coverage_mode",
+      "schema_rule": {
+        "type": "enum",
+        "values": [
+          "FIXED",
+          "MOBILE"
+        ],
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
       "options": [
-        { "id": "fixed", "relative_crop": [-0.0511, 0.2301, -0.0031, 0.7902] },
-        { "id": "mobile", "relative_crop": [0.7857, 0.2598, 0.8339, 0.8205] }
+        {
+          "id": "fixed",
+          "relative_crop": [
+            -0.7920397112731712,
+            0.1416548471200414,
+            -0.2622217498207915,
+            0.8686274672439593
+          ]
+        },
+        {
+          "id": "mobile",
+          "relative_crop": [
+            8.451686515082894,
+            0.18020177555856143,
+            8.981503972789671,
+            0.9071743956824794
+          ]
+        }
       ]
     },
-    { "class_id": 6, "anchor_id": "patient_full_name", "field_id": "patient_full_name", "field_type": "text", "canonical_anchor": [0.083, 0.445, 0.278, 0.463], "relative_crop": [1.0154, -0.2778, 3.2667, 1.1111] },
-    { "class_id": 7, "anchor_id": "high_risk_pregnancy", "field_id": "high_risk_pregnancy", "field_type": "boolean", "canonical_anchor": [0.122, 0.521, 0.340, 0.539], "relative_crop": [-0.0979, 0.1091, -0.0361, 0.6386] },
     {
-      "class_id": 8, "anchor_id": "risk_factors", "field_id": "risk_factors", "field_type": "multiple_choice",
-      "canonical_anchor": [0.098, 0.547, 0.381, 0.566],
-      "relative_crop": [0.0372, 1.6741, 1.4214, 5.5944],
+      "class_id": 20,
+      "field_id": "risk_factors",
+      "field_type": "multiple_choice",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5066620561171209,
+        0.6419042214164011,
+        0.5686992047058366,
+        0.6550936736824721
+      ],
+      "ocr_route": "auto",
+      "source_key": "risk_factors",
+      "schema_rule": {
+        "type": "array",
+        "items": {
+          "type": "enum",
+          "values": [
+            "ANEMIA",
+            "HYPERTENSION",
+            "DIABETES",
+            "HEART_DISEASE",
+            "METRORRHAGIA",
+            "INFECTION",
+            "PREECLAMPSIA",
+            "ECLAMPSIA",
+            "OTHER"
+          ]
+        },
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "invalid_action": "NEEDS_REVIEW; never silently repair",
+        "normalization": "Unicode digits, whitespace; explicit units only",
+        "matching": "Exact schema values or explicit aliases; fuzzy suggestions require review."
+      },
       "options": [
-        { "id": "anemia", "relative_crop": [0.0382, 1.6741, 0.0858, 2.1757] },
-        { "id": "hypertension", "relative_crop": [0.0379, 2.7994, 0.0855, 3.3011] },
-        { "id": "diabetes", "relative_crop": [0.0376, 3.9247, 0.0852, 4.4263] },
-        { "id": "cardiopathy", "relative_crop": [0.0372, 5.0500, 0.0849, 5.5516] },
-        { "id": "metrorrhagia", "relative_crop": [1.3738, 1.7168, 1.4214, 2.2185] },
-        { "id": "infection", "relative_crop": [1.3735, 2.8422, 1.4211, 3.3438] },
-        { "id": "preeclampsia", "relative_crop": [1.3732, 3.9674, 1.4208, 4.4691] },
-        { "id": "eclampsia", "relative_crop": [1.3728, 5.0927, 1.4205, 5.5944] }
+        {
+          "id": "anemia",
+          "relative_crop": [
+            -6.413095118073265,
+            -4.7838277569821415,
+            -6.195807192156644,
+            -4.061185957159127
+          ]
+        },
+        {
+          "id": "hypertension",
+          "relative_crop": [
+            -6.414576405508312,
+            -3.1628080185127296,
+            -6.19728847959169,
+            -2.4401662186897157
+          ]
+        },
+        {
+          "id": "diabetes",
+          "relative_crop": [
+            -6.416057692943358,
+            -1.5417882800433182,
+            -6.198769767026737,
+            -0.8191437318954107
+          ]
+        },
+        {
+          "id": "cardiopathy",
+          "relative_crop": [
+            -6.417538980378405,
+            0.07922871010119154,
+            -6.200251054461783,
+            0.801873258249099
+          ]
+        },
+        {
+          "id": "metrorrhagia",
+          "relative_crop": [
+            -0.32038697756210965,
+            -4.7222487893629,
+            -0.10309843185995105,
+            -3.9996069895398945
+          ]
+        },
+        {
+          "id": "infection",
+          "relative_crop": [
+            -0.3218678518067979,
+            -3.101229050893497,
+            -0.10457930610463928,
+            -2.378587251070483
+          ]
+        },
+        {
+          "id": "preeclampsia",
+          "relative_crop": [
+            -0.323349552432202,
+            -1.4802093124240854,
+            -0.10606100673004426,
+            -0.7575702609259731
+          ]
+        },
+        {
+          "id": "eclampsia",
+          "relative_crop": [
+            -0.3248304266768902,
+            0.14081317437021945,
+            -0.10754188097473161,
+            0.8634522258683318
+          ]
+        },
+        {
+          "id": "other",
+          "relative_crop": [
+            -0.04342253326667067,
+            1.043526228261233,
+            1.3105195735557245,
+            2.4844399408460975
+          ],
+          "handwriting_presence": true
+        }
       ]
     },
-    { "class_id": 9, "anchor_id": "other_risk_factors", "field_id": "other_risk_factors", "field_type": "text", "canonical_anchor": [0.483, 0.663, 0.601, 0.681], "relative_crop": [0.9607, -0.4073, 3.1673, 0.6485] }
-  ]
+    {
+      "class_id": 6,
+      "field_id": "_geometry_health_facility_type__DR",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.10504145136955366,
+        0.2799473731219626,
+        0.12450362683462875,
+        0.29304536941326514
+      ]
+    },
+    {
+      "class_id": 7,
+      "field_id": "_geometry_health_facility_type__CSC",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.34022548970854594,
+        0.28045275528614083,
+        0.36865150141059233,
+        0.29356996349445774
+      ]
+    },
+    {
+      "class_id": 9,
+      "field_id": "_geometry_health_facility_type__CSCA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.10488829328836936,
+        0.3155813649334811,
+        0.14227820531026622,
+        0.3287178575566124
+      ]
+    },
+    {
+      "class_id": 10,
+      "field_id": "_geometry_health_facility_type__CSUA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.34007233162736167,
+        0.3160867470976593,
+        0.377462205199531,
+        0.32922323972079065
+      ]
+    },
+    {
+      "class_id": 12,
+      "field_id": "_geometry_coverage_mode__MOBILE",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.40698698194759664,
+        0.38155994531345944,
+        0.4466211148472854,
+        0.3947012590402944
+      ]
+    },
+    {
+      "class_id": 13,
+      "field_id": "_geometry_risk_factors__ANEMIA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.12896343635980537,
+        0.5769510136714902,
+        0.17457806550705707,
+        0.5901051957578347
+      ]
+    },
+    {
+      "class_id": 14,
+      "field_id": "_geometry_risk_factors__HYPERTENSION",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.12887154151109478,
+        0.5983313398854911,
+        0.16327798537782495,
+        0.6114614527022177
+      ]
+    },
+    {
+      "class_id": 15,
+      "field_id": "_geometry_risk_factors__DIABETES",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.12877964666238423,
+        0.6197117023483922,
+        0.1751468523258753,
+        0.632867443137438
+      ]
+    },
+    {
+      "class_id": 16,
+      "field_id": "_geometry_risk_factors__HEART_DISEASE",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.12868775181367365,
+        0.6410921010601933,
+        0.2049300496924278,
+        0.6543120024022872
+      ]
+    },
+    {
+      "class_id": 17,
+      "field_id": "_geometry_risk_factors__METRORRHAGIA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.506937715030101,
+        0.577763206525498,
+        0.5756943892619651,
+        0.5909670858537798
+      ]
+    },
+    {
+      "class_id": 18,
+      "field_id": "_geometry_risk_factors__INFECTION",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5068457945482387,
+        0.599143605237299,
+        0.5577016085827995,
+        0.612308951984852
+      ]
+    },
+    {
+      "class_id": 19,
+      "field_id": "_geometry_risk_factors__PREECLAMPSIA",
+      "field_type": "geometry",
+      "relative_crop": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "canonical_anchor": [
+        0.5067539253326798,
+        0.6205238952024,
+        0.5926857852382781,
+        0.6337646759109095
+      ]
+    }
+  ],
+  "detector_class_count": 21
 }

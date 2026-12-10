@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "form_id": "identification_and_history",
+  "title_string_resource": "dayone_2_title",
+  "sections": [
+    {
+      "id": "fields",
+      "label_string_resource": "dayone_2_fields",
+      "fields": [
+        {
+          "id": "age_years",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_age_years"
+        },
+        {
+          "id": "education_level",
+          "type": "text",
+          "label_string_resource": "dayone_2_education_level"
+        },
+        {
+          "id": "occupation",
+          "type": "text",
+          "label_string_resource": "dayone_2_occupation"
+        },
+        {
+          "id": "spouse_occupation",
+          "type": "text",
+          "label_string_resource": "dayone_2_spouse_occupation"
+        },
+        {
+          "id": "consanguinity",
+          "type": "boolean",
+          "label_string_resource": "dayone_2_consanguinity"
+        },
+        {
+          "id": "desired_pregnancy",
+          "type": "boolean",
+          "label_string_resource": "dayone_2_desired_pregnancy"
+        },
+        {
+          "id": "gravidity",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_gravidity"
+        },
+        {
+          "id": "parity",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_parity"
+        },
+        {
+          "id": "living_children",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_living_children"
+        },
+        {
+          "id": "rubella_vaccinated",
+          "type": "boolean",
+          "label_string_resource": "dayone_2_rubella_vaccinated"
+        },
+        {
+          "id": "hepatitis_b_vaccinated",
+          "type": "boolean",
+          "label_string_resource": "dayone_2_hepatitis_b_vaccinated"
+        },
+        {
+          "id": "rubella_vaccination_date",
+          "type": "text",
+          "label_string_resource": "dayone_2_rubella_vaccination_date"
+        },
+        {
+          "id": "hepatitis_b_vaccination_date",
+          "type": "text",
+          "label_string_resource": "dayone_2_hepatitis_b_vaccination_date"
+        },
+        {
+          "id": "cervical_smear_or_via_result",
+          "type": "text",
+          "label_string_resource": "dayone_2_cervical_smear_or_via_result"
+        },
+        {
+          "id": "tetanus_vaccination_dose",
+          "type": "single_choice",
+          "label_string_resource": "dayone_2_tetanus_vaccination_dose",
+          "options": [
+            {
+              "id": "1",
+              "label_string_resource": "dayone_2_tetanus_vaccination_dose_1"
+            },
+            {
+              "id": "2",
+              "label_string_resource": "dayone_2_tetanus_vaccination_dose_2"
+            },
+            {
+              "id": "3",
+              "label_string_resource": "dayone_2_tetanus_vaccination_dose_3"
+            },
+            {
+              "id": "4",
+              "label_string_resource": "dayone_2_tetanus_vaccination_dose_4"
+            },
+            {
+              "id": "5",
+              "label_string_resource": "dayone_2_tetanus_vaccination_dose_5"
+            }
+          ]
+        },
+        {
+          "id": "family_history.woman_family.hypertension",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_woman_family_hypertension"
+        },
+        {
+          "id": "family_history.woman_family.diabetes",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_woman_family_diabetes"
+        },
+        {
+          "id": "family_history.woman_family.hereditary_diseases",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_woman_family_hereditary_diseases"
+        },
+        {
+          "id": "family_history.woman_family.malformations",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_woman_family_malformations"
+        },
+        {
+          "id": "family_history.woman_family.allergies",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_woman_family_allergies"
+        },
+        {
+          "id": "family_history.spouse_family.hypertension",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_spouse_family_hypertension"
+        },
+        {
+          "id": "family_history.spouse_family.diabetes",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_spouse_family_diabetes"
+        },
+        {
+          "id": "family_history.spouse_family.hereditary_diseases",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_spouse_family_hereditary_diseases"
+        },
+        {
+          "id": "family_history.spouse_family.malformations",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_spouse_family_malformations"
+        },
+        {
+          "id": "family_history.spouse_family.allergies",
+          "type": "text",
+          "label_string_resource": "dayone_2_family_history_spouse_family_allergies"
+        },
+        {
+          "id": "woman_history.medical",
+          "type": "text",
+          "label_string_resource": "dayone_2_woman_history_medical"
+        },
+        {
+          "id": "woman_history.surgical",
+          "type": "text",
+          "label_string_resource": "dayone_2_woman_history_surgical"
+        },
+        {
+          "id": "woman_history.gynecological",
+          "type": "text",
+          "label_string_resource": "dayone_2_woman_history_gynecological"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[0].count",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_0__count"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[0].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_0__date"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[0].place",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_0__place"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[0].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_0__gestational_age_weeks"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[0].nature",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_0__nature"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[1].count",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_1__count"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[1].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_1__date"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[1].place",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_1__place"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[1].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_1__gestational_age_weeks"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[1].nature",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_1__nature"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[2].count",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_2__count"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[2].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_2__date"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[2].place",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_2__place"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[2].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_2__gestational_age_weeks"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[2].nature",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_2__nature"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[3].count",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_3__count"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[3].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_3__date"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[3].place",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_3__place"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[3].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_3__gestational_age_weeks"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[3].nature",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_3__nature"
+        },
+        {
+          "id": "previous_pregnancy_anomalies[3].other_description",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_pregnancy_anomalies_3__other_description"
+        },
+        {
+          "id": "previous_deliveries[0].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_0__date"
+        },
+        {
+          "id": "previous_deliveries[0].delivery_method",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_0__delivery_method"
+        },
+        {
+          "id": "previous_deliveries[0].cesarean_indication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_0__cesarean_indication"
+        },
+        {
+          "id": "previous_deliveries[0].maternal_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_0__maternal_complication"
+        },
+        {
+          "id": "previous_deliveries[0].newborn_weight_g",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_deliveries_0__newborn_weight_g"
+        },
+        {
+          "id": "previous_deliveries[0].newborn_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_0__newborn_complication"
+        },
+        {
+          "id": "previous_deliveries[0].delivery_number",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_deliveries_0__delivery_number"
+        },
+        {
+          "id": "previous_deliveries[1].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_1__date"
+        },
+        {
+          "id": "previous_deliveries[1].delivery_method",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_1__delivery_method"
+        },
+        {
+          "id": "previous_deliveries[1].cesarean_indication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_1__cesarean_indication"
+        },
+        {
+          "id": "previous_deliveries[1].maternal_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_1__maternal_complication"
+        },
+        {
+          "id": "previous_deliveries[1].newborn_weight_g",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_deliveries_1__newborn_weight_g"
+        },
+        {
+          "id": "previous_deliveries[1].newborn_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_1__newborn_complication"
+        },
+        {
+          "id": "previous_deliveries[1].delivery_number",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_deliveries_1__delivery_number"
+        },
+        {
+          "id": "previous_deliveries[2].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_2__date"
+        },
+        {
+          "id": "previous_deliveries[2].delivery_method",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_2__delivery_method"
+        },
+        {
+          "id": "previous_deliveries[2].cesarean_indication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_2__cesarean_indication"
+        },
+        {
+          "id": "previous_deliveries[2].maternal_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_2__maternal_complication"
+        },
+        {
+          "id": "previous_deliveries[2].newborn_weight_g",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_deliveries_2__newborn_weight_g"
+        },
+        {
+          "id": "previous_deliveries[2].newborn_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_2__newborn_complication"
+        },
+        {
+          "id": "previous_deliveries[2].delivery_number",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_deliveries_2__delivery_number"
+        },
+        {
+          "id": "previous_deliveries[3].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_3__date"
+        },
+        {
+          "id": "previous_deliveries[3].delivery_method",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_3__delivery_method"
+        },
+        {
+          "id": "previous_deliveries[3].cesarean_indication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_3__cesarean_indication"
+        },
+        {
+          "id": "previous_deliveries[3].maternal_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_3__maternal_complication"
+        },
+        {
+          "id": "previous_deliveries[3].newborn_weight_g",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_deliveries_3__newborn_weight_g"
+        },
+        {
+          "id": "previous_deliveries[3].newborn_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_3__newborn_complication"
+        },
+        {
+          "id": "previous_deliveries[3].delivery_number",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_deliveries_3__delivery_number"
+        },
+        {
+          "id": "previous_deliveries[4].date",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_4__date"
+        },
+        {
+          "id": "previous_deliveries[4].delivery_method",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_4__delivery_method"
+        },
+        {
+          "id": "previous_deliveries[4].cesarean_indication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_4__cesarean_indication"
+        },
+        {
+          "id": "previous_deliveries[4].maternal_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_4__maternal_complication"
+        },
+        {
+          "id": "previous_deliveries[4].newborn_weight_g",
+          "type": "numeric",
+          "label_string_resource": "dayone_2_previous_deliveries_4__newborn_weight_g"
+        },
+        {
+          "id": "previous_deliveries[4].newborn_complication",
+          "type": "text",
+          "label_string_resource": "dayone_2_previous_deliveries_4__newborn_complication"
+        },
+        {
+          "id": "previous_deliveries[4].delivery_number",
+          "type": "printed",
+          "label_string_resource": "dayone_2_previous_deliveries_4__delivery_number"
+        }
+      ]
+    }
+  ]
+}

@@ -42,6 +42,7 @@ import com.sanad.app.R
 import com.sanad.app.application.dto.RecordDraft
 import com.sanad.app.presentation.components.ScreenHeader
 import com.sanad.app.presentation.components.SectionTitle
+import com.sanad.app.presentation.components.formFieldLabels
 import com.sanad.app.presentation.theme.WarmAmber
 
 @Composable
@@ -61,14 +62,14 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                 Text(stringResource(R.string.review_subtitle), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(24.dp))
                 if (draft.formFields.isNotEmpty()) {
+                    val labels = formFieldLabels(draft.formType)
+                    SectionTitle(stringResource(R.string.patient_details), Icons.Rounded.Person)
+                    ReviewField("patientId", draft.patientId, R.string.patient_id, draft, viewModel::update)
+                    ReviewField("patientName", draft.patientName, R.string.patient_name, draft, viewModel::update)
+                    ReviewField("visitDate", draft.visitDate, R.string.visit_date, draft, viewModel::update)
                     SectionTitle(stringResource(R.string.form_section_general_information), Icons.Rounded.Person)
-                    pregnancyKeys.take(7).forEach { key ->
-                        ReviewField(key, draft.formFields[key].orEmpty(), pregnancyLabel(key), draft, viewModel::update)
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    SectionTitle(stringResource(R.string.form_section_pregnancy_risk), Icons.AutoMirrored.Rounded.Wysiwyg)
-                    pregnancyKeys.drop(7).forEach { key ->
-                        ReviewField(key, draft.formFields[key].orEmpty(), pregnancyLabel(key), draft, viewModel::update)
+                    draft.formFields.forEach { (key,value) ->
+                        ReviewField(key, value, R.string.form_type, draft, viewModel::update, labelText = labels[key] ?: key)
                     }
                 } else {
                     SectionTitle(stringResource(R.string.patient_details), Icons.Rounded.Person)
@@ -131,13 +132,14 @@ private fun ReviewField(
     onValue: (String, String) -> Unit,
     keyboardType: KeyboardType = KeyboardType.Text,
     minLines: Int = 1,
+    labelText: String? = null,
 ) {
     val flagged = key in draft.lowConfidenceKeys
     Column(Modifier.fillMaxWidth().padding(bottom = 14.dp)) {
         OutlinedTextField(
             value = value,
             onValueChange = { onValue(key, it) },
-            label = { Text(stringResource(label)) },
+            label = { Text(labelText ?: stringResource(label)) },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
             minLines = minLines,

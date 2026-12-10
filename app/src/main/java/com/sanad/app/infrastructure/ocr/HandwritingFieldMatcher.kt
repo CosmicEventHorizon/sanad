@@ -16,15 +16,24 @@ internal data class OrientedBox(
     val classId: Int = 0,
 )
 
+internal fun OrientedBox.axisAlignedBounds(): FloatArray {
+    val cosine = kotlin.math.abs(cos(angle)); val sine = kotlin.math.abs(sin(angle))
+    val extentWidth = width * cosine + height * sine
+    val extentHeight = width * sine + height * cosine
+    return floatArrayOf(centerX - extentWidth * 0.5f, centerY - extentHeight * 0.5f,
+        centerX + extentWidth * 0.5f, centerY + extentHeight * 0.5f)
+}
+
 internal data class AnchoredFieldRegion(
     val fieldId: String,
     val anchor: OrientedBox,
     /** Anchor-local x1, y1, x2, y2. The detected anchor occupies 0..1 on both axes. */
     val region: FloatArray,
+    val requireCenterInside: Boolean = false,
 )
 
 /**
- * Assigns shared handwriting detections to form fields one-to-one.
+ * Assigns a primary handwriting detection to each field, then encloses compatible word fragments.
  *
  * Relative regions constrain association only. OCR crops always come from the matched handwriting OBB,
  * so errors in the printed-label box do not directly become errors in the final crop.
@@ -36,17 +45,118 @@ internal object HandwritingFieldMatcher {
         val costs = Array(fields.size) { FloatArray(columnCount) { UNASSIGNED_COST } }
         fields.forEachIndexed { fieldIndex, field ->
             handwriting.forEachIndexed { detectionIndex, detection ->
-                costs[fieldIndex][detectionIndex] = associationCost(field, detection)
+                costs[fieldIndex][detectionIndex] = associationCost(field, alignReadingAxis(detection, field.anchor.angle))
+            }
+        }
+        handwriting.forEachIndexed { column, detection ->
+            val owners = fields.indices.filter { containsCenter(fields[it], detection) }.toSet()
+            if (owners.isNotEmpty()) fields.indices.filterNot { it in owners }.forEach { row ->
+                costs[row][column] = REJECTED_COST
             }
         }
         val assignment = hungarian(costs)
-        return buildMap {
-            assignment.forEachIndexed { fieldIndex, column ->
-                if (column in handwriting.indices && costs[fieldIndex][column] < UNASSIGNED_COST) {
-                    put(fields[fieldIndex].fieldId, handwriting[column])
-                }
+        val matches = mutableMapOf<String, OrientedBox>()
+        val used = mutableSetOf<Int>()
+        assignment.forEachIndexed { fieldIndex, column ->
+            if (column in handwriting.indices && costs[fieldIndex][column] < UNASSIGNED_COST) {
+                matches[fields[fieldIndex].fieldId] = alignReadingAxis(handwriting[column], fields[fieldIndex].anchor.angle)
+                used.add(column)
             }
         }
+        fields.forEach { field ->
+            val primary = matches[field.fieldId] ?: return@forEach
+            if (field.requireCenterInside) return@forEach
+            val cluster = mutableListOf(primary)
+            do {
+                var added = false
+                handwriting.forEachIndexed { index, candidate ->
+                    val normalized = alignReadingAxis(candidate, field.anchor.angle)
+                    if (index !in used && compatibleFragment(field, primary, cluster, normalized)) {
+                        cluster.add(normalized)
+                        used.add(index)
+                        added = true
+                    }
+                }
+            } while (added)
+            if (cluster.size > 1) matches[field.fieldId] = encloseFragments(primary, cluster)
+        }
+        return matches
+    }
+
+    private fun alignReadingAxis(box: OrientedBox, fieldAngle: Float): OrientedBox {
+        var delta = normalizeAngle(box.angle - fieldAngle)
+        var width = box.width; var height = box.height
+        if (delta > Math.PI / 4) {
+            delta -= (Math.PI / 2).toFloat()
+            width = box.height; height = box.width
+        } else if (delta < -Math.PI / 4) {
+            delta += (Math.PI / 2).toFloat()
+            width = box.height; height = box.width
+        }
+        return box.copy(width = width, height = height, angle = fieldAngle + delta)
+    }
+
+    private fun containsCenter(field: AnchoredFieldRegion, detection: OrientedBox): Boolean {
+        val anchor = field.anchor
+        val cosine = cos(anchor.angle); val sine = sin(anchor.angle)
+        val dx = detection.centerX - anchor.centerX; val dy = detection.centerY - anchor.centerY
+        val x = 0.5f + (dx * cosine + dy * sine) / max(anchor.width, 1f)
+        val y = 0.5f + (-dx * sine + dy * cosine) / max(anchor.height, 1f)
+        return x >= field.region[0] && x <= field.region[2] && y >= field.region[1] && y <= field.region[3]
+    }
+
+    private fun projectedBox(box: OrientedBox, primary: OrientedBox): FloatArray {
+        val cosine = cos(box.angle)
+        val sine = sin(box.angle)
+        val axisCosine = cos(primary.angle)
+        val axisSine = sin(primary.angle)
+        var x1 = Float.POSITIVE_INFINITY
+        var y1 = Float.POSITIVE_INFINITY
+        var x2 = Float.NEGATIVE_INFINITY
+        var y2 = Float.NEGATIVE_INFINITY
+        for (sx in listOf(-0.5f, 0.5f)) for (sy in listOf(-0.5f, 0.5f)) {
+            val dx = box.centerX + sx * box.width * cosine - sy * box.height * sine - primary.centerX
+            val dy = box.centerY + sx * box.width * sine + sy * box.height * cosine - primary.centerY
+            val x = dx * axisCosine + dy * axisSine
+            val y = -dx * axisSine + dy * axisCosine
+            x1 = minOf(x1, x); y1 = minOf(y1, y)
+            x2 = maxOf(x2, x); y2 = maxOf(y2, y)
+        }
+        return floatArrayOf(x1, y1, x2, y2)
+    }
+
+    private fun compatibleFragment(field: AnchoredFieldRegion, primary: OrientedBox, cluster: List<OrientedBox>, candidate: OrientedBox): Boolean {
+        val anchor = field.anchor
+        val cosine = cos(anchor.angle)
+        val sine = sin(anchor.angle)
+        val dx = candidate.centerX - anchor.centerX
+        val dy = candidate.centerY - anchor.centerY
+        val x = 0.5f + (dx * cosine + dy * sine) / max(anchor.width, 1f)
+        val y = 0.5f + (-dx * sine + dy * cosine) / max(anchor.height, 1f)
+        if (x < field.region[0] || x > field.region[2] || y < field.region[1] || y > field.region[3]) return false
+        if (associationCost(field, candidate) >= UNASSIGNED_COST) return false
+        val angle = kotlin.math.abs(normalizeAngle(candidate.angle - primary.angle))
+        val ratio = candidate.height / max(primary.height, 1f)
+        if (angle > Math.PI / 12 || ratio < 0.15f || ratio > 4f || candidate.width / max(candidate.height, 1f) > 60f) return false
+        val target = projectedBox(candidate, primary)
+        val height = max(primary.height, target[3] - target[1])
+        if (kotlin.math.abs((target[1] + target[3]) * 0.5f) > height * 0.75f) return false
+        val extents = cluster.map { projectedBox(it, primary) }
+        val left = extents.minOf { it[0] }
+        val right = extents.maxOf { it[2] }
+        val gap = maxOf(left - target[2], target[0] - right, 0f)
+        return gap <= max(4f * height, (field.region[2] - field.region[0]) * anchor.width * 0.12f)
+    }
+
+    private fun encloseFragments(primary: OrientedBox, cluster: List<OrientedBox>): OrientedBox {
+        val boxes = cluster.map { projectedBox(it, primary) }
+        val x1 = boxes.minOf { it[0] }; val y1 = boxes.minOf { it[1] }
+        val x2 = boxes.maxOf { it[2] }; val y2 = boxes.maxOf { it[3] }
+        val x = (x1 + x2) * 0.5f; val y = (y1 + y2) * 0.5f
+        val cosine = cos(primary.angle); val sine = sin(primary.angle)
+        return primary.copy(centerX = primary.centerX + x * cosine - y * sine,
+            centerY = primary.centerY + x * sine + y * cosine,
+            width = x2 - x1, height = y2 - y1, confidence = cluster.minOf { it.confidence })
     }
 
     private fun associationCost(field: AnchoredFieldRegion, detection: OrientedBox): Float {
@@ -63,9 +173,16 @@ internal object HandwritingFieldMatcher {
         val y2 = field.region[3]
         val regionWidth = max(x2 - x1, 0.2f)
         val regionHeight = max(y2 - y1, 0.5f)
+        if (detection.height > regionHeight * anchor.height * 3f ||
+            detection.width > regionWidth * anchor.width * 1.5f) return REJECTED_COST
+        val relativeAngle = detection.angle - anchor.angle
+        val halfWidth = (kotlin.math.abs(cos(relativeAngle)) * detection.width +
+            kotlin.math.abs(sin(relativeAngle)) * detection.height) / (2f * max(anchor.width, 1f))
+        if (localX + halfWidth < x1 || localX - halfWidth > x2) return REJECTED_COST
         val outsideX = max(x1 - localX, 0f) + max(localX - x2, 0f)
         val outsideY = max(y1 - localY, 0f) + max(localY - y2, 0f)
         val outside = hypot(outsideX / regionWidth, outsideY / regionHeight)
+        if (field.requireCenterInside && outside > 0.05f) return REJECTED_COST
         if (outside > MAX_OUTSIDE_DISTANCE) return REJECTED_COST
 
         val expectedX = (x1 + x2) * 0.5f

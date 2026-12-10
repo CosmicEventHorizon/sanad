@@ -53,10 +53,10 @@ class AndroidFormAssetCatalog(
             bundle.anchorModelPath,
         ).forEach { path -> assets.open(path).close() }
         require(!assets.list(bundle.handwritingRecognitionDirectory).isNullOrEmpty()) {
-            "TrOCR asset directory is missing or empty"
+            "Handwriting OCR asset directory is missing or empty"
         }
         require(!assets.list(bundle.numericRecognitionDirectory).isNullOrEmpty()) {
-            "Numeric TrOCR asset directory is missing or empty"
+            "Numeric OCR asset directory is missing or empty"
         }
     }
 

@@ -13,8 +13,8 @@ internal class AssetOnnxSessionLoader(
     private val context: Context,
     private val environment: OrtEnvironment,
 ) {
-    fun load(assetPath: String): OrtSession = runCatching { loadMapped(assetPath) }
-        .getOrElse { loadCachedFile(assetPath) }
+    fun load(assetPath: String): OrtSession =
+        runCatching { loadMapped(assetPath) }.getOrElse { loadCachedFile(assetPath) }
 
     private fun loadMapped(assetPath: String): OrtSession {
         val descriptor = context.assets.openFd(assetPath)
@@ -25,7 +25,7 @@ internal class AssetOnnxSessionLoader(
                 descriptor.startOffset,
                 descriptor.declaredLength,
             )
-            environment.createSession(model, OrtSession.SessionOptions())
+            sessionOptions().use { environment.createSession(model, it) }
         } finally {
             input.close()
             runCatching { descriptor.close() }
@@ -44,6 +44,15 @@ internal class AssetOnnxSessionLoader(
                 "Unable to prepare AI model $assetPath"
             }
         }
-        return environment.createSession(modelFile.absolutePath, OrtSession.SessionOptions())
+        return sessionOptions().use { environment.createSession(modelFile.absolutePath, it) }
+    }
+
+    private fun sessionOptions() = OrtSession.SessionOptions().apply {
+        setIntraOpNumThreads(2)
+        setInterOpNumThreads(1)
+        setExecutionMode(OrtSession.SessionOptions.ExecutionMode.SEQUENTIAL)
+        setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
+        setCPUArenaAllocator(false)
+        setMemoryPatternOptimization(false)
     }
 }

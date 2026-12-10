@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sanad.app.R
 import com.sanad.app.presentation.components.ScreenHeader
 import com.sanad.app.presentation.components.SectionTitle
+import com.sanad.app.presentation.components.formFieldLabels
 
 @Composable
 fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Unit) {
@@ -53,14 +54,11 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
                 }
                 Spacer(Modifier.height(24.dp))
                 if (item.formData.isNotEmpty()) {
+                    val labels = formFieldLabels(item.formType)
                     SectionTitle(stringResource(R.string.form_section_general_information), Icons.Rounded.Person)
-                    detailKeys.take(7).forEach { key ->
-                        DetailRow(stringResource(detailLabel(key)), item.formData[key].orEmpty())
-                    }
-                    Spacer(Modifier.height(18.dp))
-                    SectionTitle(stringResource(R.string.form_section_pregnancy_risk), Icons.AutoMirrored.Rounded.Wysiwyg)
-                    detailKeys.drop(7).forEach { key ->
-                        DetailRow(stringResource(detailLabel(key)), item.formData[key].orEmpty())
+                    DetailRow(stringResource(R.string.visit_date), item.visitDate)
+                    item.formData.forEach { (key,value) ->
+                        DetailRow(labels[key] ?: key, value)
                     }
                 } else {
                     SectionTitle(stringResource(R.string.patient_details), Icons.Rounded.Person)

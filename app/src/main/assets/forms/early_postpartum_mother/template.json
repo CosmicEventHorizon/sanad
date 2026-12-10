@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "form_id": "early_postpartum_mother",
+  "title_string_resource": "dayone_5_title",
+  "sections": [
+    {
+      "id": "fields",
+      "label_string_resource": "dayone_5_fields",
+      "fields": [
+        {
+          "id": "consultation_date",
+          "type": "text",
+          "label_string_resource": "dayone_5_consultation_date"
+        },
+        {
+          "id": "temperature_c",
+          "type": "numeric",
+          "label_string_resource": "dayone_5_temperature_c"
+        },
+        {
+          "id": "pulse_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_5_pulse_bpm"
+        },
+        {
+          "id": "weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_5_weight_kg"
+        },
+        {
+          "id": "uterine_globe_present",
+          "type": "boolean",
+          "label_string_resource": "dayone_5_uterine_globe_present"
+        },
+        {
+          "id": "cesarean_performed",
+          "type": "boolean",
+          "label_string_resource": "dayone_5_cesarean_performed"
+        },
+        {
+          "id": "cesarean_scar_condition",
+          "type": "text",
+          "label_string_resource": "dayone_5_cesarean_scar_condition"
+        },
+        {
+          "id": "iron_prescribed",
+          "type": "boolean",
+          "label_string_resource": "dayone_5_iron_prescribed"
+        },
+        {
+          "id": "vitamin_a_prescribed",
+          "type": "boolean",
+          "label_string_resource": "dayone_5_vitamin_a_prescribed"
+        },
+        {
+          "id": "other_treatment",
+          "type": "text",
+          "label_string_resource": "dayone_5_other_treatment"
+        },
+        {
+          "id": "next_appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_5_next_appointment_date"
+        },
+        {
+          "id": "wants_family_planning",
+          "type": "boolean",
+          "label_string_resource": "dayone_5_wants_family_planning"
+        },
+        {
+          "id": "other_family_planning_method",
+          "type": "text",
+          "label_string_resource": "dayone_5_other_family_planning_method"
+        },
+        {
+          "id": "contraception_prescribed",
+          "type": "boolean",
+          "label_string_resource": "dayone_5_contraception_prescribed"
+        },
+        {
+          "id": "family_planning_referral",
+          "type": "boolean",
+          "label_string_resource": "dayone_5_family_planning_referral"
+        },
+        {
+          "id": "reason_declined_family_planning",
+          "type": "text",
+          "label_string_resource": "dayone_5_reason_declined_family_planning"
+        },
+        {
+          "id": "systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_5_systolic_bp_mmhg"
+        },
+        {
+          "id": "diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_5_diastolic_bp_mmhg"
+        },
+        {
+          "id": "medications_taken",
+          "type": "text",
+          "label_string_resource": "dayone_5_medications_taken"
+        },
+        {
+          "id": "visit_timing",
+          "type": "single_choice",
+          "label_string_resource": "dayone_5_visit_timing",
+          "options": [
+            {
+              "id": "DAY_7_TO_8",
+              "label_string_resource": "dayone_5_visit_timing_day_7_to_8"
+            },
+            {
+              "id": "AFTER_DAY_8",
+              "label_string_resource": "dayone_5_visit_timing_after_day_8"
+            }
+          ]
+        },
+        {
+          "id": "conjunctiva_condition",
+          "type": "single_choice",
+          "label_string_resource": "dayone_5_conjunctiva_condition",
+          "options": [
+            {
+              "id": "NORMAL",
+              "label_string_resource": "dayone_5_conjunctiva_condition_normal"
+            },
+            {
+              "id": "PALE",
+              "label_string_resource": "dayone_5_conjunctiva_condition_pale"
+            }
+          ]
+        },
+        {
+          "id": "lochia",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_5_lochia",
+          "options": [
+            {
+              "id": "ODORLESS",
+              "label_string_resource": "dayone_5_lochia_odorless"
+            },
+            {
+              "id": "FOUL_SMELLING",
+              "label_string_resource": "dayone_5_lochia_foul_smelling"
+            },
+            {
+              "id": "CLEAR",
+              "label_string_resource": "dayone_5_lochia_clear"
+            },
+            {
+              "id": "BLOODY",
+              "label_string_resource": "dayone_5_lochia_bloody"
+            },
+            {
+              "id": "YELLOWISH",
+              "label_string_resource": "dayone_5_lochia_yellowish"
+            }
+          ]
+        },
+        {
+          "id": "perineum_condition",
+          "type": "single_choice",
+          "label_string_resource": "dayone_5_perineum_condition",
+          "options": [
+            {
+              "id": "NORMAL",
+              "label_string_resource": "dayone_5_perineum_condition_normal"
+            },
+            {
+              "id": "EPISIOTOMY",
+              "label_string_resource": "dayone_5_perineum_condition_episiotomy"
+            },
+            {
+              "id": "REPAIRED",
+              "label_string_resource": "dayone_5_perineum_condition_repaired"
+            },
+            {
+              "id": "TEAR",
+              "label_string_resource": "dayone_5_perineum_condition_tear"
+            }
+          ]
+        },
+        {
+          "id": "sphincter_condition",
+          "type": "single_choice",
+          "label_string_resource": "dayone_5_sphincter_condition",
+          "options": [
+            {
+              "id": "NORMAL",
+              "label_string_resource": "dayone_5_sphincter_condition_normal"
+            },
+            {
+              "id": "ABNORMAL",
+              "label_string_resource": "dayone_5_sphincter_condition_abnormal"
+            }
+          ]
+        },
+        {
+          "id": "breast_condition",
+          "type": "single_choice",
+          "label_string_resource": "dayone_5_breast_condition",
+          "options": [
+            {
+              "id": "NORMAL",
+              "label_string_resource": "dayone_5_breast_condition_normal"
+            },
+            {
+              "id": "LYMPHANGITIS",
+              "label_string_resource": "dayone_5_breast_condition_lymphangitis"
+            },
+            {
+              "id": "MASTITIS_OR_ABSCESS",
+              "label_string_resource": "dayone_5_breast_condition_mastitis_or_abscess"
+            }
+          ]
+        },
+        {
+          "id": "calf_findings",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_5_calf_findings",
+          "options": [
+            {
+              "id": "NORMAL",
+              "label_string_resource": "dayone_5_calf_findings_normal"
+            },
+            {
+              "id": "RED",
+              "label_string_resource": "dayone_5_calf_findings_red"
+            },
+            {
+              "id": "WARM",
+              "label_string_resource": "dayone_5_calf_findings_warm"
+            },
+            {
+              "id": "PAINFUL_DORSIFLEXION",
+              "label_string_resource": "dayone_5_calf_findings_painful_dorsiflexion"
+            }
+          ]
+        },
+        {
+          "id": "complications",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_5_complications",
+          "options": [
+            {
+              "id": "HEMORRHAGE",
+              "label_string_resource": "dayone_5_complications_hemorrhage"
+            },
+            {
+              "id": "INFECTION",
+              "label_string_resource": "dayone_5_complications_infection"
+            },
+            {
+              "id": "ECLAMPSIA",
+              "label_string_resource": "dayone_5_complications_eclampsia"
+            },
+            {
+              "id": "PHLEBITIS",
+              "label_string_resource": "dayone_5_complications_phlebitis"
+            },
+            {
+              "id": "BREAST_COMPLICATION",
+              "label_string_resource": "dayone_5_complications_breast_complication"
+            },
+            {
+              "id": "ANEMIA",
+              "label_string_resource": "dayone_5_complications_anemia"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_5_complications_other"
+            }
+          ]
+        },
+        {
+          "id": "family_planning_method",
+          "type": "single_choice",
+          "label_string_resource": "dayone_5_family_planning_method",
+          "options": [
+            {
+              "id": "PILL",
+              "label_string_resource": "dayone_5_family_planning_method_pill"
+            },
+            {
+              "id": "IUD",
+              "label_string_resource": "dayone_5_family_planning_method_iud"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_5_family_planning_method_other"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

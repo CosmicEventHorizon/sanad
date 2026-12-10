@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "form_id": "identification_and_history",
+  "template": "forms/identification_and_history/template.json",
+  "registration_template": "forms/identification_and_history/registration_template.jpg",
+  "anchors": "forms/identification_and_history/anchors.json",
+  "supported_locales": [
+    "en",
+    "fr",
+    "ar"
+  ],
+  "pipeline": {
+    "anchor_detection": {
+      "engine": "onnx_runtime",
+      "architecture": "yolo11n_obb",
+      "model": "forms/identification_and_history/dayone_anchors.onnx",
+      "input": {
+        "width": 1280,
+        "height": 1280
+      },
+      "confidence_threshold": 0.25,
+      "iou_threshold": 0.45,
+      "maximum_detections": 600
+    },
+    "handwriting_detection": {
+      "engine": "onnx_runtime",
+      "architecture": "yolo11n_obb",
+      "model": "models/dayone/handwriting.onnx",
+      "input": {
+        "width": 1280,
+        "height": 1280
+      },
+      "confidence_threshold": 0.15,
+      "iou_threshold": 0.45,
+      "maximum_detections": 600,
+      "crop_padding": 0.15
+    },
+    "handwriting_recognition": {
+      "engine": "dayone_transformer",
+      "model_directory": "models/dayone/latin",
+      "arabic_model_directory": "models/dayone/arabic",
+      "script_model": "models/dayone/script.onnx"
+    },
+    "numeric_recognition": {
+      "engine": "dayone_transformer",
+      "model_directory": "models/dayone/numeric"
+    },
+    "date_recognition": {
+      "engine": "dayone_transformer",
+      "model_directory": "models/dayone/date"
+    },
+    "checkbox_recognition": {
+      "model": "models/checkbox_linear.json",
+      "engine": "linear_classifier",
+      "minimum_ink_ratio": 0.08
+    }
+  },
+  "grammar": "forms/identification_and_history/grammar.json"
+}

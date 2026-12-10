@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "form_id": "labor_and_delivery",
+  "title_string_resource": "dayone_4_title",
+  "sections": [
+    {
+      "id": "fields",
+      "label_string_resource": "dayone_4_fields",
+      "fields": [
+        {
+          "id": "qualified_attendant_present",
+          "type": "boolean",
+          "label_string_resource": "dayone_4_qualified_attendant_present"
+        },
+        {
+          "id": "other_facility_type",
+          "type": "text",
+          "label_string_resource": "dayone_4_other_facility_type"
+        },
+        {
+          "id": "other_attendant",
+          "type": "text",
+          "label_string_resource": "dayone_4_other_attendant"
+        },
+        {
+          "id": "delivery_date",
+          "type": "text",
+          "label_string_resource": "dayone_4_delivery_date"
+        },
+        {
+          "id": "episiotomy",
+          "type": "boolean",
+          "label_string_resource": "dayone_4_episiotomy"
+        },
+        {
+          "id": "cesarean_indication",
+          "type": "text",
+          "label_string_resource": "dayone_4_cesarean_indication"
+        },
+        {
+          "id": "complications_present",
+          "type": "boolean",
+          "label_string_resource": "dayone_4_complications_present"
+        },
+        {
+          "id": "other_complication",
+          "type": "text",
+          "label_string_resource": "dayone_4_other_complication"
+        },
+        {
+          "id": "newborn_sex",
+          "type": "text",
+          "label_string_resource": "dayone_4_newborn_sex"
+        },
+        {
+          "id": "birth_weight_g",
+          "type": "numeric",
+          "label_string_resource": "dayone_4_birth_weight_g"
+        },
+        {
+          "id": "head_circumference_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_4_head_circumference_cm"
+        },
+        {
+          "id": "newborn_abnormality",
+          "type": "text",
+          "label_string_resource": "dayone_4_newborn_abnormality"
+        },
+        {
+          "id": "gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_4_gestational_age_weeks"
+        },
+        {
+          "id": "delivery_setting",
+          "type": "single_choice",
+          "label_string_resource": "dayone_4_delivery_setting",
+          "options": [
+            {
+              "id": "SUPERVISED",
+              "label_string_resource": "dayone_4_delivery_setting_supervised"
+            },
+            {
+              "id": "HOME",
+              "label_string_resource": "dayone_4_delivery_setting_home"
+            }
+          ]
+        },
+        {
+          "id": "facility_type",
+          "type": "single_choice",
+          "label_string_resource": "dayone_4_facility_type",
+          "options": [
+            {
+              "id": "BIRTH_CENTER",
+              "label_string_resource": "dayone_4_facility_type_birth_center"
+            },
+            {
+              "id": "MATERNITY_UNIT",
+              "label_string_resource": "dayone_4_facility_type_maternity_unit"
+            },
+            {
+              "id": "PRIVATE_CLINIC",
+              "label_string_resource": "dayone_4_facility_type_private_clinic"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_4_facility_type_other"
+            }
+          ]
+        },
+        {
+          "id": "delivery_mode",
+          "type": "single_choice",
+          "label_string_resource": "dayone_4_delivery_mode",
+          "options": [
+            {
+              "id": "NON_INSTRUMENTAL_VAGINAL",
+              "label_string_resource": "dayone_4_delivery_mode_non_instrumental_vaginal"
+            },
+            {
+              "id": "INSTRUMENTAL_VAGINAL",
+              "label_string_resource": "dayone_4_delivery_mode_instrumental_vaginal"
+            },
+            {
+              "id": "PLANNED_CESAREAN",
+              "label_string_resource": "dayone_4_delivery_mode_planned_cesarean"
+            },
+            {
+              "id": "EMERGENCY_CESAREAN",
+              "label_string_resource": "dayone_4_delivery_mode_emergency_cesarean"
+            }
+          ]
+        },
+        {
+          "id": "instrument",
+          "type": "single_choice",
+          "label_string_resource": "dayone_4_instrument",
+          "options": [
+            {
+              "id": "FORCEPS",
+              "label_string_resource": "dayone_4_instrument_forceps"
+            },
+            {
+              "id": "VACUUM",
+              "label_string_resource": "dayone_4_instrument_vacuum"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_4_instrument_other"
+            }
+          ]
+        },
+        {
+          "id": "complication_timing",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_4_complication_timing",
+          "options": [
+            {
+              "id": "DURING_DELIVERY",
+              "label_string_resource": "dayone_4_complication_timing_during_delivery"
+            },
+            {
+              "id": "POSTPARTUM",
+              "label_string_resource": "dayone_4_complication_timing_postpartum"
+            }
+          ]
+        },
+        {
+          "id": "complication_types",
+          "type": "multiple_choice",
+          "label_string_resource": "dayone_4_complication_types",
+          "options": [
+            {
+              "id": "PREECLAMPSIA",
+              "label_string_resource": "dayone_4_complication_types_preeclampsia"
+            },
+            {
+              "id": "ECLAMPSIA",
+              "label_string_resource": "dayone_4_complication_types_eclampsia"
+            },
+            {
+              "id": "HEMORRHAGE",
+              "label_string_resource": "dayone_4_complication_types_hemorrhage"
+            },
+            {
+              "id": "INFECTION",
+              "label_string_resource": "dayone_4_complication_types_infection"
+            },
+            {
+              "id": "OTHER",
+              "label_string_resource": "dayone_4_complication_types_other"
+            }
+          ]
+        },
+        {
+          "id": "newborn_status",
+          "type": "single_choice",
+          "label_string_resource": "dayone_4_newborn_status",
+          "options": [
+            {
+              "id": "ALIVE",
+              "label_string_resource": "dayone_4_newborn_status_alive"
+            },
+            {
+              "id": "STILLBORN",
+              "label_string_resource": "dayone_4_newborn_status_stillborn"
+            },
+            {
+              "id": "DIED_WITHIN_24_HOURS",
+              "label_string_resource": "dayone_4_newborn_status_died_within_24_hours"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

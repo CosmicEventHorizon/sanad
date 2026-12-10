@@ -1,0 +1,1511 @@
+{
+  "schema_version": 1,
+  "form_id": "current_pregnancy",
+  "title_string_resource": "dayone_3_title",
+  "sections": [
+    {
+      "id": "fields",
+      "label_string_resource": "dayone_3_fields",
+      "fields": [
+        {
+          "id": "last_menstrual_period_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_last_menstrual_period_date"
+        },
+        {
+          "id": "height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_height_cm"
+        },
+        {
+          "id": "expected_delivery_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_expected_delivery_date"
+        },
+        {
+          "id": "post_term_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_post_term_date"
+        },
+        {
+          "id": "blood_group",
+          "type": "single_choice",
+          "label_string_resource": "dayone_3_blood_group",
+          "options": [
+            {
+              "id": "A",
+              "label_string_resource": "dayone_3_blood_group_a"
+            },
+            {
+              "id": "B",
+              "label_string_resource": "dayone_3_blood_group_b"
+            },
+            {
+              "id": "O",
+              "label_string_resource": "dayone_3_blood_group_o"
+            },
+            {
+              "id": "AB",
+              "label_string_resource": "dayone_3_blood_group_ab"
+            }
+          ]
+        },
+        {
+          "id": "rhesus_factor",
+          "type": "single_choice",
+          "label_string_resource": "dayone_3_rhesus_factor",
+          "options": [
+            {
+              "id": "POSITIVE",
+              "label_string_resource": "dayone_3_rhesus_factor_positive"
+            },
+            {
+              "id": "NEGATIVE",
+              "label_string_resource": "dayone_3_rhesus_factor_negative"
+            }
+          ]
+        },
+        {
+          "id": "visits[0].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__appointment_date"
+        },
+        {
+          "id": "visits[0].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__attendance_date"
+        },
+        {
+          "id": "visits[0].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__follow_up_contacted"
+        },
+        {
+          "id": "visits[0].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__gestational_age_weeks"
+        },
+        {
+          "id": "visits[0].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__weight_kg"
+        },
+        {
+          "id": "visits[0].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[0].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[0].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[0].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__conjunctiva_condition"
+        },
+        {
+          "id": "visits[0].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__breast_exam"
+        },
+        {
+          "id": "visits[0].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__edema"
+        },
+        {
+          "id": "visits[0].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__active_fetal_movements"
+        },
+        {
+          "id": "visits[0].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__fundal_height_cm"
+        },
+        {
+          "id": "visits[0].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[0].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__speculum_exam"
+        },
+        {
+          "id": "visits[0].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__cervix_condition"
+        },
+        {
+          "id": "visits[0].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__fetal_presentation"
+        },
+        {
+          "id": "visits[0].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__pelvis_exam"
+        },
+        {
+          "id": "visits[0].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__glycosuria"
+        },
+        {
+          "id": "visits[0].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__albuminuria"
+        },
+        {
+          "id": "visits[0].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__rubella_result"
+        },
+        {
+          "id": "visits[0].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[0].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__syphilis_result"
+        },
+        {
+          "id": "visits[0].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[0].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__hiv_result"
+        },
+        {
+          "id": "visits[0].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[0].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__platelets_per_ul"
+        },
+        {
+          "id": "visits[0].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_0__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[0].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[0].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__iron_given"
+        },
+        {
+          "id": "visits[0].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_0__examiner_role"
+        },
+        {
+          "id": "visits[1].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__appointment_date"
+        },
+        {
+          "id": "visits[1].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__attendance_date"
+        },
+        {
+          "id": "visits[1].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__follow_up_contacted"
+        },
+        {
+          "id": "visits[1].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__gestational_age_weeks"
+        },
+        {
+          "id": "visits[1].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__weight_kg"
+        },
+        {
+          "id": "visits[1].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[1].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[1].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[1].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__conjunctiva_condition"
+        },
+        {
+          "id": "visits[1].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__breast_exam"
+        },
+        {
+          "id": "visits[1].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__edema"
+        },
+        {
+          "id": "visits[1].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__active_fetal_movements"
+        },
+        {
+          "id": "visits[1].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__fundal_height_cm"
+        },
+        {
+          "id": "visits[1].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[1].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__speculum_exam"
+        },
+        {
+          "id": "visits[1].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__cervix_condition"
+        },
+        {
+          "id": "visits[1].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__fetal_presentation"
+        },
+        {
+          "id": "visits[1].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__pelvis_exam"
+        },
+        {
+          "id": "visits[1].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__glycosuria"
+        },
+        {
+          "id": "visits[1].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__albuminuria"
+        },
+        {
+          "id": "visits[1].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__rubella_result"
+        },
+        {
+          "id": "visits[1].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[1].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__syphilis_result"
+        },
+        {
+          "id": "visits[1].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[1].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__hiv_result"
+        },
+        {
+          "id": "visits[1].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[1].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__platelets_per_ul"
+        },
+        {
+          "id": "visits[1].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_1__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[1].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[1].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__iron_given"
+        },
+        {
+          "id": "visits[1].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_1__examiner_role"
+        },
+        {
+          "id": "visits[2].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__appointment_date"
+        },
+        {
+          "id": "visits[2].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__attendance_date"
+        },
+        {
+          "id": "visits[2].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__follow_up_contacted"
+        },
+        {
+          "id": "visits[2].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__gestational_age_weeks"
+        },
+        {
+          "id": "visits[2].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__weight_kg"
+        },
+        {
+          "id": "visits[2].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[2].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[2].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[2].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__conjunctiva_condition"
+        },
+        {
+          "id": "visits[2].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__breast_exam"
+        },
+        {
+          "id": "visits[2].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__edema"
+        },
+        {
+          "id": "visits[2].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__active_fetal_movements"
+        },
+        {
+          "id": "visits[2].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__fundal_height_cm"
+        },
+        {
+          "id": "visits[2].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[2].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__speculum_exam"
+        },
+        {
+          "id": "visits[2].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__cervix_condition"
+        },
+        {
+          "id": "visits[2].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__fetal_presentation"
+        },
+        {
+          "id": "visits[2].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__pelvis_exam"
+        },
+        {
+          "id": "visits[2].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__glycosuria"
+        },
+        {
+          "id": "visits[2].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__albuminuria"
+        },
+        {
+          "id": "visits[2].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__rubella_result"
+        },
+        {
+          "id": "visits[2].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[2].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__syphilis_result"
+        },
+        {
+          "id": "visits[2].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[2].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__hiv_result"
+        },
+        {
+          "id": "visits[2].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[2].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__platelets_per_ul"
+        },
+        {
+          "id": "visits[2].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_2__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[2].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[2].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__iron_given"
+        },
+        {
+          "id": "visits[2].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_2__examiner_role"
+        },
+        {
+          "id": "visits[3].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__appointment_date"
+        },
+        {
+          "id": "visits[3].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__attendance_date"
+        },
+        {
+          "id": "visits[3].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__follow_up_contacted"
+        },
+        {
+          "id": "visits[3].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__gestational_age_weeks"
+        },
+        {
+          "id": "visits[3].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__weight_kg"
+        },
+        {
+          "id": "visits[3].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[3].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[3].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[3].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__conjunctiva_condition"
+        },
+        {
+          "id": "visits[3].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__breast_exam"
+        },
+        {
+          "id": "visits[3].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__edema"
+        },
+        {
+          "id": "visits[3].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__active_fetal_movements"
+        },
+        {
+          "id": "visits[3].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__fundal_height_cm"
+        },
+        {
+          "id": "visits[3].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[3].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__speculum_exam"
+        },
+        {
+          "id": "visits[3].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__cervix_condition"
+        },
+        {
+          "id": "visits[3].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__fetal_presentation"
+        },
+        {
+          "id": "visits[3].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__pelvis_exam"
+        },
+        {
+          "id": "visits[3].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__glycosuria"
+        },
+        {
+          "id": "visits[3].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__albuminuria"
+        },
+        {
+          "id": "visits[3].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__rubella_result"
+        },
+        {
+          "id": "visits[3].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[3].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__syphilis_result"
+        },
+        {
+          "id": "visits[3].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[3].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__hiv_result"
+        },
+        {
+          "id": "visits[3].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[3].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__platelets_per_ul"
+        },
+        {
+          "id": "visits[3].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_3__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[3].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[3].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__iron_given"
+        },
+        {
+          "id": "visits[3].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_3__examiner_role"
+        },
+        {
+          "id": "visits[4].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__appointment_date"
+        },
+        {
+          "id": "visits[4].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__attendance_date"
+        },
+        {
+          "id": "visits[4].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__follow_up_contacted"
+        },
+        {
+          "id": "visits[4].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__gestational_age_weeks"
+        },
+        {
+          "id": "visits[4].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__weight_kg"
+        },
+        {
+          "id": "visits[4].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[4].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[4].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[4].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__conjunctiva_condition"
+        },
+        {
+          "id": "visits[4].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__breast_exam"
+        },
+        {
+          "id": "visits[4].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__edema"
+        },
+        {
+          "id": "visits[4].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__active_fetal_movements"
+        },
+        {
+          "id": "visits[4].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__fundal_height_cm"
+        },
+        {
+          "id": "visits[4].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[4].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__speculum_exam"
+        },
+        {
+          "id": "visits[4].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__cervix_condition"
+        },
+        {
+          "id": "visits[4].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__fetal_presentation"
+        },
+        {
+          "id": "visits[4].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__pelvis_exam"
+        },
+        {
+          "id": "visits[4].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__glycosuria"
+        },
+        {
+          "id": "visits[4].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__albuminuria"
+        },
+        {
+          "id": "visits[4].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__rubella_result"
+        },
+        {
+          "id": "visits[4].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[4].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__syphilis_result"
+        },
+        {
+          "id": "visits[4].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[4].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__hiv_result"
+        },
+        {
+          "id": "visits[4].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[4].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__platelets_per_ul"
+        },
+        {
+          "id": "visits[4].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_4__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[4].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[4].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__iron_given"
+        },
+        {
+          "id": "visits[4].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_4__examiner_role"
+        },
+        {
+          "id": "visits[5].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__appointment_date"
+        },
+        {
+          "id": "visits[5].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__attendance_date"
+        },
+        {
+          "id": "visits[5].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__follow_up_contacted"
+        },
+        {
+          "id": "visits[5].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__gestational_age_weeks"
+        },
+        {
+          "id": "visits[5].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__weight_kg"
+        },
+        {
+          "id": "visits[5].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[5].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[5].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[5].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__conjunctiva_condition"
+        },
+        {
+          "id": "visits[5].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__breast_exam"
+        },
+        {
+          "id": "visits[5].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__edema"
+        },
+        {
+          "id": "visits[5].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__active_fetal_movements"
+        },
+        {
+          "id": "visits[5].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__fundal_height_cm"
+        },
+        {
+          "id": "visits[5].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[5].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__speculum_exam"
+        },
+        {
+          "id": "visits[5].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__cervix_condition"
+        },
+        {
+          "id": "visits[5].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__fetal_presentation"
+        },
+        {
+          "id": "visits[5].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__pelvis_exam"
+        },
+        {
+          "id": "visits[5].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__glycosuria"
+        },
+        {
+          "id": "visits[5].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__albuminuria"
+        },
+        {
+          "id": "visits[5].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__rubella_result"
+        },
+        {
+          "id": "visits[5].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[5].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__syphilis_result"
+        },
+        {
+          "id": "visits[5].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[5].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__hiv_result"
+        },
+        {
+          "id": "visits[5].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[5].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__platelets_per_ul"
+        },
+        {
+          "id": "visits[5].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_5__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[5].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[5].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__iron_given"
+        },
+        {
+          "id": "visits[5].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_5__examiner_role"
+        },
+        {
+          "id": "visits[6].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__appointment_date"
+        },
+        {
+          "id": "visits[6].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__attendance_date"
+        },
+        {
+          "id": "visits[6].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__follow_up_contacted"
+        },
+        {
+          "id": "visits[6].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__gestational_age_weeks"
+        },
+        {
+          "id": "visits[6].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__weight_kg"
+        },
+        {
+          "id": "visits[6].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[6].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[6].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[6].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__conjunctiva_condition"
+        },
+        {
+          "id": "visits[6].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__breast_exam"
+        },
+        {
+          "id": "visits[6].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__edema"
+        },
+        {
+          "id": "visits[6].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__active_fetal_movements"
+        },
+        {
+          "id": "visits[6].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__fundal_height_cm"
+        },
+        {
+          "id": "visits[6].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[6].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__speculum_exam"
+        },
+        {
+          "id": "visits[6].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__cervix_condition"
+        },
+        {
+          "id": "visits[6].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__fetal_presentation"
+        },
+        {
+          "id": "visits[6].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__pelvis_exam"
+        },
+        {
+          "id": "visits[6].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__glycosuria"
+        },
+        {
+          "id": "visits[6].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__albuminuria"
+        },
+        {
+          "id": "visits[6].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__rubella_result"
+        },
+        {
+          "id": "visits[6].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[6].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__syphilis_result"
+        },
+        {
+          "id": "visits[6].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[6].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__hiv_result"
+        },
+        {
+          "id": "visits[6].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[6].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__platelets_per_ul"
+        },
+        {
+          "id": "visits[6].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_6__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[6].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[6].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__iron_given"
+        },
+        {
+          "id": "visits[6].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_6__examiner_role"
+        },
+        {
+          "id": "visits[7].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__appointment_date"
+        },
+        {
+          "id": "visits[7].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__attendance_date"
+        },
+        {
+          "id": "visits[7].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__follow_up_contacted"
+        },
+        {
+          "id": "visits[7].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__gestational_age_weeks"
+        },
+        {
+          "id": "visits[7].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__weight_kg"
+        },
+        {
+          "id": "visits[7].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[7].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[7].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[7].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__conjunctiva_condition"
+        },
+        {
+          "id": "visits[7].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__breast_exam"
+        },
+        {
+          "id": "visits[7].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__edema"
+        },
+        {
+          "id": "visits[7].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__active_fetal_movements"
+        },
+        {
+          "id": "visits[7].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__fundal_height_cm"
+        },
+        {
+          "id": "visits[7].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[7].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__speculum_exam"
+        },
+        {
+          "id": "visits[7].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__cervix_condition"
+        },
+        {
+          "id": "visits[7].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__fetal_presentation"
+        },
+        {
+          "id": "visits[7].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__pelvis_exam"
+        },
+        {
+          "id": "visits[7].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__glycosuria"
+        },
+        {
+          "id": "visits[7].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__albuminuria"
+        },
+        {
+          "id": "visits[7].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__rubella_result"
+        },
+        {
+          "id": "visits[7].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[7].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__syphilis_result"
+        },
+        {
+          "id": "visits[7].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[7].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__hiv_result"
+        },
+        {
+          "id": "visits[7].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[7].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__platelets_per_ul"
+        },
+        {
+          "id": "visits[7].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_7__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[7].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[7].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__iron_given"
+        },
+        {
+          "id": "visits[7].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_7__examiner_role"
+        },
+        {
+          "id": "visits[8].appointment_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__appointment_date"
+        },
+        {
+          "id": "visits[8].attendance_date",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__attendance_date"
+        },
+        {
+          "id": "visits[8].follow_up_contacted",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__follow_up_contacted"
+        },
+        {
+          "id": "visits[8].gestational_age_weeks",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__gestational_age_weeks"
+        },
+        {
+          "id": "visits[8].weight_kg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__weight_kg"
+        },
+        {
+          "id": "visits[8].systolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__systolic_bp_mmhg"
+        },
+        {
+          "id": "visits[8].diastolic_bp_mmhg",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__diastolic_bp_mmhg"
+        },
+        {
+          "id": "visits[8].skeletal_abnormalities",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__skeletal_abnormalities"
+        },
+        {
+          "id": "visits[8].conjunctiva_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__conjunctiva_condition"
+        },
+        {
+          "id": "visits[8].breast_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__breast_exam"
+        },
+        {
+          "id": "visits[8].edema",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__edema"
+        },
+        {
+          "id": "visits[8].active_fetal_movements",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__active_fetal_movements"
+        },
+        {
+          "id": "visits[8].fundal_height_cm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__fundal_height_cm"
+        },
+        {
+          "id": "visits[8].fetal_heart_rate_bpm",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__fetal_heart_rate_bpm"
+        },
+        {
+          "id": "visits[8].speculum_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__speculum_exam"
+        },
+        {
+          "id": "visits[8].cervix_condition",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__cervix_condition"
+        },
+        {
+          "id": "visits[8].fetal_presentation",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__fetal_presentation"
+        },
+        {
+          "id": "visits[8].pelvis_exam",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__pelvis_exam"
+        },
+        {
+          "id": "visits[8].glycosuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__glycosuria"
+        },
+        {
+          "id": "visits[8].albuminuria",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__albuminuria"
+        },
+        {
+          "id": "visits[8].rubella_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__rubella_result"
+        },
+        {
+          "id": "visits[8].toxoplasmosis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__toxoplasmosis_result"
+        },
+        {
+          "id": "visits[8].syphilis_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__syphilis_result"
+        },
+        {
+          "id": "visits[8].hepatitis_b_surface_antigen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__hepatitis_b_surface_antigen_result"
+        },
+        {
+          "id": "visits[8].hiv_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__hiv_result"
+        },
+        {
+          "id": "visits[8].hemoglobin_g_dl",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__hemoglobin_g_dl"
+        },
+        {
+          "id": "visits[8].platelets_per_ul",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__platelets_per_ul"
+        },
+        {
+          "id": "visits[8].blood_glucose_g_l",
+          "type": "numeric",
+          "label_string_resource": "dayone_3_visits_8__blood_glucose_g_l"
+        },
+        {
+          "id": "visits[8].irregular_antibody_screen_result",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__irregular_antibody_screen_result"
+        },
+        {
+          "id": "visits[8].iron_given",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__iron_given"
+        },
+        {
+          "id": "visits[8].examiner_role",
+          "type": "text",
+          "label_string_resource": "dayone_3_visits_8__examiner_role"
+        },
+        {
+          "id": "visits[0].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_0__period"
+        },
+        {
+          "id": "visits[1].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_1__period"
+        },
+        {
+          "id": "visits[2].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_2__period"
+        },
+        {
+          "id": "visits[3].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_3__period"
+        },
+        {
+          "id": "visits[4].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_4__period"
+        },
+        {
+          "id": "visits[5].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_5__period"
+        },
+        {
+          "id": "visits[6].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_6__period"
+        },
+        {
+          "id": "visits[7].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_7__period"
+        },
+        {
+          "id": "visits[8].period",
+          "type": "printed",
+          "label_string_resource": "dayone_3_visits_8__period"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "raw_crop_exact_match_minimum": 0.98,
+  "raw_crop_cer_maximum": 0.01,
+  "unique_validation_crops_minimum": 500,
+  "complete_glyph_crop_recall_minimum": 0.99,
+  "handwriting_precision_minimum": 0.99,
+  "handwriting_recall_minimum": 0.99,
+  "orientation_pipeline_anchor_recall_minimum": 0.995,
+  "phone_latency_target_seconds": 30,
+  "phone_latency_headroom_seconds": 45,
+  "phone_peak_app_pss_mib_maximum": 1536,
+  "require_real_handwritten_camera_validation_for_release": true,
+  "require_physical_android_benchmark_for_release": true,
+  "permit_automatic_android_model_promotion": false
+}
