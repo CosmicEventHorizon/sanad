@@ -1,0 +1,13 @@
+{
+  "height": 48,
+  "width": 320,
+  "resize_mode": "aspect",
+  "preprocessing": "none",
+  "decoder": "arabic_logical_order_preserve_unicode_numbers",
+  "license": "Apache-2.0",
+  "source_url": "https://huggingface.co/PaddlePaddle/arabic_PP-OCRv5_mobile_rec",
+  "source": "ai/runs/form_ocr_routing/arabic_pilot_numeric/inference/recognizer.onnx",
+  "sha256": "7acb17c99c15e0fa5b6449bebf556a96082c0dc3138d225c36352bc747b04746",
+  "fine_tuned": true,
+  "training_provenance": "ai/runs/form_ocr_routing/arabic_pilot_numeric/data_provenance.json"
+}

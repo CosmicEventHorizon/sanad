@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Sanad"
 include(":app")
+include(":runtime", ":launcher")

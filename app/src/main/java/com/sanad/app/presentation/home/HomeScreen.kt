@@ -44,6 +44,12 @@ import com.sanad.app.presentation.components.SanadBrand
 
 @Composable
 fun HomeScreen(onScan: () -> Unit, onUpload: (String) -> Unit, onRecords: () -> Unit) {
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            com.sanad.runtime.HostUpdates.checkWhileIdle?.invoke()
+            kotlinx.coroutines.delay(15 * 60 * 1000L)
+        }
+    }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> uri?.let { onUpload(it.toString()) } }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),

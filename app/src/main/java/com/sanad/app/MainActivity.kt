@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity() {
 }
 
 @Composable
-private fun SanadNavigation(factory: SanadViewModelFactory) {
+internal fun SanadNavigation(factory: SanadViewModelFactory) {
     val nav = rememberNavController()
     var pendingImage by remember { mutableStateOf("") }
     Scaffold(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) { padding ->

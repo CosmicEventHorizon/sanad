@@ -106,6 +106,11 @@ class DayOneOCR:
             index,confidence=classifier.predict(crop)
             routes[key]=['latin','arabic'] if confidence<.8 else [['arabic','latin'][index]]
         del classifier;gc.collect();self.cache={}
+        votes=[r[0] for r in routes.values() if len(r)==1]
+        self.numerical_script='arabic' if votes.count('arabic')>votes.count('latin') else 'latin'
+        if getattr(self,'use_page_script_context',False) and self.numerical_script=='arabic' and votes.count('arabic')>=2:
+            for field in fields:
+                if field.get('ocr_route','auto')=='auto':routes[field['field_id']]=['arabic']
         attempted=set()
         for route in ['latin','arabic','latin','arabic','numeric','date']:
             for field in fields:
@@ -113,7 +118,7 @@ class DayOneOCR:
                 if route not in routes[key] or (key,route) in attempted:continue
                 attempted.add((key,route))
                 crop,_=rectify_detection(source,matches[key],padding)
-                result=self.recognize(crop,route)
+                result=self.recognize_for_field(crop,route,field)
                 if self.script_override=='auto' and result['confidence']<=.3 and route in ['latin','arabic']:routes[key]=['latin','arabic']
                 previous=self.cache.get(key)
                 if previous is None or result['confidence']>previous['confidence']:self.cache[key]=result
@@ -123,6 +128,9 @@ class DayOneOCR:
         self.close()
 
     def recognize_routed(self, crop, anchor):return dict(self.cache[anchor['field_id']])
+
+    def recognize_for_field(self, crop, route, anchor):
+        return self.recognize(crop,route)
 
     def finalize_report(self,report,anchors):
         from dayone_field_parsing import apply_parsing

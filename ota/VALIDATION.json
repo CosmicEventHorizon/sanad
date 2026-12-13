@@ -1,0 +1,39 @@
+{
+  "release": "1.1.0",
+  "files": 87,
+  "download_bytes": 3093263875,
+  "apk_bytes": 234416864,
+  "shared_resource_ids": 1871,
+  "models_bundled": false,
+  "drive_published": false,
+  "unit_tests": {
+    "app": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0
+    },
+    "runtime": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "release_tool_tests": 4,
+  "android_runtime_integration": {
+    "passed": true,
+    "tests": 2,
+    "environment": "Android 14 x86_64 software emulator",
+    "verified": [
+      "setup feature gate",
+      "downloaded DEX without feature APK installation",
+      "isolated feature resources",
+      "native ONNX bridge",
+      "existing home UI"
+    ],
+    "final_build_repeat": "passed",
+    "elapsed_seconds": 78.65
+  },
+  "public_drive_first_run": "pending upload",
+  "github_release": "pending browser authorization",
+  "drive_upload": "deferred at user request"
+}

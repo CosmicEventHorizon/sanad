@@ -1,0 +1,11 @@
+{
+  "height": 48,
+  "width": 320,
+  "resize_mode": "aspect",
+  "preprocessing": "none",
+  "source": "ai/runs/ocr_recovery/latin_v5_pilot/inference/recognizer.onnx",
+  "sha256": "be26be484ea403d91495f09de1f440cbab4de3db40b3126e9a83867927e549e7",
+  "decoder": "ctc_greedy",
+  "source_url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec",
+  "license": "Apache-2.0"
+}

@@ -13,14 +13,18 @@ android {
         applicationId = "com.sanad.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 2
+        versionName = "1.1.0"
+        testInstrumentationRunner = "com.sanad.app.OtaTestRunner"
         vectorDrawables.useSupportLibrary = true
     }
 
     buildFeatures { compose = true }
-    androidResources { noCompress += "onnx" }
+    sourceSets.getByName("main").assets.setSrcDirs(emptyList<String>())
+    androidResources {
+        noCompress += "onnx"
+        additionalParameters += listOf("--stable-ids", rootProject.file("launcher/build/intermediates/stable_resource_ids_file/release/processReleaseResources/stableIds.txt").absolutePath)
+    }
     packaging.resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -30,6 +34,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":runtime"))
     val composeBom = platform("androidx.compose:compose-bom:2024.11.00")
     implementation(composeBom)
     androidTestImplementation(composeBom)
@@ -67,15 +72,9 @@ dependencies {
 
 kapt { correctErrorTypes = true }
 
-// Stream the large frozen weights into the final APK, avoiding several copies
-// in AGP's merged/compressed asset intermediates. Debug builds remain installable
-// directly; release builds remain unsigned for the normal release-signing step.
-for (variant in listOf("Debug", "Release")) {
-    val packageModels = tasks.register<Exec>("bundle${variant}OcrModels") {
-        workingDir(rootProject.projectDir)
-        val apk = layout.buildDirectory.file("outputs/apk/${variant.lowercase()}/app-${variant.lowercase()}${if (variant == "Release") "-unsigned" else ""}.apk")
-        commandLine(listOf("python3", rootProject.file("ai/scripts/bundle_ocr_apk.py").absolutePath,
-            "--apk", apk.get().asFile.absolutePath) + if (variant == "Release") listOf("--unsigned") else listOf("--keystore", android.signingConfigs.getByName("debug").storeFile!!.absolutePath))
-    }
-    tasks.matching { it.name == "assemble$variant" }.configureEach { finalizedBy(packageModels) }
+
+// Shared AndroidX code in the host must see the same resource IDs in the feature APK.
+tasks.matching { it.name == "processDebugResources" || it.name == "processReleaseResources" }.configureEach {
+    dependsOn(":launcher:processReleaseResources")
+    inputs.file(rootProject.file("launcher/build/intermediates/stable_resource_ids_file/release/processReleaseResources/stableIds.txt"))
 }

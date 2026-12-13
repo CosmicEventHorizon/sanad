@@ -74,7 +74,7 @@ class AllFormsReviewInstrumentedTest {
                 assertEquals(fields.associate { it.key to it.value },draft.formFields)
                 // A field at the end of the template must remain in the review
                 // semantics tree, including cells in the large current-pregnancy table.
-                val template=context.assets.open("forms/$form/template.json").bufferedReader().use { JSONObject(it.readText()) }
+                val template=com.sanad.runtime.OtaAssets(context).open("forms/$form/template.json").bufferedReader().use { JSONObject(it.readText()) }
                 val definitions=template.getJSONArray("sections").getJSONObject(0).getJSONArray("fields")
                 val finalKey=fields.last().key
                 val definition=(0 until definitions.length()).map { definitions.getJSONObject(it) }.first { it.getString("id")==finalKey }

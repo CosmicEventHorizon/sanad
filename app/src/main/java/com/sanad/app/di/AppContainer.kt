@@ -25,7 +25,7 @@ class AppContainer(context: Context) {
         .fallbackToDestructiveMigration()
         .build()
 
-    val formAssetCatalog = AndroidFormAssetCatalog(context.assets)
+    val formAssetCatalog = AndroidFormAssetCatalog(com.sanad.runtime.OtaAssets(context))
 
     val patientRepository: IPatientRepository = PatientRepository(database.patientDao())
     val medicalRecordRepository: IMedicalRecordRepository = MedicalRecordRepository(database.medicalRecordDao())

@@ -29,6 +29,14 @@ if __name__=='__main__':
     sys.path.insert(0,str(script.parent.parent))
     config_index=next((i for i,value in enumerate(sys.argv) if value in ['-c','--config']),None)
     config=yaml.safe_load(Path(sys.argv[config_index+1]).read_text()) if config_index is not None else {}
+    if config.get('Global',{}).get('freeze_batch_norm_statistics'):
+        original_bn_forward=paddle.nn.BatchNorm2D.forward
+        def frozen_bn_forward(self,value):
+            training=self.training
+            self.training=False
+            try:return original_bn_forward(self,value)
+            finally:self.training=training
+        paddle.nn.BatchNorm2D.forward=frozen_bn_forward
     if config.get('Global',{}).get('pipeline_crop_augmentation'):
         import numpy as np
         from ppocr.data.imaug.rec_img_aug import RecAug

@@ -1,0 +1,62 @@
+# Sanad OTA
+
+The public channel folder is https://drive.google.com/drive/folders/1Y-L3LHy8uOTL13ETE94dcEdym1A3BFpv .
+
+## Installed host and downloaded feature
+
+Install **launcher**, not app. The launcher APK contains Android permissions, camera/inference/AndroidX libraries, the updater and the versioned `runtime` interface. It contains no models, form assets or Sanad feature classes. `app` builds the downloadable feature: the existing Compose UI, domain/application/persistence layers and detection/OCR pipeline. No framework rewrite was introduced.
+
+`FeatureEntry` is the versioned Java/Kotlin boundary. `FeatureLoader` loads the uninstalled feature APK with `DexClassLoader`, with host dependencies resolved first. The feature has its own APK resources/context. AAPT stable resource IDs align shared library resources with the host. Release preparation checks every shared resource ID. Feature classes can add UI and Java/Kotlin behavior without installing another APK. New permissions, manifest components, native engines, or incompatible shared-library changes require a new host APK and a new host API version. Keep the host's shared dependency versions fixed for API 1.
+
+The updater checks the public folder for exactly one `latest.json`, follows its Drive file IDs, and downloads immutable files to app-private content-addressed storage. Range downloads resume after interruption. Large-file confirmation pages are followed automatically. Every new file is checked for exact size/SHA-256 before activation; code is read-only before loading. Assets, templates, dictionaries, detector weights and readers all use the same OTA resolver. ONNX loads downloaded models directly from file; it does not copy them back into APK/cache assets.
+
+All app features stay behind the setup gate until the latest compatible manifest and every required file are ready. A cold launch requires an online version check, including after models were downloaded. Offline cold launches remain locked under this requested strict policy. Idle home screens check every 15 minutes. Camera/OCR operations do not hot-swap modules mid-operation. Download failures retry automatically; Retry is optional. Updates never invoke Android's package installer.
+
+Activation preserves the preceding release and shares unchanged model objects. Trial failures restore the preceding manifest and quarantine that failed release. **The strict latest-only gate stays locked if the newest release is broken; it does not silently enable an older release.** Publish a corrected higher sequence to recover. After a successful render/startup, objects needed by neither the current nor previous release are removed. Startup recovery is once per process so rotation does not falsely reject a trial.
+
+## Build and prepare
+
+From the project root (all commands use the Arch-only wrapper):
+
+```sh
+rtk proxy python ai/scripts/run_on_arch.py env ANDROID_HOME=/home/anon/.android_sdk ./gradlew :runtime:testDebugUnitTest :app:testDebugUnitTest :launcher:assembleRelease :app:assembleRelease
+rtk proxy python ai/scripts/run_on_arch.py python ota/build_release.py prepare --release 1.1.0 --sequence 1 --out ota/dist/1.1.0
+```
+
+`ota/dist/1.1.0/` contains the signed model-free installation APK, feature APK, upload directory, upload plan, manifest template and release summary. Upload files use hard links to existing immutable sources, avoiding another 3 GB model copy. Preparation verifies model-free APKs and aligned resource IDs. Finalization verifies staged bytes again. The local release host uses the existing Android debug signing key to preserve update compatibility with installed Sanad demo builds; preserve that key for later host APK releases. This is a release build, not a debuggable build. Signing keys are never committed.
+
+## Publishing to Drive
+
+Upload only after authentication/public-download checks are available:
+
+1. Create a `files` subfolder inside the channel folder and upload the files listed in `upload-plan.json` there. Keep release objects immutable and reuse existing uploads by filename/hash. **Do not put the 87 model files in the channel root**: keep the root small so its anonymous listing reliably includes `latest.json`.
+2. Ensure the uploaded files inherit public read/download access. Test the files without cookies/sign-in, including a large specialist model and resumed requests.
+3. Produce a JSON mapping of uploaded filenames to real Drive file IDs.
+4. Run `rtk proxy python ota/build_release.py finalize --out ota/dist/1.1.0 --drive-map /path/to/ids.json`.
+5. Upload/update the ordinary JSON file `latest.json` in the channel root **last**, preserving that file's ID on later releases. Do not convert it to a Google Doc. Keep exactly one file named `latest.json`.
+6. Verify a fresh install completes setup, renders the downloaded UI, and scans a form. Verify a subsequent code-only release downloads no unchanged models.
+
+Never publish `latest.template.json`, `upload-plan.json`, `fixture-manifest.json`, or local test fixture ZIPs as channel manifests. Each publication has a strictly increasing sequence. Do not modify an existing release in place.
+
+The anonymous folder listing is used to discover the manifest without a Google API key/account in the app. Drive HTML changes, sharing changes and quotas can interrupt this channel; failures retain partial downloads and keep the app gated. A real public Drive download/first-run test is still required after publication.
+
+## Device tests
+
+`launcher` instrumentation verifies the setup gate, downloaded DEX, separate resources, native inference bridge and existing home UI. It loads a feature APK without installing that APK. The default fixture replaces the 2.8 GB specialist readers with explicit unusable placeholders and is **only a startup/module integration test**, not an OCR accuracy benchmark.
+
+```sh
+rtk proxy python ota/make_device_fixture.py --dist ota/dist/1.1.0 --output ai/runs/ota/startup-fixture.zip
+rtk proxy env ANDROID_HOME=/home/anon/.android_sdk ./gradlew :launcher:assembleDebug :launcher:assembleDebugAndroidTest
+rtk proxy adb install -r launcher/build/outputs/apk/debug/launcher-debug.apk
+rtk proxy adb install -r launcher/build/outputs/apk/androidTest/debug/launcher-debug-androidTest.apk
+rtk proxy adb push ai/runs/ota/startup-fixture.zip /data/local/tmp/sanad-startup-fixture.zip
+rtk proxy adb shell am instrument -w -e fixture_zip /data/local/tmp/sanad-startup-fixture.zip com.sanad.app.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+For full reader/pipeline benchmarks, generate the fixture with `--full`. Build/install the development app and its test APK; the custom test runner seeds all verified OTA objects before tests run. `ai/scripts/run_phone_dayone_validation.py --serial SERIAL --fixture-zip ai/runs/ota/full-fixture.zip` then exercises both scripts across eight forms, using the downloaded files. The released host APK is always built from `launcher`.
+
+`ota/run_device_validation.py --serial SERIAL --fixture ai/runs/ota/startup-fixture.zip` automates host/test installation, fixture transfer and the two module integration tests, saving a log and JSON summary. It does not publish to Drive.
+
+## GitHub release
+
+Push source to main, then publish `ota/dist/1.1.0/Sanad-1.1.0-OTA.apk` as the installation asset. Never attach the large development feature APK as the installer. Only the stripped `feature.apk` and asset files belong in Drive. Publishing a GitHub release requires authenticated GitHub API access; Git SSH push access alone does not provide release-upload credentials.

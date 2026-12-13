@@ -1,0 +1,44 @@
+name: Android OTA checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Use runner JDK
+        run: sed -i '/^org.gradle.java.home=/d' gradle.properties
+      - name: Check updater, OCR routing and release tools
+        run: |
+          ./gradlew :runtime:testDebugUnitTest :app:testDebugUnitTest :launcher:assembleRelease :app:assembleRelease
+          python3 -m unittest discover -s ota -p 'test_*.py'
+      - name: Verify model-free APK and shared resource IDs
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          from ota.build_release import assert_model_free, verify_resource_ids, strip_feature
+          assert_model_free(Path('launcher/build/outputs/apk/release/launcher-release.apk'))
+          assert_model_free(Path('app/build/outputs/apk/release/app-release-unsigned.apk'))
+          print('Aligned shared resources:', verify_resource_ids())
+          strip_feature(Path('app/build/outputs/apk/release/app-release-unsigned.apk'), Path('feature.apk'))
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ota-build-validation-only
+          path: |
+            launcher/build/outputs/apk/release/launcher-release.apk
+            feature.apk
+          retention-days: 7
+# CI uses an ephemeral debug signing key. Publish the locally signed release APK
+# to preserve compatibility with existing installed demo builds.

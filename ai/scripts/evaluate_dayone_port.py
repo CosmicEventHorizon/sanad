@@ -51,6 +51,7 @@ def main():
     parser.add_argument('--cohort',choices=['organizer','synthetic_arabic','camera'],default='organizer')
     parser.add_argument('--script',choices=['auto','latin','arabic'],default='auto')
     parser.add_argument('--pages',type=int,nargs='+')
+    parser.add_argument('--configured-ocr',action='store_true',help='Use the per-form Android FormOcrConfig readers.')
     args=parser.parse_args();output=args.output;output.mkdir(parents=True,exist_ok=True)
     assets=ROOT/'app/src/main/assets';port=json.loads((ROOT/'ai/model_packs/dayone_port.json').read_text())
     truths=[json.loads(line) for line in (args.source/'data/processed/organizer_test/labels.jsonl').read_text().splitlines()]
@@ -85,6 +86,7 @@ def main():
             frame=np.ascontiguousarray(np.rot90(frame,number%4))
             cv2.imwrite(str(image),frame)
             source_image=load_image(image)
+        tick=time.time()
         from benchmark_document_orientation import DocumentOrientation
         orientation=DocumentOrientation(assets/'models/document_orientation.onnx')
         quarter,_=orientation.predict(source_image);del orientation
@@ -94,12 +96,14 @@ def main():
         predicted_form=port['forms'][prediction]['form_id']
         page_output=output/form_id;page_output.mkdir(exist_ok=True)
         existing=page_output/image.stem/'pipeline.json'
-        tick=time.time()
         if args.reuse and existing.exists():report=json.loads(existing.read_text())
         else:
             anchor_session=session(assets/spec['pipeline']['anchor_detection']['model'])
             handwriting_session=session(assets/spec['pipeline']['handwriting_detection']['model'])
-            recognizer=DayOneOCR(assets,script_override=args.script)
+            if args.configured_ocr:
+                from form_configured_ocr import FormConfiguredOCR
+                recognizer=FormConfiguredOCR(assets,form_id,script_override=args.script)
+            else:recognizer=DayOneOCR(assets,script_override=args.script)
             report=process_form(image,page_output,anchor_session,handwriting_session,anchors,spec,recognizer,cv2.imread(str(folder/'registration_template.jpg')),CheckboxLinearClassifier(assets/'models/checkbox_linear.json'))
             report['measured_pipeline_seconds']=time.time()-tick
             recognizer.close();del anchor_session,handwriting_session,recognizer

@@ -1,5 +1,6 @@
 package com.sanad.app.infrastructure.ocr
 
+import com.sanad.runtime.OtaAssets
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -41,6 +42,9 @@ class OnDeviceFormProcessingService(
     private val sessionLoader = AssetOnnxSessionLoader(context, environment)
     private val handwritingRecognizerDelegate = lazy { OnDeviceDayOneRecognizer(context, environment) }
     private val handwritingRecognizer by handwritingRecognizerDelegate
+    private val fastRecognizerDelegate = lazy { OnDevicePpOcrRecognizer(context, environment) }
+    private val fastRecognizer by fastRecognizerDelegate
+    private var activeFastDirectory: String? = null
     private val documentStandardizer by lazy { DocumentStandardizer() }
     private val processingMutex = Mutex()
 
@@ -54,7 +58,7 @@ class OnDeviceFormProcessingService(
             if (decoded !== original) original.recycle()
             // Registration uses visible printed content even when page borders
             // are clipped; contours are a fallback for unmatched photographs.
-            val template = context.assets.open(configuration.registrationTemplatePath).use(BitmapFactory::decodeStream)
+            val template = OtaAssets(context).open(configuration.registrationTemplatePath).use(BitmapFactory::decodeStream)
             val initial = try {
                 documentStandardizer.registerFromTemplate(decoded, template)
                     ?: documentStandardizer.standardizeInitial(decoded)
@@ -237,24 +241,25 @@ class OnDeviceFormProcessingService(
 
     private fun loadConfiguration(formType: String): Configuration {
         require(SAFE_ID.matches(formType)) { "Invalid form type" }
-        val spec = context.assets.readJson("forms/$formType/spec.json")
+        val spec = OtaAssets(context).readJson("forms/$formType/spec.json")
         val pipeline = spec.getJSONObject("pipeline")
         val detector = pipeline.getJSONObject("anchor_detection")
         val handwritingDetector = pipeline.getJSONObject("handwriting_detection")
         val checkbox = pipeline.getJSONObject("checkbox_recognition")
-        val anchors = context.assets.readJson(spec.getString("anchors"))
+        val anchors = OtaAssets(context).readJson(spec.getString("anchors"))
             .getJSONArray("classes")
         return Configuration(
+            formType = formType,
             anchorDetector = detector.toDetectorConfiguration(),
             handwritingDetector = handwritingDetector.toDetectorConfiguration(),
             handwritingCropPadding = handwritingDetector.optDouble("crop_padding", 0.15).toFloat(),
             minimumInkRatio = checkbox.getDouble("minimum_ink_ratio").toFloat(),
-            checkboxClassifier = context.assets.readJson(checkbox.getString("model")).toCheckboxLinearModel(),
+            checkboxClassifier = OtaAssets(context).readJson(checkbox.getString("model")).toCheckboxLinearModel(),
             textModelDirectory = pipeline.getJSONObject("handwriting_recognition").getString("model_directory"),
             numericModelDirectory = pipeline.getJSONObject("numeric_recognition").getString("model_directory"),
             dateModelDirectory = pipeline.getJSONObject("date_recognition").getString("model_directory"),
             arabicModelDirectory = pipeline.getJSONObject("handwriting_recognition").getString("arabic_model_directory"),
-            grammar = MobileGrammar(context.assets.readJson(spec.getString("grammar"))),
+            grammar = MobileGrammar(OtaAssets(context).readJson(spec.getString("grammar"))),
             registrationTemplatePath = spec.getString("registration_template"),
             anchors = (0 until anchors.length()).map { index ->
                 val item = anchors.getJSONObject(index)
@@ -339,13 +344,47 @@ class OnDeviceFormProcessingService(
                 }
             }
         }
+        val scriptVotes = routes.values.filter { it.size == 1 }.flatten()
+        val numericalScript = if (scriptVotes.count { it == "arabic" } > scriptVotes.count { it == "latin" }) "arabic" else "latin"
+        if (FormOcrConfig.USE_PAGE_SCRIPT_CONTEXT && numericalScript == "arabic" && scriptVotes.count { it == "arabic" } >= 2) {
+            fields.filter { it.ocrRoute == "auto" }.forEach { routes[it.fieldId] = listOf("arabic") }
+        }
         val results = mutableMapOf<String, PpOcrResult>()
+        val specialistRetries = mutableMapOf<String, Pair<String, String>>()
         val attempted = mutableSetOf<Pair<String,String>>()
         // Batch by reader so even mixed-script forms load each large reader once.
         for ((route, directory) in listOf("latin" to configuration.textModelDirectory, "arabic" to configuration.arabicModelDirectory, "latin" to configuration.textModelDirectory, "arabic" to configuration.arabicModelDirectory, "numeric" to configuration.numericModelDirectory, "date" to configuration.dateModelDirectory)) {
             fields.filter { route in routes.getValue(it.fieldId) && attempted.add(it.fieldId to route) }.forEach { field ->
                 val crop = rectifyDetection(source, matches.getValue(field.fieldId), configuration.handwritingCropPadding)
-                val result = try { handwritingRecognizer.recognize(crop, directory) } finally { crop.recycle() }
+                val reader = FormOcrConfig.reader(configuration.formType, route, directory, numericalScript)
+                val result = try {
+                    val candidate =
+                    when (reader.engine) {
+                        FormOcrConfig.Engine.DAYONE -> {
+                            if (fastRecognizerDelegate.isInitialized()) fastRecognizer.close()
+                            activeFastDirectory = null
+                            handwritingRecognizer.recognize(crop, reader.directory)
+                        }
+                        FormOcrConfig.Engine.PP_OCR -> {
+                            if (handwritingRecognizerDelegate.isInitialized()) handwritingRecognizer.close()
+                            if (activeFastDirectory != reader.directory) {
+                                fastRecognizer.close()
+                                activeFastDirectory = reader.directory
+                            }
+                            fastRecognizer.recognize(crop, reader.directory)
+                        }
+                    }
+                    val numericIssues = if (route in setOf("numeric", "date"))
+                        configuration.grammar.parse(field.sourceKey, candidate.text, candidate.confidence.toDouble()).getJSONArray("issues") else null
+                    if (FormOcrConfig.INVALID_NUMERIC_SPECIALIST_FALLBACK && reader.engine == FormOcrConfig.Engine.PP_OCR &&
+                        numericIssues != null && FormOcrConfig.needsSpecialist((0 until numericIssues.length()).map(numericIssues::getString))) {
+                        specialistRetries[field.fieldId] = route to directory
+                        candidate.copy(confidence = minOf(.3f, candidate.confidence))
+                    } else if (route == "arabic" && reader.engine == FormOcrConfig.Engine.PP_OCR &&
+                        !ArabicCtcDecoding.containsArabicLetters(candidate.text)) {
+                        candidate.copy(confidence = 0f)
+                    } else candidate
+                } finally { crop.recycle() }
                 if (result.confidence <= .3f && route in setOf("latin","arabic")) {
                     routes[field.fieldId] = listOf("latin","arabic")
                 }
@@ -353,6 +392,20 @@ class OnDeviceFormProcessingService(
                 if (previous == null || result.confidence > previous.confidence) {
                     results[field.fieldId] = result
                 }
+            }
+        }
+        // Retry invalid numbers/dates together, loading each specialist once.
+        // Keep the initial CTC result until the actual specialist read completes.
+        for (route in listOf("numeric", "date")) {
+            val retryFields = fields.filter { specialistRetries[it.fieldId]?.first == route }
+            if (retryFields.isEmpty()) continue
+            if (fastRecognizerDelegate.isInitialized()) fastRecognizer.close()
+            activeFastDirectory = null
+            for (field in retryFields) {
+                val crop = rectifyDetection(source, matches.getValue(field.fieldId), configuration.handwritingCropPadding)
+                results[field.fieldId] = try {
+                    handwritingRecognizer.recognize(crop, specialistRetries.getValue(field.fieldId).second)
+                } finally { crop.recycle() }
             }
         }
         return results.mapValues { (key,result) ->
@@ -784,9 +837,11 @@ class OnDeviceFormProcessingService(
         sessions.values.forEach(OrtSession::close)
         sessions.clear()
         if (handwritingRecognizerDelegate.isInitialized()) handwritingRecognizer.close()
+        if (fastRecognizerDelegate.isInitialized()) fastRecognizer.close()
+        activeFastDirectory = null
     }
 
-    private fun android.content.res.AssetManager.readJson(path: String) =
+    private fun OtaAssets.readJson(path: String) =
         open(path).bufferedReader().use { JSONObject(it.readText()) }
 
     private fun distance(points: FloatArray, firstPoint: Int, secondPoint: Int): Float {
@@ -796,6 +851,7 @@ class OnDeviceFormProcessingService(
     }
 
     private data class Configuration(
+        val formType: String,
         val anchorDetector: DetectorConfiguration,
         val handwritingDetector: DetectorConfiguration,
         val handwritingCropPadding: Float,

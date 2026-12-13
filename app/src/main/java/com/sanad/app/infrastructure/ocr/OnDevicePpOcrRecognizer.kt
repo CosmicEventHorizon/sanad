@@ -1,5 +1,6 @@
 package com.sanad.app.infrastructure.ocr
 
+import com.sanad.runtime.OtaAssets
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -32,7 +33,7 @@ class OnDevicePpOcrRecognizer(
         val height = shape[2].takeIf { it > 0 }?.toInt() ?: IMAGE_HEIGHT
         val width = shape[3].takeIf { it > 0 }?.toInt() ?: (IMAGE_WIDTH * height / IMAGE_HEIGHT)
         val metadata = try {
-            context.assets.open("$directory/input_configuration.json").bufferedReader().use { JSONObject(it.readText()) }
+            OtaAssets(context).open("$directory/input_configuration.json").bufferedReader().use { JSONObject(it.readText()) }
         } catch (_: IOException) { null }
         val inputHeight = metadata?.optInt("height", height) ?: height
         val inputWidth = metadata?.optInt("width", width) ?: width
@@ -53,7 +54,7 @@ class OnDevicePpOcrRecognizer(
         }
         val dictionary = dictionaries.getOrPut(modelDirectory) {
             // PaddleOCR adds the CTC blank at index 0 and a space after the file's characters.
-            listOf(CTC_BLANK) + context.assets.open("$modelDirectory/ppocrv6_dict.txt")
+            listOf(CTC_BLANK) + OtaAssets(context).open("$modelDirectory/ppocrv6_dict.txt")
                 .bufferedReader(Charsets.UTF_8)
                 .use { it.readLines() } + " "
         }
@@ -100,9 +101,11 @@ class OnDevicePpOcrRecognizer(
                     }
                     previous = bestIndex
                 }
+                val decoded = text.toString().trim()
                 return PpOcrResult(
-                    text = text.toString().trim(),
-                    confidence = if (emitted == 0) 0f else (confidenceSum / emitted).coerceIn(0f, 1f),
+                    text = if (FormOcrConfig.isArabicDirectory(modelDirectory)) ArabicCtcDecoding.logicalOrder(decoded) else decoded,
+                    confidence = OcrReaderRouting.confidenceForText(decoded,
+                        if (emitted == 0) 0f else (confidenceSum / emitted).coerceIn(0f, 1f)),
                 )
             }
         }
@@ -133,6 +136,7 @@ class OnDevicePpOcrRecognizer(
     override fun close() {
         sessions.values.forEach(OrtSession::close)
         sessions.clear()
+        dictionaries.clear()
         inputProfiles.clear()
     }
 

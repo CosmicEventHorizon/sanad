@@ -17,7 +17,7 @@ public final class OnDeviceModels {
         loader=new AssetOnnxSessionLoader(context,environment);
     }
     public JSONObject json(String path) throws Exception {
-        try(InputStream input=context.getAssets().open("models/dayone/"+path);ByteArrayOutputStream output=new ByteArrayOutputStream()) {
+        try(InputStream input=new com.sanad.runtime.OtaAssets(context).open("models/dayone/"+path);ByteArrayOutputStream output=new ByteArrayOutputStream()) {
             byte[] buffer=new byte[8192];int count;
             while((count=input.read(buffer))!=-1)output.write(buffer,0,count);
             return new JSONObject(output.toString(StandardCharsets.UTF_8.name()));

@@ -40,3 +40,8 @@ output-metadata.json
 google-services.json
 **/__pycache__/
 *.py[cod]
+
+/launcher/build/
+/runtime/build/
+/ota/dist/
+/ota/private/

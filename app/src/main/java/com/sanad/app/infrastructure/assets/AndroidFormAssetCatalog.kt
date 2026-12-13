@@ -1,6 +1,6 @@
 package com.sanad.app.infrastructure.assets
 
-import android.content.res.AssetManager
+import com.sanad.runtime.OtaAssets
 import com.sanad.app.domain.form.FormAssetBundle
 import com.sanad.app.domain.form.IFormAssetCatalog
 import org.json.JSONObject
@@ -10,7 +10,7 @@ import org.json.JSONObject
  * available by adding a directory containing spec.json and template.json.
  */
 class AndroidFormAssetCatalog(
-    private val assets: AssetManager,
+    private val assets: OtaAssets,
 ) : IFormAssetCatalog {
 
     override fun getAvailableForms(): List<FormAssetBundle> =
@@ -60,7 +60,7 @@ class AndroidFormAssetCatalog(
         }
     }
 
-    private fun AssetManager.readJson(path: String) =
+    private fun OtaAssets.readJson(path: String) =
         open(path).bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
 
     private companion object {

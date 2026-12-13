@@ -1,5 +1,6 @@
 package com.sanad.app.infrastructure.ocr
 
+import com.sanad.runtime.OtaAssets
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
@@ -32,7 +33,7 @@ class OnDeviceFormClassificationService(private val context: Context) : IFormCla
         if (oriented !== bitmap) bitmap.recycle()
         try {
             val index = DayOneClassifier(context,environment,"forms",320).use { it.predict(oriented).first }
-            val config = context.assets.open("models/dayone/form_routing.json").bufferedReader().use { JSONObject(it.readText()) }
+            val config = OtaAssets(context).open("models/dayone/form_routing.json").bufferedReader().use { JSONObject(it.readText()) }
             config.getJSONArray("classes").getString(index)
         } finally { oriented.recycle() }
     }
