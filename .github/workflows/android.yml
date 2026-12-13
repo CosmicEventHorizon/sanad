@@ -23,9 +23,7 @@ jobs:
       - name: Use runner JDK
         run: sed -i '/^org.gradle.java.home=/d' gradle.properties
       - name: Check updater, OCR routing and release tools
-        run: |
-          ./gradlew :runtime:testDebugUnitTest :app:testDebugUnitTest :launcher:assembleRelease :app:assembleRelease
-          python3 -m unittest discover -s ota -p 'test_*.py'
+        run: python3 ota/ci_check.py
       - name: Verify model-free APK and shared resource IDs
         run: |
           python3 - <<'PYCODE'
