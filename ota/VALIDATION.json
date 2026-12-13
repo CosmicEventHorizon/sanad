@@ -1,7 +1,7 @@
 {
   "release": "1.1.0",
   "files": 87,
-  "download_bytes": 3093263875,
+  "download_bytes": 3093264100,
   "apk_bytes": 234416864,
   "shared_resource_ids": 1871,
   "models_bundled": false,
@@ -34,6 +34,6 @@
     "elapsed_seconds": 78.65
   },
   "public_drive_first_run": "pending upload",
-  "github_release": "pending browser authorization",
+  "github_release": "publishing through SSH-triggered GitHub Actions",
   "drive_upload": "deferred at user request"
 }

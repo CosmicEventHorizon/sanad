@@ -45,3 +45,5 @@ google-services.json
 /runtime/build/
 /ota/dist/
 /ota/private/
+
+/_release-upload/

@@ -59,4 +59,7 @@ For full reader/pipeline benchmarks, generate the fixture with `--full`. Build/i
 
 ## GitHub release
 
-Push source to main, then publish `ota/dist/1.1.0/Sanad-1.1.0-OTA.apk` as the installation asset. Never attach the large development feature APK as the installer. Only the stripped `feature.apk` and asset files belong in Drive. Publishing a GitHub release requires authenticated GitHub API access; Git SSH push access alone does not provide release-upload credentials.
+Push source to main, then publish `ota/dist/1.1.0/Sanad-1.1.0-OTA.apk` as the installation asset. Never attach the large development feature APK as the installer. Only the stripped `feature.apk` and asset files belong in Drive. Direct local publishing requires authenticated GitHub API access. The SSH-triggered Actions workflow below supplies its own release token instead.
+
+
+When local GitHub API login is unavailable, an SSH push to a temporary `release-upload/*` branch triggers `publish-ota-release.yml`. The branch carries the already signed public APK in parts below GitHub's per-file limit. CI reassembles it, verifies every part and the final SHA-256/model-free ZIP contents, and publishes with its `GITHUB_TOKEN`. No signing key is sent to CI. Delete the upload branch and its local worktree after independently verifying the release asset. Main retains only the workflow and verifier, not APK parts. Initial releases remain prereleases until the Drive channel is published and its first-run test passes.
