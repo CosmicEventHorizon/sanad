@@ -23,7 +23,7 @@ class DriveTransportTest {
         override fun getHeaderFields(): Map<String, List<String>> = emptyMap()
         override fun getContentLengthLong() = body.toByteArray().size.toLong()
     }
-    private class Transport(val response: (URI) -> Response) : DriveTransport() {
+    private class Transport(cache: java.io.File? = null, val response: (URI) -> Response) : DriveTransport(cache) {
         val connections = mutableListOf<Response>()
         override fun connect(uri: URI): HttpURLConnection = response(uri).also { connections.add(it) }
     }
@@ -73,4 +73,31 @@ class DriveTransportTest {
         assertEquals("{index}", transport.manifest())
         assertEquals(2, transport.connections.size)
     }
+    @Test fun laterChecksFetchOnlyTheSmallManifestWithoutListingTheFolderAgain() {
+        val cache = temp.newFile()
+        val page = """<tr data-id="manifest_public_id"><td aria-label="latest.json Shared">latest.json</td></tr>"""
+        val first = Transport(cache) { uri -> if (uri.path.startsWith("/drive/folders/")) Response(200, page, "text/html") else Response(200, "{index}", "application/json") }
+        assertEquals("{index}", first.manifest())
+        val next = Transport(cache) { uri ->
+            assertFalse(uri.path.startsWith("/drive/folders/"))
+            Response(200, "{updated index}", "application/json")
+        }
+        assertEquals("{updated index}", next.manifest())
+        assertEquals(1, next.connections.size)
+    }
+    @Test fun deletedManifestIsRediscoveredAndQuotaErrorsDoNotFetchTheFolderAgain() {
+        val cache = temp.newFile().apply { writeText("old_manifest_id") }
+        val page = """<tr data-id="new_manifest_id"><td aria-label="latest.json Shared">latest.json</td></tr>"""
+        val transport = Transport(cache) { uri -> when {
+            uri.query.orEmpty().contains("old_manifest_id") -> Response(404, "gone")
+            uri.path.startsWith("/drive/folders/") -> Response(200, page, "text/html")
+            else -> Response(200, "{index}", "application/json")
+        } }
+        assertEquals("{index}", transport.manifest())
+        assertEquals("new_manifest_id", cache.readText())
+        val quota = Transport(cache) { Response(429, "quota") }
+        assertThrows(java.io.IOException::class.java) { quota.manifest() }
+        assertEquals(1, quota.connections.size)
+    }
+
 }

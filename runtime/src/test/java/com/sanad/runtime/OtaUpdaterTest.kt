@@ -54,6 +54,39 @@ class OtaUpdaterTest {
         assertEquals("test-1", store.active()!!.release)
         assertTrue(release.files.all(store::complete))
     }
+    @Test fun progressCountsOnlyNewFilesAndResumesSavedBytes() {
+        val store = OtaStore(temp.newFolder())
+        val first = FakeDrive(manifest(), contents)
+        store.activate(OtaUpdater(store, first).prepare { _, _ -> }); store.healthy()
+        val changed = contents + ("feature.apk" to "a new compiled feature")
+        val next = FakeDrive(manifest(2, changed), changed).apply { failOnce = true }
+        assertThrows(java.io.IOException::class.java) { OtaUpdater(store, next).prepareDetailed { } }
+        val seen = mutableListOf<UpdateProgress>()
+        OtaUpdater(store, next).prepareDetailed(seen::add)
+        val determinate = seen.filterNot { it.indeterminate }
+        assertEquals(3L, determinate.first().completedBytes)
+        assertTrue(determinate.all { it.totalBytes == changed.getValue("feature.apk").toByteArray().size.toLong() })
+        assertEquals(1f, determinate.last().fraction!!, 0f)
+    }
+    @Test fun unchangedReleaseHasNoDownloadBytes() {
+        val store = OtaStore(temp.newFolder())
+        val drive = FakeDrive(manifest(), contents)
+        store.activate(OtaUpdater(store, drive).prepare { _, _ -> }); store.healthy()
+        val next = FakeDrive(drive.index, contents)
+        val seen = mutableListOf<UpdateProgress>()
+        OtaUpdater(store, next).prepareDetailed(seen::add)
+        assertEquals(0, next.downloads)
+        assertTrue(seen.filterNot { it.indeterminate }.all { it.totalBytes == 0L })
+    }
+    @Test fun sharedContentObjectsAreNotDownloadedOrCountedTwice() {
+        val store = OtaStore(temp.newFolder())
+        val duplicate = contents + ("models/shared-copy.onnx" to contents.getValue("models/test.onnx"))
+        val drive = FakeDrive(manifest(values = duplicate), duplicate)
+        val seen = mutableListOf<UpdateProgress>()
+        OtaUpdater(store, drive).prepareDetailed(seen::add)
+        assertEquals(contents.size, drive.downloads)
+        assertEquals(contents.values.sumOf { it.toByteArray().size }.toLong(), seen.last().totalBytes)
+    }
     @Test fun corruptedDownloadsAreDeletedAndNeverActivated() {
         val store = OtaStore(temp.newFolder())
         val drive = FakeDrive(manifest(), contents).apply { corrupt = true }

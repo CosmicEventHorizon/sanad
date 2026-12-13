@@ -9,13 +9,23 @@ import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 
 /** Anonymous public Drive downloads, including large-file confirmation and Range resume. */
-open class DriveTransport {
+open class DriveTransport(private val manifestCache: File? = null) {
     private val cookies = CookieManager()
     protected open fun connect(uri: URI): HttpURLConnection = uri.toURL().openConnection() as HttpURLConnection
     open fun manifest(): String {
+        val cached = runCatching { manifestCache?.takeIf { it.isFile }?.readText()?.trim() }.getOrNull()
+            ?.takeIf { Regex("[A-Za-z0-9_-]{10,200}").matches(it) }
+        if (cached != null) {
+            try { return text(downloadUrl(cached)) }
+            catch (failure: DriveHttpException) {
+                if (failure.code !in setOf(403, 404)) throw failure
+            }
+        }
         val page = text("https://drive.google.com/drive/folders/$DRIVE_FOLDER?usp=sharing&sanad=${System.currentTimeMillis()}")
         val id = findManifestId(page)
-        return text(downloadUrl(id))
+        val body = text(downloadUrl(id))
+        manifestCache?.let { OtaStore.atomicWrite(it, id) }
+        return body
     }
     open fun download(item: OtaFile, part: File, progress: (Long) -> Unit) {
         part.parentFile?.mkdirs()
@@ -80,7 +90,7 @@ open class DriveTransport {
             } else {
                 if (code != 200 && code != 206) {
                     connection.disconnect()
-                    throw IOException("Drive returned HTTP $code. Retrying automatically.")
+                    throw DriveHttpException(code)
                 }
                 if (!allowHtml && connection.contentType.orEmpty().contains("text/html")) {
                     val html = connection.inputStream.use { String(it.readLimited(1024 * 1024), StandardCharsets.UTF_8) }
@@ -133,3 +143,5 @@ private fun java.io.InputStream.readLimited(limit: Int): ByteArray {
     }
     return output.toByteArray()
 }
+
+private class DriveHttpException(val code: Int) : IOException("Drive returned HTTP $code. Retrying automatically.")

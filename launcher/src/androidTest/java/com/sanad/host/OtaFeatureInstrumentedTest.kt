@@ -12,13 +12,35 @@ import com.sanad.runtime.OtaStore
 import java.io.File
 import java.util.zip.ZipFile
 import org.junit.Assert.*
+import org.junit.Before
+import org.junit.After
 import org.junit.Rule
+import androidx.test.rule.GrantPermissionRule
+import kotlinx.coroutines.awaitCancellation
+import com.sanad.runtime.UpdateProgress
+import android.content.Intent
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class OtaFeatureInstrumentedTest {
+    @get:Rule val permissions = GrantPermissionRule.grant(android.Manifest.permission.POST_NOTIFICATIONS)
     @get:Rule val compose = createEmptyComposeRule()
+    @Before fun holdDownloadsDuringUiTests() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        context.getSharedPreferences("ota_download", 0).edit().putBoolean("paused", false).apply()
+        OtaDownloads.mutable.value = DownloadState.Idle
+        OtaDownloadService.preparer = { _, callback ->
+            callback(UpdateProgress("Checking for updates…"))
+            awaitCancellation()
+        }
+    }
+    @After fun stopTestDownloader() {
+        InstrumentationRegistry.getInstrumentation().targetContext.stopService(Intent(InstrumentationRegistry.getInstrumentation().targetContext, OtaDownloadService::class.java))
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        OtaDownloadService.preparer = OtaDownloadService.productionPreparer
+        OtaDownloads.mutable.value = DownloadState.Idle
+    }
 
     @Test fun missingReleaseKeepsAllFeaturesBehindSetup() {
         ActivityScenario.launch(MainActivity::class.java).use {

@@ -18,4 +18,4 @@ jobs:
           gh release create "$RELEASE_TAG" "$APK_PATH" \
             --repo "$GITHUB_REPOSITORY" --target "$SOURCE_SHA" \
             --title "Sanad $RELEASE_VERSION — automatic OTA" \
-            --notes-file _release-upload/RELEASE_NOTES.md --prerelease
+            --notes-file _release-upload/RELEASE_NOTES.md --latest

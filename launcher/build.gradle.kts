@@ -10,15 +10,20 @@ android {
         applicationId = "com.sanad.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
+    androidResources.additionalParameters += listOf("--stable-ids", file("resource-ids.txt").absolutePath)
+    providers.gradleProperty("sanadTestAbi").orNull?.let { testAbi ->
+        buildTypes.getByName("debug").ndk { abiFilters += testAbi }
+    }
     buildTypes.getByName("release") {
         // Preserve compatibility with Sanad APKs already installed on demo phones.
         signingConfig = signingConfigs.getByName("debug")
         isMinifyEnabled = false
+        ndk { abiFilters += "arm64-v8a" }
     }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
@@ -58,4 +63,5 @@ dependencies {
     androidTestImplementation("androidx.test:core-ktx:1.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:rules:1.6.1")
 }

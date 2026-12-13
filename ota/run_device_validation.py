@@ -37,12 +37,12 @@ def main():
     print("Testing setup gate and downloaded code/resources/native bridge/UI…", flush=True)
     started = time.time()
     with (args.output / "instrumentation.log").open("w") as log:
-        result = subprocess.run(adb + ["shell", "am", "instrument", "-w", "-r", "-e", "class", "com.sanad.host.OtaFeatureInstrumentedTest",
+        result = subprocess.run(adb + ["shell", "am", "instrument", "-w", "-r", "-e", "class", "com.sanad.host.OtaFeatureInstrumentedTest,com.sanad.host.BackgroundDownloadInstrumentedTest",
             "-e", "fixture_zip", "/data/local/tmp/sanad-startup-fixture.zip", "com.sanad.app.test/androidx.test.runner.AndroidJUnitRunner"],
             stdout=log, stderr=subprocess.STDOUT, timeout=900)
     text = (args.output / "instrumentation.log").read_text()
-    passed = result.returncode == 0 and bool(re.search(r"OK\s*\(2 tests\)", text)) and "FAILURES!!!" not in text
-    summary = dict(passed=passed, tests=2, device_serial=args.serial,
+    passed = result.returncode == 0 and bool(re.search(r"OK\s*\(4 tests\)", text)) and "FAILURES!!!" not in text
+    summary = dict(passed=passed, tests=4, device_serial=args.serial,
         elapsed_seconds=round(time.time() - started, 2), public_drive_download_tested=False,
         downloaded_feature_installed=False, ocr_accuracy_benchmark=False,
         device_model=call(["shell", "getprop", "ro.product.model"]).strip(),
