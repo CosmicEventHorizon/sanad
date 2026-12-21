@@ -1,0 +1,523 @@
+{
+  "schema_version": 3,
+  "form_id": "MotherLatePP",
+  "title_string_resource": "dayone_7_title",
+  "sections": [
+    {
+      "id": "fields",
+      "label": "MotherLatePP",
+      "fields": [
+        {
+          "id": "visit_timing",
+          "type": "single_choice",
+          "label": "visit_timing",
+          "sql_type": "ENUM",
+          "table": "MotherLatePP",
+          "column": "visit_timing",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "DAY_40_TO_50",
+              "label": "DAY_40_TO_50"
+            },
+            {
+              "id": "AFTER_DAY_50",
+              "label": "AFTER_DAY_50"
+            }
+          ]
+        },
+        {
+          "id": "consultation_date",
+          "type": "text",
+          "label": "consultation_date",
+          "sql_type": "DATE",
+          "table": "MotherLatePP",
+          "column": "consultation_date",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "temperature_c",
+          "type": "numeric",
+          "label": "temperature_c",
+          "sql_type": "REAL",
+          "table": "MotherLatePP",
+          "column": "temperature_c",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "systolic_bp_mmhg",
+          "type": "numeric",
+          "label": "systolic_bp_mmhg",
+          "sql_type": "INTEGER",
+          "table": "MotherLatePP",
+          "column": "systolic_bp_mmhg",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "diastolic_bp_mmhg",
+          "type": "numeric",
+          "label": "diastolic_bp_mmhg",
+          "sql_type": "INTEGER",
+          "table": "MotherLatePP",
+          "column": "diastolic_bp_mmhg",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "pulse_bpm",
+          "type": "numeric",
+          "label": "pulse_bpm",
+          "sql_type": "INTEGER",
+          "table": "MotherLatePP",
+          "column": "pulse_bpm",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "weight_kg",
+          "type": "numeric",
+          "label": "weight_kg",
+          "sql_type": "REAL",
+          "table": "MotherLatePP",
+          "column": "weight_kg",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "conjunctiva_condition",
+          "type": "single_choice",
+          "label": "conjunctiva_condition",
+          "sql_type": "ENUM",
+          "table": "MotherLatePP",
+          "column": "conjunctiva_condition",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "NORMAL",
+              "label": "NORMAL"
+            },
+            {
+              "id": "PALE",
+              "label": "PALE"
+            }
+          ]
+        },
+        {
+          "id": "uterine_globe_present",
+          "type": "boolean",
+          "label": "uterine_globe_present",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "uterine_globe_present",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "lochia_odorless",
+          "type": "boolean",
+          "label": "lochia_odorless",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "lochia_odorless",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "lochia_foul_smelling",
+          "type": "boolean",
+          "label": "lochia_foul_smelling",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "lochia_foul_smelling",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "lochia_clear",
+          "type": "boolean",
+          "label": "lochia_clear",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "lochia_clear",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "lochia_bloody",
+          "type": "boolean",
+          "label": "lochia_bloody",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "lochia_bloody",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "lochia_yellowish",
+          "type": "boolean",
+          "label": "lochia_yellowish",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "lochia_yellowish",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "perineum_condition",
+          "type": "single_choice",
+          "label": "perineum_condition",
+          "sql_type": "ENUM",
+          "table": "MotherLatePP",
+          "column": "perineum_condition",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "NORMAL",
+              "label": "NORMAL"
+            },
+            {
+              "id": "EPISIOTOMY",
+              "label": "EPISIOTOMY"
+            },
+            {
+              "id": "TEAR",
+              "label": "TEAR"
+            }
+          ]
+        },
+        {
+          "id": "perineum_repaired",
+          "type": "boolean",
+          "label": "perineum_repaired",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "perineum_repaired",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "sphincter_condition",
+          "type": "single_choice",
+          "label": "sphincter_condition",
+          "sql_type": "ENUM",
+          "table": "MotherLatePP",
+          "column": "sphincter_condition",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "NORMAL",
+              "label": "NORMAL"
+            },
+            {
+              "id": "ABNORMAL",
+              "label": "ABNORMAL"
+            }
+          ]
+        },
+        {
+          "id": "cesarean_performed",
+          "type": "boolean",
+          "label": "cesarean_performed",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "cesarean_performed",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "cesarean_scar_condition",
+          "type": "text",
+          "label": "cesarean_scar_condition",
+          "sql_type": "TEXT",
+          "table": "MotherLatePP",
+          "column": "cesarean_scar_condition",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "breast_conditions_normal",
+          "type": "boolean",
+          "label": "breast_conditions_normal",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "breast_conditions_normal",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "breast_conditions_lymphangitis",
+          "type": "boolean",
+          "label": "breast_conditions_lymphangitis",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "breast_conditions_lymphangitis",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "breast_conditions_mastitis_or_abscess",
+          "type": "boolean",
+          "label": "breast_conditions_mastitis_or_abscess",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "breast_conditions_mastitis_or_abscess",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "calf_findings_normal",
+          "type": "boolean",
+          "label": "calf_findings_normal",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "calf_findings_normal",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "calf_findings_red",
+          "type": "boolean",
+          "label": "calf_findings_red",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "calf_findings_red",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "calf_findings_warm",
+          "type": "boolean",
+          "label": "calf_findings_warm",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "calf_findings_warm",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "calf_findings_painful_dorsiflexion",
+          "type": "boolean",
+          "label": "calf_findings_painful_dorsiflexion",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "calf_findings_painful_dorsiflexion",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_present",
+          "type": "boolean",
+          "label": "complications_present",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "complications_present",
+          "required": false,
+          "capture_supported": false,
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+        },
+        {
+          "id": "complications_hemorrhage",
+          "type": "boolean",
+          "label": "complications_hemorrhage",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "complications_hemorrhage",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_breast_complication",
+          "type": "boolean",
+          "label": "complications_breast_complication",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "complications_breast_complication",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_infection",
+          "type": "boolean",
+          "label": "complications_infection",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "complications_infection",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_anemia",
+          "type": "boolean",
+          "label": "complications_anemia",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "complications_anemia",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_eclampsia",
+          "type": "boolean",
+          "label": "complications_eclampsia",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "complications_eclampsia",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_other",
+          "type": "boolean",
+          "label": "complications_other",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "complications_other",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_phlebitis",
+          "type": "boolean",
+          "label": "complications_phlebitis",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "complications_phlebitis",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "medications_taken",
+          "type": "boolean",
+          "label": "medications_taken",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "medications_taken",
+          "required": false,
+          "capture_supported": false,
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+        },
+        {
+          "id": "iron_prescribed",
+          "type": "boolean",
+          "label": "iron_prescribed",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "iron_prescribed",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "vitamin_a_prescribed",
+          "type": "boolean",
+          "label": "vitamin_a_prescribed",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "vitamin_a_prescribed",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "other_treatment",
+          "type": "text",
+          "label": "other_treatment",
+          "sql_type": "TEXT",
+          "table": "MotherLatePP",
+          "column": "other_treatment",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "next_appointment_date",
+          "type": "text",
+          "label": "next_appointment_date",
+          "sql_type": "DATE",
+          "table": "MotherLatePP",
+          "column": "next_appointment_date",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "wants_family_planning",
+          "type": "boolean",
+          "label": "wants_family_planning",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "wants_family_planning",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "family_planning_method",
+          "type": "single_choice",
+          "label": "family_planning_method",
+          "sql_type": "ENUM",
+          "table": "MotherLatePP",
+          "column": "family_planning_method",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "PILL",
+              "label": "PILL"
+            },
+            {
+              "id": "IUD",
+              "label": "IUD"
+            },
+            {
+              "id": "OTHER",
+              "label": "OTHER"
+            }
+          ]
+        },
+        {
+          "id": "other_family_planning_method",
+          "type": "text",
+          "label": "other_family_planning_method",
+          "sql_type": "TEXT",
+          "table": "MotherLatePP",
+          "column": "other_family_planning_method",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "contraception_prescribed",
+          "type": "boolean",
+          "label": "contraception_prescribed",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "contraception_prescribed",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "family_planning_referral",
+          "type": "boolean",
+          "label": "family_planning_referral",
+          "sql_type": "BOOLEAN",
+          "table": "MotherLatePP",
+          "column": "family_planning_referral",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "reason_declined_family_planning",
+          "type": "text",
+          "label": "reason_declined_family_planning",
+          "sql_type": "TEXT",
+          "table": "MotherLatePP",
+          "column": "reason_declined_family_planning",
+          "required": false,
+          "capture_supported": true
+        }
+      ]
+    }
+  ]
+}

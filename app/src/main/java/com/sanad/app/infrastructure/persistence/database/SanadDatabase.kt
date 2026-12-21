@@ -1,14 +1,10 @@
 package com.sanad.app.infrastructure.persistence.database
 
-import androidx.room.Database
-import androidx.room.RoomDatabase
-import com.sanad.app.infrastructure.persistence.dao.IMedicalRecordDao
-import com.sanad.app.infrastructure.persistence.dao.IPatientDao
-import com.sanad.app.infrastructure.persistence.entity.MedicalRecordEntity
-import com.sanad.app.infrastructure.persistence.entity.PatientEntity
+import androidx.room.*
+import com.sanad.app.infrastructure.persistence.entity.*
+import com.sanad.app.infrastructure.persistence.dao.SchemaDao
 
-@Database(entities = [PatientEntity::class, MedicalRecordEntity::class], version = 2, exportSchema = false)
+@Database(entities = [PatientEntity::class, RecordEntity::class, RecordDetailsEntity::class, MotherHistoryEntity::class, MotherHistoryPregnancyAnomalyEntity::class, MotherHistoryDeliveryEntity::class, PregnancyEntity::class, PregnancyVisitEntity::class, DeliveryEntity::class, MotherEarlyPPEntity::class, NeonateEarlyPNEntity::class, MotherLatePPEntity::class, NeonateLatePNEntity::class], version = 3, exportSchema = true)
 abstract class SanadDatabase : RoomDatabase() {
-    abstract fun patientDao(): IPatientDao
-    abstract fun medicalRecordDao(): IMedicalRecordDao
+    abstract fun schemaDao(): SchemaDao
 }

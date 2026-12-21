@@ -13,13 +13,16 @@ android {
         applicationId = "com.sanad.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 4
+        versionName = "1.3.0"
         testInstrumentationRunner = "com.sanad.app.OtaTestRunner"
         vectorDrawables.useSupportLibrary = true
     }
 
     buildFeatures { compose = true }
+    providers.gradleProperty("sanadTestAbi").orNull?.let { testAbi ->
+        buildTypes.getByName("debug").ndk { abiFilters += testAbi }
+    }
     sourceSets.getByName("main").assets.setSrcDirs(emptyList<String>())
     androidResources {
         noCompress += "onnx"
@@ -62,6 +65,7 @@ dependencies {
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
@@ -70,7 +74,7 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 
-kapt { correctErrorTypes = true }
+kapt { correctErrorTypes = true; arguments { arg("room.schemaLocation", "$projectDir/schemas") } }
 
 
 // Shared AndroidX code in the host must see the same resource IDs in the feature APK.

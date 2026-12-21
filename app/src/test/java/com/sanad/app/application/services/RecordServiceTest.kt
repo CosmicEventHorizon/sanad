@@ -1,48 +1,40 @@
 package com.sanad.app.application.services
-
 import com.sanad.app.application.dto.RecordDraft
-import com.sanad.app.domain.model.MedicalRecord
-import com.sanad.app.domain.model.Patient
-import com.sanad.app.domain.repository.IMedicalRecordRepository
-import com.sanad.app.domain.repository.IPatientRepository
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
+import com.sanad.app.domain.model.*
+import com.sanad.app.domain.repository.*
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
+import org.junit.Assert.*
 import org.junit.Test
-
 class RecordServiceTest {
-    @Test
-    fun `save verified persists patient and record`() = runTest {
-        val patients = FakePatientRepository()
-        val records = FakeRecordRepository()
-        val service = RecordService(records, PatientService(patients))
-        val id = service.saveVerified(RecordDraft(patientId = " P-7 ", patientName = " Mariam ", visitDate = "2026-11-14", bloodPressure = "118/76"))
-        assertNotNull(id)
-        assertEquals("P-7", patients.saved?.id)
-        assertEquals("Mariam", records.saved?.patientName)
-        assertEquals("118/76", records.saved?.bloodPressure)
+    @Test fun reviewCommitsPatientRecordAndFieldsTogether() = runTest {
+        val patients=FakePatients();val records=FakeRecords();val service=RecordService(records,PatientService(patients))
+        val id=service.saveVerified(RecordDraft(cin=" AB12 ",firstName=" Amina ",lastName=" Diallo ",formType="MotherHistory",formFields=mapOf("cin" to "")))
+        val saved=checkNotNull(records.saved)
+        assertEquals(id,saved.id);assertEquals("AB12",saved.patient.cin);assertEquals("Amina Diallo",saved.patientName)
+        assertTrue(saved.reviewStatus);assertEquals("MotherHistory",saved.formType);assertEquals("AB12",saved.fields["cin"])
     }
-
-    @Test(expected = IllegalArgumentException::class)
-    fun `save verified requires patient id`() = runTest {
-        RecordService(FakeRecordRepository(), PatientService(FakePatientRepository()))
-            .saveVerified(RecordDraft(patientName = "Mariam", visitDate = "2026-11-14"))
+    @Test fun existingPatientIsReusedWithoutErasingNames() = runTest {
+        val patients=FakePatients().apply { saved=Patient("patient-1","AB12","Amina","Diallo") };val records=FakeRecords()
+        RecordService(records,PatientService(patients)).saveVerified(RecordDraft(cin="AB12"))
+        assertEquals("patient-1",records.saved?.patientId);assertEquals("Amina Diallo",records.saved?.patientName)
+    }
+    @Test(expected=IllegalArgumentException::class) fun cinIsRequired() = runTest { RecordService(FakeRecords(),PatientService(FakePatients())).saveVerified(RecordDraft()) }
+    @Test(expected=IllegalArgumentException::class) fun conflictingCinIsRejected() = runTest {
+        RecordService(FakeRecords(),PatientService(FakePatients())).saveVerified(RecordDraft(cin="AB12",formType="MotherHistory",formFields=mapOf("cin" to "XX99")))
     }
 }
-
-private class FakePatientRepository : IPatientRepository {
-    var saved: Patient? = null
-    override suspend fun save(patient: Patient) { saved = patient }
-    override suspend fun findById(id: String) = saved?.takeIf { it.id == id }
-    override fun observeAll(): Flow<List<Patient>> = flowOf(listOfNotNull(saved))
+private class FakePatients: IPatientRepository {
+ var saved: Patient?=null
+ override suspend fun save(patient:Patient) { saved=patient }
+ override suspend fun findById(id:String)=saved?.takeIf { it.id==id }
+ override suspend fun findByCin(cin:String)=saved?.takeIf { it.cin==cin }
+ override fun observeAll():Flow<List<Patient>> = flowOf(listOfNotNull(saved))
 }
-
-private class FakeRecordRepository : IMedicalRecordRepository {
-    var saved: MedicalRecord? = null
-    override suspend fun save(record: MedicalRecord) { saved = record }
-    override suspend fun findById(id: String) = saved?.takeIf { it.id == id }
-    override fun observeAll(): Flow<List<MedicalRecord>> = flowOf(listOfNotNull(saved))
-    override fun search(query: String): Flow<List<MedicalRecord>> = observeAll()
+private class FakeRecords: IRecordRepository {
+ var saved:RecordWithForm?=null
+ override suspend fun save(patient:Patient,record:Record,fields:Map<String,String>) { saved=RecordWithForm(record,patient,fields) }
+ override suspend fun findById(id:String)=saved?.takeIf { it.id==id }
+ override fun observeAll():Flow<List<RecordWithForm>> = flowOf(listOfNotNull(saved))
+ override fun search(query:String)=observeAll()
 }

@@ -34,9 +34,9 @@ internal object FormOcrConfig {
     val ARABIC_NUMERIC_READER = ArabicModel.NUMERIC
     // Form 1's long record identifier still uses its original numeric specialist.
     val ARABIC_FAST_NUMERIC_FORMS = setOf(
-        "identification_and_history", "current_pregnancy", "labor_and_delivery",
-        "early_postpartum_mother", "early_postnatal_newborn",
-        "late_postpartum_mother", "late_postnatal_newborn",
+        "MotherHistory", "Pregnancy", "Delivery",
+        "MotherEarlyPP", "NeonateEarlyPN",
+        "MotherLatePP", "NeonateLatePN",
     )
     const val USE_COMPACT_ARABIC = true
     const val INVALID_NUMERIC_SPECIALIST_FALLBACK = true
@@ -47,26 +47,26 @@ internal object FormOcrConfig {
     fun isArabicDirectory(directory: String): Boolean = ArabicModel.entries.any { it.directory == directory }
 
     fun arabicModel(form: String): ArabicModel = when (form) {
-        "pregnancy_monitoring" -> ARABIC_FORM_1
-        "identification_and_history" -> ARABIC_FORM_2
-        "current_pregnancy" -> ARABIC_FORM_3
-        "labor_and_delivery" -> ARABIC_FORM_4
-        "early_postpartum_mother" -> ARABIC_FORM_5
-        "early_postnatal_newborn" -> ARABIC_FORM_6
-        "late_postpartum_mother" -> ARABIC_FORM_7
-        "late_postnatal_newborn" -> ARABIC_FORM_8
+        "RecordDetails" -> ARABIC_FORM_1
+        "MotherHistory" -> ARABIC_FORM_2
+        "Pregnancy" -> ARABIC_FORM_3
+        "Delivery" -> ARABIC_FORM_4
+        "MotherEarlyPP" -> ARABIC_FORM_5
+        "NeonateEarlyPN" -> ARABIC_FORM_6
+        "MotherLatePP" -> ARABIC_FORM_7
+        "NeonateLatePN" -> ARABIC_FORM_8
         else -> error("Unknown OCR form: $form")
     }
 
     fun profile(form: String): Profile = when (form) {
-        "pregnancy_monitoring" -> FORM_1
-        "identification_and_history" -> FORM_2
-        "current_pregnancy" -> FORM_3
-        "labor_and_delivery" -> FORM_4
-        "early_postpartum_mother" -> FORM_5
-        "early_postnatal_newborn" -> FORM_6
-        "late_postpartum_mother" -> FORM_7
-        "late_postnatal_newborn" -> FORM_8
+        "RecordDetails" -> FORM_1
+        "MotherHistory" -> FORM_2
+        "Pregnancy" -> FORM_3
+        "Delivery" -> FORM_4
+        "MotherEarlyPP" -> FORM_5
+        "NeonateEarlyPN" -> FORM_6
+        "MotherLatePP" -> FORM_7
+        "NeonateLatePN" -> FORM_8
         else -> error("Unknown OCR form: $form")
     }
 

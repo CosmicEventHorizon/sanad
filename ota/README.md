@@ -20,19 +20,19 @@ From the project root (all commands use the Arch-only wrapper):
 
 ```sh
 rtk proxy python ai/scripts/run_on_arch.py env ANDROID_HOME=/home/anon/.android_sdk ./gradlew :runtime:testDebugUnitTest :app:testDebugUnitTest :launcher:assembleRelease :app:assembleRelease
-rtk proxy python ai/scripts/run_on_arch.py python ota/build_release.py prepare --release 1.1.0 --sequence 1 --out ota/dist/1.1.0
+rtk proxy python ai/scripts/run_on_arch.py python ota/build_release.py prepare --release 1.3.0 --sequence 2 --out ota/dist/1.3.0
 ```
 
-`ota/dist/1.1.0/` contains the signed model-free installation APK, feature APK, upload directory, upload plan, manifest template and release summary. Upload files use hard links to existing immutable sources, avoiding another 3 GB model copy. Preparation verifies model-free APKs and aligned resource IDs. Finalization verifies staged bytes again. The local release host uses the existing Android debug signing key to preserve update compatibility with installed Sanad demo builds; preserve that key for later host APK releases. This is a release build, not a debuggable build. Signing keys are never committed.
+`ota/dist/1.3.0/` contains the signed model-free installation APK, feature APK, upload directory, upload plan, manifest template and release summary. Upload files use hard links to existing immutable sources, avoiding another 3 GB model copy. Preparation verifies model-free APKs and aligned resource IDs. Finalization verifies staged bytes again. The local release host uses the existing Android debug signing key to preserve update compatibility with installed Sanad demo builds; preserve that key for later host APK releases. This is a release build, not a debuggable build. Signing keys are never committed.
 
 ## Publishing to Drive
 
 Upload only after authentication/public-download checks are available:
 
-1. Create a `files` subfolder inside the channel folder and upload the files listed in `upload-plan.json` there. Keep release objects immutable and reuse existing uploads by filename/hash. **Do not put the 87 model files in the channel root**: keep the root small so its anonymous listing reliably includes `latest.json`.
+1. Create `releases/<version>/` inside the channel folder, with `features`, `forms` and `models` subfolders for new objects from `upload-plan.json`. Keep release objects immutable and reuse existing uploads by filename/hash. **Do not put model files in the channel root**: keep the root small so its anonymous listing reliably includes `latest.json`.
 2. Ensure the uploaded files inherit public read/download access. Test the files without cookies/sign-in, including a large specialist model and resumed requests.
 3. Produce a JSON mapping of uploaded filenames to real Drive file IDs.
-4. Run `rtk proxy python ota/build_release.py finalize --out ota/dist/1.1.0 --drive-map /path/to/ids.json`.
+4. Run `rtk proxy python ota/build_release.py finalize --out ota/dist/1.3.0 --drive-map /path/to/ids.json`.
 5. Upload/update the ordinary JSON file `latest.json` in the channel root **last**, preserving that file's ID on later releases. Do not convert it to a Google Doc. Keep exactly one file named `latest.json`.
 6. Verify a fresh install completes setup, renders the downloaded UI, and scans a form. Verify a subsequent code-only release downloads no unchanged models.
 
@@ -45,7 +45,7 @@ The anonymous folder listing is used to discover the manifest without a Google A
 `launcher` instrumentation verifies the setup gate, downloaded DEX, separate resources, native inference bridge and existing home UI. It loads a feature APK without installing that APK. The default fixture replaces the 2.8 GB specialist readers with explicit unusable placeholders and is **only a startup/module integration test**, not an OCR accuracy benchmark.
 
 ```sh
-rtk proxy python ota/make_device_fixture.py --dist ota/dist/1.1.0 --output ai/runs/ota/startup-fixture.zip
+rtk proxy python ota/make_device_fixture.py --dist ota/dist/1.3.0 --output ai/runs/ota/startup-fixture.zip
 rtk proxy env ANDROID_HOME=/home/anon/.android_sdk ./gradlew :launcher:assembleDebug :launcher:assembleDebugAndroidTest
 rtk proxy adb install -r launcher/build/outputs/apk/debug/launcher-debug.apk
 rtk proxy adb install -r launcher/build/outputs/apk/androidTest/debug/launcher-debug-androidTest.apk
@@ -55,11 +55,11 @@ rtk proxy adb shell am instrument -w -e fixture_zip /data/local/tmp/sanad-startu
 
 For full reader/pipeline benchmarks, generate the fixture with `--full`. Build/install the development app and its test APK; the custom test runner seeds all verified OTA objects before tests run. `ai/scripts/run_phone_dayone_validation.py --serial SERIAL --fixture-zip ai/runs/ota/full-fixture.zip` then exercises both scripts across eight forms, using the downloaded files. The released host APK is always built from `launcher`.
 
-`ota/run_device_validation.py --serial SERIAL --fixture ai/runs/ota/startup-fixture.zip` automates host/test installation, fixture transfer and the two module integration tests, saving a log and JSON summary. It does not publish to Drive.
+`ota/run_device_validation.py --serial SERIAL --fixture ai/runs/ota/startup-fixture.zip` automates host/test installation, fixture transfer and the four module integration tests, saving a log and JSON summary. It does not publish to Drive.
 
 ## GitHub release
 
-Push source to main, then publish `ota/dist/1.1.0/Sanad-1.1.0-OTA.apk` as the installation asset. Never attach the large development feature APK as the installer. Only the stripped `feature.apk` and asset files belong in Drive. Direct local publishing requires authenticated GitHub API access. The SSH-triggered Actions workflow below supplies its own release token instead.
+Push source to main, then publish `ota/dist/1.3.0/Sanad-1.3.0-OTA.apk` as the installation asset. Never attach the large development feature APK as the installer. Only the stripped `feature.apk` and asset files belong in Drive. Direct local publishing requires authenticated GitHub API access. The SSH-triggered Actions workflow below supplies its own release token instead.
 
 
 When local GitHub API login is unavailable, an SSH push to a temporary `release-upload/*` branch triggers `publish-ota-release.yml`. The branch carries the already signed public APK in parts below GitHub's per-file limit. CI reassembles it, verifies every part and the final SHA-256/model-free ZIP contents, and publishes with its `GITHUB_TOKEN`. No signing key is sent to CI. Delete the upload branch and its local worktree after independently verifying the release asset. Main retains only the workflow and verifier, not APK parts. User-requested production releases are published as normal latest releases after validation.
@@ -76,3 +76,9 @@ Downloaded partial objects remain on disk and are resumed after interruption/pro
 Progress totals count only missing unique content objects; unchanged models use no download data. The manifest file ID is cached after discovery, so later checks fetch the small JSON index directly instead of the much larger Drive folder HTML. A missing/inaccessible cached index is rediscovered. Current strict startup version checking remains enabled.
 
 The device validation runner now includes four Android tests: setup gating, loading the existing downloaded feature/resources/native bridge, background transfer progress across Activity recreation/destruction with notification Pause/Resume, and completion notification while backgrounded. The lifecycle tests use controlled small transfers and never redownload the multi-GB model pack. Channel downloads and hashes were separately verified against all 84 published objects.
+
+## Relational schema release (1.3.0)
+
+Drive sequence 2 publishes the canonical eight form names, schema version 3 metadata and typed Room implementation. The 1.3.0 installer keeps host API 1 and the background OTA service. Existing model weights are reused by SHA-256 even though form paths have changed. The release delta is approximately 14 MB for users whose objects are already cached. Fresh setup still requires the complete approximately 3.1 GB logical asset pack.
+
+Generate a local fixture from the prepared 1.3.0 release and run `ota/run_schema_validation.py --serial SERIAL --fixture PATH --output PATH` against the development app. It exercises six Android tests, including one native compact-reader pipeline; then use `ota/run_device_validation.py` to verify the downloaded feature through the host. Neither test fixture should ever be uploaded to Drive.

@@ -1,6 +1,6 @@
 package com.sanad.app.domain.service
 
-import com.sanad.app.domain.model.MedicalRecord
+import com.sanad.app.domain.model.RecordWithForm
 import com.sanad.app.domain.model.RecognizedField
 
 interface IFormClassificationService {
@@ -25,5 +25,5 @@ interface IConfidenceScoringService {
 }
 
 interface IRecordSyncService {
-    suspend fun sync(records: List<MedicalRecord>): Result<Int>
+    suspend fun sync(records: List<RecordWithForm>): Result<Int>
 }

@@ -1,10 +1,5 @@
 package com.sanad.app.domain.model
 
-data class Patient(
-    val id: String,
-    val fullName: String,
-    val dateOfBirth: String,
-    val phone: String,
-    val village: String,
-    val createdAt: Long = System.currentTimeMillis(),
-)
+data class Patient(val id: String, val cin: String, val firstName: String? = null, val lastName: String? = null, val dateOfBirth: String? = null) {
+    val fullName: String get() = listOfNotNull(firstName, lastName).joinToString(" ").ifBlank { cin }
+}

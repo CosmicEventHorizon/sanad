@@ -3,7 +3,7 @@ package com.sanad.app.presentation.records
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sanad.app.application.services.RecordService
-import com.sanad.app.domain.model.MedicalRecord
+import com.sanad.app.domain.model.RecordWithForm
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,7 +18,7 @@ class RecordsViewModel(private val service: RecordService) : ViewModel() {
     val query = _query.asStateFlow()
     val records = _query.flatMapLatest(service::observeRecords)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    private val _selected = MutableStateFlow<MedicalRecord?>(null)
+    private val _selected = MutableStateFlow<RecordWithForm?>(null)
     val selected = _selected.asStateFlow()
 
     fun setQuery(value: String) { _query.value = value }

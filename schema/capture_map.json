@@ -1,0 +1,6459 @@
+{
+  "RecordDetails": {
+    "form_number": [
+      {
+        "class_id": 0,
+        "relative_crop": [
+          1.0729782748243597,
+          -0.10959842721600077,
+          3.831882703318278,
+          0.8763265236344995
+        ]
+      }
+    ],
+    "region": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          1.1238018539974064,
+          -0.11638364593811046,
+          7.052144599514232,
+          0.8755708689316593
+        ]
+      }
+    ],
+    "province": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          1.1048968257041785,
+          -0.11461680599537072,
+          5.0704873751065,
+          0.8757677961793933
+        ]
+      }
+    ],
+    "health_facility_name": [
+      {
+        "class_id": 3,
+        "relative_crop": [
+          1.0325098599424805,
+          -0.08951249350380719,
+          3.2447288592003187,
+          0.8785658556106289
+        ]
+      }
+    ],
+    "health_facility_type": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "facility_mobility": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "parturient_name": [],
+    "high_risk_pregnancy": [
+      {
+        "class_id": 4,
+        "relative_crop": [
+          -0.13648048851281047,
+          0.13343084848940895,
+          -0.06344812884428153,
+          0.8404309667982426
+        ]
+      }
+    ],
+    "risk_factors_anemia": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -6.413095118073265,
+          -4.7838277569821415,
+          -6.195807192156644,
+          -4.061185957159127
+        ]
+      }
+    ],
+    "risk_factors_metrorrhagia": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -0.32038697756210965,
+          -4.7222487893629,
+          -0.10309843185995105,
+          -3.9996069895398945
+        ]
+      }
+    ],
+    "risk_factors_hypertension": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -6.414576405508312,
+          -3.1628080185127296,
+          -6.19728847959169,
+          -2.4401662186897157
+        ]
+      }
+    ],
+    "risk_factors_infection": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -0.3218678518067979,
+          -3.101229050893497,
+          -0.10457930610463928,
+          -2.378587251070483
+        ]
+      }
+    ],
+    "risk_factors_diabetes": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -6.416057692943358,
+          -1.5417882800433182,
+          -6.198769767026737,
+          -0.8191437318954107
+        ]
+      }
+    ],
+    "risk_factors_preeclampsia": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -0.323349552432202,
+          -1.4802093124240854,
+          -0.10606100673004426,
+          -0.7575702609259731
+        ]
+      }
+    ],
+    "risk_factors_cardiopathy": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -6.417538980378405,
+          0.07922871010119154,
+          -6.200251054461783,
+          0.801873258249099
+        ]
+      }
+    ],
+    "risk_factors_eclampsia": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -0.3248304266768902,
+          0.14081317437021945,
+          -0.10754188097473161,
+          0.8634522258683318
+        ]
+      }
+    ],
+    "risk_factors_other": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          0.4315262551129012,
+          -0.64404214385828,
+          1.4534103781082315,
+          0.7529937167919952
+        ]
+      }
+    ]
+  },
+  "MotherHistory": {
+    "age_years": [
+      {
+        "class_id": 0,
+        "relative_crop": [
+          1.1874856542342151,
+          -0.11157530625106793,
+          8.339145361575135,
+          0.8771731430346605
+        ]
+      }
+    ],
+    "cin": [],
+    "education_level": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          1.0515421019867843,
+          -0.0773816051935593,
+          3.017616908295895,
+          0.8809514788840501
+        ]
+      }
+    ],
+    "occupation": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          1.0882999318149893,
+          -0.09674939830612395,
+          4.231956498648296,
+          0.878811376327801
+        ]
+      }
+    ],
+    "address": [],
+    "phone": [],
+    "spouse_name": [],
+    "spouse_occupation": [
+      {
+        "class_id": 3,
+        "relative_crop": [
+          1.0882999318149884,
+          -0.09675555345047948,
+          4.231956498648292,
+          0.8788058812782944
+        ]
+      }
+    ],
+    "consanguinity": [
+      {
+        "class_id": 4,
+        "relative_crop": [
+          -0.23417327243540165,
+          0.1345934249641037,
+          -0.0769449507848996,
+          0.8459214420049996
+        ]
+      }
+    ],
+    "desired_pregnancy": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          -0.17962034957023776,
+          0.13342349939659293,
+          -0.05901980629818948,
+          0.8385630986476416
+        ]
+      }
+    ],
+    "family_history_woman_family_hypertension": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          6.033606012979947,
+          -0.3194494774848273,
+          10.879123080082334,
+          1.2189384792116238
+        ]
+      }
+    ],
+    "family_history_spouse_family_hypertension": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          11.343761702955163,
+          -0.3194494774848273,
+          16.18927877005755,
+          1.2189384792116238
+        ]
+      }
+    ],
+    "family_history_woman_family_diabetes": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          3.5131551264763403,
+          -0.31730074153530263,
+          6.330571938272309,
+          1.2109149099897412
+        ]
+      }
+    ],
+    "family_history_spouse_family_diabetes": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          6.600735194197949,
+          -0.31730074153530263,
+          9.418152005993917,
+          1.2109149099897412
+        ]
+      }
+    ],
+    "family_history_woman_family_hereditary_diseases": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          1.2778028483805346,
+          -0.30871141213709885,
+          2.3011172255575127,
+          1.1783266963910932
+        ]
+      }
+    ],
+    "family_history_spouse_family_hereditary_diseases": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          2.399243261725168,
+          -0.30871141213709885,
+          3.422557638902146,
+          1.1783266963910932
+        ]
+      }
+    ],
+    "family_history_woman_family_malformations": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          1.93569176336953,
+          -0.31316831455242444,
+          3.4837016378163126,
+          1.1955046674109964
+        ]
+      }
+    ],
+    "family_history_spouse_family_malformations": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          3.632140940845456,
+          -0.31316831455242444,
+          5.180150815292238,
+          1.1955046674109964
+        ]
+      }
+    ],
+    "family_history_woman_family_allergies": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          2.7032215181969543,
+          -0.31566229411184676,
+          4.862021024944319,
+          1.2052209580942523
+        ]
+      }
+    ],
+    "family_history_spouse_family_allergies": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          5.069029196824203,
+          -0.31566229411184676,
+          7.227828703571568,
+          1.2052209580942523
+        ]
+      }
+    ],
+    "woman_history_medical": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          -0.008101743583067367,
+          2.386601041315041,
+          1.8243890138404792,
+          5.037234712782793
+        ]
+      }
+    ],
+    "woman_history_surgical": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          -0.006147798473831068,
+          2.330170810262533,
+          1.7730061540036703,
+          4.964820538670044
+        ]
+      }
+    ],
+    "woman_history_gynecological": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          0.03501872033669279,
+          2.263752005588781,
+          1.7663483349072804,
+          4.879939506068587
+        ]
+      }
+    ],
+    "gravidity": [
+      {
+        "class_id": 6,
+        "relative_crop": [
+          1.0959530232084929,
+          -0.09895372866371421,
+          1.8279791682161244,
+          0.8785641837836065
+        ]
+      }
+    ],
+    "parity": [
+      {
+        "class_id": 7,
+        "relative_crop": [
+          1.1422801954664634,
+          -0.107338241161264,
+          2.227736317927274,
+          0.8776376842484944
+        ]
+      }
+    ],
+    "living_children": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          1.0406441773427604,
+          -0.06526288117771561,
+          1.350721158774795,
+          0.8822870662460475
+        ]
+      }
+    ],
+    "tetanus_vaccination_dose_1": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          -2.6539855317194383,
+          0.13824042535515219,
+          -0.872051631903163,
+          0.8687934424413708
+        ]
+      }
+    ],
+    "tetanus_vaccination_dose_2": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          6.199182022046897,
+          0.16140234277643722,
+          7.981115921863171,
+          0.8919608983412305
+        ]
+      }
+    ],
+    "tetanus_vaccination_dose_3": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          15.052351264454755,
+          0.18456426019772226,
+          16.83428347562951,
+          0.9151228157625155
+        ]
+      }
+    ],
+    "tetanus_vaccination_dose_4": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          23.905517129579568,
+          0.20773171609759045,
+          25.687452718037363,
+          0.9382902716623838
+        ]
+      }
+    ],
+    "tetanus_vaccination_dose_5": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          32.75868637198742,
+          0.23089917199745014,
+          34.54061858316217,
+          0.9614521890836687
+        ]
+      }
+    ],
+    "rubella_vaccinated": [
+      {
+        "class_id": 9,
+        "relative_crop": [
+          -0.1265124276218389,
+          0.1313679977683479,
+          -0.04156964090692039,
+          0.8256356813145752
+        ]
+      }
+    ],
+    "rubella_vaccination_date": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          1.351413119663124,
+          -0.11784080815213516,
+          8.500568629643425,
+          0.8764820444351324
+        ]
+      }
+    ],
+    "hepatitis_b_vaccinated": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          -0.12114425806187057,
+          0.1310697200590279,
+          -0.03980575979950551,
+          0.8237332815215831
+        ]
+      }
+    ],
+    "hepatitis_b_vaccination_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          1.3514131196631292,
+          -0.1178463253021994,
+          8.500568629643478,
+          0.8764765272850683
+        ]
+      }
+    ],
+    "cervical_smear_or_via_result": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          1.0281547360617083,
+          -0.040711501024719765,
+          1.7441275972502843,
+          0.8850000256822401
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[0].anomaly_type": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          -0.116670392099266,
+          -0.29016685795845065,
+          2.895741186398837,
+          1.3348268862570898
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[0].count": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          3.1188829768274076,
+          -0.2901655095462411,
+          4.792445038736256,
+          1.3348282915943501
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[0].date": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          5.01558664699077,
+          -0.2901655095462411,
+          7.860642152235814,
+          1.3348282915943501
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[0].place": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          8.083783760490327,
+          -0.2901655095462411,
+          10.370985245099087,
+          1.3348282915943501
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[0].gestational_age_weeks": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          10.5941268533536,
+          -0.2901655095462411,
+          14.080714482330368,
+          1.3348282915943501
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[0].other_description": [],
+    "MotherHistoryPregnancyAnomaly[1].anomaly_type": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          -0.050561707267147926,
+          -0.28201851676204026,
+          1.2960251365537576,
+          1.29756180366151
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[1].count": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          1.3957723960061212,
+          -0.2820171368659572,
+          2.1438762311426927,
+          1.2975632388917693
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[1].date": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          2.2436234091609024,
+          -0.2820171368659572,
+          3.515399928893074,
+          1.2975632388917693
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[1].place": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          3.6151471069112833,
+          -0.2820171368659572,
+          4.637555681597931,
+          1.2975632388917693
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[1].gestational_age_weeks": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          4.737302859616141,
+          -0.2820171368659572,
+          6.295852516150664,
+          1.2975632388917693
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[1].other_description": [],
+    "MotherHistoryPregnancyAnomaly[2].anomaly_type": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          -0.06424371513949823,
+          -0.28540862923405486,
+          1.7023340004200227,
+          1.3133812930467492
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[2].count": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          1.8331917215876266,
+          -0.28540716254788334,
+          2.8146238290979904,
+          1.3133828157400274
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[2].date": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          2.9454814434327057,
+          -0.28540716254788334,
+          4.613916026200325,
+          1.3133828157400274
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[2].place": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          4.74477364053504,
+          -0.28540716254788334,
+          6.086064187465872,
+          1.3133828157400274
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[2].gestational_age_weeks": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          6.216921801800586,
+          -0.28540716254788334,
+          8.261572025780513,
+          1.3133828157400274
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[2].other_description": [],
+    "MotherHistoryPregnancyAnomaly[3].anomaly_type": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.0668312772897911,
+          -0.28615003356032453,
+          1.8326291505565246,
+          1.3170153400677125
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[3].count": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          1.9733300440676178,
+          -0.2861484926597553,
+          3.0285858838840447,
+          1.3170169371286737
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[3].date": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          3.1692866625262357,
+          -0.2861484926597553,
+          4.963221590214162,
+          1.3170169371286737
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[3].place": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          5.103922368856352,
+          -0.2861484926597553,
+          6.546105349938803,
+          1.3170169371286737
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[3].gestational_age_weeks": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          6.686806128580993,
+          -0.2861484926597553,
+          8.885255794865216,
+          1.3170169371286737
+        ]
+      }
+    ],
+    "MotherHistoryPregnancyAnomaly[3].other_description": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          1.0411873056205598,
+          -0.18595219770857452,
+          1.8502167471106572,
+          1.3170153400677125
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[0].delivery_number": [
+      {
+        "class_id": 44,
+        "relative_crop": [
+          2.5225483425956803,
+          -0.04259312543481608,
+          4.2648252901307515,
+          2.564637376498134
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[0].date": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          7.890412062048132,
+          -0.1542995979913091,
+          13.331218441978077,
+          2.396032702121047
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[0].delivery_method": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          1.8322757998416364,
+          -0.14940177664142296,
+          3.0936428787819104,
+          2.321060740158007
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[0].cesarean_indication": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          1.5091305905248662,
+          -0.1480393558533396,
+          2.546338241492843,
+          2.300861721623625
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[0].maternal_complication": [
+      {
+        "class_id": 41,
+        "relative_crop": [
+          1.9504373054799637,
+          -0.14963594784985546,
+          3.2887583023918765,
+          2.3266546630217775
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[0].newborn_weight_g": [
+      {
+        "class_id": 42,
+        "relative_crop": [
+          1.8239453411778583,
+          -0.14916051745154213,
+          3.073429298609176,
+          2.320346802626579
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[0].newborn_complication": [
+      {
+        "class_id": 43,
+        "relative_crop": [
+          1.458340642740108,
+          -0.147567777921909,
+          2.4557411149996535,
+          2.296536515760801
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[1].delivery_number": [
+      {
+        "class_id": 44,
+        "relative_crop": [
+          4.404207445933558,
+          -0.04259312543481608,
+          6.14648439346863,
+          2.564637376498134
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[1].date": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          13.766482952372472,
+          -0.1542995979913091,
+          19.207289332302416,
+          2.396032702121047
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[1].delivery_method": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          3.194552245097132,
+          -0.14940177664142296,
+          4.455919324037406,
+          2.321060740158007
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[1].cesarean_indication": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          2.629314853570281,
+          -0.1480393558533396,
+          3.666522504538259,
+          2.300861721623625
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[1].maternal_complication": [
+      {
+        "class_id": 41,
+        "relative_crop": [
+          3.395823982144829,
+          -0.14963594784985546,
+          4.734144979056742,
+          2.3266546630217775
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[1].newborn_weight_g": [
+      {
+        "class_id": 42,
+        "relative_crop": [
+          3.1733880152036815,
+          -0.14916051745154213,
+          4.422871972635,
+          2.320346802626579
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[1].newborn_complication": [
+      {
+        "class_id": 43,
+        "relative_crop": [
+          2.535533152780417,
+          -0.147567777921909,
+          3.532933625039963,
+          2.296536515760801
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[2].delivery_number": [
+      {
+        "class_id": 44,
+        "relative_crop": [
+          6.285866549271436,
+          -0.04259312543481608,
+          8.028143496806507,
+          2.564637376498134
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[2].date": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          19.64255384269681,
+          -0.1542995979913091,
+          25.083360222626755,
+          2.396032702121047
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[2].delivery_method": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          4.556828690352628,
+          -0.14940177664142296,
+          5.8181957692929025,
+          2.321060740158007
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[2].cesarean_indication": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          3.749499116615697,
+          -0.1480393558533396,
+          4.786706767583674,
+          2.300861721623625
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[2].maternal_complication": [
+      {
+        "class_id": 41,
+        "relative_crop": [
+          4.841210658809695,
+          -0.14963594784985546,
+          6.179531655721608,
+          2.3266546630217775
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[2].newborn_weight_g": [
+      {
+        "class_id": 42,
+        "relative_crop": [
+          4.522830689229505,
+          -0.14916051745154213,
+          5.772314646660823,
+          2.320346802626579
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[2].newborn_complication": [
+      {
+        "class_id": 43,
+        "relative_crop": [
+          3.612725662820727,
+          -0.147567777921909,
+          4.6101261350802725,
+          2.296536515760801
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[3].delivery_number": [
+      {
+        "class_id": 44,
+        "relative_crop": [
+          8.167525652609314,
+          -0.04259312543481608,
+          9.909802600144385,
+          2.564637376498134
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[3].date": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          25.51862473302115,
+          -0.1542995979913091,
+          30.959431112951094,
+          2.396032702121047
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[3].delivery_method": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          5.919105135608123,
+          -0.14940177664142296,
+          7.180472214548397,
+          2.321060740158007
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[3].cesarean_indication": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          4.869683379661112,
+          -0.1480393558533396,
+          5.906891030629089,
+          2.300861721623625
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[3].maternal_complication": [
+      {
+        "class_id": 41,
+        "relative_crop": [
+          6.286597335474561,
+          -0.14963594784985546,
+          7.624918332386473,
+          2.3266546630217775
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[3].newborn_weight_g": [
+      {
+        "class_id": 42,
+        "relative_crop": [
+          5.872273363255328,
+          -0.14916051745154213,
+          7.121757320686646,
+          2.320346802626579
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[3].newborn_complication": [
+      {
+        "class_id": 43,
+        "relative_crop": [
+          4.689918172861036,
+          -0.147567777921909,
+          5.687318645120581,
+          2.296536515760801
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[4].delivery_number": [
+      {
+        "class_id": 44,
+        "relative_crop": [
+          10.049184755947191,
+          -0.04259312543481608,
+          11.791461703482263,
+          2.564637376498134
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[4].date": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          31.394695623345488,
+          -0.1542995979913091,
+          36.83550200327543,
+          2.396032702121047
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[4].delivery_method": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          7.28138158086362,
+          -0.14940177664142296,
+          8.542748659803895,
+          2.321060740158007
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[4].cesarean_indication": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          5.989867642706527,
+          -0.1480393558533396,
+          7.027075293674504,
+          2.300861721623625
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[4].maternal_complication": [
+      {
+        "class_id": 41,
+        "relative_crop": [
+          7.731984012139426,
+          -0.14963594784985546,
+          9.070305009051339,
+          2.3266546630217775
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[4].newborn_weight_g": [
+      {
+        "class_id": 42,
+        "relative_crop": [
+          7.221716037281152,
+          -0.14916051745154213,
+          8.471199994712471,
+          2.320346802626579
+        ]
+      }
+    ],
+    "MotherHistoryDelivery[4].newborn_complication": [
+      {
+        "class_id": 43,
+        "relative_crop": [
+          5.767110682901345,
+          -0.147567777921909,
+          6.76451115516089,
+          2.296536515760801
+        ]
+      }
+    ]
+  },
+  "Pregnancy": {
+    "last_menstrual_period_date": [
+      {
+        "class_id": 0,
+        "relative_crop": [
+          1.166632843423387,
+          -0.12740013509970882,
+          4.0828070865760075,
+          0.8725263506849996
+        ]
+      }
+    ],
+    "height_cm": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          1.1551047457316224,
+          -0.12738681235462757,
+          3.093988621604749,
+          0.8724786509716473
+        ]
+      }
+    ],
+    "blood_group": [
+      {
+        "class_id": 4,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "rhesus_factor": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "expected_delivery_date": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          1.028347599332755,
+          -0.12690304833145127,
+          1.5244495124420872,
+          0.8691219484562156
+        ]
+      }
+    ],
+    "post_term_date": [
+      {
+        "class_id": 3,
+        "relative_crop": [
+          1.0271016394188366,
+          -0.12687570189894193,
+          1.5013948035271747,
+          0.8689346607194908
+        ]
+      }
+    ],
+    "PregnancyVisit[0].visit_number": [],
+    "PregnancyVisit[0].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          2.7233223221770637,
+          -0.18899299180474682,
+          3.7217687245835966,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[0].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          4.064212804133958,
+          -0.16822711974458626,
+          5.55435675283295,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[0].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          2.0326297116117136,
+          -0.1456313527625791,
+          2.7779383038674057,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[0].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          2.6967411885795896,
+          -0.1248559003800771,
+          3.6856203345215364,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[0].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          3.5631753089681464,
+          -0.08253256233127804,
+          4.8699276820753,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[0].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          12.54487531356447,
+          -0.062067569376650256,
+          14.708413755459006,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[0].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          14.982297716096767,
+          -0.062067569376650256,
+          17.145836157991305,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[0].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          1.7810775835000496,
+          -0.03851442498810731,
+          2.4343451674287255,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[0].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          1.6971003052213436,
+          -0.017042807387934844,
+          2.319603903874363,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[0].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          1.9626441631195906,
+          0.003972896955635019,
+          2.682593618572402,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[0].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          4.007200054058586,
+          0.024239201010156808,
+          5.477234690246827,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[0].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          1.923331920414183,
+          0.04673104311353288,
+          2.628945404009976,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[0].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          4.308178715375833,
+          0.06693488915428114,
+          5.888816767507632,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[0].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          8.013949012060655,
+          0.08790125391337811,
+          10.954382695294722,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[0].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          1.6672009597906798,
+          0.11110749121995078,
+          2.278957835532932,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[0].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          2.383111826638566,
+          0.13178941602626904,
+          3.257615070155764,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[0].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          2.1047919286017995,
+          0.15335971471598342,
+          2.877209720871315,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[0].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          3.204012531057385,
+          0.1741440724407028,
+          4.379893654671941,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[0].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          3.353101135137622,
+          0.003066383950416307,
+          4.583846096784824,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[0].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          3.0353606583349064,
+          0.024576716211506477,
+          4.149546967598069,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[0].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          4.302380729319954,
+          0.04555214023271431,
+          5.881745552870168,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[0].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          2.4641693424677085,
+          0.06763181062310619,
+          3.368797866456485,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[0].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          1.601990209370672,
+          0.08985008697692137,
+          2.1901369472073773,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[0].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          4.725357901362113,
+          0.10962811157957497,
+          6.460306718704188,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[0].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          2.5967050364382955,
+          0.13166201445229703,
+          3.550161111941087,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[0].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          2.719071162692024,
+          0.1529666516654602,
+          3.717517565098557,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[0].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          3.3897856888384803,
+          0.17407615220000655,
+          4.634594169020273,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[0].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          2.1191353247185836,
+          0.19607012236861715,
+          2.897378109368547,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[0].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          1.9605261901990658,
+          0.21756163062041572,
+          2.6805637928708053,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[0].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          10.67280775543318,
+          0.04498468731429783,
+          14.593055103803318,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[0].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          2.286379989984227,
+          0.08912608318608317,
+          3.126295185924602,
+          1.584728135778889
+        ]
+      }
+    ],
+    "PregnancyVisit[1].visit_number": [],
+    "PregnancyVisit[1].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          3.8415822928723813,
+          -0.18899299180474682,
+          4.8400286952789155,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[1].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          5.7331740266768305,
+          -0.16822711974458626,
+          7.223317975375824,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[1].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          2.8673753349380893,
+          -0.1456313527625791,
+          3.6126839271937823,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[1].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          3.8042858320345703,
+          -0.1248559003800771,
+          4.7931649779765175,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[1].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          5.026737966848159,
+          -0.08253256233127804,
+          6.333490339955313,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[1].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          17.697951459322528,
+          -0.062067569376650256,
+          19.86148990121707,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[1].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          20.13537386185483,
+          -0.062067569376650256,
+          22.29891230374937,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[1].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          2.5127372775001673,
+          -0.03851442498810731,
+          3.166004861428844,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[1].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          2.394304335712726,
+          -0.017042807387934844,
+          3.016807934365746,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[1].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          2.7689875532267396,
+          0.003972896955635019,
+          3.4889370086795517,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[1].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          5.653638846589417,
+          0.024239201010156808,
+          7.123673482777658,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[1].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          2.7136190220414718,
+          0.04673104311353288,
+          3.419232505637265,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[1].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          6.078493333763449,
+          0.06693488915428114,
+          7.65913138589525,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[1].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          11.307234737282812,
+          0.08790125391337811,
+          14.247668420516883,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[1].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          2.3523686606220022,
+          0.11110749121995078,
+          2.964125536364254,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[1].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          3.362555459377828,
+          0.13178941602626904,
+          4.237058702895027,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[1].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          2.9698998559436576,
+          0.15335971471598342,
+          3.7423176482131746,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[1].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          4.520999389505689,
+          0.1741440724407028,
+          5.696880513120246,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[1].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          4.7315354921824895,
+          0.003066383950416307,
+          5.962280453829693,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[1].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          4.283249324709649,
+          0.024576716211506477,
+          5.397435633972813,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[1].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          6.071269331696195,
+          0.04555214023271431,
+          7.65063415524641,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[1].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          3.477353289335139,
+          0.06763181062310619,
+          4.381981813323916,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[1].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          2.260714555747782,
+          0.08985008697692137,
+          2.848861293584488,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[1].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          6.668500576785238,
+          0.10962811157957497,
+          8.403449394127314,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[1].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          3.664575841001423,
+          0.13166201445229703,
+          4.618031916504216,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[1].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          3.8373311333873414,
+          0.1529666516654602,
+          4.835777535793875,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[1].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          4.7839711866420895,
+          0.17407615220000655,
+          6.028779666823884,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[1].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          2.9907672435265433,
+          0.19607012236861715,
+          3.769010028176507,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[1].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          2.7669683051914147,
+          0.21756163062041572,
+          3.487005907863155,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[1].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          15.063484785607736,
+          0.04498468731429783,
+          18.983732133977878,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[1].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          3.227085009437448,
+          0.08912608318608317,
+          4.067000205377823,
+          1.584728135778889
+        ]
+      }
+    ],
+    "PregnancyVisit[2].visit_number": [],
+    "PregnancyVisit[2].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          4.959842263567698,
+          -0.18899299180474682,
+          5.958288665974234,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[2].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          7.402135249219702,
+          -0.16822711974458626,
+          8.892279197918697,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[2].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          3.702120958264464,
+          -0.1456313527625791,
+          4.447429550520159,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[2].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          4.911830475489551,
+          -0.1248559003800771,
+          5.900709621431498,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[2].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          6.49030062472817,
+          -0.08253256233127804,
+          7.797052997835325,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[2].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          22.851027605080585,
+          -0.062067569376650256,
+          25.014566046975123,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[2].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          25.288450007612884,
+          -0.062067569376650256,
+          27.45198844950743,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[2].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          3.2443969715002843,
+          -0.03851442498810731,
+          3.8976645554289613,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[2].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          3.0915083662041085,
+          -0.017042807387934844,
+          3.7140119648571286,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[2].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          3.5753309433338876,
+          0.003972896955635019,
+          4.2952803987867005,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[2].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          7.300077639120247,
+          0.024239201010156808,
+          8.77011227530849,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[2].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          3.5039061236687594,
+          0.04673104311353288,
+          4.2095196072645535,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[2].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          7.848807952151063,
+          0.06693488915428114,
+          9.429446004282866,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[2].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          14.600520462504967,
+          0.08790125391337811,
+          17.54095414573904,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[2].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          3.0375363614533244,
+          0.11110749121995078,
+          3.6492932371955766,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[2].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          4.3419990921170895,
+          0.13178941602626904,
+          5.2165023356342894,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[2].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          3.8350077832855156,
+          0.15335971471598342,
+          4.607425575555033,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[2].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          5.8379862479539915,
+          0.1741440724407028,
+          7.01386737156855,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[2].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          6.1099698492273555,
+          0.003066383950416307,
+          7.34071481087456,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[2].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          5.531137991084392,
+          0.024576716211506477,
+          6.645324300347555,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[2].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          7.840157934072435,
+          0.04555214023271431,
+          9.41952275762265,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[2].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          4.490537236202568,
+          0.06763181062310619,
+          5.395165760191346,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[2].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          2.919438902124892,
+          0.08985008697692137,
+          3.5075856399615986,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[2].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          8.611643252208362,
+          0.10962811157957497,
+          10.346592069550438,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[2].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          4.732446645564549,
+          0.13166201445229703,
+          5.685902721067343,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[2].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          4.955591104082658,
+          0.1529666516654602,
+          5.954037506489193,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[2].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          6.178156684445698,
+          0.17407615220000655,
+          7.4229651646274935,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[2].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          3.8623991623345018,
+          0.19607012236861715,
+          4.640641946984466,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[2].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          3.573410420183763,
+          0.21756163062041572,
+          4.293448022855504,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[2].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          19.454161815782292,
+          0.04498468731429783,
+          23.374409164152432,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[2].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          4.167790028890668,
+          0.08912608318608317,
+          5.007705224831045,
+          1.584728135778889
+        ]
+      }
+    ],
+    "PregnancyVisit[3].visit_number": [],
+    "PregnancyVisit[3].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          6.078102234263016,
+          -0.18899299180474682,
+          7.07654863666955,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[3].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          9.071096471762575,
+          -0.16822711974458626,
+          10.561240420461566,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[3].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          4.53686658159084,
+          -0.1456313527625791,
+          5.282175173846533,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[3].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          6.019375118944532,
+          -0.1248559003800771,
+          7.008254264886478,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[3].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          7.953863282608182,
+          -0.08253256233127804,
+          9.260615655715336,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[3].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          28.004103750838645,
+          -0.062067569376650256,
+          30.167642192733183,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[3].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          30.441526153370944,
+          -0.062067569376650256,
+          32.60506459526548,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[3].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          3.976056665500402,
+          -0.03851442498810731,
+          4.629324249429078,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[3].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          3.788712396695491,
+          -0.017042807387934844,
+          4.41121599534851,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[3].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          4.381674333441037,
+          0.003972896955635019,
+          5.101623788893849,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[3].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          8.946516431651078,
+          0.024239201010156808,
+          10.416551067839318,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[3].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          4.294193225296048,
+          0.04673104311353288,
+          4.999806708891841,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[3].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          9.619122570538678,
+          0.06693488915428114,
+          11.199760622670478,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[3].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          17.893806187727126,
+          0.08790125391337811,
+          20.83423987096119,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[3].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          3.722704062284647,
+          0.11110749121995078,
+          4.334460938026898,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[3].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          5.321442724856351,
+          0.13178941602626904,
+          6.19594596837355,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[3].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          4.700115710627374,
+          0.15335971471598342,
+          5.47253350289689,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[3].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          7.154973106402296,
+          0.1741440724407028,
+          8.330854230016852,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[3].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          7.488404206272223,
+          0.003066383950416307,
+          8.719149167919426,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[3].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          6.779026657459135,
+          0.024576716211506477,
+          7.893212966722296,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[3].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          9.609046536448675,
+          0.04555214023271431,
+          11.188411359998888,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[3].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          5.503721183069998,
+          0.06763181062310619,
+          6.4083497070587745,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[3].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          3.5781632485020025,
+          0.08985008697692137,
+          4.166309986338708,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[3].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          10.554785927631485,
+          0.10962811157957497,
+          12.28973474497356,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[3].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          5.800317450127676,
+          0.13166201445229703,
+          6.753773525630469,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[3].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          6.073851074777976,
+          0.1529666516654602,
+          7.0722974771845095,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[3].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          7.572342182249307,
+          0.17407615220000655,
+          8.8171506624311,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[3].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          4.7340310811424615,
+          0.19607012236861715,
+          5.512273865792425,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[3].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          4.379852535176111,
+          0.21756163062041572,
+          5.099890137847852,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[3].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          23.84483884595685,
+          0.04498468731429783,
+          27.765086194326983,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[3].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          5.1084950483438885,
+          0.08912608318608317,
+          5.948410244284264,
+          1.584728135778889
+        ]
+      }
+    ],
+    "PregnancyVisit[4].visit_number": [],
+    "PregnancyVisit[4].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          7.196362204958334,
+          -0.18899299180474682,
+          8.194808607364868,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[4].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          10.740057694305445,
+          -0.16822711974458626,
+          12.23020164300444,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[4].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          5.3716122049172155,
+          -0.1456313527625791,
+          6.1169207971729085,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[4].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          7.1269197623995115,
+          -0.1248559003800771,
+          8.115798908341459,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[4].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          9.417425940488194,
+          -0.08253256233127804,
+          10.724178313595347,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[4].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          33.1571798965967,
+          -0.062067569376650256,
+          35.32071833849123,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[4].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          35.594602299128994,
+          -0.062067569376650256,
+          37.758140741023546,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[4].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          4.707716359500519,
+          -0.03851442498810731,
+          5.360983943429195,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[4].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          4.485916427186872,
+          -0.017042807387934844,
+          5.108420025839893,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[4].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          5.188017723548186,
+          0.003972896955635019,
+          5.907967179000997,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[4].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          10.592955224181907,
+          0.024239201010156808,
+          12.062989860370148,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[4].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          5.0844803269233365,
+          0.04673104311353288,
+          5.79009381051913,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[4].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          11.389437188926294,
+          0.06693488915428114,
+          12.970075241058096,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[4].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          21.18709191294928,
+          0.08790125391337811,
+          24.12752559618335,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[4].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          4.407871763115969,
+          0.11110749121995078,
+          5.0196286388582205,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[4].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          6.300886357595614,
+          0.13178941602626904,
+          7.175389601112812,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[4].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          5.565223637969232,
+          0.15335971471598342,
+          6.337641430238749,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[4].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          8.471959964850598,
+          0.1741440724407028,
+          9.647841088465155,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[4].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          8.866838563317089,
+          0.003066383950416307,
+          10.097583524964291,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[4].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          8.026915323833876,
+          0.024576716211506477,
+          9.141101633097039,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[4].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          11.377935138824913,
+          0.04555214023271431,
+          12.95729996237513,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[4].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          6.516905129937427,
+          0.06763181062310619,
+          7.421533653926204,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[4].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          4.2368875948791125,
+          0.08985008697692137,
+          4.825034332715818,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[4].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          12.497928603054609,
+          0.10962811157957497,
+          14.232877420396685,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[4].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          6.8681882546908035,
+          0.13166201445229703,
+          7.821644330193596,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[4].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          7.192111045473293,
+          0.1529666516654602,
+          8.190557447879826,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[4].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          8.966527680052916,
+          0.17407615220000655,
+          10.21133616023471,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[4].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          5.60566299995042,
+          0.19607012236861715,
+          6.383905784600385,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[4].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          5.18629465016846,
+          0.21756163062041572,
+          5.9063322528402,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[4].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          28.2355158761314,
+          0.04498468731429783,
+          32.15576322450154,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[4].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          6.049200067797109,
+          0.08912608318608317,
+          6.8891152637374855,
+          1.584728135778889
+        ]
+      }
+    ],
+    "PregnancyVisit[5].visit_number": [],
+    "PregnancyVisit[5].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          8.314622175653653,
+          -0.18899299180474682,
+          9.313068578060186,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[5].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          12.409018916848321,
+          -0.16822711974458626,
+          13.899162865547313,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[5].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          6.2063578282435925,
+          -0.1456313527625791,
+          6.951666420499285,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[5].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          8.234464405854494,
+          -0.1248559003800771,
+          9.22334355179644,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[5].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          10.880988598368209,
+          -0.08253256233127804,
+          12.18774097147536,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[5].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          38.310256042354766,
+          -0.062067569376650256,
+          40.4737944842493,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[5].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          40.74767844488706,
+          -0.062067569376650256,
+          42.911216886781595,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[5].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          5.439376053500638,
+          -0.03851442498810731,
+          6.092643637429314,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[5].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          5.183120457678256,
+          -0.017042807387934844,
+          5.8056240563312755,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[5].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          5.994361113655336,
+          0.003972896955635019,
+          6.714310569108147,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[5].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          12.239394016712739,
+          0.024239201010156808,
+          13.709428652900979,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[5].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          5.8747674285506255,
+          0.04673104311353288,
+          6.580380912146418,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[5].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          13.159751807313913,
+          0.06693488915428114,
+          14.740389859445711,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[5].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          24.480377638171444,
+          0.08790125391337811,
+          27.420811321405505,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[5].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          5.093039463947291,
+          0.11110749121995078,
+          5.704796339689543,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[5].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          7.280329990334877,
+          0.13178941602626904,
+          8.154833233852074,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[5].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          6.430331565311092,
+          0.15335971471598342,
+          7.202749357580608,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[5].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          9.788946823298904,
+          0.1741440724407028,
+          10.96482794691346,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[5].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          10.245272920361957,
+          0.003066383950416307,
+          11.476017882009158,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[5].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          9.274803990208621,
+          0.024576716211506477,
+          10.388990299471782,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[5].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          13.146823741201157,
+          0.04555214023271431,
+          14.72618856475137,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[5].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          7.5300890768048605,
+          0.06763181062310619,
+          8.434717600793636,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[5].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          4.895611941256223,
+          0.08985008697692137,
+          5.4837586790929285,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[5].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          14.441071278477734,
+          0.10962811157957497,
+          16.17602009581981,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[5].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          7.936059059253933,
+          0.13166201445229703,
+          8.889515134756724,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[5].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          8.310371016168613,
+          0.1529666516654602,
+          9.308817418575144,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[5].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          10.360713177856526,
+          0.17407615220000655,
+          11.605521658038318,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[5].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          6.47729491875838,
+          0.19607012236861715,
+          7.255537703408343,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[5].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          5.99273676516081,
+          0.21756163062041572,
+          6.712774367832549,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[5].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          32.62619290630597,
+          0.04498468731429783,
+          36.5464402546761,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[5].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          6.989905087250332,
+          0.08912608318608317,
+          7.829820283190706,
+          1.584728135778889
+        ]
+      }
+    ],
+    "PregnancyVisit[6].visit_number": [],
+    "PregnancyVisit[6].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          9.43288214634897,
+          -0.18899299180474682,
+          10.431328548755504,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[6].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          14.077980139391192,
+          -0.16822711974458626,
+          15.568124088090185,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[6].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          7.041103451569968,
+          -0.1456313527625791,
+          7.78641204382566,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[6].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          9.342009049309473,
+          -0.1248559003800771,
+          10.33088819525142,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[6].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          12.344551256248218,
+          -0.08253256233127804,
+          13.651303629355372,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[6].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          43.463332188112815,
+          -0.062067569376650256,
+          45.62687063000735,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[6].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          45.900754590645114,
+          -0.062067569376650256,
+          48.06429303253966,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[6].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          6.1710357475007545,
+          -0.03851442498810731,
+          6.82430333142943,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[6].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          5.880324488169638,
+          -0.017042807387934844,
+          6.502828086822658,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[6].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          6.800704503762484,
+          0.003972896955635019,
+          7.520653959215296,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[6].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          13.885832809243567,
+          0.024239201010156808,
+          15.35586744543181,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[6].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          6.665054530177914,
+          0.04673104311353288,
+          7.370668013773707,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[6].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          14.930066425701526,
+          0.06693488915428114,
+          16.510704477833325,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[6].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          27.773663363393595,
+          0.08790125391337811,
+          30.714097046627664,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[6].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          5.778207164778613,
+          0.11110749121995078,
+          6.389964040520866,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[6].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          8.259773623074139,
+          0.13178941602626904,
+          9.134276866591335,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[6].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          7.2954394926529496,
+          0.15335971471598342,
+          8.067857284922466,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[6].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          11.105933681747207,
+          0.1741440724407028,
+          12.281814805361764,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[6].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          11.623707277406822,
+          0.003066383950416307,
+          12.854452239054027,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[6].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          10.522692656583361,
+          0.024576716211506477,
+          11.636878965846526,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[6].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          14.915712343577395,
+          0.04555214023271431,
+          16.49507716712761,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[6].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          8.543273023672288,
+          0.06763181062310619,
+          9.447901547661065,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[6].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          5.554336287633332,
+          0.08985008697692137,
+          6.14248302547004,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[6].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          16.384213953900854,
+          0.10962811157957497,
+          18.119162771242934,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[6].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          9.003929863817058,
+          0.13166201445229703,
+          9.95738593931985,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[6].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          9.42863098686393,
+          0.1529666516654602,
+          10.427077389270462,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[6].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          11.754898675660135,
+          0.17407615220000655,
+          12.999707155841929,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[6].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          7.348926837566339,
+          0.19607012236861715,
+          8.127169622216304,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[6].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          6.799178880153158,
+          0.21756163062041572,
+          7.5192164828248975,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[6].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          37.01686993648052,
+          0.04498468731429783,
+          40.93711728485066,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[6].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          7.9306101067035515,
+          0.08912608318608317,
+          8.770525302643927,
+          1.584728135778889
+        ]
+      }
+    ],
+    "PregnancyVisit[7].visit_number": [],
+    "PregnancyVisit[7].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          10.551142117044288,
+          -0.18899299180474682,
+          11.549588519450822,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[7].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          15.746941361934065,
+          -0.16822711974458626,
+          17.23708531063306,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[7].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          7.875849074896343,
+          -0.1456313527625791,
+          8.621157667152037,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[7].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          10.449553692764454,
+          -0.1248559003800771,
+          11.438432838706401,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[7].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          13.80811391412823,
+          -0.08253256233127804,
+          15.114866287235385,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[7].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          48.61640833387088,
+          -0.062067569376650256,
+          50.77994677576542,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[7].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          51.05383073640318,
+          -0.062067569376650256,
+          53.217369178297716,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[7].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          6.902695441500872,
+          -0.03851442498810731,
+          7.555963025429549,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[7].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          6.57752851866102,
+          -0.017042807387934844,
+          7.2000321173140405,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[7].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          7.607047893869633,
+          0.003972896955635019,
+          8.326997349322443,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[7].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          15.532271601774399,
+          0.024239201010156808,
+          17.00230623796264,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[7].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          7.455341631805202,
+          0.04673104311353288,
+          8.160955115400995,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[7].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          16.70038104408914,
+          0.06693488915428114,
+          18.28101909622094,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[7].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          31.066949088615754,
+          0.08790125391337811,
+          34.00738277184982,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[7].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          6.463374865609936,
+          0.11110749121995078,
+          7.0751317413521875,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[7].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          9.2392172558134,
+          0.13178941602626904,
+          10.113720499330599,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[7].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          8.160547419994808,
+          0.15335971471598342,
+          8.932965212264325,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[7].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          12.422920540195511,
+          0.1741440724407028,
+          13.598801663810068,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[7].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          13.00214163445169,
+          0.003066383950416307,
+          14.232886596098894,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[7].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          11.770581322958105,
+          0.024576716211506477,
+          12.884767632221267,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[7].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          16.684600945953637,
+          0.04555214023271431,
+          18.26396576950385,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[7].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          9.556456970539717,
+          0.06763181062310619,
+          10.461085494528495,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[7].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          6.213060634010444,
+          0.08985008697692137,
+          6.801207371847149,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[7].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          18.327356629323983,
+          0.10962811157957497,
+          20.062305446666056,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[7].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          10.071800668380186,
+          0.13166201445229703,
+          11.025256743882979,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[7].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          10.546890957559246,
+          0.1529666516654602,
+          11.54533735996578,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[7].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          13.149084173463743,
+          0.17407615220000655,
+          14.393892653645539,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[7].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          8.220558756374299,
+          0.19607012236861715,
+          8.998801541024262,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[7].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          7.6056209951455065,
+          0.21756163062041572,
+          8.325658597817245,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[7].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          41.407546966655076,
+          0.04498468731429783,
+          45.327794315025216,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[7].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          8.871315126156773,
+          0.08912608318608317,
+          9.711230322097148,
+          1.584728135778889
+        ]
+      }
+    ],
+    "PregnancyVisit[8].visit_number": [],
+    "PregnancyVisit[8].appointment_date": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          11.669402087739606,
+          -0.18899299180474682,
+          12.66784849014614,
+          1.3070626563310173
+        ]
+      }
+    ],
+    "PregnancyVisit[8].attendance_date": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          17.415902584476935,
+          -0.16822711974458626,
+          18.90604653317593,
+          1.3286071100539505
+        ]
+      }
+    ],
+    "PregnancyVisit[8].outreach_visits": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          8.71059469822272,
+          -0.1456313527625791,
+          9.455903290478412,
+          1.3496221547527636
+        ]
+      }
+    ],
+    "PregnancyVisit[8].gestational_age_weeks": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          11.557098336219434,
+          -0.1248559003800771,
+          12.545977482161382,
+          1.371177793249862
+        ]
+      }
+    ],
+    "PregnancyVisit[8].weight_kg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          15.271676572008243,
+          -0.08253256233127804,
+          16.578428945115398,
+          1.414077040396051
+        ]
+      }
+    ],
+    "PregnancyVisit[8].systolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          53.769484479628936,
+          -0.062067569376650256,
+          55.93302292152347,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[8].diastolic_bp_mmhg": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          56.20690688216123,
+          -0.062067569376650256,
+          58.37044532405578,
+          1.435834560492129
+        ]
+      }
+    ],
+    "PregnancyVisit[8].skeletal_abnormalities": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          7.63435513550099,
+          -0.03851442498810731,
+          8.287622719429667,
+          1.4562884085266106
+        ]
+      }
+    ],
+    "PregnancyVisit[8].conjunctiva_condition": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          7.274732549152403,
+          -0.017042807387934844,
+          7.897236147805423,
+          1.4775895716654788
+        ]
+      }
+    ],
+    "PregnancyVisit[8].breast_exam": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          8.413391283976782,
+          0.003972896955635019,
+          9.133340739429594,
+          1.4991118831661971
+        ]
+      }
+    ],
+    "PregnancyVisit[8].edema": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          17.17871039430523,
+          0.024239201010156808,
+          18.648745030493473,
+          1.5210465696750632
+        ]
+      }
+    ],
+    "PregnancyVisit[8].active_fetal_movements": [
+      {
+        "class_id": 21,
+        "relative_crop": [
+          8.24562873343249,
+          0.04673104311353288,
+          8.951242217028284,
+          1.541811557125681
+        ]
+      }
+    ],
+    "PregnancyVisit[8].fundal_height_cm": [
+      {
+        "class_id": 22,
+        "relative_crop": [
+          18.470695662476757,
+          0.06693488915428114,
+          20.051333714608557,
+          1.5638643616500556
+        ]
+      }
+    ],
+    "PregnancyVisit[8].fetal_heart_rate_bpm": [
+      {
+        "class_id": 23,
+        "relative_crop": [
+          34.36023481383791,
+          0.08790125391337811,
+          37.30066849707198,
+          1.5855197652136135
+        ]
+      }
+    ],
+    "PregnancyVisit[8].speculum_exam": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          7.148542566441258,
+          0.11110749121995078,
+          7.76029944218351,
+          1.6056765685169396
+        ]
+      }
+    ],
+    "PregnancyVisit[8].cervix_condition": [
+      {
+        "class_id": 25,
+        "relative_crop": [
+          10.218660888552662,
+          0.13178941602626904,
+          11.09316413206986,
+          1.6275133758709373
+        ]
+      }
+    ],
+    "PregnancyVisit[8].fetal_presentation": [
+      {
+        "class_id": 26,
+        "relative_crop": [
+          9.025655347336667,
+          0.15335971471598342,
+          9.798073139606183,
+          1.6487277610811581
+        ]
+      }
+    ],
+    "PregnancyVisit[8].pelvis_exam": [
+      {
+        "class_id": 27,
+        "relative_crop": [
+          13.739907398643814,
+          0.1741440724407028,
+          14.91578852225837,
+          1.6705559614832741
+        ]
+      }
+    ],
+    "PregnancyVisit[8].glycosuria": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          14.380575991496558,
+          0.003066383950416307,
+          15.61132095314376,
+          1.4995661392921136
+        ]
+      }
+    ],
+    "PregnancyVisit[8].albuminuria": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          13.018469989332848,
+          0.024576716211506477,
+          14.132656298596011,
+          1.5208763466637896
+        ]
+      }
+    ],
+    "PregnancyVisit[8].rubella_result": [
+      {
+        "class_id": 30,
+        "relative_crop": [
+          18.453489548329877,
+          0.04555214023271431,
+          20.03285437188009,
+          1.5424816127284864
+        ]
+      }
+    ],
+    "PregnancyVisit[8].toxoplasmosis_result": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          10.569640917407149,
+          0.06763181062310619,
+          11.474269441395924,
+          1.5634484332713794
+        ]
+      }
+    ],
+    "PregnancyVisit[8].syphilis_result": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          6.871784980387553,
+          0.08985008697692137,
+          7.459931718224261,
+          1.5842633674074393
+        ]
+      }
+    ],
+    "PregnancyVisit[8].hepatitis_b_surface_antigen_result": [
+      {
+        "class_id": 33,
+        "relative_crop": [
+          20.270499304747105,
+          0.10962811157957497,
+          22.005448122089184,
+          1.6066845931940186
+        ]
+      }
+    ],
+    "PregnancyVisit[8].hiv_result": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          11.139671472943313,
+          0.13166201445229703,
+          12.093127548446105,
+          1.6276054574387535
+        ]
+      }
+    ],
+    "PregnancyVisit[8].hemoglobin_g_dl": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          11.665150928254564,
+          0.1529666516654602,
+          12.663597330661098,
+          1.6490174209664676
+        ]
+      }
+    ],
+    "PregnancyVisit[8].platelets_per_ul": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          14.543269671267353,
+          0.17407615220000655,
+          15.788078151449147,
+          1.6706051986011792
+        ]
+      }
+    ],
+    "PregnancyVisit[8].blood_glucose_g_l": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          9.092190675182257,
+          0.19607012236861715,
+          9.870433459832222,
+          1.6914576664558574
+        ]
+      }
+    ],
+    "PregnancyVisit[8].irregular_antibody_screen_result": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          8.412063110137854,
+          0.21756163062041572,
+          9.132100712809596,
+          1.7127054897206204
+        ]
+      }
+    ],
+    "PregnancyVisit[8].iron_given": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          45.79822399682963,
+          0.04498468731429783,
+          49.718471345199774,
+          1.5427938958215075
+        ]
+      }
+    ],
+    "PregnancyVisit[8].examiner_role": [
+      {
+        "class_id": 40,
+        "relative_crop": [
+          9.812020145609994,
+          0.08912608318608317,
+          10.651935341550368,
+          1.584728135778889
+        ]
+      }
+    ]
+  },
+  "Delivery": {
+    "patient_name": [],
+    "delivery_setting": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "facility_type": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "other_facility_type": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          0.21559445357338652,
+          -0.5618921230943685,
+          0.9915887222797788,
+          0.6711588200320587
+        ]
+      }
+    ],
+    "qualified_attendant_present": [
+      {
+        "class_id": 0,
+        "relative_crop": [
+          -0.10362631289462665,
+          0.20885295786270813,
+          -0.033970979472481067,
+          0.8897699726649156
+        ]
+      }
+    ],
+    "other_attendant": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          0.21260876896174769,
+          -0.5617416041804111,
+          0.98860296416142,
+          0.6713093389460176
+        ]
+      }
+    ],
+    "delivery_date": [
+      {
+        "class_id": 3,
+        "relative_crop": [
+          1.0432969530962621,
+          -0.12255331618703214,
+          2.018166152090564,
+          0.8205316050978398
+        ]
+      }
+    ],
+    "delivery_mode": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "instruments_forceps": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          -5.026609352614312,
+          -4.381835304877056,
+          -4.760766017512357,
+          -3.6631327675465606
+        ]
+      }
+    ],
+    "instruments_vacuum": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          -5.022762854131063,
+          -2.954827787062391,
+          -4.756919015626612,
+          -2.2361252497318964
+        ]
+      }
+    ],
+    "episiotomy": [
+      {
+        "class_id": 4,
+        "relative_crop": [
+          -0.1980095833568566,
+          0.1810396835142295,
+          -0.06491196941713528,
+          0.885890543332601
+        ]
+      }
+    ],
+    "cesarean_indication": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          -3.531493363644869,
+          1.65724263324932,
+          4.056433433577544,
+          3.0842882572932613
+        ]
+      }
+    ],
+    "complications_present": [
+      {
+        "class_id": 6,
+        "relative_crop": [
+          -0.3375114176728041,
+          -0.03309252706804933,
+          -0.2640244645730694,
+          0.6503658684944118
+        ]
+      }
+    ],
+    "complication_timing_during_delivery": [
+      {
+        "class_id": 6,
+        "relative_crop": [
+          -0.10932661752452044,
+          0.20590100455297755,
+          -0.03583966442478592,
+          0.889356811728498
+        ]
+      }
+    ],
+    "complication_timing_postpartum": [
+      {
+        "class_id": 6,
+        "relative_crop": [
+          -0.10826333369884733,
+          1.5629223923942828,
+          -0.0347763805991127,
+          2.2463807879567517
+        ]
+      }
+    ],
+    "complication_types_preeclampsia": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          -0.23414596347336813,
+          0.1761407579273005,
+          -0.07675778455963034,
+          0.8852152616653759
+        ]
+      }
+    ],
+    "complication_types_eclampsia": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          -0.2320111701874018,
+          1.496030978774594,
+          -0.07462269324305038,
+          2.205100111712632
+        ]
+      }
+    ],
+    "complication_types_hemorrhage": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          -0.22987637690143548,
+          2.815921199621888,
+          -0.07248819798769768,
+          3.524995703359963
+        ]
+      }
+    ],
+    "complication_types_infection": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          -0.2277412855848555,
+          4.13581679126921,
+          -0.0703531066711176,
+          4.844885924207256
+        ]
+      }
+    ],
+    "complication_types_other": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          -0.22560649229888918,
+          5.4557070121165046,
+          -0.06821801535453764,
+          6.164781515854579
+        ]
+      }
+    ],
+    "other_complication": [
+      {
+        "class_id": 7,
+        "relative_crop": [
+          0.5426200761482437,
+          0.025888803307930586,
+          0.9921230612345253,
+          1.2712268931409052
+        ]
+      }
+    ],
+    "newborn_status": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "newborn_sex": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          1.1599884444748465,
+          -0.1279293354164165,
+          2.7610082867529218,
+          0.8565677202259334
+        ]
+      }
+    ],
+    "birth_weight_g": [
+      {
+        "class_id": 9,
+        "relative_crop": [
+          1.0498894699222392,
+          -0.12348927464090698,
+          1.9235781691526328,
+          0.8268387083166393
+        ]
+      }
+    ],
+    "head_circumference_cm": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          1.0324338285512782,
+          -0.12022505942205364,
+          1.5192884393180954,
+          0.8049827252519351
+        ]
+      }
+    ],
+    "newborn_abnormality": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          1.0516160076422036,
+          -0.1236979991971443,
+          3.3759938963258147,
+          0.8282362510828031
+        ]
+      }
+    ],
+    "gestational_age_weeks": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          1.0602496983536063,
+          -0.12456981154155133,
+          1.8138964802017392,
+          0.8340735854977966
+        ]
+      }
+    ]
+  },
+  "MotherEarlyPP": {
+    "visit_timing": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "consultation_date": [
+      {
+        "class_id": 0,
+        "relative_crop": [
+          1.0450932692377655,
+          -0.10279680314873918,
+          1.9533856506359601,
+          0.876965668709605
+        ]
+      }
+    ],
+    "temperature_c": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          1.3840571290083763,
+          -0.12358396118381776,
+          4.768521869168255,
+          0.8746477644553308
+        ]
+      }
+    ],
+    "systolic_bp_mmhg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          1.3183109477286044,
+          -0.12299995156011045,
+          3.4268857655436546,
+          0.8747178376433278
+        ]
+      }
+    ],
+    "diastolic_bp_mmhg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          3.617720349315712,
+          -0.12299995156011045,
+          5.726295167130766,
+          0.8747178376433278
+        ]
+      }
+    ],
+    "pulse_bpm": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          1.1784121613748302,
+          -0.12033921473060205,
+          2.75064328671875,
+          0.8750146701258243
+        ]
+      }
+    ],
+    "weight_kg": [
+      {
+        "class_id": 3,
+        "relative_crop": [
+          1.1784107904921037,
+          -0.12034473760149766,
+          3.199852767195323,
+          0.8750091472549287
+        ]
+      }
+    ],
+    "conjunctiva_condition": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "uterine_globe_present": [
+      {
+        "class_id": 4,
+        "relative_crop": [
+          -0.1348421837039684,
+          0.1396290201822709,
+          -0.0446792744987371,
+          0.8539289048200751
+        ]
+      }
+    ],
+    "lochia_odorless": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          -0.6569212849231107,
+          0.14201329815537034,
+          -0.21766719141156277,
+          0.8685442375811783
+        ]
+      }
+    ],
+    "lochia_foul_smelling": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          3.176308436360478,
+          0.15895732068843094,
+          3.615562529872024,
+          0.8854827318850307
+        ]
+      }
+    ],
+    "lochia_clear": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          -0.6592625830149763,
+          1.591199888329769,
+          -0.22000848950343022,
+          2.317730827755579
+        ]
+      }
+    ],
+    "lochia_bloody": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          3.1739671382686105,
+          1.6081439108628317,
+          3.6132212317801566,
+          2.3346693220594315
+        ]
+      }
+    ],
+    "lochia_yellowish": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          7.554799911762643,
+          1.6275037695612933,
+          7.994053169693141,
+          2.354029180757893
+        ]
+      }
+    ],
+    "perineum_condition": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "perineum_repaired": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          4.958694091000071,
+          1.6221141894622995,
+          5.269535461893494,
+          2.3473181189240178
+        ]
+      }
+    ],
+    "sphincter_condition": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "cesarean_performed": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          -0.26434370178690914,
+          0.14108788541174844,
+          -0.08758897435074064,
+          0.8628774481266255
+        ]
+      }
+    ],
+    "cesarean_scar_condition": [
+      {
+        "class_id": 6,
+        "relative_crop": [
+          -1.8215403292589691,
+          1.4055105956029887,
+          7.301915917459037,
+          2.850658228406358
+        ]
+      }
+    ],
+    "breast_conditions_normal": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          -0.46487587912302386,
+          0.14175548572043495,
+          -0.15403441632853898,
+          0.8669604156262685
+        ]
+      }
+    ],
+    "breast_conditions_lymphangitis": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          2.247737961912849,
+          0.15866582423070175,
+          2.558579424707334,
+          0.8838707541365396
+        ]
+      }
+    ],
+    "breast_conditions_mastitis_or_abscess": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          5.735384413431143,
+          0.1804072938767991,
+          6.046225284920417,
+          0.9056122237826327
+        ]
+      }
+    ],
+    "calf_findings_normal": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -0.46487515037626215,
+          0.14175548572043228,
+          -0.1540337794828387,
+          0.8669604156262669
+        ]
+      }
+    ],
+    "calf_findings_red": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          2.2477375930159775,
+          0.1586658242307032,
+          2.558578963909401,
+          0.8838707541365337
+        ]
+      }
+    ],
+    "calf_findings_warm": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          4.960350632060736,
+          0.17557616274096993,
+          5.27119200295416,
+          0.9007810926468004
+        ]
+      }
+    ],
+    "calf_findings_painful_dorsiflexion": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          7.67296426241053,
+          0.19248650125123667,
+          7.983805041998918,
+          0.9176914311570714
+        ]
+      }
+    ],
+    "complications_present": [],
+    "complications_hemorrhage": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.2869005997765548,
+          0.14120925783923483,
+          -0.09506306038035284,
+          0.8636197480781581
+        ]
+      }
+    ],
+    "complications_breast_complication": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          3.5396261062548384,
+          0.1797121285829324,
+          3.7314637368829096,
+          0.9021226188218557
+        ]
+      }
+    ],
+    "complications_infection": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.28785917302689634,
+          1.4921161050233196,
+          -0.09602154239882521,
+          2.214526595262239
+        ]
+      }
+    ],
+    "complications_anemia": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          3.538667441772627,
+          1.5306189757670172,
+          3.7305050724006983,
+          2.2530294660059367
+        ]
+      }
+    ],
+    "complications_eclampsia": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.288817746277238,
+          2.843022952207409,
+          -0.09698020688103604,
+          3.5654334424463276
+        ]
+      }
+    ],
+    "complications_other": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          3.5377087772904168,
+          2.8815258229511063,
+          3.729546407918488,
+          3.6039363131900255
+        ]
+      }
+    ],
+    "complications_phlebitis": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.28977622829571015,
+          4.193929799391489,
+          -0.09793868889950819,
+          4.9163402896304085
+        ]
+      }
+    ],
+    "medications_taken": [],
+    "iron_prescribed": [
+      {
+        "class_id": 7,
+        "relative_crop": [
+          -0.9972493304082499,
+          0.14222360021482267,
+          -0.3304329846953179,
+          0.8698516750914953
+        ]
+      }
+    ],
+    "vitamin_a_prescribed": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          -0.3099067464454893,
+          0.1413090116950731,
+          -0.10268612967199064,
+          0.8642579736613392
+        ]
+      }
+    ],
+    "other_treatment": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          -0.9733105701684017,
+          1.2608561715423612,
+          1.4292182382303698,
+          2.5226475086090177
+        ]
+      }
+    ],
+    "next_appointment_date": [
+      {
+        "class_id": 9,
+        "relative_crop": [
+          1.0448731699128162,
+          -0.10267713967330672,
+          1.9487323671709962,
+          0.8769874704427475
+        ]
+      }
+    ],
+    "wants_family_planning": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          -0.12316841840085413,
+          0.13935070922947723,
+          -0.0408112444790919,
+          0.8522199018198571
+        ]
+      }
+    ],
+    "family_planning_method": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "other_family_planning_method": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          0.5258198696804668,
+          -0.38461165022358446,
+          1.013468066972325,
+          0.9410476462750917
+        ]
+      }
+    ],
+    "contraception_prescribed": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          -0.2012618010248366,
+          0.1406067837614477,
+          -0.06668707823540121,
+          0.8599350851938459
+        ]
+      }
+    ],
+    "family_planning_referral": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          -0.3642591881088597,
+          0.14151224026617776,
+          -0.12069543674798766,
+          0.8654727541149785
+        ]
+      }
+    ],
+    "reason_declined_family_planning": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          0.011965198616680162,
+          1.7465939624665343,
+          1.9740742935168896,
+          3.5557717284424335
+        ]
+      }
+    ]
+  },
+  "NeonateEarlyPN": {
+    "consultation_date": [
+      {
+        "class_id": 0,
+        "relative_crop": [
+          1.0448028431734224,
+          -0.08241126334879467,
+          1.952834080670889,
+          0.8799581355641453
+        ]
+      }
+    ],
+    "age_days": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          1.239071211536244,
+          -0.11724081388563379,
+          3.96457387053494,
+          0.8761003598453141
+        ]
+      }
+    ],
+    "temperature_c": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          1.0821134588061416,
+          -0.10160611987171586,
+          2.018233680091317,
+          0.8778342143001268
+        ]
+      }
+    ],
+    "weight_g": [
+      {
+        "class_id": 3,
+        "relative_crop": [
+          1.1771124031538478,
+          -0.1143479530656758,
+          3.6449508546013694,
+          0.8764211719837152
+        ]
+      }
+    ],
+    "length_cm": [
+      {
+        "class_id": 4,
+        "relative_crop": [
+          1.184529964250697,
+          -0.11479462413639174,
+          3.2882457446273503,
+          0.8763661361839623
+        ]
+      }
+    ],
+    "head_circumference_cm": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          1.0603493667590431,
+          -0.0932053364973009,
+          1.7483527709818,
+          0.8787652440052032
+        ]
+      }
+    ],
+    "premature": [
+      {
+        "class_id": 6,
+        "relative_crop": [
+          -0.14570486417459028,
+          0.13509538301762014,
+          -0.048028361309340406,
+          0.8402525167358573
+        ]
+      }
+    ],
+    "small_for_gestational_age": [
+      {
+        "class_id": 7,
+        "relative_crop": [
+          -0.139651404973421,
+          0.13487991105908514,
+          -0.04603294410631831,
+          0.8389455905029917
+        ]
+      }
+    ],
+    "feeding_method": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "danger_signs_convulsions": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -6.151466461068965,
+          -3.446143979756467,
+          -5.962566675247175,
+          -2.681660688790606
+        ]
+      }
+    ],
+    "danger_signs_refusal_to_feed": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -3.214528123169319,
+          -3.38697461433993,
+          -3.0256286062354736,
+          -2.622491323374069
+        ]
+      }
+    ],
+    "danger_signs_hematemesis": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -0.2775898748989879,
+          -3.327805248923393,
+          -0.08869071648240034,
+          -2.563321957957532
+        ]
+      }
+    ],
+    "danger_signs_melena": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          2.6593483733713437,
+          -3.2686358835068563,
+          2.848247531787931,
+          -2.5041525925409953
+        ]
+      }
+    ],
+    "danger_signs_diarrhea": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -6.153571764041145,
+          -1.7345677937574666,
+          -5.964671978219355,
+          -0.9700786990284467
+        ]
+      }
+    ],
+    "danger_signs_jaundice": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -3.216633336512184,
+          -1.6753984283409298,
+          -3.027733819578339,
+          -0.9109093336119098
+        ]
+      }
+    ],
+    "danger_signs_subcostal_retractions": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -0.27969580527636895,
+          -1.6162290629243974,
+          -0.09079592982526574,
+          -0.851739968195373
+        ]
+      }
+    ],
+    "danger_signs_cough": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          2.657242442993963,
+          -1.5570596975078606,
+          2.846142318445066,
+          -0.7925706027788406
+        ]
+      }
+    ],
+    "danger_signs_abnormal_respiratory_rate": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -6.155677067013325,
+          -0.022985803995312137,
+          -5.966777370820849,
+          0.741497486970549
+        ]
+      }
+    ],
+    "danger_signs_fever": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -3.218738908372308,
+          0.0361835614212247,
+          -3.029839391438462,
+          0.8006668523870857
+        ]
+      }
+    ],
+    "danger_signs_hypothermia": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -0.28180101861923423,
+          0.09535292683776153,
+          -0.09290114316813114,
+          0.8598362178036225
+        ]
+      }
+    ],
+    "danger_signs_other": [],
+    "other_danger_sign": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          1.0587467631233667,
+          -0.0923525861418556,
+          4.035348367694423,
+          0.8788598126812053
+        ]
+      }
+    ],
+    "trauma_or_malformations_caput_or_cephalohematoma": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -6.040985151939091,
+          -7.1110569924218625,
+          -5.862158385651805,
+          -6.3942096025904345
+        ]
+      }
+    ],
+    "trauma_or_malformations_congenital_hip_dislocation": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -6.0427567338610295,
+          -5.684461435898827,
+          -5.863929882723803,
+          -4.9676140460673945
+        ]
+      }
+    ],
+    "trauma_or_malformations_reduced_limb_mobility": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -6.044528315782969,
+          -4.257865879375787,
+          -5.865701549495684,
+          -3.5410157684929437
+        ]
+      }
+    ],
+    "trauma_or_malformations_other": [],
+    "other_trauma_or_malformation": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          1.0587469968935066,
+          -0.0923550317541163,
+          4.035349166556335,
+          0.8788547501838941
+        ]
+      }
+    ],
+    "breastfeeding_evaluation": [
+      {
+        "class_id": 37,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "vaccines_given_today_bcg": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -3.1625080013494524,
+          3.4678004380892684,
+          -2.983680980512344,
+          4.184647827920704
+        ]
+      }
+    ],
+    "vaccines_given_today_hepatitis_b": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -1.8279497742652158,
+          3.4944313682806993,
+          -1.6491224140283425,
+          4.211278758112128
+        ]
+      }
+    ],
+    "vitamin_d_supplementation": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          -0.10783710840080629,
+          0.13340805100538267,
+          -0.03554613383670313,
+          0.829778516730856
+        ]
+      }
+    ],
+    "complications_or_malformations_jaundice": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          -0.5977786220033316,
+          0.13886481385180666,
+          -0.19704414577113305,
+          0.8637215329882938
+        ]
+      }
+    ],
+    "complications_or_malformations_infection": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          3.3897169524674404,
+          0.17477101200449935,
+          3.7904518089814205,
+          0.899622228275366
+        ]
+      }
+    ],
+    "complications_or_malformations_conjunctivitis": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          7.377212526938213,
+          0.21067445872437757,
+          7.777947383452192,
+          0.9355284264280586
+        ]
+      }
+    ],
+    "complications_or_malformations_trauma": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          -0.6022448413825674,
+          1.7617066587425276,
+          -0.20151055529125939,
+          2.4865606264462086
+        ]
+      }
+    ],
+    "complications_or_malformations_malformation": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          3.385250923229096,
+          1.7976128568952119,
+          3.785985779743075,
+          2.522466824598893
+        ]
+      }
+    ],
+    "complications_or_malformations_other": [
+      {
+        "class_id": 39,
+        "relative_crop": [
+          -0.6067112509026937,
+          3.3845512550660546,
+          -0.20597658452960455,
+          4.109399719904115
+        ]
+      }
+    ],
+    "examiner_role": [
+      {
+        "class_id": 9,
+        "relative_crop": [
+          1.1302943039731996,
+          -0.1103600519289879,
+          9.382558018445673,
+          0.8768603778545889
+        ]
+      }
+    ],
+    "decision": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          1.0692999660777547,
+          -0.09728740709464545,
+          7.740799285791067,
+          0.878314955259265
+        ]
+      }
+    ],
+    "treatment": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          1.0537720405967916,
+          -0.08937889967916035,
+          5.821728013968788,
+          0.8791872007222945
+        ]
+      }
+    ],
+    "transferred": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          -0.3740504253030983,
+          0.1381273227842233,
+          -0.1232975056237714,
+          0.8590976513538566
+        ]
+      }
+    ],
+    "referral_facility": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          1.0285867514670377,
+          -0.05935290336404775,
+          3.056416514633578,
+          0.8825171024369384
+        ]
+      }
+    ],
+    "advice_given": [],
+    "follow_up_date": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          1.024248596198781,
+          -0.04830810444604805,
+          1.5157012106956516,
+          0.883741977524132
+        ]
+      }
+    ]
+  },
+  "MotherLatePP": {
+    "visit_timing": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "consultation_date": [
+      {
+        "class_id": 0,
+        "relative_crop": [
+          1.0445595043872427,
+          -0.06586358482475174,
+          1.9523714865439092,
+          0.8823868314922435
+        ]
+      }
+    ],
+    "temperature_c": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          1.3780067504418703,
+          -0.11762353022309546,
+          4.747286254062953,
+          0.8766814937415957
+        ]
+      }
+    ],
+    "systolic_bp_mmhg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          1.3135352536024845,
+          -0.11613335114801182,
+          3.414255616488761,
+          0.8768459200019821
+        ]
+      }
+    ],
+    "diastolic_bp_mmhg": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          3.6043833650318673,
+          -0.11613335114801182,
+          5.705103727918141,
+          0.8768459200019821
+        ]
+      }
+    ],
+    "pulse_bpm": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          1.1760233990130933,
+          -0.10936098846561793,
+          2.7449666265829964,
+          0.877593182051547
+        ]
+      }
+    ],
+    "weight_kg": [
+      {
+        "class_id": 3,
+        "relative_crop": [
+          1.1760236398210584,
+          -0.10936706365233162,
+          3.193240488665749,
+          0.8775925117158436
+        ]
+      }
+    ],
+    "conjunctiva_condition": [
+      {
+        "class_id": 17,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "uterine_globe_present": [
+      {
+        "class_id": 4,
+        "relative_crop": [
+          -0.13470527559816436,
+          0.1307055496614034,
+          -0.044208445990193024,
+          0.8247254618144421
+        ]
+      }
+    ],
+    "lochia_odorless": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          -0.6549253044663974,
+          0.13645103779372536,
+          -0.2149367730062589,
+          0.8609783245701074
+        ]
+      }
+    ],
+    "lochia_foul_smelling": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          3.168540861674073,
+          0.17997482888721422,
+          3.6085285596647454,
+          0.9045021156635962
+        ]
+      }
+    ],
+    "lochia_clear": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          -0.6609654576914243,
+          1.575557943654587,
+          -0.2209777597007525,
+          2.3000852304309714
+        ]
+      }
+    ],
+    "lochia_bloody": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          3.162500708449046,
+          1.619081734748076,
+          3.6024875729702517,
+          2.3436090215244603
+        ]
+      }
+    ],
+    "lochia_yellowish": [
+      {
+        "class_id": 19,
+        "relative_crop": [
+          7.532175255291697,
+          1.668814583324754,
+          7.972163786751837,
+          2.393341870101138
+        ]
+      }
+    ],
+    "perineum_condition": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "perineum_repaired": [
+      {
+        "class_id": 24,
+        "relative_crop": [
+          4.947359349826717,
+          1.654826093430468,
+          5.2589528534061465,
+          2.375970416553394
+        ]
+      }
+    ],
+    "sphincter_condition": [
+      {
+        "class_id": 28,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "cesarean_performed": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          -0.2639427200149673,
+          0.13418851177894786,
+          -0.08662250785853953,
+          0.846696846259539
+        ]
+      }
+    ],
+    "cesarean_scar_condition": [
+      {
+        "class_id": 6,
+        "relative_crop": [
+          -1.834987515701191,
+          1.3840179002133977,
+          7.274407238542605,
+          2.8128953486153807
+        ]
+      }
+    ],
+    "breast_conditions_normal": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          -0.4638082016484516,
+          0.1358113738507975,
+          -0.15221556419682236,
+          0.8569566821031921
+        ]
+      }
+    ],
+    "breast_conditions_lymphangitis": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          2.2439127468132396,
+          0.179126538529842,
+          2.5555053842648676,
+          0.9002718467822366
+        ]
+      }
+    ],
+    "breast_conditions_mastitis_or_abscess": [
+      {
+        "class_id": 29,
+        "relative_crop": [
+          5.7252679146922825,
+          0.23482097728234924,
+          6.036859961893433,
+          0.9559662855347437
+        ]
+      }
+    ],
+    "calf_findings_normal": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          -0.46380905498158587,
+          0.1358141059792638,
+          -0.1522156989649066,
+          0.8569566821031921
+        ]
+      }
+    ],
+    "calf_findings_red": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          2.243914143269855,
+          0.17912927065830409,
+          2.5555076468492848,
+          0.9002745789106986
+        ]
+      }
+    ],
+    "calf_findings_warm": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          4.951637489084046,
+          0.22244443533734853,
+          5.263230992663476,
+          0.9435897435897431
+        ]
+      }
+    ],
+    "calf_findings_painful_dorsiflexion": [
+      {
+        "class_id": 32,
+        "relative_crop": [
+          7.6593596543962335,
+          0.2657623321448551,
+          7.970953157975664,
+          0.9869076403972497
+        ]
+      }
+    ],
+    "complications_present": [],
+    "complications_hemorrhage": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.2864401401320573,
+          0.1344845404054219,
+          -0.09400571106848932,
+          0.8485530555322606
+        ]
+      }
+    ],
+    "complications_breast_complication": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          3.535827048709578,
+          0.2325202020338631,
+          3.7282612955088807,
+          0.946591422488305
+        ]
+      }
+    ],
+    "complications_infection": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.2889170203656619,
+          1.4641746992351998,
+          -0.09648250016996118,
+          2.1782432143620345
+        ]
+      }
+    ],
+    "complications_anemia": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          3.53335007734384,
+          1.5622103608636453,
+          3.7257843241431434,
+          2.276281581318079
+        ]
+      }
+    ],
+    "complications_eclampsia": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.2913939005992663,
+          2.793864858064974,
+          -0.09895947153569817,
+          3.5079333731918165
+        ]
+      }
+    ],
+    "complications_other": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          3.5308731059781038,
+          2.891900519693419,
+          3.7233073527774065,
+          3.605971740147861
+        ]
+      }
+    ],
+    "complications_phlebitis": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          -0.2938707808328709,
+          4.123557722222355,
+          -0.10143626063717004,
+          4.83762353202159
+        ]
+      }
+    ],
+    "medications_taken": [],
+    "iron_prescribed": [
+      {
+        "class_id": 7,
+        "relative_crop": [
+          -0.9929121724758396,
+          0.13698063918786763,
+          -0.3258600036391569,
+          0.8643144905731079
+        ]
+      }
+    ],
+    "vitamin_a_prescribed": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          -0.30938062532777577,
+          0.13473808607408744,
+          -0.10153465635005599,
+          0.8501645262889745
+        ]
+      }
+    ],
+    "other_treatment": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          -0.9589468205234017,
+          1.2975567710563902,
+          1.4407394604095045,
+          2.540996048116488
+        ]
+      }
+    ],
+    "next_appointment_date": [
+      {
+        "class_id": 9,
+        "relative_crop": [
+          1.0443416036062931,
+          -0.06558868859443234,
+          1.9477248187667155,
+          0.882414825179241
+        ]
+      }
+    ],
+    "wants_family_planning": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          -0.12304899330309405,
+          0.1300519056489146,
+          -0.040383051249825,
+          0.8206011009020677
+        ]
+      }
+    ],
+    "family_planning_method": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "other_family_planning_method": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          0.5337331474202034,
+          -0.36124714248118384,
+          1.021203426113399,
+          0.9069493825695183
+        ]
+      }
+    ],
+    "contraception_prescribed": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          -0.20100562574862357,
+          0.13303110749534425,
+          -0.06596738638987065,
+          0.8393992592434065
+        ]
+      }
+    ],
+    "family_planning_referral": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          -0.36356558418552165,
+          0.13521747409079,
+          -0.11931741353358416,
+          0.8531893479857396
+        ]
+      }
+    ],
+    "reason_declined_family_planning": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          0.017157267443241864,
+          1.696290511897721,
+          1.9789084053181565,
+          3.3650945318032464
+        ]
+      }
+    ]
+  },
+  "NeonateLatePN": {
+    "consultation_date": [
+      {
+        "class_id": 0,
+        "relative_crop": [
+          1.0444240377486937,
+          -0.056871305162433106,
+          1.952114326435339,
+          0.8837046817693733
+        ]
+      }
+    ],
+    "age_days": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          1.2366641148148831,
+          -0.11120492753424593,
+          3.956715674518992,
+          0.8777259539209685
+        ]
+      }
+    ],
+    "temperature_c": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          1.0813937443158916,
+          -0.08657518259924757,
+          2.0168714346936927,
+          0.8804409210111543
+        ]
+      }
+    ],
+    "weight_g": [
+      {
+        "class_id": 3,
+        "relative_crop": [
+          1.1754203174394822,
+          -0.10661488964938026,
+          3.6395989892691856,
+          0.8782358928120086
+        ]
+      }
+    ],
+    "length_cm": [
+      {
+        "class_id": 4,
+        "relative_crop": [
+          1.182755383600691,
+          -0.10732235118496525,
+          3.283221841243431,
+          0.878153790631977
+        ]
+      }
+    ],
+    "head_circumference_cm": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          1.0598312939763672,
+          -0.07350499164414703,
+          1.7474863735200334,
+          0.8818796624792438
+        ]
+      }
+    ],
+    "premature": [
+      {
+        "class_id": 6,
+        "relative_crop": [
+          -0.14559538328926458,
+          0.1291154163555609,
+          -0.047665677811845275,
+          0.821351567309832
+        ]
+      }
+    ],
+    "small_for_gestational_age": [
+      {
+        "class_id": 7,
+        "relative_crop": [
+          -0.13954869643445533,
+          0.12880025297996128,
+          -0.04568593825902967,
+          0.8193466949265489
+        ]
+      }
+    ],
+    "feeding_method": [
+      {
+        "class_id": 18,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "danger_signs_convulsions": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -6.144352482262382,
+          -3.4787903374938907,
+          -5.955024981692743,
+          -2.7212317387321643
+        ]
+      }
+    ],
+    "danger_signs_refusal_to_feed": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -3.2095542345993353,
+          -3.3849864460573147,
+          -3.020226823595496,
+          -2.6274278472955928
+        ]
+      }
+    ],
+    "danger_signs_hematemesis": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -0.2747563451994871,
+          -3.2911768205360503,
+          -0.08542857593245057,
+          -2.5336182217743284
+        ]
+      }
+    ],
+    "danger_signs_melena": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          2.66004190246356,
+          -3.1973729290994743,
+          2.8493696717305963,
+          -2.4398143303377524
+        ]
+      }
+    ],
+    "danger_signs_diarrhea": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -6.147728396370929,
+          -1.7877972943721416,
+          -5.958400895801291,
+          -1.0302386956104157
+        ]
+      }
+    ],
+    "danger_signs_jaundice": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -3.212930148707883,
+          -1.693993402935566,
+          -3.023602737704044,
+          -0.9364348041738442
+        ]
+      }
+    ],
+    "danger_signs_subcostal_retractions": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -0.2781319010448363,
+          -1.6001837774143013,
+          -0.08880413177780144,
+          -0.8426251786525798
+        ]
+      }
+    ],
+    "danger_signs_cough": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          2.6566663466182088,
+          -1.5063798859777258,
+          2.8459941158852455,
+          -0.7488212872160038
+        ]
+      }
+    ],
+    "danger_signs_abnormal_respiratory_rate": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -6.151104310479477,
+          -0.09679851716570442,
+          -5.961776809909839,
+          0.6607600815960217
+        ]
+      }
+    ],
+    "danger_signs_fever": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -3.216306062816431,
+          -0.002994625729128564,
+          -3.026978651812592,
+          0.7545639730325976
+        ]
+      }
+    ],
+    "danger_signs_hypothermia": [
+      {
+        "class_id": 31,
+        "relative_crop": [
+          -0.28150817341658163,
+          0.09081499979213581,
+          -0.09218040414954676,
+          0.8483735985538576
+        ]
+      }
+    ],
+    "danger_signs_other": [],
+    "other_danger_sign": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          1.0582432472232755,
+          -0.07218020431556615,
+          4.033380054002579,
+          0.8820195420768816
+        ]
+      }
+    ],
+    "trauma_or_malformations_caput_or_cephalohematoma": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          -6.031095853196615,
+          -7.098459652245473,
+          -5.851865430688537,
+          -6.388033737621979
+        ]
+      }
+    ],
+    "trauma_or_malformations_congenital_hip_dislocation": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          -6.033936716038858,
+          -5.688865347956208,
+          -5.854706208741559,
+          -4.978434055962307
+        ]
+      }
+    ],
+    "trauma_or_malformations_reduced_limb_mobility": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          -6.03677749409188,
+          -4.279262977611329,
+          -5.857546986794581,
+          -3.5688343743026305
+        ]
+      }
+    ],
+    "trauma_or_malformations_other": [],
+    "other_trauma_or_malformation": [
+      {
+        "class_id": 13,
+        "relative_crop": [
+          1.0582433673297695,
+          -0.07218039539587018,
+          4.0333809657599815,
+          0.8820218770185391
+        ]
+      }
+    ],
+    "breastfeeding_evaluation": [
+      {
+        "class_id": 36,
+        "relative_crop": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "vaccines_given_today_bcg": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          -3.162631491123583,
+          3.3888268997577558,
+          -2.9834006446694,
+          4.099258191751657
+        ]
+      }
+    ],
+    "vaccines_given_today_hepatitis_b": [
+      {
+        "class_id": 35,
+        "relative_crop": [
+          -1.8290547562004638,
+          3.431052700918728,
+          -1.649823909746282,
+          4.1414839929126295
+        ]
+      }
+    ],
+    "vitamin_d_supplementation": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          -0.10776735740682841,
+          0.12661102419651787,
+          -0.035281355673682735,
+          0.8053926441990373
+        ]
+      }
+    ],
+    "complications_or_malformations_jaundice": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          -0.5965863337171731,
+          0.13488062789399297,
+          -0.19531320890249626,
+          0.8579794861690337
+        ]
+      }
+    ],
+    "complications_or_malformations_infection": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          3.384343370490975,
+          0.1921858067058574,
+          3.785617064800544,
+          0.9152846649808981
+        ]
+      }
+    ],
+    "complications_or_malformations_conjunctivitis": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          7.365274403520537,
+          0.2494909855177218,
+          7.7665473385035835,
+          0.9725898437927541
+        ]
+      }
+    ],
+    "complications_or_malformations_trauma": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          -0.6037414675427779,
+          1.7489628145764176,
+          -0.202468342728101,
+          2.472064409488457
+        ]
+      }
+    ],
+    "complications_or_malformations_malformation": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          3.3771882366653703,
+          1.806267993388282,
+          3.778461930974939,
+          2.5293695883003218
+        ]
+      }
+    ],
+    "complications_or_malformations_other": [
+      {
+        "class_id": 38,
+        "relative_crop": [
+          -0.6108966013683823,
+          3.363042264621843,
+          -0.20962347655370583,
+          4.086149332807881
+        ]
+      }
+    ],
+    "examiner_role": [
+      {
+        "class_id": 9,
+        "relative_crop": [
+          1.1291002069812621,
+          -0.10031296863793226,
+          9.372364510921079,
+          0.8789311251657221
+        ]
+      }
+    ],
+    "decision": [
+      {
+        "class_id": 14,
+        "relative_crop": [
+          -2.7298231194340916,
+          9.168145326316916,
+          5.552957428618662,
+          10.13666975216687
+        ]
+      }
+    ],
+    "treatment": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          0.029851295164606773,
+          -2.974395116613283,
+          2.5641118909122023,
+          -2.064866556643441
+        ]
+      }
+    ],
+    "transferred": [
+      {
+        "class_id": 10,
+        "relative_crop": [
+          -0.37353414822665554,
+          0.13373418133669257,
+          -0.1222892669632788,
+          0.8506696477023674
+        ]
+      }
+    ],
+    "referral_facility": [
+      {
+        "class_id": 15,
+        "relative_crop": [
+          1.0363147889043662,
+          0.0022438069243915226,
+          3.0564825209431636,
+          0.9117723668942338
+        ]
+      }
+    ],
+    "advice_given": [],
+    "follow_up_date": [
+      {
+        "class_id": 11,
+        "relative_crop": [
+          1.0240477160489836,
+          -0.005571445596475488,
+          1.5154007707437889,
+          0.8893556588408218
+        ]
+      }
+    ]
+  }
+}

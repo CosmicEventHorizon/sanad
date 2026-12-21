@@ -41,7 +41,7 @@ class Form1PipelineInstrumentedTest {
                     file.outputStream().use { rotated.compress(Bitmap.CompressFormat.JPEG, 94, it) }
                     if (rotated !== original) rotated.recycle()
                     val started = SystemClock.elapsedRealtime()
-                    val fields = service.process(Uri.fromFile(file).toString(), "pregnancy_monitoring")
+                    val fields = service.process(Uri.fromFile(file).toString(), "RecordDetails")
                     val elapsed = SystemClock.elapsedRealtime() - started
                     val formNumber = fields.single { it.key == "form_number" }.value
                     val region = fields.single { it.key == "region" }.value
@@ -75,14 +75,15 @@ class Form1PipelineInstrumentedTest {
         }
 
         OnDeviceFormProcessingService(context).use { service ->
-            val fields = service.process(Uri.fromFile(image).toString(), "pregnancy_monitoring")
-            assertEquals(9, fields.size)
+            val fields = service.process(Uri.fromFile(image).toString(), "RecordDetails")
+            assertEquals(17, fields.size)
             assertEquals("S1-00000", fields.single { it.key == "form_number" }.value)
             assertEquals("South", fields.single { it.key == "region" }.value)
             assertEquals("Province A", fields.single { it.key == "province" }.value)
             assertEquals("Clinic Atlas", fields.single { it.key == "health_facility_name" }.value)
             assertEquals("other", fields.single { it.key == "health_facility_type" }.value)
-            assertEquals("cardiopathy,metrorrhagia", fields.single { it.key == "risk_factors" }.value)
+            assertEquals("true", fields.single { it.key == "risk_factors_cardiopathy" }.value)
+            assertEquals("true", fields.single { it.key == "risk_factors_metrorrhagia" }.value)
             assertTrue(fields.any { it.value.isNotBlank() })
         }
     }

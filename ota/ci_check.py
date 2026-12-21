@@ -5,6 +5,7 @@ import subprocess
 import sys
 
 commands = [
+    [sys.executable, "tools/check_schema.py"],
     ["./gradlew", ":runtime:testDebugUnitTest", ":app:testDebugUnitTest", ":launcher:assembleRelease", ":app:assembleRelease", "--console=plain", "--stacktrace"],
     [sys.executable, "-m", "unittest", "discover", "-s", "ota", "-p", "test_*.py"],
 ]

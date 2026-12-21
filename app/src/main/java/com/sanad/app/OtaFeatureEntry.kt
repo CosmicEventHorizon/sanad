@@ -61,6 +61,7 @@ class OtaFeatureEntry : FeatureEntry {
         val owner = remember(context) { object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() } }
         DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
         val container = remember(context) { AppContainer(context) }
+        DisposableEffect(container) { onDispose { container.close() } }
         val factory = remember(container) { SanadViewModelFactory(container) }
         CompositionLocalProvider(LocalContext provides context, LocalConfiguration provides context.resources.configuration,
             LocalViewModelStoreOwner provides owner) {

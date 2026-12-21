@@ -6,7 +6,7 @@ import com.sanad.app.application.services.PatientService
 import com.sanad.app.application.services.RecordService
 import com.sanad.app.application.services.ScanService
 import com.sanad.app.application.services.ScanWorkflowService
-import com.sanad.app.domain.repository.IMedicalRecordRepository
+import com.sanad.app.domain.repository.IRecordRepository
 import com.sanad.app.domain.repository.IPatientRepository
 import com.sanad.app.domain.service.IFieldExtractionService
 import com.sanad.app.domain.service.IFormClassificationService
@@ -17,18 +17,21 @@ import com.sanad.app.infrastructure.ocr.PlaceholderFormRecognitionService
 import com.sanad.app.infrastructure.ocr.OnDeviceFormProcessingService
 import com.sanad.app.infrastructure.assets.AndroidFormAssetCatalog
 import com.sanad.app.infrastructure.persistence.database.SanadDatabase
-import com.sanad.app.infrastructure.persistence.repository.MedicalRecordRepository
+import com.sanad.app.infrastructure.persistence.repository.RecordRepository
 import com.sanad.app.infrastructure.persistence.repository.PatientRepository
 
-class AppContainer(context: Context) {
+class AppContainer(context: Context) : AutoCloseable {
     private val database = Room.databaseBuilder(context, SanadDatabase::class.java, "sanad.db")
-        .fallbackToDestructiveMigration()
+        .addMigrations(com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 1), com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 2))
+        .addCallback(object : androidx.room.RoomDatabase.Callback() {
+            override fun onCreate(db: androidx.sqlite.db.SupportSQLiteDatabase) { com.sanad.app.infrastructure.persistence.database.SchemaSql.installChecks(db) }
+        })
         .build()
 
     val formAssetCatalog = AndroidFormAssetCatalog(com.sanad.runtime.OtaAssets(context))
 
-    val patientRepository: IPatientRepository = PatientRepository(database.patientDao())
-    val medicalRecordRepository: IMedicalRecordRepository = MedicalRecordRepository(database.medicalRecordDao())
+    val patientRepository: IPatientRepository = PatientRepository(database.schemaDao())
+    val recordRepository: IRecordRepository = RecordRepository(database)
 
     val classificationService: IFormClassificationService = OnDeviceFormClassificationService(context.applicationContext)
     val recognitionService: IFormRecognitionService = PlaceholderFormRecognitionService()
@@ -36,7 +39,8 @@ class AppContainer(context: Context) {
     val formProcessingService = OnDeviceFormProcessingService(context.applicationContext)
 
     val patientService = PatientService(patientRepository)
-    val recordService = RecordService(medicalRecordRepository, patientService)
+    val recordService = RecordService(recordRepository, patientService)
     val scanService = ScanService(classificationService, recognitionService, extractionService, formProcessingService)
     val scanWorkflowService = ScanWorkflowService(scanService)
+    override fun close() { formProcessingService.close(); database.close() }
 }

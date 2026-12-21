@@ -41,7 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sanad.app.R
-import com.sanad.app.domain.model.MedicalRecord
+import com.sanad.app.domain.model.RecordWithForm
 import com.sanad.app.presentation.components.ScreenHeader
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -55,7 +55,10 @@ fun RecordsScreen(viewModel: RecordsViewModel, onBack: () -> Unit, onRecord: (St
     val query by viewModel.query.collectAsStateWithLifecycle()
     var filter by remember { mutableStateOf(RecordFilter.ALL) }
     val currentMonth = remember { SimpleDateFormat("yyyy-MM", Locale.US).format(Date()) }
-    val visible = records.filter { filter != RecordFilter.MONTH || it.visitDate.startsWith(currentMonth) }
+    val visible = records.filter {
+        (filter != RecordFilter.MONTH || SimpleDateFormat("yyyy-MM",Locale.US).format(Date(it.createdAt))==currentMonth) &&
+        (filter != RecordFilter.PENDING || !it.reviewStatus)
+    }
     Column(Modifier.fillMaxSize()) {
         Surface(shadowElevation = 1.dp) { ScreenHeader(R.string.records_title, onBack) }
         Column(Modifier.padding(horizontal = 20.dp)) {
@@ -73,7 +76,7 @@ fun RecordsScreen(viewModel: RecordsViewModel, onBack: () -> Unit, onRecord: (St
             Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(filter == RecordFilter.ALL, { filter = RecordFilter.ALL }, { Text(stringResource(R.string.all_records)) })
                 FilterChip(filter == RecordFilter.MONTH, { filter = RecordFilter.MONTH }, { Text(stringResource(R.string.this_month)) })
-                FilterChip(filter == RecordFilter.PENDING, { filter = RecordFilter.PENDING }, { Text(stringResource(R.string.pending_sync)) })
+                FilterChip(filter == RecordFilter.PENDING, { filter = RecordFilter.PENDING }, { Text(stringResource(R.string.needs_review)) })
             }
         }
         if (visible.isEmpty()) EmptyRecords(query.isNotBlank())
@@ -84,7 +87,7 @@ fun RecordsScreen(viewModel: RecordsViewModel, onBack: () -> Unit, onRecord: (St
 }
 
 @Composable
-private fun RecordCard(record: MedicalRecord, onClick: () -> Unit) {
+private fun RecordCard(record: RecordWithForm, onClick: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick), shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(1.dp)) {
         Row(Modifier.fillMaxWidth().padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(48.dp)) {
@@ -92,10 +95,10 @@ private fun RecordCard(record: MedicalRecord, onClick: () -> Unit) {
             }
             Column(Modifier.weight(1f).padding(horizontal = 13.dp)) {
                 Text(record.patientName, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${record.patientId}  •  ${record.visitDate}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${record.patient.cin}  •  ${record.formType}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.CloudOff, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
-                    Text(stringResource(R.string.sync_pending), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 5.dp))
+                    Text(stringResource(if(record.reviewStatus) R.string.record_reviewed else R.string.needs_review), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 5.dp))
                 }
             }
             Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)

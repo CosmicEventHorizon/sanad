@@ -1,13 +1,13 @@
 {
   "classes": [
-    "pregnancy_monitoring",
-    "identification_and_history",
-    "current_pregnancy",
-    "labor_and_delivery",
-    "early_postpartum_mother",
-    "early_postnatal_newborn",
-    "late_postpartum_mother",
-    "late_postnatal_newborn"
+    "RecordDetails",
+    "MotherHistory",
+    "Pregnancy",
+    "Delivery",
+    "MotherEarlyPP",
+    "NeonateEarlyPN",
+    "MotherLatePP",
+    "NeonateLatePN"
   ],
   "model": "models/dayone/forms.onnx",
   "size": 320

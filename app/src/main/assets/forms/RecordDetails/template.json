@@ -1,0 +1,220 @@
+{
+  "schema_version": 3,
+  "form_id": "RecordDetails",
+  "title_string_resource": "dayone_1_title",
+  "sections": [
+    {
+      "id": "fields",
+      "label": "RecordDetails",
+      "fields": [
+        {
+          "id": "form_number",
+          "type": "text",
+          "label": "form_number",
+          "sql_type": "TEXT",
+          "table": "RecordDetails",
+          "column": "form_number",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "region",
+          "type": "text",
+          "label": "region",
+          "sql_type": "TEXT",
+          "table": "RecordDetails",
+          "column": "region",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "province",
+          "type": "text",
+          "label": "province",
+          "sql_type": "TEXT",
+          "table": "RecordDetails",
+          "column": "province",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "health_facility_name",
+          "type": "text",
+          "label": "health_facility_name",
+          "sql_type": "TEXT",
+          "table": "RecordDetails",
+          "column": "health_facility_name",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "health_facility_type",
+          "type": "single_choice",
+          "label": "health_facility_type",
+          "sql_type": "ENUM",
+          "table": "RecordDetails",
+          "column": "health_facility_type",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "dr",
+              "label": "dr"
+            },
+            {
+              "id": "csc",
+              "label": "csc"
+            },
+            {
+              "id": "csu",
+              "label": "csu"
+            },
+            {
+              "id": "csca",
+              "label": "csca"
+            },
+            {
+              "id": "csua",
+              "label": "csua"
+            },
+            {
+              "id": "other",
+              "label": "other"
+            }
+          ]
+        },
+        {
+          "id": "facility_mobility",
+          "type": "single_choice",
+          "label": "facility_mobility",
+          "sql_type": "ENUM",
+          "table": "RecordDetails",
+          "column": "facility_mobility",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "fixed",
+              "label": "fixed"
+            },
+            {
+              "id": "mobile",
+              "label": "mobile"
+            }
+          ]
+        },
+        {
+          "id": "parturient_name",
+          "type": "text",
+          "label": "parturient_name",
+          "sql_type": "TEXT",
+          "table": "RecordDetails",
+          "column": "parturient_name",
+          "required": false,
+          "capture_supported": false,
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+        },
+        {
+          "id": "high_risk_pregnancy",
+          "type": "boolean",
+          "label": "high_risk_pregnancy",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "high_risk_pregnancy",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_anemia",
+          "type": "boolean",
+          "label": "risk_factors_anemia",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "risk_factors_anemia",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_metrorrhagia",
+          "type": "boolean",
+          "label": "risk_factors_metrorrhagia",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "risk_factors_metrorrhagia",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_hypertension",
+          "type": "boolean",
+          "label": "risk_factors_hypertension",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "risk_factors_hypertension",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_infection",
+          "type": "boolean",
+          "label": "risk_factors_infection",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "risk_factors_infection",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_diabetes",
+          "type": "boolean",
+          "label": "risk_factors_diabetes",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "risk_factors_diabetes",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_preeclampsia",
+          "type": "boolean",
+          "label": "risk_factors_preeclampsia",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "risk_factors_preeclampsia",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_cardiopathy",
+          "type": "boolean",
+          "label": "risk_factors_cardiopathy",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "risk_factors_cardiopathy",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_eclampsia",
+          "type": "boolean",
+          "label": "risk_factors_eclampsia",
+          "sql_type": "BOOLEAN",
+          "table": "RecordDetails",
+          "column": "risk_factors_eclampsia",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "risk_factors_other",
+          "type": "text",
+          "label": "risk_factors_other",
+          "sql_type": "TEXT",
+          "table": "RecordDetails",
+          "column": "risk_factors_other",
+          "required": false,
+          "capture_supported": true
+        }
+      ]
+    }
+  ]
+}

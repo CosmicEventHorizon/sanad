@@ -24,7 +24,7 @@ public final class MobileGrammar {
     public static void issue(JSONObject field,String issue)throws JSONException{field.getJSONArray("issues").put(issue);field.put("status","NEEDS_REVIEW");}
     private static boolean contains(JSONArray array,String text)throws JSONException{for(int i=0;i<array.length();i++)if(fold(array.getString(i)).equals(fold(text)))return true;return false;}
     public JSONObject parse(String key,String raw,double confidence)throws Exception {
-        JSONObject out=field(null,confidence),rule=rules.getJSONObject(key.replaceAll("\\[\\d+\\]","[]"));String text=normalize(raw),type=rule.getString("type");out.put("raw_text",raw);
+        JSONObject out=field(null,confidence),rule=rules.optJSONObject(key);if(rule==null)rule=rules.getJSONObject(key.replaceAll("\\[\\d+\\]","[]"));String text=normalize(raw),type=rule.getString("type");out.put("raw_text",raw);
         if(text.isEmpty()){issue(out,"NO_OCR_TEXT");out.put("status","ILLEGIBLE");return out;}
         if(contains(config.getJSONArray("unknown"),text)){out.put("status","UNKNOWN");return review(out);}
         if(contains(config.getJSONArray("not_applicable"),text)){out.put("status","NOT_APPLICABLE");return review(out);}

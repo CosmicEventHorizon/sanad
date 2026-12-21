@@ -24,34 +24,15 @@ class ReviewViewModel(
     val state = _state.asStateFlow()
 
     fun update(key: String, value: String) {
-        val draft = _state.value.draft ?: return
-        if (key in draft.formFields) {
-            _state.value = _state.value.copy(
-                draft = draft.copy(
-                    formFields = draft.formFields + (key to value),
-                    patientId = if (key in setOf("form_number", "patientId")) value else draft.patientId,
-                    patientName = if (key in setOf("patient_full_name", "patientName")) value else draft.patientName,
-                    visitDate = if (key in setOf("visitDate", "consultation_date", "delivery_date")) value else draft.visitDate,
-                    lowConfidenceKeys = draft.lowConfidenceKeys - key,
-                ),
-                error = null,
-            )
-            return
+        val draft=_state.value.draft ?: return
+        val updated=when(key) {
+            "cin" -> draft.copy(cin=value,formFields=if(draft.formType=="MotherHistory") draft.formFields+("cin" to value) else draft.formFields)
+            "first_name" -> draft.copy(firstName=value)
+            "last_name" -> draft.copy(lastName=value)
+            "date_of_birth" -> draft.copy(dateOfBirth=value)
+            else -> if(key in draft.formFields) draft.copy(formFields=draft.formFields+(key to value)) else draft
         }
-        val updated = when (key) {
-            "patientId" -> draft.copy(patientId = value)
-            "patientName" -> draft.copy(patientName = value)
-            "dateOfBirth" -> draft.copy(dateOfBirth = value)
-            "phone" -> draft.copy(phone = value)
-            "village" -> draft.copy(village = value)
-            "visitDate" -> draft.copy(visitDate = value)
-            "gestationalAgeWeeks" -> draft.copy(gestationalAgeWeeks = value)
-            "bloodPressure" -> draft.copy(bloodPressure = value)
-            "weightKg" -> draft.copy(weightKg = value)
-            "notes" -> draft.copy(notes = value)
-            else -> draft
-        }.copy(lowConfidenceKeys = draft.lowConfidenceKeys - key)
-        _state.value = _state.value.copy(draft = updated, error = null)
+        _state.value=_state.value.copy(draft=updated.copy(lowConfidenceKeys=updated.lowConfidenceKeys-key),error=null)
     }
 
     fun save() {

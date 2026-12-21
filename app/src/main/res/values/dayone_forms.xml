@@ -25,7 +25,7 @@
     <string name="dayone_1_risk_factors_preeclampsia" translatable="false">preeclampsia</string>
     <string name="dayone_1_risk_factors_eclampsia" translatable="false">eclampsia</string>
     <string name="dayone_1_risk_factors_other" translatable="false">other</string>
-    <string name="dayone_1_title" translatable="false">Pregnancy Postpartum Monitoring</string>
+    <string name="dayone_1_title" translatable="false">RecordDetails</string>
     <string name="dayone_1_fields" translatable="false">Form fields</string>
     <string name="dayone_2_age_years" translatable="false">Age :</string>
     <string name="dayone_2_education_level" translatable="false">Niveau d\'instruction :</string>
@@ -116,7 +116,7 @@
     <string name="dayone_2_previous_deliveries_4__newborn_weight_g" translatable="false">previous deliveries 5 / newborn weight g</string>
     <string name="dayone_2_previous_deliveries_4__newborn_complication" translatable="false">previous deliveries 5 / newborn complication</string>
     <string name="dayone_2_previous_deliveries_4__delivery_number" translatable="false">previous deliveries 5 / delivery number</string>
-    <string name="dayone_2_title" translatable="false">Identification And History</string>
+    <string name="dayone_2_title" translatable="false">MotherHistory</string>
     <string name="dayone_2_fields" translatable="false">Form fields</string>
     <string name="dayone_3_last_menstrual_period_date" translatable="false">DDR :</string>
     <string name="dayone_3_height_cm" translatable="false">Taille :</string>
@@ -418,7 +418,7 @@
     <string name="dayone_3_visits_6__period" translatable="false">visits 7 / period</string>
     <string name="dayone_3_visits_7__period" translatable="false">visits 8 / period</string>
     <string name="dayone_3_visits_8__period" translatable="false">visits 9 / period</string>
-    <string name="dayone_3_title" translatable="false">Current Pregnancy</string>
+    <string name="dayone_3_title" translatable="false">Pregnancy</string>
     <string name="dayone_3_fields" translatable="false">Form fields</string>
     <string name="dayone_4_qualified_attendant_present" translatable="false">Assisté par un personnel qualifié</string>
     <string name="dayone_4_other_facility_type" translatable="false">place</string>
@@ -463,7 +463,7 @@
     <string name="dayone_4_newborn_status_alive" translatable="false">ALIVE</string>
     <string name="dayone_4_newborn_status_stillborn" translatable="false">STILLBORN</string>
     <string name="dayone_4_newborn_status_died_within_24_hours" translatable="false">DIED_WITHIN_24_HOURS</string>
-    <string name="dayone_4_title" translatable="false">Labor And Delivery</string>
+    <string name="dayone_4_title" translatable="false">Delivery</string>
     <string name="dayone_4_fields" translatable="false">Form fields</string>
     <string name="dayone_5_consultation_date" translatable="false">Date de la consultation :</string>
     <string name="dayone_5_temperature_c" translatable="false">T°</string>
@@ -525,7 +525,7 @@
     <string name="dayone_5_family_planning_method_pill" translatable="false">PILL</string>
     <string name="dayone_5_family_planning_method_iud" translatable="false">IUD</string>
     <string name="dayone_5_family_planning_method_other" translatable="false">OTHER</string>
-    <string name="dayone_5_title" translatable="false">Early Postpartum Mother</string>
+    <string name="dayone_5_title" translatable="false">MotherEarlyPP</string>
     <string name="dayone_5_fields" translatable="false">Form fields</string>
     <string name="dayone_6_consultation_date" translatable="false">Date de la consultation :</string>
     <string name="dayone_6_age_days" translatable="false">Age</string>
@@ -584,7 +584,7 @@
     <string name="dayone_6_complications_or_malformations_trauma" translatable="false">TRAUMA</string>
     <string name="dayone_6_complications_or_malformations_malformation" translatable="false">MALFORMATION</string>
     <string name="dayone_6_complications_or_malformations_other" translatable="false">OTHER</string>
-    <string name="dayone_6_title" translatable="false">Early Postnatal Newborn</string>
+    <string name="dayone_6_title" translatable="false">NeonateEarlyPN</string>
     <string name="dayone_6_fields" translatable="false">Form fields</string>
     <string name="dayone_7_consultation_date" translatable="false">Date de la consultation :</string>
     <string name="dayone_7_temperature_c" translatable="false">T°</string>
@@ -646,7 +646,7 @@
     <string name="dayone_7_family_planning_method_pill" translatable="false">PILL</string>
     <string name="dayone_7_family_planning_method_iud" translatable="false">IUD</string>
     <string name="dayone_7_family_planning_method_other" translatable="false">OTHER</string>
-    <string name="dayone_7_title" translatable="false">Late Postpartum Mother</string>
+    <string name="dayone_7_title" translatable="false">MotherLatePP</string>
     <string name="dayone_7_fields" translatable="false">Form fields</string>
     <string name="dayone_8_consultation_date" translatable="false">Date de la consultation :</string>
     <string name="dayone_8_age_days" translatable="false">Age</string>
@@ -705,6 +705,6 @@
     <string name="dayone_8_complications_or_malformations_trauma" translatable="false">TRAUMA</string>
     <string name="dayone_8_complications_or_malformations_malformation" translatable="false">MALFORMATION</string>
     <string name="dayone_8_complications_or_malformations_other" translatable="false">OTHER</string>
-    <string name="dayone_8_title" translatable="false">Late Postnatal Newborn</string>
+    <string name="dayone_8_title" translatable="false">NeonateLatePN</string>
     <string name="dayone_8_fields" translatable="false">Form fields</string>
 </resources>

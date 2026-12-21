@@ -57,7 +57,7 @@
     <string name="day1_footer">A Day1 Technologies initiative</string>
 
     <!-- Pregnancy monitoring form -->
-    <string name="form_pregnancy_monitoring_title">Pregnancy and Postpartum Monitoring Form</string>
+    <string name="form_record_details_title">Pregnancy and Postpartum Monitoring Form</string>
     <string name="form_section_general_information">General Information</string>
     <string name="form_section_pregnancy_risk">Pregnancy Risk</string>
     <string name="form_field_form_number">Form number</string>
@@ -86,4 +86,8 @@
     <string name="form_option_risk_infection">Infection</string>
     <string name="form_option_risk_preeclampsia">Preeclampsia</string>
     <string name="form_option_risk_eclampsia">Eclampsia</string>
+    <string name="patient_cin">CIN</string>
+    <string name="patient_first_name">First name</string>
+    <string name="patient_last_name">Last name</string>
+    <string name="record_reviewed">Reviewed</string>
 </resources>

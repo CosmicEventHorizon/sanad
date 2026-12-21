@@ -65,6 +65,6 @@ class AndroidFormAssetCatalog(
 
     private companion object {
         const val FORMS_DIRECTORY = "forms"
-        val SAFE_FORM_ID = Regex("[a-z][a-z0-9_]*")
+        val SAFE_FORM_ID = Regex("[A-Za-z][A-Za-z0-9_]*")
     }
 }

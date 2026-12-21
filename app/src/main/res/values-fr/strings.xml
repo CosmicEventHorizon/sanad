@@ -57,7 +57,7 @@
     <string name="day1_footer">Une initiative de Day1 Technologies</string>
 
     <!-- Formulaire de surveillance de la grossesse -->
-    <string name="form_pregnancy_monitoring_title">Fiche de surveillance de la grossesse et du post-partum</string>
+    <string name="form_record_details_title">Fiche de surveillance de la grossesse et du post-partum</string>
     <string name="form_section_general_information">Informations générales</string>
     <string name="form_section_pregnancy_risk">Risque de la grossesse</string>
     <string name="form_field_form_number">Numéro de fiche</string>

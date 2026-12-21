@@ -11,7 +11,7 @@ class FormOcrConfigTest {
         org.junit.Assert.assertTrue(FormOcrConfig.needsSpecialist(listOf("INVALID_OR_AMBIGUOUS_DATE")))
     }
     @Test fun slowerFormsUseCtcForLatinNumbersAndDates() {
-        for (form in listOf("identification_and_history", "current_pregnancy", "early_postnatal_newborn", "late_postnatal_newborn")) {
+        for (form in listOf("MotherHistory", "Pregnancy", "NeonateEarlyPN", "NeonateLatePN")) {
             for (route in listOf("latin", "numeric", "date")) {
                 assertEquals(FormOcrConfig.Reader(FormOcrConfig.Engine.PP_OCR, FormOcrConfig.FAST_LATIN_DIRECTORY),
                     FormOcrConfig.reader(form, route, "models/dayone/$route"))
@@ -19,7 +19,7 @@ class FormOcrConfigTest {
         }
     }
     @Test fun fasterFormsKeepTheirSpecialists() {
-        for (form in listOf("pregnancy_monitoring", "labor_and_delivery", "early_postpartum_mother", "late_postpartum_mother")) {
+        for (form in listOf("RecordDetails", "Delivery", "MotherEarlyPP", "MotherLatePP")) {
             for (route in listOf("latin", "numeric", "date")) {
                 assertEquals(FormOcrConfig.Reader(FormOcrConfig.Engine.DAYONE, "models/dayone/$route"),
                     FormOcrConfig.reader(form, route, "models/dayone/$route"))
@@ -27,16 +27,16 @@ class FormOcrConfigTest {
         }
     }
     @Test fun arabicUsesItsOwnDictionaryIncludingArabicNumericForms() {
-        assertEquals(FormOcrConfig.HANDWRITING_ARABIC_DIRECTORY, FormOcrConfig.reader("pregnancy_monitoring", "arabic", "models/dayone/arabic").directory)
-        assertEquals(FormOcrConfig.FAST_ARABIC_DIRECTORY, FormOcrConfig.reader("early_postnatal_newborn", "arabic", "models/dayone/arabic").directory)
-        assertEquals(FormOcrConfig.NUMERIC_ARABIC_DIRECTORY, FormOcrConfig.reader("current_pregnancy", "arabic", "models/dayone/arabic").directory)
+        assertEquals(FormOcrConfig.HANDWRITING_ARABIC_DIRECTORY, FormOcrConfig.reader("RecordDetails", "arabic", "models/dayone/arabic").directory)
+        assertEquals(FormOcrConfig.FAST_ARABIC_DIRECTORY, FormOcrConfig.reader("NeonateEarlyPN", "arabic", "models/dayone/arabic").directory)
+        assertEquals(FormOcrConfig.NUMERIC_ARABIC_DIRECTORY, FormOcrConfig.reader("Pregnancy", "arabic", "models/dayone/arabic").directory)
         for (route in listOf("numeric", "date")) {
             assertEquals(FormOcrConfig.NUMERIC_ARABIC_DIRECTORY,
-                FormOcrConfig.reader("current_pregnancy", route, "models/dayone/$route", "arabic").directory)
+                FormOcrConfig.reader("Pregnancy", route, "models/dayone/$route", "arabic").directory)
             assertEquals(FormOcrConfig.NUMERIC_ARABIC_DIRECTORY,
-                FormOcrConfig.reader("labor_and_delivery", route, "models/dayone/$route", "arabic").directory)
+                FormOcrConfig.reader("Delivery", route, "models/dayone/$route", "arabic").directory)
             assertEquals("models/dayone/$route",
-                FormOcrConfig.reader("pregnancy_monitoring", route, "models/dayone/$route", "arabic").directory)
+                FormOcrConfig.reader("RecordDetails", route, "models/dayone/$route", "arabic").directory)
         }
     }
 }

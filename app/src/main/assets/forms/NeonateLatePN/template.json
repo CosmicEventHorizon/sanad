@@ -1,0 +1,480 @@
+{
+  "schema_version": 3,
+  "form_id": "NeonateLatePN",
+  "title_string_resource": "dayone_8_title",
+  "sections": [
+    {
+      "id": "fields",
+      "label": "NeonateLatePN",
+      "fields": [
+        {
+          "id": "consultation_date",
+          "type": "text",
+          "label": "consultation_date",
+          "sql_type": "DATE",
+          "table": "NeonateLatePN",
+          "column": "consultation_date",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "age_days",
+          "type": "numeric",
+          "label": "age_days",
+          "sql_type": "INTEGER",
+          "table": "NeonateLatePN",
+          "column": "age_days",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "temperature_c",
+          "type": "numeric",
+          "label": "temperature_c",
+          "sql_type": "REAL",
+          "table": "NeonateLatePN",
+          "column": "temperature_c",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "weight_g",
+          "type": "numeric",
+          "label": "weight_g",
+          "sql_type": "REAL",
+          "table": "NeonateLatePN",
+          "column": "weight_g",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "length_cm",
+          "type": "numeric",
+          "label": "length_cm",
+          "sql_type": "REAL",
+          "table": "NeonateLatePN",
+          "column": "length_cm",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "head_circumference_cm",
+          "type": "numeric",
+          "label": "head_circumference_cm",
+          "sql_type": "REAL",
+          "table": "NeonateLatePN",
+          "column": "head_circumference_cm",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "premature",
+          "type": "boolean",
+          "label": "premature",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "premature",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "small_for_gestational_age",
+          "type": "boolean",
+          "label": "small_for_gestational_age",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "small_for_gestational_age",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "feeding_method",
+          "type": "single_choice",
+          "label": "feeding_method",
+          "sql_type": "ENUM",
+          "table": "NeonateLatePN",
+          "column": "feeding_method",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "EXCLUSIVE_BREASTFEEDING",
+              "label": "EXCLUSIVE_BREASTFEEDING"
+            },
+            {
+              "id": "FORMULA",
+              "label": "FORMULA"
+            },
+            {
+              "id": "MIXED",
+              "label": "MIXED"
+            }
+          ]
+        },
+        {
+          "id": "danger_signs_convulsions",
+          "type": "boolean",
+          "label": "danger_signs_convulsions",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_convulsions",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_refusal_to_feed",
+          "type": "boolean",
+          "label": "danger_signs_refusal_to_feed",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_refusal_to_feed",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_hematemesis",
+          "type": "boolean",
+          "label": "danger_signs_hematemesis",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_hematemesis",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_melena",
+          "type": "boolean",
+          "label": "danger_signs_melena",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_melena",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_diarrhea",
+          "type": "boolean",
+          "label": "danger_signs_diarrhea",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_diarrhea",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_jaundice",
+          "type": "boolean",
+          "label": "danger_signs_jaundice",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_jaundice",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_subcostal_retractions",
+          "type": "boolean",
+          "label": "danger_signs_subcostal_retractions",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_subcostal_retractions",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_cough",
+          "type": "boolean",
+          "label": "danger_signs_cough",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_cough",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_abnormal_respiratory_rate",
+          "type": "boolean",
+          "label": "danger_signs_abnormal_respiratory_rate",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_abnormal_respiratory_rate",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_fever",
+          "type": "boolean",
+          "label": "danger_signs_fever",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_fever",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_hypothermia",
+          "type": "boolean",
+          "label": "danger_signs_hypothermia",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_hypothermia",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "danger_signs_other",
+          "type": "boolean",
+          "label": "danger_signs_other",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "danger_signs_other",
+          "required": false,
+          "capture_supported": false,
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+        },
+        {
+          "id": "other_danger_sign",
+          "type": "text",
+          "label": "other_danger_sign",
+          "sql_type": "TEXT",
+          "table": "NeonateLatePN",
+          "column": "other_danger_sign",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "trauma_or_malformations_caput_or_cephalohematoma",
+          "type": "boolean",
+          "label": "trauma_or_malformations_caput_or_cephalohematoma",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "trauma_or_malformations_caput_or_cephalohematoma",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "trauma_or_malformations_congenital_hip_dislocation",
+          "type": "boolean",
+          "label": "trauma_or_malformations_congenital_hip_dislocation",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "trauma_or_malformations_congenital_hip_dislocation",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "trauma_or_malformations_reduced_limb_mobility",
+          "type": "boolean",
+          "label": "trauma_or_malformations_reduced_limb_mobility",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "trauma_or_malformations_reduced_limb_mobility",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "trauma_or_malformations_other",
+          "type": "boolean",
+          "label": "trauma_or_malformations_other",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "trauma_or_malformations_other",
+          "required": false,
+          "capture_supported": false,
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+        },
+        {
+          "id": "other_trauma_or_malformation",
+          "type": "text",
+          "label": "other_trauma_or_malformation",
+          "sql_type": "TEXT",
+          "table": "NeonateLatePN",
+          "column": "other_trauma_or_malformation",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "breastfeeding_evaluation",
+          "type": "single_choice",
+          "label": "breastfeeding_evaluation",
+          "sql_type": "ENUM",
+          "table": "NeonateLatePN",
+          "column": "breastfeeding_evaluation",
+          "required": false,
+          "capture_supported": true,
+          "options": [
+            {
+              "id": "NORMAL",
+              "label": "NORMAL"
+            },
+            {
+              "id": "PROBLEMS",
+              "label": "PROBLEMS"
+            }
+          ]
+        },
+        {
+          "id": "vaccines_given_today_bcg",
+          "type": "boolean",
+          "label": "vaccines_given_today_bcg",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "vaccines_given_today_bcg",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "vaccines_given_today_hepatitis_b",
+          "type": "boolean",
+          "label": "vaccines_given_today_hepatitis_b",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "vaccines_given_today_hepatitis_b",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "vitamin_d_supplementation",
+          "type": "boolean",
+          "label": "vitamin_d_supplementation",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "vitamin_d_supplementation",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_or_malformations_jaundice",
+          "type": "boolean",
+          "label": "complications_or_malformations_jaundice",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "complications_or_malformations_jaundice",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_or_malformations_infection",
+          "type": "boolean",
+          "label": "complications_or_malformations_infection",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "complications_or_malformations_infection",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_or_malformations_conjunctivitis",
+          "type": "boolean",
+          "label": "complications_or_malformations_conjunctivitis",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "complications_or_malformations_conjunctivitis",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_or_malformations_trauma",
+          "type": "boolean",
+          "label": "complications_or_malformations_trauma",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "complications_or_malformations_trauma",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_or_malformations_malformation",
+          "type": "boolean",
+          "label": "complications_or_malformations_malformation",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "complications_or_malformations_malformation",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "complications_or_malformations_other",
+          "type": "boolean",
+          "label": "complications_or_malformations_other",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "complications_or_malformations_other",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "examiner_role",
+          "type": "text",
+          "label": "examiner_role",
+          "sql_type": "TEXT",
+          "table": "NeonateLatePN",
+          "column": "examiner_role",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "decision",
+          "type": "text",
+          "label": "decision",
+          "sql_type": "TEXT",
+          "table": "NeonateLatePN",
+          "column": "decision",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "treatment",
+          "type": "text",
+          "label": "treatment",
+          "sql_type": "TEXT",
+          "table": "NeonateLatePN",
+          "column": "treatment",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "transferred",
+          "type": "boolean",
+          "label": "transferred",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "transferred",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "referral_facility",
+          "type": "text",
+          "label": "referral_facility",
+          "sql_type": "TEXT",
+          "table": "NeonateLatePN",
+          "column": "referral_facility",
+          "required": false,
+          "capture_supported": true
+        },
+        {
+          "id": "advice_given",
+          "type": "boolean",
+          "label": "advice_given",
+          "sql_type": "BOOLEAN",
+          "table": "NeonateLatePN",
+          "column": "advice_given",
+          "required": false,
+          "capture_supported": false,
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+        },
+        {
+          "id": "follow_up_date",
+          "type": "text",
+          "label": "follow_up_date",
+          "sql_type": "DATE",
+          "table": "NeonateLatePN",
+          "column": "follow_up_date",
+          "required": false,
+          "capture_supported": true
+        }
+      ]
+    }
+  ]
+}

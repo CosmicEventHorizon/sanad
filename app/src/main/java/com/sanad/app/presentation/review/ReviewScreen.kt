@@ -61,32 +61,30 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                 Spacer(Modifier.height(20.dp))
                 Text(stringResource(R.string.review_subtitle), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(24.dp))
-                if (draft.formFields.isNotEmpty()) {
-                    val labels = formFieldLabels(draft.formType)
-                    SectionTitle(stringResource(R.string.patient_details), Icons.Rounded.Person)
-                    ReviewField("patientId", draft.patientId, R.string.patient_id, draft, viewModel::update)
-                    ReviewField("patientName", draft.patientName, R.string.patient_name, draft, viewModel::update)
-                    ReviewField("visitDate", draft.visitDate, R.string.visit_date, draft, viewModel::update)
-                    SectionTitle(stringResource(R.string.form_section_general_information), Icons.Rounded.Person)
-                    draft.formFields.forEach { (key,value) ->
-                        ReviewField(key, value, R.string.form_type, draft, viewModel::update, labelText = labels[key] ?: key)
+                SectionTitle(stringResource(R.string.patient_details), Icons.Rounded.Person)
+                ReviewField("cin", draft.cin, R.string.patient_cin, draft, viewModel::update)
+                ReviewField("first_name", draft.firstName, R.string.patient_first_name, draft, viewModel::update)
+                ReviewField("last_name", draft.lastName, R.string.patient_last_name, draft, viewModel::update)
+                ReviewField("date_of_birth", draft.dateOfBirth, R.string.date_of_birth, draft, viewModel::update)
+                SectionTitle(draft.formType, Icons.Rounded.Person)
+                val labels = formFieldLabels(draft.formType)
+                val types = com.sanad.app.domain.schema.SchemaFields.types[draft.formType].orEmpty()
+                draft.formFields.forEach { (key,value) ->
+                    if (key != "cin") {
+                        if (key.endsWith(".visit_number") || key.endsWith(".delivery_number") || key.endsWith(".anomaly_type")) {
+                            Text("${labels[key] ?: key}: $value", modifier=Modifier.padding(vertical=8.dp))
+                        } else if (types[key] == "BOOLEAN") {
+                            Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically) {
+                                androidx.compose.material3.TriStateCheckbox(
+                                    state=when(value) { "true" -> androidx.compose.ui.state.ToggleableState.On; "false" -> androidx.compose.ui.state.ToggleableState.Off; else -> androidx.compose.ui.state.ToggleableState.Indeterminate },
+                                    onClick={ viewModel.update(key,when(value) { "true" -> "false"; "false" -> ""; else -> "true" }) },
+                                )
+                                Text(labels[key] ?: key)
+                            }
+                        } else ReviewField(key,value,R.string.form_type,draft,viewModel::update,labelText=labels[key] ?: key)
                     }
-                } else {
-                    SectionTitle(stringResource(R.string.patient_details), Icons.Rounded.Person)
-                    ReviewField("patientId", draft.patientId, R.string.patient_id, draft, viewModel::update)
-                    ReviewField("patientName", draft.patientName, R.string.patient_name, draft, viewModel::update)
-                    ReviewField("dateOfBirth", draft.dateOfBirth, R.string.date_of_birth, draft, viewModel::update)
-                    ReviewField("phone", draft.phone, R.string.phone, draft, viewModel::update, KeyboardType.Phone)
-                    ReviewField("village", draft.village, R.string.village, draft, viewModel::update)
-                    Spacer(Modifier.height(12.dp))
-                    SectionTitle(stringResource(R.string.visit_details), Icons.AutoMirrored.Rounded.Wysiwyg)
-                    ReviewField("visitDate", draft.visitDate, R.string.visit_date, draft, viewModel::update)
-                    ReviewField("gestationalAgeWeeks", draft.gestationalAgeWeeks, R.string.gestational_age, draft, viewModel::update, KeyboardType.Number)
-                    ReviewField("bloodPressure", draft.bloodPressure, R.string.blood_pressure, draft, viewModel::update)
-                    ReviewField("weightKg", draft.weightKg, R.string.weight, draft, viewModel::update, KeyboardType.Decimal)
-                    ReviewField("notes", draft.notes, R.string.notes, draft, viewModel::update, minLines = 3)
                 }
-                state.error?.let { Text(stringResource(R.string.required_fields), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
+                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
                 Spacer(Modifier.height(24.dp))
             }
             Surface(shadowElevation = 8.dp) {
@@ -102,25 +100,6 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
             }
         }
     }
-}
-
-private val pregnancyKeys = listOf(
-    "form_number", "region", "province", "health_facility_name", "health_facility_type",
-    "facility_mobility", "patient_full_name", "high_risk_pregnancy", "risk_factors", "other_risk_factors",
-)
-
-@StringRes
-private fun pregnancyLabel(key: String): Int = when (key) {
-    "form_number" -> R.string.form_field_form_number
-    "region" -> R.string.form_field_region
-    "province" -> R.string.form_field_province
-    "health_facility_name" -> R.string.form_field_health_facility_name
-    "health_facility_type" -> R.string.form_field_health_facility_type
-    "facility_mobility" -> R.string.form_field_facility_mobility
-    "patient_full_name" -> R.string.form_field_patient_full_name
-    "high_risk_pregnancy" -> R.string.form_field_high_risk_pregnancy
-    "risk_factors" -> R.string.form_field_risk_factors
-    else -> R.string.form_field_other_risk_factors
 }
 
 @Composable

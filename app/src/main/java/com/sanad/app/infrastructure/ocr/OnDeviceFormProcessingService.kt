@@ -156,7 +156,9 @@ class OnDeviceFormProcessingService(
                     detection == null -> RecognizedField(anchor.fieldId, "", 0f)
                     anchor.type == "printed" -> RecognizedField(anchor.fieldId, anchor.fixedValue, detection.confidence)
                     anchor.type == "boolean" -> {
-                        val crop = rectify(source, detection, anchor.crop)
+                        val useRegistration = !templateRegistered && anchor.registeredChoice && registered != null
+                        val crop = rectify(if (useRegistration) registered!!.bitmap else source,
+                            if (useRegistration) registered!!.anchors.getValue(anchor.classId) else detection, anchor.crop)
                         val probability = try {
                             configuration.checkboxClassifier.probability(crop)
                         } finally {
@@ -226,7 +228,15 @@ class OnDeviceFormProcessingService(
                     else -> RecognizedField(anchor.fieldId, "", detection.confidence * 0.25f)
                 }
                 recognized
-            }.let { applyExplicitBloodPressure(it, recognizedText, configuration) }
+            }.let { applyExplicitBloodPressure(it, recognizedText, configuration) }.let { captured ->
+                val byKey = captured.associateBy { it.key }
+                configuration.fields.map { field ->
+                    // TODO(capture): unsupported geometry is documented in UnsupportedCapture.kt;
+                    // never manufacture an OCR result or negative checkbox for these fields.
+                    if (field.fixedValue != null) RecognizedField(field.key, field.fixedValue, 1f)
+                    else byKey[field.key] ?: RecognizedField(field.key, "", 0f)
+                }
+            }
             } finally {
                 registered?.bitmap?.takeIf { it !== source }?.recycle()
                 source.recycle()
@@ -246,10 +256,15 @@ class OnDeviceFormProcessingService(
         val detector = pipeline.getJSONObject("anchor_detection")
         val handwritingDetector = pipeline.getJSONObject("handwriting_detection")
         val checkbox = pipeline.getJSONObject("checkbox_recognition")
+        val template = OtaAssets(context).readJson(spec.getString("template"))
+        val fields = template.getJSONArray("sections").getJSONObject(0).getJSONArray("fields")
         val anchors = OtaAssets(context).readJson(spec.getString("anchors"))
             .getJSONArray("classes")
         return Configuration(
             formType = formType,
+            fields = (0 until fields.length()).map { i -> fields.getJSONObject(i).let { f ->
+                ExpectedField(f.getString("id"), if (f.has("fixed_value")) f.getString("fixed_value") else null)
+            } },
             anchorDetector = detector.toDetectorConfiguration(),
             handwritingDetector = handwritingDetector.toDetectorConfiguration(),
             handwritingCropPadding = handwritingDetector.optDouble("crop_padding", 0.15).toFloat(),
@@ -271,6 +286,7 @@ class OnDeviceFormProcessingService(
                     ocrRoute = item.optString("ocr_route", "auto"),
                     fixedValue = item.optString("fixed_value", ""),
                     sourceKey = item.optString("source_key", item.getString("field_id")),
+                    registeredChoice = item.optString("registration_group") in REGISTERED_CHOICE_FIELDS,
                     crop = FloatArray(4) { crop.getDouble(it).toFloat() },
                     canonicalAnchor = item.optJSONArray("canonical_anchor")?.let { canonical ->
                         FloatArray(4) { canonical.getDouble(it).toFloat() }
@@ -850,8 +866,10 @@ class OnDeviceFormProcessingService(
         return kotlin.math.sqrt(dx * dx + dy * dy)
     }
 
+    private data class ExpectedField(val key: String, val fixedValue: String?)
     private data class Configuration(
         val formType: String,
+        val fields: List<ExpectedField>,
         val anchorDetector: DetectorConfiguration,
         val handwritingDetector: DetectorConfiguration,
         val handwritingCropPadding: Float,
@@ -872,6 +890,7 @@ class OnDeviceFormProcessingService(
         val ocrRoute: String,
         val fixedValue: String,
         val sourceKey: String,
+        val registeredChoice: Boolean,
         val crop: FloatArray,
         val canonicalAnchor: FloatArray?,
         val options: List<ChoiceOption>,
@@ -933,7 +952,7 @@ class OnDeviceFormProcessingService(
 
     private companion object {
         val PRESSURE_PAIR = Regex("^(\\d{1,3}(?:[.,]\\d+)?)\\s*/\\s*(\\d{1,3}(?:[.,]\\d+)?)\\s*(mm\\s*hg|cm\\s*hg|kpa)?$", RegexOption.IGNORE_CASE)
-        val SAFE_ID = Regex("[a-z][a-z0-9_]*")
+        val SAFE_ID = Regex("[A-Za-z][A-Za-z0-9_]*")
         val NUMERIC_PATTERN = Regex("[+-]?\\d+(?:[.,/:-]\\d+)*(?:%)?")
         val TEXT_FIELD_TYPES = setOf("text", "number", "numeric")
         val REGISTRATION_ANCHORS = listOf(0, 2, 7, 9)
