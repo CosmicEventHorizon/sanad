@@ -12,12 +12,12 @@ The approved `DATABASE_SCHEMA.md` and Drawio Attributes page define the schema. 
 | Android: every approved column round-trips across all 13 tables | Passed |
 | Android: invalid values, foreign keys and transaction rollback | Passed |
 | Android: review, edit and save all eight forms through Compose and Room | Passed |
-| Android: expanded legacy migration with missing/conflicting CINs | Pending final run |
-| Android: native compact-reader form detection, checkboxes and OCR | Pending final run |
-| Host: setup gate, downloaded feature/resources/native bridge, background progress and notifications | Pending final run |
+| Android: expanded legacy migration with missing/conflicting CINs | Passed |
+| Android: native compact reader + canonical numeric grammar on a pipeline-generated crop | Passed (3485 g → REAL 3485.0) |
+| Host: setup gate, downloaded feature/resources/native bridge, background progress and notifications | 4 passed |
 | Anonymous download and SHA-256 verification of final feature and new asset objects | Passed |
 
-Android validation uses an Android 14 x86_64 software emulator. The integration fixture replaces the large specialist readers with explicit unusable placeholders; it retains the actual compact readers and detection models. This is functional/schema validation, not a comprehensive Latin/Arabic OCR accuracy benchmark or phone latency measurement. Model weights and reader-selection profiles are unchanged.
+Android validation uses an Android 14 x86_64 software emulator. The integration fixture replaces the large specialist readers with explicit unusable placeholders; it retains the actual compact readers and detection models. The full-page native smoke run was interrupted after approximately 17 minutes in the first 1280-pixel detector on the software emulator. KVM passed its access check but failed at VM entry; no physical device was connected. Native OCR is checked separately on a saved pipeline crop. This is functional/schema validation, not a comprehensive Latin/Arabic OCR accuracy benchmark or phone latency measurement. Model weights and reader-selection profiles are unchanged.
 
 The release has 88 logical files / 85 unique objects. Fifty existing model/asset objects are reused by content hash; 35 new objects total approximately 14.14 MB. Fresh setup still requires approximately 3.1 GB of logical assets. The ARM64 model-free installer is 56,747,776 bytes and retains the existing signing certificate and host API 1.
 

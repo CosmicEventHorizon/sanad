@@ -81,4 +81,6 @@ The device validation runner now includes four Android tests: setup gating, load
 
 Drive sequence 2 publishes the canonical eight form names, schema version 3 metadata and typed Room implementation. The 1.3.0 installer keeps host API 1 and the background OTA service. Existing model weights are reused by SHA-256 even though form paths have changed. The release delta is approximately 14 MB for users whose objects are already cached. Fresh setup still requires the complete approximately 3.1 GB logical asset pack.
 
-Generate a local fixture from the prepared 1.3.0 release and run `ota/run_schema_validation.py --serial SERIAL --fixture PATH --output PATH` against the development app. It exercises six Android tests, including one native compact-reader pipeline; then use `ota/run_device_validation.py` to verify the downloaded feature through the host. Neither test fixture should ever be uploaded to Drive.
+Generate a local fixture from the prepared 1.3.0 release and run `ota/run_schema_validation.py --serial SERIAL --fixture PATH --output PATH` against the development app. It exercises six Android tests, including native OCR of a pipeline-generated crop; then use `ota/run_device_validation.py` to verify the downloaded feature through the host. Neither test fixture should ever be uploaded to Drive.
+
+A feature-manifest rollback does not undo a Room database migration. After schema version 3 is installed, recovery requires a compatible forward release; the original version 1/2 rows remain in the private migration archive.

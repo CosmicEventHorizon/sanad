@@ -13,7 +13,7 @@ def main():
  print('Installing schema-3 app and tests…',flush=True)
  call(['install','--no-streaming','-r','-t',str(ROOT/'app/build/outputs/apk/debug/app-debug.apk')]);call(['install','--no-streaming','-r','-t',str(ROOT/'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk')])
  call(['push',str(a.fixture),'/data/local/tmp/sanad-schema-fixture.zip'])
- classes='com.sanad.app.infrastructure.persistence.RelationalDatabaseInstrumentedTest,com.sanad.app.infrastructure.ocr.AllFormsReviewInstrumentedTest,com.sanad.app.infrastructure.ocr.CompactPipelineSmokeTest'
+ classes='com.sanad.app.infrastructure.persistence.RelationalDatabaseInstrumentedTest,com.sanad.app.infrastructure.ocr.AllFormsReviewInstrumentedTest,com.sanad.app.infrastructure.ocr.CompactReaderInstrumentedTest'
  print('Testing 341 columns, constraints, legacy migration, eight-form classification and review/save…',flush=True);started=time.time()
  with (a.output/'instrumentation.log').open('w') as log:
   r=subprocess.run(adb+['shell','am','instrument','-w','-r','-e','class',classes,'-e','fixture_zip','/data/local/tmp/sanad-schema-fixture.zip','com.sanad.app.test/com.sanad.app.OtaTestRunner'],stdout=log,stderr=subprocess.STDOUT,timeout=1800)
