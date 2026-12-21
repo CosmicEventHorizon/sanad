@@ -90,4 +90,7 @@
     <string name="patient_first_name">First name</string>
     <string name="patient_last_name">Last name</string>
     <string name="record_reviewed">Reviewed</string>
+    <string name="scanned_images">Scanned images</string>
+    <string name="image_unavailable">Image unavailable</string>
+    <string name="close_image">Close</string>
 </resources>

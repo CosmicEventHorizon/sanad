@@ -127,6 +127,19 @@ def verify_resource_ids(root=ROOT):
     return len(host.keys() & feature.keys())
 
 
+def stage_immutable(source, link, digest):
+    if not link.exists():
+        if source.suffix == ".onnx":
+            os.link(source, link)
+        else:
+            shutil.copy2(source, link)
+    elif sha256(link) != digest:
+        raise ValueError("An immutable upload file was changed: " + link.name)
+    elif source.suffix != ".onnx" and os.path.samefile(source, link):
+        link.unlink()
+        shutil.copy2(source, link)
+
+
 def prepare(args):
     if shutil.disk_usage(ROOT).free < 12 * 1024**3:
         raise RuntimeError("Preserve at least 12 GiB free on Arch")
@@ -155,10 +168,7 @@ def prepare(args):
             raise ValueError("Original model checksum differs: " + name)
         upload_name = digest + "_" + source.name
         link = uploads / upload_name
-        if not link.exists():
-            os.link(source, link)
-        elif sha256(link) != digest:
-            raise ValueError("An immutable upload file was changed: " + upload_name)
+        stage_immutable(source, link, digest)
         files.append(dict(path=name, sha256=digest, bytes=source.stat().st_size, drive_id=None))
         plan.append(dict(path=name, upload_name=upload_name, local_file=str(link), sha256=digest, bytes=source.stat().st_size))
     assign_drive_folders(plan, args.release)

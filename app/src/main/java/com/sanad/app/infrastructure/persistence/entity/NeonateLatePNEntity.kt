@@ -5,7 +5,7 @@ import com.sanad.app.domain.schema.*
 
 // Generated from DATABASE_SCHEMA.md. Do not add unschematized columns.
 @Entity(tableName = "NeonateLatePN",
-    foreignKeys = [ForeignKey(entity = RecordEntity::class, parentColumns = ["id"], childColumns = ["record_id"], onDelete = ForeignKey.CASCADE)],
+    foreignKeys = [ForeignKey(entity = RecordEntity::class, parentColumns = ["id"], childColumns = ["record_id"], onDelete = ForeignKey.NO_ACTION)],
     indices = [Index(value = ["record_id"], unique = true)])
 data class NeonateLatePNEntity(
     @PrimaryKey val id: String,
@@ -18,7 +18,7 @@ data class NeonateLatePNEntity(
     val head_circumference_cm: Double? = null,
     val premature: Boolean? = null,
     val small_for_gestational_age: Boolean? = null,
-    val feeding_method: NeonateLatePNFeedingMethod? = null,
+    val feeding_method: NeonateEarlyPNFeedingMethod? = null,
     val danger_signs_convulsions: Boolean? = null,
     val danger_signs_refusal_to_feed: Boolean? = null,
     val danger_signs_hematemesis: Boolean? = null,
@@ -37,7 +37,7 @@ data class NeonateLatePNEntity(
     val trauma_or_malformations_reduced_limb_mobility: Boolean? = null,
     val trauma_or_malformations_other: Boolean? = null,
     val other_trauma_or_malformation: String? = null,
-    val breastfeeding_evaluation: NeonateLatePNBreastfeedingEvaluation? = null,
+    val breastfeeding_evaluation: NeonateEarlyPNBreastfeedingEvaluation? = null,
     val vaccines_given_today_bcg: Boolean? = null,
     val vaccines_given_today_hepatitis_b: Boolean? = null,
     val vitamin_d_supplementation: Boolean? = null,

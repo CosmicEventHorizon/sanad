@@ -86,4 +86,7 @@
     <string name="form_option_risk_infection">Infection</string>
     <string name="form_option_risk_preeclampsia">Prééclampsie</string>
     <string name="form_option_risk_eclampsia">Éclampsie</string>
+    <string name="scanned_images">Images numérisées</string>
+    <string name="image_unavailable">Image indisponible</string>
+    <string name="close_image">Fermer</string>
 </resources>

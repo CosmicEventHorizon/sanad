@@ -2,7 +2,7 @@ package com.sanad.app.application.dto
 import com.sanad.app.domain.model.ProcessedForm
 import com.sanad.app.domain.schema.FormType
 /** Transient review state, split into typed relational rows when saved. */
-data class RecordDraft(val cin: String = "", val firstName: String = "", val lastName: String = "", val dateOfBirth: String = "", val formFields: Map<String,String> = emptyMap(), val formType: String = FormType.RecordDetails.name, val sourceImageUri: String? = null, val lowConfidenceKeys: Set<String> = emptySet()) {
+data class RecordDraft(val cin: String = "", val firstName: String = "", val lastName: String = "", val dateOfBirth: String = "", val formFields: Map<String,String> = emptyMap(), val formType: String = FormType.RecordDetails.name, val sourceImageUri: String? = null, val lowConfidenceKeys: Set<String> = emptySet(), val additionalImageUris: List<String> = emptyList()) {
     companion object {
         fun from(form: ProcessedForm) = RecordDraft(
             cin=form.fields.firstOrNull { it.key=="cin" }?.value.orEmpty(),

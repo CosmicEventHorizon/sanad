@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
+import com.sanad.app.domain.service.IRecordImageStore
 class RecordServiceTest {
     @Test fun reviewCommitsPatientRecordAndFieldsTogether() = runTest {
         val patients=FakePatients();val records=FakeRecords();val service=RecordService(records,PatientService(patients))
@@ -13,6 +14,15 @@ class RecordServiceTest {
         val saved=checkNotNull(records.saved)
         assertEquals(id,saved.id);assertEquals("AB12",saved.patient.cin);assertEquals("Amina Diallo",saved.patientName)
         assertTrue(saved.reviewStatus);assertEquals("MotherHistory",saved.formType);assertEquals("AB12",saved.fields["cin"])
+    }
+    @Test fun originalImageReferencesAreSavedAndCleanedUpOnFailedTransaction() = runTest {
+        val records=FakeRecords();val images=FakeImages()
+        RecordService(records,PatientService(FakePatients()),images).saveVerified(RecordDraft(cin="AB12",sourceImageUri="content://camera/one",additionalImageUris=listOf("content://camera/two")))
+        assertEquals(listOf("content://camera/one","content://camera/two"),images.sources)
+        assertEquals(listOf("scans/one.jpg","scans/two.jpg"),records.saved?.recordImages)
+        val failing=FakeRecords().apply { fail=true };val rejected=FakeImages()
+        try { RecordService(failing,PatientService(FakePatients()),rejected).saveVerified(RecordDraft(cin="AB12",sourceImageUri="content://camera/one"));fail("Save should fail") } catch(_: IllegalStateException) { }
+        assertEquals(listOf("scans/one.jpg","scans/two.jpg"),rejected.removed)
     }
     @Test fun existingPatientIsReusedWithoutErasingNames() = runTest {
         val patients=FakePatients().apply { saved=Patient("patient-1","AB12","Amina","Diallo") };val records=FakeRecords()
@@ -33,8 +43,15 @@ private class FakePatients: IPatientRepository {
 }
 private class FakeRecords: IRecordRepository {
  var saved:RecordWithForm?=null
- override suspend fun save(patient:Patient,record:Record,fields:Map<String,String>) { saved=RecordWithForm(record,patient,fields) }
+ var fail=false
+ override suspend fun save(patient:Patient,record:Record,fields:Map<String,String>) { check(!fail);saved=RecordWithForm(record,patient,fields) }
  override suspend fun findById(id:String)=saved?.takeIf { it.id==id }
  override fun observeAll():Flow<List<RecordWithForm>> = flowOf(listOfNotNull(saved))
  override fun search(query:String)=observeAll()
+}
+
+private class FakeImages: IRecordImageStore {
+ var sources=emptyList<String>();var removed=emptyList<String>()
+ override suspend fun save(recordId:String,sourceUris:List<String>):List<String> { sources=sourceUris;return listOf("scans/one.jpg","scans/two.jpg") }
+ override suspend fun remove(references:List<String>) { removed=references }
 }

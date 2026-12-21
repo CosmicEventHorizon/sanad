@@ -5,7 +5,7 @@ import com.sanad.app.domain.schema.*
 
 // Generated from DATABASE_SCHEMA.md. Do not add unschematized columns.
 @Entity(tableName = "MotherLatePP",
-    foreignKeys = [ForeignKey(entity = RecordEntity::class, parentColumns = ["id"], childColumns = ["record_id"], onDelete = ForeignKey.CASCADE)],
+    foreignKeys = [ForeignKey(entity = RecordEntity::class, parentColumns = ["id"], childColumns = ["record_id"], onDelete = ForeignKey.NO_ACTION)],
     indices = [Index(value = ["record_id"], unique = true)])
 data class MotherLatePPEntity(
     @PrimaryKey val id: String,
@@ -17,16 +17,16 @@ data class MotherLatePPEntity(
     val diastolic_bp_mmhg: Long? = null,
     val pulse_bpm: Long? = null,
     val weight_kg: Double? = null,
-    val conjunctiva_condition: MotherLatePPConjunctivaCondition? = null,
+    val conjunctiva_condition: MotherEarlyPPConjunctivaCondition? = null,
     val uterine_globe_present: Boolean? = null,
     val lochia_odorless: Boolean? = null,
     val lochia_foul_smelling: Boolean? = null,
     val lochia_clear: Boolean? = null,
     val lochia_bloody: Boolean? = null,
     val lochia_yellowish: Boolean? = null,
-    val perineum_condition: MotherLatePPPerineumCondition? = null,
+    val perineum_condition: MotherEarlyPPPerineumCondition? = null,
     val perineum_repaired: Boolean? = null,
-    val sphincter_condition: MotherLatePPSphincterCondition? = null,
+    val sphincter_condition: MotherEarlyPPSphincterCondition? = null,
     val cesarean_performed: Boolean? = null,
     val cesarean_scar_condition: String? = null,
     val breast_conditions_normal: Boolean? = null,
@@ -50,7 +50,7 @@ data class MotherLatePPEntity(
     val other_treatment: String? = null,
     val next_appointment_date: String? = null,
     val wants_family_planning: Boolean? = null,
-    val family_planning_method: MotherLatePPFamilyPlanningMethod? = null,
+    val family_planning_method: MotherEarlyPPFamilyPlanningMethod? = null,
     val other_family_planning_method: String? = null,
     val contraception_prescribed: Boolean? = null,
     val family_planning_referral: Boolean? = null,

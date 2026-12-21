@@ -1,7 +1,12 @@
 {
-  "version": 3,
+  "version": 4,
+  "storage_buckets": {
+    "sanad-scans": {
+      "public": false
+    }
+  },
   "source": "DATABASE_SCHEMA.md",
-  "source_sha256": "8fd79a7343db5ecfe1918bf7a2d62fe0520ed28f4e0c580a4836244645c01eb6",
+  "source_sha256": "32944539803d2cefb00a52ff8ad3fb19a7305d2d22a96ebe81d9df6dfeaa3594",
   "forms": [
     "RecordDetails",
     "MotherHistory",
@@ -96,7 +101,8 @@
           "NeonateEarlyPN",
           "MotherLatePP",
           "NeonateLatePN"
-        ]
+        ],
+        "postgres_enum": "record_form_type"
       },
       {
         "name": "created_at",
@@ -110,6 +116,13 @@
         "type": "BOOLEAN",
         "required": true,
         "notes": "DEFAULT false; False until human review is completed.",
+        "values": []
+      },
+      {
+        "name": "record_images",
+        "type": "TEXT[]",
+        "required": false,
+        "notes": "-",
         "values": []
       }
     ],
@@ -168,7 +181,8 @@
           "csca",
           "csua",
           "other"
-        ]
+        ],
+        "postgres_enum": "record_details_health_facility_type"
       },
       {
         "name": "facility_mobility",
@@ -178,7 +192,8 @@
         "values": [
           "fixed",
           "mobile"
-        ]
+        ],
+        "postgres_enum": "record_details_facility_mobility"
       },
       {
         "name": "parturient_name",
@@ -551,7 +566,8 @@
           "PRETERM_DELIVERY",
           "INTRAUTERINE_FETAL_DEATH",
           "OTHER"
-        ]
+        ],
+        "postgres_enum": "mother_history_pregnancy_anomaly_anomaly_type"
       },
       {
         "name": "count",
@@ -693,7 +709,8 @@
           "B",
           "O",
           "AB"
-        ]
+        ],
+        "postgres_enum": "pregnancy_blood_group"
       },
       {
         "name": "rhesus_factor",
@@ -703,7 +720,8 @@
         "values": [
           "POSITIVE",
           "NEGATIVE"
-        ]
+        ],
+        "postgres_enum": "pregnancy_rhesus_factor"
       },
       {
         "name": "expected_delivery_date",
@@ -990,7 +1008,8 @@
         "values": [
           "SUPERVISED",
           "HOME"
-        ]
+        ],
+        "postgres_enum": "delivery_delivery_setting"
       },
       {
         "name": "facility_type",
@@ -1002,7 +1021,8 @@
           "MATERNITY_UNIT",
           "PRIVATE_CLINIC",
           "OTHER"
-        ]
+        ],
+        "postgres_enum": "delivery_facility_type"
       },
       {
         "name": "other_facility_type",
@@ -1042,7 +1062,8 @@
           "INSTRUMENTAL_VAGINAL",
           "PLANNED_CESAREAN",
           "EMERGENCY_CESAREAN"
-        ]
+        ],
+        "postgres_enum": "delivery_delivery_mode"
       },
       {
         "name": "instruments_forceps",
@@ -1144,7 +1165,8 @@
           "ALIVE",
           "STILLBORN",
           "DIED_WITHIN_24_HOURS"
-        ]
+        ],
+        "postgres_enum": "delivery_newborn_status"
       },
       {
         "name": "newborn_sex",
@@ -1205,7 +1227,8 @@
         "values": [
           "DAY_7_TO_8",
           "AFTER_DAY_8"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_visit_timing"
       },
       {
         "name": "consultation_date",
@@ -1257,7 +1280,8 @@
         "values": [
           "NORMAL",
           "PALE"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_conjunctiva_condition"
       },
       {
         "name": "uterine_globe_present",
@@ -1310,7 +1334,8 @@
           "NORMAL",
           "EPISIOTOMY",
           "TEAR"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_perineum_condition"
       },
       {
         "name": "perineum_repaired",
@@ -1327,7 +1352,8 @@
         "values": [
           "NORMAL",
           "ABNORMAL"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_sphincter_condition"
       },
       {
         "name": "cesarean_performed",
@@ -1499,7 +1525,8 @@
           "PILL",
           "IUD",
           "OTHER"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_family_planning_method"
       },
       {
         "name": "other_family_planning_method",
@@ -1610,7 +1637,8 @@
           "EXCLUSIVE_BREASTFEEDING",
           "FORMULA",
           "MIXED"
-        ]
+        ],
+        "postgres_enum": "neonate_early_p_n_feeding_method"
       },
       {
         "name": "danger_signs_convulsions",
@@ -1746,7 +1774,8 @@
         "values": [
           "NORMAL",
           "PROBLEMS"
-        ]
+        ],
+        "postgres_enum": "neonate_early_p_n_breastfeeding_evaluation"
       },
       {
         "name": "vaccines_given_today_bcg",
@@ -1884,7 +1913,8 @@
         "values": [
           "DAY_40_TO_50",
           "AFTER_DAY_50"
-        ]
+        ],
+        "postgres_enum": "mother_late_p_p_visit_timing"
       },
       {
         "name": "consultation_date",
@@ -1936,7 +1966,8 @@
         "values": [
           "NORMAL",
           "PALE"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_conjunctiva_condition"
       },
       {
         "name": "uterine_globe_present",
@@ -1989,7 +2020,8 @@
           "NORMAL",
           "EPISIOTOMY",
           "TEAR"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_perineum_condition"
       },
       {
         "name": "perineum_repaired",
@@ -2006,7 +2038,8 @@
         "values": [
           "NORMAL",
           "ABNORMAL"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_sphincter_condition"
       },
       {
         "name": "cesarean_performed",
@@ -2178,7 +2211,8 @@
           "PILL",
           "IUD",
           "OTHER"
-        ]
+        ],
+        "postgres_enum": "mother_early_p_p_family_planning_method"
       },
       {
         "name": "other_family_planning_method",
@@ -2289,7 +2323,8 @@
           "EXCLUSIVE_BREASTFEEDING",
           "FORMULA",
           "MIXED"
-        ]
+        ],
+        "postgres_enum": "neonate_early_p_n_feeding_method"
       },
       {
         "name": "danger_signs_convulsions",
@@ -2425,7 +2460,8 @@
         "values": [
           "NORMAL",
           "PROBLEMS"
-        ]
+        ],
+        "postgres_enum": "neonate_early_p_n_breastfeeding_evaluation"
       },
       {
         "name": "vaccines_given_today_bcg",

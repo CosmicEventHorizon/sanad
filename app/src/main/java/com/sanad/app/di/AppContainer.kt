@@ -22,7 +22,7 @@ import com.sanad.app.infrastructure.persistence.repository.PatientRepository
 
 class AppContainer(context: Context) : AutoCloseable {
     private val database = Room.databaseBuilder(context, SanadDatabase::class.java, "sanad.db")
-        .addMigrations(com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 1), com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 2))
+        .addMigrations(com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 1), com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 2), com.sanad.app.infrastructure.persistence.database.RecordImagesMigration(context))
         .addCallback(object : androidx.room.RoomDatabase.Callback() {
             override fun onCreate(db: androidx.sqlite.db.SupportSQLiteDatabase) { com.sanad.app.infrastructure.persistence.database.SchemaSql.installChecks(db) }
         })
@@ -39,7 +39,8 @@ class AppContainer(context: Context) : AutoCloseable {
     val formProcessingService = OnDeviceFormProcessingService(context.applicationContext)
 
     val patientService = PatientService(patientRepository)
-    val recordService = RecordService(recordRepository, patientService)
+    val recordImageStore = com.sanad.app.infrastructure.persistence.images.AndroidRecordImageStore(context.applicationContext)
+    val recordService = RecordService(recordRepository, patientService, recordImageStore)
     val scanService = ScanService(classificationService, recognitionService, extractionService, formProcessingService)
     val scanWorkflowService = ScanWorkflowService(scanService)
     override fun close() { formProcessingService.close(); database.close() }

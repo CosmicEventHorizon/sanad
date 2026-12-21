@@ -1,4 +1,29 @@
-# Schema release validation — 1.3.0
+# Schema and scan persistence validation — 1.4.0
+
+The supplied PostgreSQL contract is reflected in `DATABASE_SCHEMA.md`, both Drawio pages, generated SQL/Kotlin, Room 4 and downloaded `models/database_schema.json`: 13 tables, 342 columns and 18 native PostgreSQL enum types. The Record image array is stored as JSON TEXT locally. Foreign keys use NO ACTION. The backend SQL also declares the private `sanad-scans` bucket.
+
+| Check | Result |
+| --- | --- |
+| Document, diagram, exported Room schema and all eight JSON bundles | Passed |
+| App JVM tests | 41 passed |
+| Runtime JVM tests | 22 passed |
+| Python OTA tools, including immutable metadata snapshots | 6 passed |
+| Android: schema-3 upgrade retains all 13 populated tables and applies NO ACTION | Passed |
+| Android: two saved originals survive input deletion and database reopening, byte for byte | Passed |
+| Android: failed save leaves no copied photos or partial patient/record rows | Passed |
+| Android: all 342 columns round-trip, constraints and rollback | Passed |
+| Android: legacy schema-2 archive/import policy | Passed |
+| Android: review, edit and save all eight form types with a retained photo | Passed |
+| Host: downloaded feature, setup gate, native bridge and background notification lifecycle | 4 passed |
+| Anonymous Drive downloads and hashes | Passed (live 1.4.0 channel, 88 logical files) |
+
+The seven app instrumentation tests ran on an Android 14 x86_64 software emulator. Model weights, OCR routing and detection preprocessing are unchanged. This release validates schema, persistence and loading; it does not establish new OCR accuracy or physical-phone latency figures. The prior native compact-reader/classifier checks below still describe the preceding release, not a new full-page benchmark.
+
+Only two unique OTA objects change from 1.3.0: feature code and database-schema metadata, about 12.8 MB combined. Existing weights are reused. Fresh setup remains approximately 3.1 GB of logical assets. The ARM64 model-free installer is 56,747,776 bytes, signed with the existing certificate and host API 1.
+
+Original photos remain in app-private storage and are displayed from saved records. No backend credentials or authenticated storage adapter are configured; the SQL defines the private bucket but is not executed against a remote database. Existing schema-3 records did not store photo references; recovery is attempted only for exact-ID archived sources that are still readable. Unavailable originals are not invented. Nineteen previously unsupported capture positions remain explicit TODOs.
+
+## Previous release evidence — 1.3.0
 
 The approved `DATABASE_SCHEMA.md` and Drawio Attributes page define the schema. Room version 3, generated SQL/Kotlin and downloaded `models/database_schema.json` agree on all 13 tables and 341 columns, including type affinity and NOT NULL constraints.
 

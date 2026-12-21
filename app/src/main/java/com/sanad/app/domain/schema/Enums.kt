@@ -19,9 +19,3 @@ enum class MotherEarlyPPFamilyPlanningMethod { PILL, IUD, OTHER }
 enum class NeonateEarlyPNFeedingMethod { EXCLUSIVE_BREASTFEEDING, FORMULA, MIXED }
 enum class NeonateEarlyPNBreastfeedingEvaluation { NORMAL, PROBLEMS }
 enum class MotherLatePPVisitTiming { DAY_40_TO_50, AFTER_DAY_50 }
-enum class MotherLatePPConjunctivaCondition { NORMAL, PALE }
-enum class MotherLatePPPerineumCondition { NORMAL, EPISIOTOMY, TEAR }
-enum class MotherLatePPSphincterCondition { NORMAL, ABNORMAL }
-enum class MotherLatePPFamilyPlanningMethod { PILL, IUD, OTHER }
-enum class NeonateLatePNFeedingMethod { EXCLUSIVE_BREASTFEEDING, FORMULA, MIXED }
-enum class NeonateLatePNBreastfeedingEvaluation { NORMAL, PROBLEMS }

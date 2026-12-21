@@ -17,6 +17,7 @@
 | `form_type` | `ENUM` | Yes | Values: RecordDetails, MotherHistory, Pregnancy, Delivery, MotherEarlyPP, NeonateEarlyPN, MotherLatePP, NeonateLatePN |
 | `created_at` | `TIMESTAMP` | Yes | - |
 | `review_status` | `BOOLEAN` | Yes | DEFAULT false; False until human review is completed. |
+| `record_images` | `TEXT[]` | No | - |
 
 ## RecordDetails
 
@@ -407,3 +408,9 @@
 | `referral_facility` | `TEXT` | No | - |
 | `advice_given` | `BOOLEAN` | No | - |
 | `follow_up_date` | `DATE` | No | - |
+
+## Storage
+
+| Bucket | Public |
+|---|:---:|
+| `sanad-scans` | false |

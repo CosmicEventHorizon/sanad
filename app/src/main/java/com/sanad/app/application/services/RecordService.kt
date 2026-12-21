@@ -6,7 +6,11 @@ import com.sanad.app.domain.repository.IRecordRepository
 import com.sanad.app.domain.schema.FormType
 import com.sanad.app.infrastructure.persistence.repository.FieldValues
 import java.util.UUID
-class RecordService(private val repository: IRecordRepository,private val patientService: PatientService) {
+import com.sanad.app.domain.service.IRecordImageStore
+import com.sanad.app.domain.service.UnavailableRecordImageStore
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+class RecordService(private val repository: IRecordRepository,private val patientService: PatientService, private val images: IRecordImageStore = UnavailableRecordImageStore) {
     fun observeRecords(query: String = "") = if(query.isBlank()) repository.observeAll() else repository.search(query.trim())
     suspend fun get(id: String) = repository.findById(id)
     suspend fun saveVerified(draft: RecordDraft): String {
@@ -19,7 +23,16 @@ class RecordService(private val repository: IRecordRepository,private val patien
             require(fields["cin"].isNullOrBlank() || fields["cin"]==cin) { "Patient CIN and MotherHistory CIN must match" };fields["cin"]=cin
         }
         val id=UUID.randomUUID().toString()
-        repository.save(patient,Record(id,patient.id,type,reviewStatus=true),fields)
+        val savedImages=images.save(id,(listOfNotNull(draft.sourceImageUri)+draft.additionalImageUris).distinct())
+        try {
+            repository.save(patient,Record(id,patient.id,type,reviewStatus=true,recordImages=savedImages),fields)
+        } catch (failure: Exception) {
+            withContext(NonCancellable) {
+                // A cancellation after commit must not remove an image already referenced by Room.
+                if (runCatching { repository.findById(id) == null }.getOrDefault(false)) images.remove(savedImages)
+            }
+            throw failure
+        }
         return id
     }
 }

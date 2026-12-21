@@ -11,9 +11,11 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
+import com.sanad.app.infrastructure.persistence.images.AndroidRecordImageStore
+import kotlinx.coroutines.runBlocking
 
 /** Preserves all old bytes privately before replacing the denormalized schema. */
-class RelationalMigration(private val context: Context, from: Int) : Migration(from, 3) {
+class RelationalMigration(private val context: Context, from: Int) : Migration(from, 4) {
     override fun migrate(db: SupportSQLiteDatabase) {
         fun read(table: String): List<JSONObject> = db.query("SELECT * FROM `$table`").use { cursor ->
             buildList { while(cursor.moveToNext()) add(JSONObject().apply {
@@ -88,7 +90,10 @@ class RelationalMigration(private val context: Context, from: Int) : Migration(f
                 val dob=runCatching { FieldValues(mapOf("dob" to oldPatient?.optString("dateOfBirth").orEmpty())).date("dob") }.getOrNull()
                 val exists = db.query("SELECT id FROM Patient WHERE id = ?", arrayOf(patientId)).use { it.moveToFirst() }
                 if (!exists) insert("Patient",mapOf("id" to patientId,"cin" to cin,"first_name" to null,"last_name" to null,"date_of_birth" to dob))
-                insert("Record",mapOf("id" to id,"patient_id" to patientId,"form_type" to type.name,"created_at" to row.optLong("createdAt",0),"review_status" to 0L))
+                insert("Record",mapOf("id" to id,"patient_id" to patientId,"form_type" to type.name,"created_at" to row.optLong("createdAt",0),"review_status" to 0L,"record_images" to runCatching {
+                    val source=row.optString("sourceImageUri").takeIf(String::isNotBlank)
+                    source?.let { RecordImagesConverter().encode(runBlocking { AndroidRecordImageStore(context).save(id,listOf(it)) }) }
+                }.getOrNull()))
                 val fields=LegacyFields.convert(type,raw(row)).toMutableMap()
                 if(type==FormType.MotherHistory) fields["cin"]=cin
                 val nameKey=if(type==FormType.RecordDetails) "parturient_name" else if(type==FormType.Delivery) "patient_name" else null

@@ -23,7 +23,7 @@ rtk proxy python ai/scripts/run_on_arch.py env ANDROID_HOME=/home/anon/.android_
 rtk proxy python ai/scripts/run_on_arch.py python ota/build_release.py prepare --release 1.3.0 --sequence 2 --out ota/dist/1.3.0
 ```
 
-`ota/dist/1.3.0/` contains the signed model-free installation APK, feature APK, upload directory, upload plan, manifest template and release summary. Upload files use hard links to existing immutable sources, avoiding another 3 GB model copy. Preparation verifies model-free APKs and aligned resource IDs. Finalization verifies staged bytes again. The local release host uses the existing Android debug signing key to preserve update compatibility with installed Sanad demo builds; preserve that key for later host APK releases. This is a release build, not a debuggable build. Signing keys are never committed.
+`ota/dist/1.3.0/` contains the signed model-free installation APK, feature APK, upload directory, upload plan, manifest template and release summary. Frozen ONNX weights use hard links, avoiding another 3 GB model copy. Mutable code and metadata are snapshotted so regenerating a source cannot alter an older staged upload. Preparation verifies model-free APKs and aligned resource IDs. Finalization verifies staged bytes again. The local release host uses the existing Android debug signing key to preserve update compatibility with installed Sanad demo builds; preserve that key for later host APK releases. This is a release build, not a debuggable build. Signing keys are never committed.
 
 ## Publishing to Drive
 
@@ -92,3 +92,11 @@ All eight canonical form folders live under `models/`. Each has `detectors/` for
 Physical Drive folders differ from logical app asset paths. Moving files within the public channel preserves their IDs, bytes and app compatibility. Keep the root `latest.json` in place with its existing ID. Release folders contain code, their manifest and release notes; their manifests reference model objects under `models/`. Folder reorganization requires no APK or OTA sequence change.
 
 Feature packages, including historical versions, belong only in `releases/<version>/features/`. There is no top-level `features/` folder. The original 1.1.0 feature folder was moved intact, preserving folder/file IDs and existing download links.
+
+## Scanned originals and schema 4 (1.4.0)
+
+Drive sequence 3 publishes Room schema 4: 13 tables, 342 columns, shared enum types matching `schema/postgresql.sql`, and default NO ACTION foreign keys. Record image references are a nullable list stored as JSON TEXT in SQLite and native TEXT[] in PostgreSQL. Original images are streamed into app-private files before a successful record save. Records show their saved originals; deleting the temporary camera/gallery input does not delete these copies. Failed saves clean up their copied images.
+
+Database versions 1/2 migrate directly to 4 with the existing private archive policy; version 3 rebuilds all 13 tables transactionally without deleting rows. Schema 3 did not store photo URIs, so previously lost originals cannot be reconstructed. Recovery from archives only uses exact record IDs and still-readable original URIs.
+
+The supplied SQL creates the private `sanad-scans` bucket for a future authenticated backend. This app release stores scans locally; backend credentials/synchronization are not configured. Patient photos never enter the public model release folder. Downloaded feature rollback does not undo database migrations; recovery requires schema-4-compatible code.

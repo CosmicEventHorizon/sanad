@@ -9,7 +9,16 @@ def check():
  assert metadata['tables']==tables
  assert metadata['source_sha256']==hashlib.sha256((ROOT/'DATABASE_SCHEMA.md').read_bytes()).hexdigest()
  assert json.loads((ROOT/'app/src/main/assets/models/database_schema.json').read_text())==metadata
- room=json.loads((ROOT/'app/schemas/com.sanad.app.infrastructure.persistence.database.SanadDatabase/3.json').read_text())['database']
+ assert metadata['storage_buckets']=={'sanad-scans':{'public':False}}
+ pg=(ROOT/'schema/postgresql.sql').read_text()
+ for table,fields in tables.items():
+  block=pg.split('CREATE TABLE public."'+table+'" (',1)[1].split(');',1)[0]
+  for f in fields:
+   typ='public.'+f['postgres_enum'] if f['type']=='ENUM' else f['type']
+   assert re.search(r'^\s*'+re.escape(f['name'])+r'\s+'+re.escape(typ)+r'(?:\s|,|$)',block,re.M),(table,f['name'])
+ assert "VALUES ('sanad-scans', 'sanad-scans', false)" in pg
+ assert len(re.findall(r'CREATE TYPE public\.',pg))==18
+ room=json.loads((ROOT/'app/schemas/com.sanad.app.infrastructure.persistence.database.SanadDatabase/4.json').read_text())['database']
  assert {e['tableName'] for e in room['entities']}==set(tables)
  for e in room['entities']:
   fields={f['name']:f for f in tables[e['tableName']]}
@@ -61,6 +70,7 @@ def check():
  reject("INSERT INTO Delivery(id,record_id) VALUES ('duplicate','r')")
  reject("UPDATE Delivery SET instruments_forceps=2")
  reject("DELETE FROM Patient WHERE id='p'")
- db.execute("DELETE FROM Record WHERE id='r'");assert db.execute('SELECT count(*) FROM Delivery').fetchone()[0]==0
+ reject("DELETE FROM Record WHERE id='r'")
+ db.execute("DELETE FROM Delivery WHERE record_id='r'");db.execute("DELETE FROM Record WHERE id='r'")
  print(f'Schema gate passed: {len(tables)} tables, {sum(map(len,tables.values()))} columns, eight bundles, {len(unsupported)} explicit capture TODOs.')
 if __name__=='__main__':check()

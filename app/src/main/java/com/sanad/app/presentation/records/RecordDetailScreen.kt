@@ -53,6 +53,7 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
                     }
                 }
                 Spacer(Modifier.height(24.dp))
+                RecordImagesSection(item.recordImages)
                 val labels = formFieldLabels(item.formType)
                 SectionTitle(item.formType, Icons.Rounded.Person)
                 DetailRow(stringResource(R.string.patient_cin), item.patient.cin)

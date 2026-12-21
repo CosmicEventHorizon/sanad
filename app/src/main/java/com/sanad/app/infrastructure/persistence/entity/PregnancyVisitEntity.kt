@@ -5,7 +5,7 @@ import com.sanad.app.domain.schema.*
 
 // Generated from DATABASE_SCHEMA.md. Do not add unschematized columns.
 @Entity(tableName = "PregnancyVisit",
-    foreignKeys = [ForeignKey(entity = RecordEntity::class, parentColumns = ["id"], childColumns = ["record_id"], onDelete = ForeignKey.CASCADE), ForeignKey(entity = PregnancyEntity::class, parentColumns = ["record_id"], childColumns = ["record_id"], onDelete = ForeignKey.CASCADE)],
+    foreignKeys = [ForeignKey(entity = RecordEntity::class, parentColumns = ["id"], childColumns = ["record_id"], onDelete = ForeignKey.NO_ACTION), ForeignKey(entity = PregnancyEntity::class, parentColumns = ["record_id"], childColumns = ["record_id"], onDelete = ForeignKey.NO_ACTION)],
     indices = [Index(value = ["record_id", "visit_number"], unique = true)])
 data class PregnancyVisitEntity(
     @PrimaryKey val id: String,

@@ -79,6 +79,20 @@ class ReleaseToolsTest(unittest.TestCase):
         release.assign_drive_folders(shared_readers, "1.4.0")
         self.assertEqual({"models/shared/ocr/common"}, {item["drive_folder"] for item in shared_readers})
 
+    def test_metadata_snapshot_survives_source_regeneration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, staged = root / "schema.json", root / "immutable.json"
+            source.write_text("version 3")
+            staged.hardlink_to(source)
+            release.stage_immutable(source, staged, release.sha256(source))
+            source.write_text("version 4")
+            self.assertEqual("version 3", staged.read_text())
+            new = root / "new-immutable.json"
+            release.stage_immutable(source, new, release.sha256(source))
+            source.write_text("version 5")
+            self.assertEqual("version 4", new.read_text())
+
     def test_all_shared_resource_ids_must_match(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -10,13 +10,17 @@ Feature packages retain the existing Clean Architecture directories: `presentati
 
 ## Database and forms
 
-[DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) and [DATABASE_SCHEMA.drawio](DATABASE_SCHEMA.drawio) are the approved source of truth. Room version 3 has 13 relational tables and 341 columns. There are no stored form JSON blobs. Forms are named `RecordDetails`, `MotherHistory`, `Pregnancy`, `Delivery`, `MotherEarlyPP`, `NeonateEarlyPN`, `MotherLatePP` and `NeonateLatePN`. These names also identify bundles, classifier outputs and form JSON metadata.
+[DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) and [DATABASE_SCHEMA.drawio](DATABASE_SCHEMA.drawio) are the approved source of truth. Room version 4 has 13 tables and 342 columns. Form fields use typed relational columns; the PostgreSQL `Record.record_images TEXT[]` array uses a Room converter because SQLite has no array type. Forms are named `RecordDetails`, `MotherHistory`, `Pregnancy`, `Delivery`, `MotherEarlyPP`, `NeonateEarlyPN`, `MotherLatePP` and `NeonateLatePN`. These names also identify bundles, classifier outputs and form JSON metadata.
 
 A Patient has a mandatory CIN and optional first name, last name and birth date. Each Record belongs to a Patient and exactly one concrete form. Pregnancy visits and mother history entries use child tables. Missing observations remain NULL; independent checkboxes remain independent Boolean fields. Printed form numbers are never used as patient identifiers.
 
-Migration from versions 1/2 saves all original rows to app-private `files/migration-archives` before conversion. Recognized records with a real CIN are imported. Invalid values and records with missing or conflicting CINs remain recoverable in that archive; a human-assisted recovery interface is still TODO. A failed archive write aborts migration. No destructive fallback is enabled.
+Migration from versions 1/2 saves all original rows to app-private `files/migration-archives` before conversion. Recognized records with a real CIN are imported. Invalid values and records with missing or conflicting CINs remain recoverable in that archive; a human-assisted recovery interface is still TODO. A failed archive write aborts migration. No destructive fallback is enabled. Migration from version 3 rebuilds the foreign keys with `NO ACTION`, preserves all rows, and adds nullable image references.
 
 Nineteen field positions have no validated capture support yet. They remain available for manual review, stay blank during extraction, and have explicit comments in [UnsupportedCapture.kt](app/src/main/java/com/sanad/app/domain/schema/UnsupportedCapture.kt). Existing weights and detector channel order are preserved. This schema release does not claim improved OCR accuracy or new phone latency results.
+
+Original scans are copied byte-for-byte into app-private `files/scans` when a reviewed record is saved. `record_images` stores durable relative references; cached input files and temporary gallery grants are not relied on. Record details show thumbnails and a larger view. Failed database saves remove newly copied images. Existing version-3 rows have no original URI to recover unless an exact legacy archive match is still readable.
+
+`schema/postgresql.sql` contains the supplied PostgreSQL contract and private `sanad-scans` bucket declaration. Backend storage upload remains TODO until an authenticated backend connection is configured; patient images are never uploaded to the public OTA Drive.
 
 ## Build and validation
 
