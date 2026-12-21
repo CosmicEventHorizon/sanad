@@ -25,6 +25,53 @@ def sha256(path):
     return digest.hexdigest()
 
 
+
+def assign_drive_folders(plan, release):
+    """Physical Drive organization; app asset paths and immutable file IDs stay independent."""
+    groups = {}
+    for item in plan:
+        path = item["path"]
+        parts = path.split("/")
+        name = parts[-1]
+        if path == "feature.apk":
+            folder = f"releases/{release}/features"
+        elif parts[0] == "forms":
+            kind = "detectors" if name.endswith(".onnx") else "templates" if name.endswith((".jpg", ".png", ".webp")) else "configuration"
+            folder = f"models/{parts[1]}/{kind}"
+        elif name.endswith("_dict.txt"):
+            folder = "models/shared/ocr/dictionaries"
+        elif name in {"forms.onnx", "forms.json", "form_routing.json", "script.onnx", "script.json", "document_orientation.onnx"}:
+            folder = "models/shared/classifiers"
+        elif name in {"handwriting.onnx", "handwriting.json", "checkbox_linear.json"}:
+            folder = "models/shared/detectors"
+        elif parts[1] == "dayone" and len(parts) > 3:
+            folder = f"models/shared/ocr/{parts[2]}"
+        elif len(parts) > 2 and parts[1] != "dayone":
+            folder = f"models/shared/ocr/{parts[1]}"
+        else:
+            folder = "models/shared/detectors" if name.endswith(".onnx") else "models/shared/configuration"
+        item["drive_folder"] = folder
+        groups.setdefault(item["upload_name"], []).append(item)
+    # Identical assets referenced by multiple forms remain one immutable upload.
+    for items in groups.values():
+        destinations = {item["drive_folder"] for item in items}
+        if len(destinations) > 1:
+            kinds = {folder.rsplit("/", 1)[-1] for folder in destinations}
+            if all(folder.startswith("models/shared/ocr/") for folder in destinations):
+                folder = "models/shared/ocr/common"
+            elif len(kinds) == 1:
+                folder = "models/shared/" + next(iter(kinds))
+            else:
+                raise ValueError("Shared upload has conflicting roles")
+            for item in items:
+                item["drive_folder"] = folder
+    layout_file = ROOT / "ota/drive-layout.json"
+    folders = json.loads(layout_file.read_text()).get("folders", {}) if layout_file.exists() else {}
+    for item in plan:
+        item["drive_folder_id"] = folders.get(item["drive_folder"])
+    return plan
+
+
 def asset_sources(root=ROOT):
     assets = root / "app/src/main/assets"
     sources = {}
@@ -114,6 +161,7 @@ def prepare(args):
             raise ValueError("An immutable upload file was changed: " + upload_name)
         files.append(dict(path=name, sha256=digest, bytes=source.stat().st_size, drive_id=None))
         plan.append(dict(path=name, upload_name=upload_name, local_file=str(link), sha256=digest, bytes=source.stat().st_size))
+    assign_drive_folders(plan, args.release)
     keep = {item["upload_name"] for item in plan}
     for old in uploads.iterdir():
         if old.name not in keep:

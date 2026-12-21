@@ -29,7 +29,7 @@ rtk proxy python ai/scripts/run_on_arch.py python ota/build_release.py prepare -
 
 Upload only after authentication/public-download checks are available:
 
-1. Create `releases/<version>/` inside the channel folder, with `features`, `forms` and `models` subfolders for new objects from `upload-plan.json`. Keep release objects immutable and reuse existing uploads by filename/hash. **Do not put model files in the channel root**: keep the root small so its anonymous listing reliably includes `latest.json`.
+1. Upload each new object to the `drive_folder` specified in `upload-plan.json`; `drive_folder_id` identifies existing destinations from `ota/drive-layout.json`. Keep app feature APKs in `releases/<version>/features`. Models and their JSON files belong under `models/<FormName>/{detectors,configuration,templates}`; common readers, detectors, classifiers and configuration belong under `models/shared`. Keep release objects immutable and reuse existing uploads by filename/hash. **Do not put model files in the channel root**: keep the root small so its anonymous listing reliably includes `latest.json`.
 2. Ensure the uploaded files inherit public read/download access. Test the files without cookies/sign-in, including a large specialist model and resumed requests.
 3. Produce a JSON mapping of uploaded filenames to real Drive file IDs.
 4. Run `rtk proxy python ota/build_release.py finalize --out ota/dist/1.3.0 --drive-map /path/to/ids.json`.
@@ -84,3 +84,9 @@ Drive sequence 2 publishes the canonical eight form names, schema version 3 meta
 Generate a local fixture from the prepared 1.3.0 release and run `ota/run_schema_validation.py --serial SERIAL --fixture PATH --output PATH` against the development app. It exercises six Android tests, including native OCR of a pipeline-generated crop; then use `ota/run_device_validation.py` to verify the downloaded feature through the host. Neither test fixture should ever be uploaded to Drive.
 
 A feature-manifest rollback does not undo a Room database migration. After schema version 3 is installed, recovery requires a compatible forward release; the original version 1/2 rows remain in the private migration archive.
+
+## Drive model folders
+
+All eight canonical form folders live under `models/`. Each has `detectors/` for form-specific ONNX files, `configuration/` for anchors/grammar/spec/template JSON and `templates/` for registration images. `models/shared/` holds common detectors, classifiers, reader-specific OCR folders, shared dictionaries and configuration. Identical files used by multiple forms remain shared objects. Immutable hash filenames distinguish versions; each release manifest selects the exact file IDs.
+
+Physical Drive folders differ from logical app asset paths. Moving files within the public channel preserves their IDs, bytes and app compatibility. Keep the root `latest.json` in place with its existing ID. Release folders contain code, their manifest and release notes; their manifests reference model objects under `models/`. Folder reorganization requires no APK or OTA sequence change.

@@ -60,6 +60,25 @@ class ReleaseToolsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "staged file changed"):
                 release.finalize(args)
 
+    def test_upload_layout_keeps_models_grouped_and_deduplicates_shared_form_configuration(self):
+        plan = [
+            dict(path="forms/Delivery/dayone_anchors.onnx", upload_name="detector"),
+            dict(path="forms/NeonateEarlyPN/grammar.json", upload_name="same-grammar"),
+            dict(path="forms/NeonateLatePN/grammar.json", upload_name="same-grammar"),
+            dict(path="models/ppocrv5_arabic/ppocrv6_dict.txt", upload_name="dictionary"),
+            dict(path="feature.apk", upload_name="feature"),
+        ]
+        release.assign_drive_folders(plan, "1.4.0")
+        self.assertEqual("models/Delivery/detectors", plan[0]["drive_folder"])
+        self.assertEqual("models/shared/configuration", plan[1]["drive_folder"])
+        self.assertEqual(plan[1]["drive_folder"], plan[2]["drive_folder"])
+        self.assertEqual("models/shared/ocr/dictionaries", plan[3]["drive_folder"])
+        self.assertEqual("releases/1.4.0/features", plan[4]["drive_folder"])
+        self.assertEqual("forms/Delivery/dayone_anchors.onnx", plan[0]["path"])
+        shared_readers = [dict(path=f"models/dayone/{language}/reader.json", upload_name="shared-reader") for language in ("latin", "numeric")]
+        release.assign_drive_folders(shared_readers, "1.4.0")
+        self.assertEqual({"models/shared/ocr/common"}, {item["drive_folder"] for item in shared_readers})
+
     def test_all_shared_resource_ids_must_match(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
