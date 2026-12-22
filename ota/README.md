@@ -124,3 +124,7 @@ Form headings in review, saved-record views and the session form list use the Fr
 Sequence 7 replaces the feature APK only. Home is patient entry plus a searchable saved-patients list. Opening either a new or saved patient shows all historical forms with the sole Scan/Import controls; Back clears selection and returns home. Patients persist and synchronize before their first form. Exact patient IDs preserve existing record ownership, including legacy profiles with the same CIN. Existing Room version 4 and model files remain unchanged.
 
 Review and saved records offer Collapse all, including nested visit sections. The redundant hints, tagline and initiative footer are removed. Last synced shows a persisted timestamp only after a complete successful upload cycle; failed/idle cycles do not advance it. Patient-only edits synchronize without re-uploading unchanged record photos. This uses the existing 1.5.0 API-1 host without APK installation.
+
+## Saved scan viewer (Drive feature 1.8.1)
+
+Sequence 8 fixes image taps after OTA: a separate photo Dialog recreated a host resource context and could not resolve the feature's Close string. Saved scans now open an in-activity full-screen viewer, preserving downloaded resources. Pinch zoom (1–6×), bounded pan, double-tap, reset-to-fit and Close/Back are supported. Decoding is off the UI thread and bounded to a 3072-pixel side. Only the feature APK changes; host 1.5.0, originals, models and Room version 4 remain unchanged.

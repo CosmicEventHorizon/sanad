@@ -4,6 +4,13 @@ import androidx.activity.compose.setContent
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.*
+import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -86,5 +93,66 @@ class OtaFeatureInstrumentedTest {
             compose.onNodeWithText(expected).assertIsDisplayed()
             compose.onNodeWithText("Preparing your app").assertDoesNotExist()
         }
+    }
+
+    /** Exercise the photo interaction through the existing installed host and feature Context. */
+    @OptIn(InternalComposeApi::class)
+    @Test fun downloadedSavedPhotoOpensAndPinchesInTheExistingAppWindow() {
+        val target=InstrumentationRegistry.getInstrumentation().targetContext
+        val fixture=checkNotNull(InstrumentationRegistry.getArguments().getString("fixture_zip"))
+        val store=OtaStore(File(target.filesDir,"ota"))
+        val release=ZipFile(fixture).use { archive ->
+            val manifest=OtaManifest.parse(archive.getInputStream(archive.getEntry("fixture-manifest.json")).bufferedReader().use { it.readText() })
+            manifest.files.forEach { item -> if(!store.complete(item)) {
+                val part=File(store.objects,item.objectName+".part")
+                archive.getInputStream(archive.getEntry(item.objectName)).use { input -> part.outputStream().use { input.copyTo(it) } }
+                store.seal(item,part)
+            } }
+            store.activate(manifest);store.healthy();manifest
+        }
+        val reference="scans/ota-viewer-test/page.jpg"
+        val file=File(target.filesDir,reference).apply { parentFile!!.mkdirs() }
+        val bitmap=android.graphics.Bitmap.createBitmap(1800,2400,android.graphics.Bitmap.Config.ARGB_8888)
+        bitmap.eraseColor(android.graphics.Color.WHITE)
+        val paint=android.graphics.Paint().apply { color=android.graphics.Color.BLUE;strokeWidth=10f }
+        val canvas=android.graphics.Canvas(bitmap)
+        for(y in 40..2350 step 80)canvas.drawLine(0f,y.toFloat(),1800f,(y+40).toFloat(),paint)
+        file.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG,95,it) };bitmap.recycle()
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                lateinit var host:MainActivity;scenario.onActivity { host=it }
+                val loaded=FeatureLoader(host,store).load(release)
+                val loader=loaded.entry.javaClass.classLoader!!
+                val section=loader.loadClass("com.sanad.app.presentation.records.RecordImagesSectionKt").methods.single { it.name=="RecordImagesSection" }
+                val viewer=runCatching { loader.loadClass("com.sanad.app.presentation.records.RecordImageViewerKt").methods.single { it.name=="RecordImageViewer" } }.getOrNull()
+                val description=loaded.context.getString(loaded.context.resources.getIdentifier("scanned_images","string","com.sanad.app"))
+                scenario.onActivity { activity -> activity.setContent {
+                    CompositionLocalProvider(LocalContext provides loaded.context) {
+                        var opened by remember { mutableStateOf<String?>(null) }
+                        val composer=currentComposer
+                        Box {
+                            if(section.parameterCount==3)section.invoke(null,listOf(reference),composer,0)
+                            else {
+                                section.invoke(null,listOf(reference),{ selected:String -> opened=selected },composer,0)
+                                opened?.let { selected -> checkNotNull(viewer).invoke(null,selected,{ opened=null },composer,0) }
+                            }
+                        }
+                    }
+                } }
+                compose.waitUntil(20000) { compose.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty() }
+                compose.onNodeWithContentDescription(description).performClick()
+                compose.waitUntil(20000) { compose.onAllNodesWithTag("scan-image-viewport").fetchSemanticsNodes().isNotEmpty() }
+                compose.onNodeWithTag("scan-image-viewer").assertIsDisplayed()
+                compose.onNodeWithTag("scan-image-viewport").performTouchInput {
+                    pinch(Offset(centerX-40,centerY),Offset(centerX-140,centerY),Offset(centerX+40,centerY),Offset(centerX+140,centerY),500)
+                }
+                val zoom=compose.onNodeWithTag("scan-image-viewport").fetchSemanticsNode().config[SemanticsProperties.StateDescription]
+                assertNotEquals("Zoom 100%",zoom)
+                val screenshot=File(target.getExternalFilesDir("validation"),"saved-photo-zoomed.png")
+                screenshot.outputStream().use { compose.onNodeWithTag("scan-image-viewer").captureToImage().asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+                compose.onNodeWithTag("scan-image-close").performClick()
+                compose.onNodeWithTag("scan-image-viewer").assertDoesNotExist()
+            }
+        } finally { file.delete();file.parentFile?.delete() }
     }
 }

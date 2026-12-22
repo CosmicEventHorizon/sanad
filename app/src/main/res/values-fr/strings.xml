@@ -86,6 +86,8 @@
     <string name="scanned_images">Images numérisées</string>
     <string name="image_unavailable">Image indisponible</string>
     <string name="close_image">Fermer</string>
+    <string name="reset_image_zoom">Réinitialiser le zoom</string>
+    <string name="image_zoom_level">Zoom %1$d%%</string>
     <string name="review_identification">Identification de la fiche</string>
     <string name="review_facility">Localisation et établissement de santé</string>
     <string name="review_pregnancy_risk">Facteurs de risque de la grossesse</string>

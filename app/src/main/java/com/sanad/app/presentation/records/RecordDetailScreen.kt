@@ -1,6 +1,7 @@
 package com.sanad.app.presentation.records
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.mutableStateOf
@@ -53,8 +55,10 @@ import com.sanad.app.presentation.components.formFieldLabels
 @Composable
 fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Unit) {
     val record by viewModel.selected.collectAsStateWithLifecycle()
+    var openedImage by rememberSaveable(id) { mutableStateOf<String?>(null) }
     LaunchedEffect(id) { viewModel.load(id) }
-    Column(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().then(if(openedImage!=null)Modifier.clearAndSetSemantics {} else Modifier)) {
         Surface(shadowElevation = 1.dp) {
             val current=record
             if(current==null)ScreenHeader(R.string.record_details,onBack)
@@ -82,7 +86,7 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
                     }
                 }
                 Spacer(Modifier.height(24.dp))
-                RecordImagesSection(item.recordImages)
+                RecordImagesSection(item.recordImages) { openedImage=it }
                 }
                 items(groups,key={ it.id }) { group ->
                     FormFieldGroupPanel(group,item.fields,emptySet(),labels,expanded==group.id,{ expanded=if(expanded==group.id)null else group.id },collapseToken=collapseToken) { key ->
@@ -92,6 +96,8 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
 
             }
         }
+    }
+    openedImage?.let { reference -> RecordImageViewer(reference) { openedImage=null } }
     }
 }
 

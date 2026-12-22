@@ -90,6 +90,8 @@
     <string name="scanned_images">Scanned images</string>
     <string name="image_unavailable">Image unavailable</string>
     <string name="close_image">Close</string>
+    <string name="reset_image_zoom">Reset zoom</string>
+    <string name="image_zoom_level">Zoom %1$d%%</string>
     <string name="review_identification">Form identification</string>
     <string name="review_facility">Location and health facility</string>
     <string name="review_pregnancy_risk">Pregnancy risk factors</string>

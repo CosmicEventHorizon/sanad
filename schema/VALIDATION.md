@@ -1,3 +1,18 @@
+# Saved scan viewer — Drive feature 1.8.1
+
+| Check | Result |
+|---|---|
+| Reproduce image-tap failure through the installed 1.5 host with feature 1.8.0 | Confirmed: photo Dialog loses feature resources; Close string raises Resources.NotFoundException |
+| App unit tests | Passed: 52; three opt-in backend tests skipped (backend unchanged) |
+| Saved-record thumbnail opens full-screen; pinch in/out, pan, double-tap, reset, Close/Back | Passed; Back invokes the activity dispatcher |
+| Missing image remains closable; original image storage and schema migrations | Passed: two viewer and three storage/migration cases |
+| New photo viewer works through existing host with downloaded code/resources | Passed: two host checks, including pinch zoom after thumbnail tap |
+| Anonymous Drive manifest and feature download | Passed: 1.8.1, sequence 8, 89 logical files; root manifest and feature hash verified |
+
+The viewer remains in the existing activity window, retaining the feature resource context. Images decode off the main thread with a 3072-pixel maximum side. Original scan files, model weights, OCR and Room schema are unchanged. Android checks use a software Android 14 x86_64 emulator; no physical phone is connected.
+
+---
+
 # Patient homepage and saved profiles — Drive feature 1.8.0
 
 | Check | Result |
