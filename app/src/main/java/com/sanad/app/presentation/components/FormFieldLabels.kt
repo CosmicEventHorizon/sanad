@@ -4,13 +4,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import com.sanad.runtime.OtaAssets
 import org.json.JSONObject
+
+fun readableFieldLabel(key: String, label: String = key): String =
+    (if(label==key)key.substringAfterLast('.') else label).replace('_',' ').replaceFirstChar { it.uppercase() }
+
 @Composable
 fun formFieldLabels(formType: String): Map<String,String> {
     val context=LocalContext.current
     return remember(context,formType) {
         runCatching {
-            val fields=OtaAssets(context).open("forms/$formType/template.json").bufferedReader().use { JSONObject(it.readText()) }.getJSONArray("sections").getJSONObject(0).getJSONArray("fields")
-            (0 until fields.length()).associate { i -> val f=fields.getJSONObject(i);val k=f.getString("id");k to f.optString("label",k).replace('_',' ') }
+            val sections=OtaAssets(context).open("forms/$formType/template.json").bufferedReader().use { JSONObject(it.readText()) }.getJSONArray("sections")
+            buildMap {
+                for(section in 0 until sections.length()) {
+                    val fields=sections.getJSONObject(section).getJSONArray("fields")
+                    for(index in 0 until fields.length()) {
+                        val field=fields.getJSONObject(index);val key=field.getString("id")
+                        put(key,readableFieldLabel(key,field.optString("label",key)))
+                    }
+                }
+            }
         }.getOrDefault(emptyMap())
     }
 }

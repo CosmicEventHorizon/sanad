@@ -8,7 +8,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.sanad.app.presentation.components.FormFieldGroups
+import com.sanad.app.presentation.components.FormFieldGroupPanel
+import com.sanad.app.presentation.components.readableFieldLabel
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -41,7 +49,11 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
     Column(Modifier.fillMaxSize()) {
         Surface(shadowElevation = 1.dp) { ScreenHeader(R.string.record_details, onBack) }
         record?.let { item ->
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
+            val labels=formFieldLabels(item.formType)
+            val groups=remember(item.formType,item.fields.keys) { FormFieldGroups.build(item.formType,item.fields.keys) }
+            var expanded by rememberSaveable(id) { mutableStateOf<String?>(null) }
+            LazyColumn(Modifier.fillMaxSize().padding(horizontal=20.dp),contentPadding=androidx.compose.foundation.layout.PaddingValues(vertical=20.dp)) {
+                item(key="summary") {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
                     Column(Modifier.padding(20.dp)) {
                         Text(item.patientName, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
@@ -54,10 +66,14 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
                 }
                 Spacer(Modifier.height(24.dp))
                 RecordImagesSection(item.recordImages)
-                val labels = formFieldLabels(item.formType)
                 SectionTitle(item.formType, Icons.Rounded.Person)
-                DetailRow(stringResource(R.string.patient_cin), item.patient.cin)
-                item.fields.forEach { (key,value) -> DetailRow(labels[key] ?: key, value) }
+                DetailRow(stringResource(R.string.patient_cin),item.patient.cin)
+                }
+                items(groups,key={ it.id }) { group ->
+                    FormFieldGroupPanel(group,item.fields,emptySet(),labels,expanded==group.id,{ expanded=if(expanded==group.id)null else group.id }) { key ->
+                        DetailRow(labels[key] ?: readableFieldLabel(key),item.fields[key].orEmpty())
+                    }
+                }
 
             }
         }

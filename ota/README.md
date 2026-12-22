@@ -106,3 +106,9 @@ The supplied SQL creates the private `sanad-scans` bucket for a future authentic
 Drive sequence 4 adds record/photo uploads through the project's publishable key. The versioned `models/supabase.json` config lives under `models/shared/configuration` in Drive; no secret key is packaged. Local Room remains available offline. Pending records retry every minute while the feature is open and again on startup. Uploads follow Patient → Record → subtype → children, then upload originals to the private `sanad-scans` bucket and link `record_images` only after successful uploads. Repeated sync uses unique keys and reconciles deleted child slots. Server-to-device sync, conflict resolution and closed-app scheduling are not implemented.
 
 The host API, shared resource IDs, Room schema 4, model weights, OCR routing and camera preprocessing stay compatible. Only the feature APK and 127-byte backend config are new OTA objects, about 12.8 MB. The release uses the existing ARM64 model-free installer signing certificate.
+
+## Collapsible form review (Drive feature 1.6.0)
+
+Sequence 5 replaces the feature APK only. Clinical accordion sections and independent history/visit rows reduce scrolling in review and saved records. Pregnancy visit fields are split into smaller clinical sections; schema keys and stored values are unchanged. The save action stays fixed, invalid fields reopen their section, and collapsed headers show filled/uncertain counts. English/French section titles and expansion accessibility state are included.
+
+This is a Drive-only feature release. The existing 1.5.0 installed host and model objects are reused; no APK reinstall or GitHub APK release is required. The preparation tool's local installer copy is the unchanged 1.5.0 host and is not published as a new 1.6.0 installer. Host API 1 and all 1,871 shared resource IDs remain compatible.

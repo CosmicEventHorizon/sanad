@@ -1,4 +1,20 @@
-# Supabase sync release validation — 1.5.0
+# Collapsible review validation — Drive feature 1.6.0
+
+| Check | Result |
+| --- | --- |
+| App JVM suite | 45 passed; 2 opt-in live Supabase tests skipped |
+| Editable field coverage, all eight forms: no missing/duplicate keys | Passed |
+| Nine independent Pregnancy visits, clinical groups no larger than seven fields | Passed |
+| Labels remove technical row prefixes while preserving supplied human labels | Passed |
+| Room/schema gate | Passed: 13 tables, 342 columns |
+| Android: edits survive visit switching; missing CIN reopens patient; correct child values saved | Passed |
+| Android: review and save all eight forms | Passed |
+| Existing 1.5.0 host loads 1.6.0 code/resources and native bridge | Passed, including new feature-only strings |
+| Anonymous new-feature hash and live OTA channel | Passed: 1.6.0 / sequence 5 / 89 logical files |
+
+This is a Drive-only feature release (sequence 5). It reuses the installed 1.5.0 host, model assets and Supabase configuration; no new installation APK is published. Validation uses the Android 14 x86_64 software emulator. OCR/preprocessing, typed schema and remote sync behavior are unchanged. The local preparation directory's installer copy is the unchanged 1.5.0 host, not a new 1.6.0 installer.
+
+## Previous release evidence — 1.5.0
 
 | Check | Result |
 | --- | --- |

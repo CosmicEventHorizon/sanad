@@ -11,7 +11,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.testTag
+import kotlinx.coroutines.launch
+import com.sanad.app.presentation.components.CollapsibleFieldCard
+import com.sanad.app.presentation.components.FormFieldGroups
+import com.sanad.app.presentation.components.FormFieldGroupPanel
+import com.sanad.app.presentation.components.readableFieldLabel
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -57,37 +70,62 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                 Text(stringResource(R.string.processing_failed))
             }
         } else {
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-                Spacer(Modifier.height(20.dp))
-                Text(stringResource(R.string.review_subtitle), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(24.dp))
-                SectionTitle(stringResource(R.string.patient_details), Icons.Rounded.Person)
-                ReviewField("cin", draft.cin, R.string.patient_cin, draft, viewModel::update)
-                ReviewField("first_name", draft.firstName, R.string.patient_first_name, draft, viewModel::update)
-                ReviewField("last_name", draft.lastName, R.string.patient_last_name, draft, viewModel::update)
-                ReviewField("date_of_birth", draft.dateOfBirth, R.string.date_of_birth, draft, viewModel::update)
-                SectionTitle(draft.formType, Icons.Rounded.Person)
-                val labels = formFieldLabels(draft.formType)
-                val types = com.sanad.app.domain.schema.SchemaFields.types[draft.formType].orEmpty()
-                draft.formFields.forEach { (key,value) ->
-                    if (key != "cin") {
-                        if (key.endsWith(".visit_number") || key.endsWith(".delivery_number") || key.endsWith(".anomaly_type")) {
-                            Text("${labels[key] ?: key}: $value", modifier=Modifier.padding(vertical=8.dp))
-                        } else if (types[key] == "BOOLEAN") {
-                            Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically) {
-                                androidx.compose.material3.TriStateCheckbox(
-                                    state=when(value) { "true" -> androidx.compose.ui.state.ToggleableState.On; "false" -> androidx.compose.ui.state.ToggleableState.Off; else -> androidx.compose.ui.state.ToggleableState.Indeterminate },
-                                    onClick={ viewModel.update(key,when(value) { "true" -> "false"; "false" -> ""; else -> "true" }) },
-                                )
-                                Text(labels[key] ?: key)
-                            }
-                        } else ReviewField(key,value,R.string.form_type,draft,viewModel::update,labelText=labels[key] ?: key)
+            val labels=formFieldLabels(draft.formType)
+            val types=com.sanad.app.domain.schema.SchemaFields.types[draft.formType].orEmpty()
+            val groups=remember(draft.formType,draft.formFields.keys) { FormFieldGroups.build(draft.formType,draft.formFields.keys) }
+            var expanded by rememberSaveable(draft.sourceImageUri,draft.formType) { mutableStateOf<String?>("patient") }
+            val list=rememberLazyListState()
+            val scope=rememberCoroutineScope()
+            LaunchedEffect(state.error) {
+                val error=state.error ?: return@LaunchedEffect
+                if(draft.cin.isBlank() || error.contains("date_of_birth")) {
+                    expanded="patient";list.animateScrollToItem(1)
+                } else {
+                    groups.indexOfFirst { group -> group.allKeys.any { error.contains(it) } }.takeIf { it>=0 }?.let { index ->
+                        expanded=groups[index].id;list.animateScrollToItem(index+2)
                     }
                 }
-                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
-                Spacer(Modifier.height(24.dp))
+            }
+            LazyColumn(Modifier.weight(1f).padding(horizontal=20.dp).testTag("review-list"),state=list,contentPadding=androidx.compose.foundation.layout.PaddingValues(vertical=16.dp)) {
+                item(key="intro") {
+                    Text(draft.formType,style=MaterialTheme.typography.titleLarge)
+                    Text(stringResource(R.string.review_section_hint),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=6.dp,bottom=16.dp))
+                }
+                item(key="patient") {
+                    val patientValues=listOf(draft.cin,draft.firstName,draft.lastName,draft.dateOfBirth)
+                    CollapsibleFieldCard("patient",stringResource(R.string.patient_details),stringResource(R.string.review_filled_count,patientValues.count { it.isNotBlank() },4),expanded=="patient",{
+                        expanded=if(expanded=="patient")null else "patient"
+                        if(expanded!=null)scope.launch { list.animateScrollToItem(1) }
+                    },preview=listOf(draft.cin,listOf(draft.firstName,draft.lastName).filter { it.isNotBlank() }.joinToString(" ")).filter { it.isNotBlank() }.joinToString(" · "),attention=if(draft.cin.isBlank())stringResource(R.string.review_cin_required) else null) {
+                        ReviewField("cin",draft.cin,R.string.patient_cin,draft,viewModel::update)
+                        ReviewField("first_name",draft.firstName,R.string.patient_first_name,draft,viewModel::update)
+                        ReviewField("last_name",draft.lastName,R.string.patient_last_name,draft,viewModel::update)
+                        ReviewField("date_of_birth",draft.dateOfBirth,R.string.date_of_birth,draft,viewModel::update)
+                    }
+                }
+                itemsIndexed(groups,key={ _,group -> group.id }) { index,group ->
+                    FormFieldGroupPanel(group,draft.formFields,draft.lowConfidenceKeys,labels,expanded==group.id,{
+                        expanded=if(expanded==group.id)null else group.id
+                        if(expanded!=null)scope.launch { list.animateScrollToItem(index+2) }
+                    },revealKey=draft.formFields.keys.firstOrNull { state.error?.contains(it)==true }) { key ->
+                        val value=draft.formFields[key].orEmpty()
+                        if(types[key]=="BOOLEAN") {
+                            Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically) {
+                                androidx.compose.material3.TriStateCheckbox(
+                                    state=when(value) { "true"->androidx.compose.ui.state.ToggleableState.On;"false"->androidx.compose.ui.state.ToggleableState.Off;else->androidx.compose.ui.state.ToggleableState.Indeterminate },
+                                    onClick={ viewModel.update(key,when(value) { "true"->"false";"false"->"";else->"true" }) },
+                                    modifier=Modifier.testTag("review-field-$key"),
+                                )
+                                Text(labels[key] ?: readableFieldLabel(key),modifier=Modifier.weight(1f))
+                                if(key in draft.lowConfidenceKeys && value.isNotBlank())Icon(Icons.Rounded.WarningAmber,stringResource(R.string.needs_review),Modifier.height(18.dp),tint=WarmAmber)
+                            }
+                        } else ReviewField(key,value,R.string.form_type,draft,viewModel::update,labelText=labels[key] ?: readableFieldLabel(key))
+                    }
+                }
             }
             Surface(shadowElevation = 8.dp) {
+                Column {
+                state.error?.let { Text(it,color=MaterialTheme.colorScheme.error,modifier=Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp).testTag("review-error")) }
                 Button(
                     onClick = viewModel::save,
                     enabled = !state.saving,
@@ -96,6 +134,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                 ) {
                     if (state.saving) CircularProgressIndicator(Modifier.height(22.dp), strokeWidth = 2.dp, color = Color.White)
                     else Text(stringResource(R.string.save_record))
+                }
                 }
             }
         }
@@ -119,7 +158,7 @@ private fun ReviewField(
             value = value,
             onValueChange = { onValue(key, it) },
             label = { Text(labelText ?: stringResource(label)) },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("review-field-$key"),
             shape = RoundedCornerShape(14.dp),
             minLines = minLines,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),

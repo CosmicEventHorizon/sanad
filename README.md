@@ -8,6 +8,9 @@ Sanad captures or imports eight maternal and neonatal forms, runs local ONNX det
 
 Feature packages retain the existing Clean Architecture directories: `presentation`, `application`, `domain`, `infrastructure` and `di`. See [OTA operation and publication](ota/README.md).
 
+Review and saved-record screens group fields into collapsible clinical sections. Pregnancy visits have independent sections for examination, screening and blood tests; previous pregnancy/delivery rows expand separately. Headers show filled-field counts, previews and uncertain populated readings. Patient CIN requirements and save errors stay visible, and closing a section preserves edits.
+
+
 ## Database and forms
 
 [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) and [DATABASE_SCHEMA.drawio](DATABASE_SCHEMA.drawio) are the approved source of truth. Room version 4 has 13 tables and 342 columns. Form fields use typed relational columns; the PostgreSQL `Record.record_images TEXT[]` array uses a Room converter because SQLite has no array type. Forms are named `RecordDetails`, `MotherHistory`, `Pregnancy`, `Delivery`, `MotherEarlyPP`, `NeonateEarlyPN`, `MotherLatePP` and `NeonateLatePN`. These names also identify bundles, classifier outputs and form JSON metadata.

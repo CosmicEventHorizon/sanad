@@ -76,6 +76,11 @@ class OtaFeatureInstrumentedTest {
             val id = loaded.context.resources.getIdentifier("scan_form", "string", "com.sanad.app")
             assertTrue(id != 0)
             val expected = loaded.context.getString(id)
+            InstrumentationRegistry.getArguments().getString("expected_feature_string")?.let { name ->
+                val extra = loaded.context.resources.getIdentifier(name, "string", "com.sanad.app")
+                assertTrue("New feature string must resolve through the old host: $name", extra != 0)
+                assertTrue(loaded.context.getString(extra).isNotBlank())
+            }
             scenario.onActivity { activity -> activity.setContent { loaded.entry.Content(loaded.context) } }
             compose.onNodeWithText(expected).assertIsDisplayed()
             compose.onNodeWithText("Preparing your app").assertDoesNotExist()
