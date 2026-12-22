@@ -43,14 +43,13 @@ import com.sanad.app.presentation.components.OfflineBadge
 import com.sanad.app.presentation.components.SanadBrand
 
 @Composable
-fun HomeScreen(onScan: () -> Unit, onUpload: (String) -> Unit, onRecords: () -> Unit) {
+fun HomeScreen(onScan: () -> Unit, onUpload: () -> Unit, onRecords: () -> Unit) {
     androidx.compose.runtime.LaunchedEffect(Unit) {
         while (true) {
             com.sanad.runtime.HostUpdates.checkWhileIdle?.invoke()
             kotlinx.coroutines.delay(15 * 60 * 1000L)
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> uri?.let { onUpload(it.toString()) } }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(),
     ) {
@@ -68,7 +67,7 @@ fun HomeScreen(onScan: () -> Unit, onUpload: (String) -> Unit, onRecords: () -> 
         Spacer(Modifier.height(28.dp))
         PrimaryActionCard(Icons.Rounded.CameraAlt, R.string.scan_form, R.string.scan_form_hint, MaterialTheme.colorScheme.primary, onScan)
         Spacer(Modifier.height(14.dp))
-        PrimaryActionCard(Icons.Rounded.PhotoLibrary, R.string.upload_image, R.string.upload_image_hint, MaterialTheme.colorScheme.secondary) { picker.launch("image/*") }
+        PrimaryActionCard(Icons.Rounded.PhotoLibrary, R.string.upload_image, R.string.upload_image_hint, MaterialTheme.colorScheme.secondary,onUpload)
         Spacer(Modifier.height(20.dp))
         SecondaryActionCard(onRecords)
         Spacer(Modifier.height(32.dp))

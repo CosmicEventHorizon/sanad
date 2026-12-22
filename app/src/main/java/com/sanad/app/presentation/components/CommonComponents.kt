@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -60,6 +61,15 @@ fun ScreenHeader(@StringRes title: Int, onBack: () -> Unit, trailing: @Composabl
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) }
         Text(stringResource(title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
         trailing()
+    }
+}
+
+/** Printed form headings can wrap fully instead of being clipped by a fixed-height bar. */
+@Composable
+fun ScreenHeader(title: String, onBack: () -> Unit) {
+    Row(Modifier.fillMaxWidth().heightIn(min=64.dp).padding(vertical=10.dp),verticalAlignment=Alignment.CenterVertically) {
+        IconButton(onClick=onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack,stringResource(R.string.back)) }
+        Text(title,style=MaterialTheme.typography.titleMedium,modifier=Modifier.weight(1f).padding(end=16.dp))
     }
 }
 

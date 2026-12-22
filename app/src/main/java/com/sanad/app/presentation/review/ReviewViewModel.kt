@@ -14,17 +14,27 @@ data class ReviewUiState(
     val saving: Boolean = false,
     val savedRecordId: String? = null,
     val error: String? = null,
+    val patientLocked: Boolean = false,
+    val patientCinMismatch: Boolean = false,
 )
 
 class ReviewViewModel(
-    workflow: ScanWorkflowService,
+    private val workflow: ScanWorkflowService,
     private val recordService: RecordService,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(ReviewUiState(draft = workflow.latestForm.value?.let(RecordDraft::from)))
+    private val patientSession=workflow.latestPatientSession
+    val patientSessionId get() = patientSession?.id
+    private val originalDraft=workflow.latestForm.value?.let(RecordDraft::from)
+    private val _state = MutableStateFlow(ReviewUiState(
+        draft=originalDraft?.let { draft -> patientSession?.patient?.let(draft::forPatient) ?: draft },
+        patientLocked=patientSession!=null,
+        patientCinMismatch=patientSession!=null && !originalDraft?.cin.isNullOrBlank() && originalDraft?.cin!=patientSession.patient.cin,
+    ))
     val state = _state.asStateFlow()
 
     fun update(key: String, value: String) {
         val draft=_state.value.draft ?: return
+        if(patientSession!=null && key in setOf("cin","first_name","last_name","date_of_birth"))return
         val updated=when(key) {
             "cin" -> draft.copy(cin=value,formFields=if(draft.formType=="MotherHistory") draft.formFields+("cin" to value) else draft.formFields)
             "first_name" -> draft.copy(firstName=value)
@@ -39,8 +49,8 @@ class ReviewViewModel(
         val draft = _state.value.draft ?: return
         viewModelScope.launch {
             _state.value = _state.value.copy(saving = true, error = null)
-            runCatching { recordService.saveVerified(draft) }
-                .onSuccess { _state.value = _state.value.copy(saving = false, savedRecordId = it) }
+            runCatching { workflow.requirePatientSession(patientSessionId);recordService.saveVerified(draft) }
+                .onSuccess { workflow.recordSaved(patientSessionId,it,draft.formType);_state.value = _state.value.copy(saving = false, savedRecordId = it) }
                 .onFailure { _state.value = _state.value.copy(saving = false, error = it.message) }
         }
     }

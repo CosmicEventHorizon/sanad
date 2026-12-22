@@ -1,4 +1,21 @@
-# Collapsible review validation — Drive feature 1.6.0
+# Patient sessions and French titles — Drive feature 1.7.0
+
+| Check | Result |
+| --- | --- |
+| App JVM suite | 50 passed; 2 opt-in live Supabase tests skipped |
+| Session identity/name requirements and private state restoration | Passed |
+| No pipeline call without patient; late old-patient and old-capture results discarded | Passed |
+| All eight French display titles match headings extracted from local original PDFs | Passed |
+| Schema/Room gate | Passed: 13 tables, 342 columns |
+| Android navigation: select patient A, save two forms, finish, clear entry, select patient B, save a form | Passed |
+| Android: readonly patient identity, OCR-CIN mismatch warning, correct patient foreign keys | Passed |
+| Android: existing eight-form review/save regression | Passed |
+| Existing 1.5 host loads new code/resources and native bridge | Passed, including new session strings |
+| Anonymous object hash and live Drive channel | Passed: 1.7.0 / sequence 6 / 89 logical files |
+
+The session is private workflow state, not a new database table. Saved forms keep the approved Room/Supabase schema. Titles are presentation labels only; form identifiers and model metadata stay canonical. This is a Drive-only API-1 feature update, sequence 6, reusing the 1.5 host. Android validation uses a software Android 14 x86_64 emulator and synthetic data; OCR quality/model weights and preprocessing are unchanged.
+
+## Previous release evidence — 1.6.0
 
 | Check | Result |
 | --- | --- |

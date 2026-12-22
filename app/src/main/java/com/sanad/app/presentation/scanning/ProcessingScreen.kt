@@ -22,9 +22,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sanad.app.R
 
 @Composable
-fun ProcessingScreen(imageUri: String, viewModel: ScanViewModel, onComplete: () -> Unit, onBack: () -> Unit) {
+fun ProcessingScreen(imageUri: String, viewModel: ScanViewModel, onComplete: () -> Unit, onBack: () -> Unit, patientSessionId: String? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(imageUri) { viewModel.process(imageUri) }
+    LaunchedEffect(imageUri,patientSessionId) { viewModel.process(imageUri,patientSessionId) }
     LaunchedEffect(state) { if (state == ScanUiState.Complete) onComplete() }
     Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         if (state is ScanUiState.Error) {
@@ -34,7 +34,7 @@ fun ProcessingScreen(imageUri: String, viewModel: ScanViewModel, onComplete: () 
             if (message.isNotBlank()) {
                 Text(message, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 18.dp))
             }
-            Button(onClick = { viewModel.reset(); viewModel.process(imageUri) }) { Text(stringResource(R.string.try_again)) }
+            Button(onClick = { viewModel.reset(); viewModel.process(imageUri,patientSessionId) }) { Text(stringResource(R.string.try_again)) }
         } else {
             CircularProgressIndicator()
             Text(stringResource(R.string.processing), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 24.dp))

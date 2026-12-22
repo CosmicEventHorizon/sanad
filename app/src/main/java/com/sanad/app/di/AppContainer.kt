@@ -3,6 +3,7 @@ package com.sanad.app.di
 import android.content.Context
 import androidx.room.Room
 import com.sanad.app.application.services.PatientService
+import com.sanad.app.application.services.PatientSessionService
 import com.sanad.app.application.services.RecordService
 import com.sanad.app.application.services.ScanService
 import com.sanad.app.application.services.ScanWorkflowService
@@ -39,6 +40,7 @@ class AppContainer(context: Context) : AutoCloseable {
     val formProcessingService = OnDeviceFormProcessingService(context.applicationContext)
 
     val patientService = PatientService(patientRepository)
+    val patientSessionService = PatientSessionService(com.sanad.app.infrastructure.persistence.AndroidPatientSessionStore(context.applicationContext))
     val recordImageStore = com.sanad.app.infrastructure.persistence.images.AndroidRecordImageStore(context.applicationContext)
     val recordService = RecordService(recordRepository, patientService, recordImageStore)
     private val supabaseConfig = com.sanad.runtime.OtaAssets(context).file("models/supabase.json")?.readText()?.let {
@@ -48,6 +50,6 @@ class AppContainer(context: Context) : AutoCloseable {
     val recordSyncService = com.sanad.app.infrastructure.sync.SupabaseRecordSyncService(supabaseClient, recordImageStore::resolve)
     private val recordSyncCoordinator = com.sanad.app.infrastructure.sync.RecordSyncCoordinator(context.applicationContext, recordRepository, recordSyncService)
     val scanService = ScanService(classificationService, recognitionService, extractionService, formProcessingService)
-    val scanWorkflowService = ScanWorkflowService(scanService)
+    val scanWorkflowService = ScanWorkflowService(scanService,patientSessionService)
     override fun close() { recordSyncCoordinator.close(); formProcessingService.close(); database.close() }
 }

@@ -54,6 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sanad.app.R
 import com.sanad.app.application.dto.RecordDraft
 import com.sanad.app.presentation.components.ScreenHeader
+import com.sanad.app.presentation.components.FrenchFormTitles
 import com.sanad.app.presentation.components.SectionTitle
 import com.sanad.app.presentation.components.formFieldLabels
 import com.sanad.app.presentation.theme.WarmAmber
@@ -64,7 +65,10 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
     LaunchedEffect(state.savedRecordId) { state.savedRecordId?.let(onSaved) }
     val draft = state.draft
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding()) {
-        Surface(shadowElevation = 1.dp) { ScreenHeader(R.string.review_title, onBack) }
+        Surface(shadowElevation = 1.dp) {
+            if(draft==null)ScreenHeader(R.string.review_title,onBack)
+            else ScreenHeader(FrenchFormTitles.forForm(draft.formType),onBack)
+        }
         if (draft == null) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(stringResource(R.string.processing_failed))
@@ -73,7 +77,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
             val labels=formFieldLabels(draft.formType)
             val types=com.sanad.app.domain.schema.SchemaFields.types[draft.formType].orEmpty()
             val groups=remember(draft.formType,draft.formFields.keys) { FormFieldGroups.build(draft.formType,draft.formFields.keys) }
-            var expanded by rememberSaveable(draft.sourceImageUri,draft.formType) { mutableStateOf<String?>("patient") }
+            var expanded by rememberSaveable(draft.sourceImageUri,draft.formType) { mutableStateOf<String?>(if(state.patientLocked)null else "patient") }
             val list=rememberLazyListState()
             val scope=rememberCoroutineScope()
             LaunchedEffect(state.error) {
@@ -88,19 +92,26 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
             }
             LazyColumn(Modifier.weight(1f).padding(horizontal=20.dp).testTag("review-list"),state=list,contentPadding=androidx.compose.foundation.layout.PaddingValues(vertical=16.dp)) {
                 item(key="intro") {
-                    Text(draft.formType,style=MaterialTheme.typography.titleLarge)
                     Text(stringResource(R.string.review_section_hint),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=6.dp,bottom=16.dp))
                 }
                 item(key="patient") {
                     val patientValues=listOf(draft.cin,draft.firstName,draft.lastName,draft.dateOfBirth)
-                    CollapsibleFieldCard("patient",stringResource(R.string.patient_details),stringResource(R.string.review_filled_count,patientValues.count { it.isNotBlank() },4),expanded=="patient",{
+                    val patientName=listOf(draft.firstName,draft.lastName).filter { it.isNotBlank() }.joinToString(" ")
+                    CollapsibleFieldCard("patient",if(state.patientLocked)patientName else stringResource(R.string.patient_details),if(state.patientLocked)"${stringResource(R.string.patient_cin)}: ${draft.cin}" else stringResource(R.string.review_filled_count,patientValues.count { it.isNotBlank() },4),expanded=="patient",{
                         expanded=if(expanded=="patient")null else "patient"
                         if(expanded!=null)scope.launch { list.animateScrollToItem(1) }
-                    },preview=listOf(draft.cin,listOf(draft.firstName,draft.lastName).filter { it.isNotBlank() }.joinToString(" ")).filter { it.isNotBlank() }.joinToString(" · "),attention=if(draft.cin.isBlank())stringResource(R.string.review_cin_required) else null) {
+                    },preview=if(state.patientLocked)stringResource(R.string.session_review_hint) else listOf(draft.cin,patientName).filter { it.isNotBlank() }.joinToString(" · "),attention=when { state.patientCinMismatch->stringResource(R.string.session_cin_mismatch);draft.cin.isBlank()->stringResource(R.string.review_cin_required);else->null }) {
+                        if(state.patientLocked) {
+                            Text(patientName,style=MaterialTheme.typography.titleMedium)
+                            Text("${stringResource(R.string.patient_cin)}: ${draft.cin}",modifier=Modifier.padding(vertical=8.dp))
+                            if(draft.dateOfBirth.isNotBlank())Text("${stringResource(R.string.date_of_birth)}: ${draft.dateOfBirth}")
+                            Text(stringResource(R.string.session_review_hint),style=MaterialTheme.typography.bodySmall,modifier=Modifier.padding(vertical=8.dp))
+                        } else {
                         ReviewField("cin",draft.cin,R.string.patient_cin,draft,viewModel::update)
                         ReviewField("first_name",draft.firstName,R.string.patient_first_name,draft,viewModel::update)
                         ReviewField("last_name",draft.lastName,R.string.patient_last_name,draft,viewModel::update)
                         ReviewField("date_of_birth",draft.dateOfBirth,R.string.date_of_birth,draft,viewModel::update)
+                        }
                     }
                 }
                 itemsIndexed(groups,key={ _,group -> group.id }) { index,group ->

@@ -18,11 +18,11 @@ class ScanViewModel(private val workflow: ScanWorkflowService) : ViewModel() {
     private val _state = MutableStateFlow<ScanUiState>(ScanUiState.Ready)
     val state = _state.asStateFlow()
 
-    fun process(uri: String) {
+    fun process(uri: String, patientSessionId: String? = null) {
         if (_state.value == ScanUiState.Processing) return
         viewModelScope.launch {
             _state.value = ScanUiState.Processing
-            _state.value = runCatching { workflow.process(uri) }
+            _state.value = runCatching { workflow.process(uri,patientSessionId) }
                 .fold(onSuccess = { ScanUiState.Complete }, onFailure = { ScanUiState.Error(it.message.orEmpty()) })
         }
     }

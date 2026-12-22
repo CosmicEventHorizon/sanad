@@ -12,4 +12,9 @@ data class RecordDraft(val cin: String = "", val firstName: String = "", val las
             lowConfidenceKeys=form.fields.filter { it.confidence<.8f }.mapTo(mutableSetOf()) { it.key },
         )
     }
+    fun forPatient(patient: com.sanad.app.domain.model.SessionPatient) = copy(
+        cin=patient.cin,firstName=patient.firstName,lastName=patient.lastName,dateOfBirth=patient.dateOfBirth,
+        formFields=if(formType=="MotherHistory")formFields+("cin" to patient.cin) else formFields,
+        lowConfidenceKeys=lowConfidenceKeys-setOf("cin","first_name","last_name","date_of_birth"),
+    )
 }

@@ -43,6 +43,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sanad.app.R
 import com.sanad.app.domain.model.RecordWithForm
 import com.sanad.app.presentation.components.ScreenHeader
+import com.sanad.app.presentation.components.FrenchFormTitles
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -95,7 +96,7 @@ private fun RecordCard(record: RecordWithForm, onClick: () -> Unit) {
             }
             Column(Modifier.weight(1f).padding(horizontal = 13.dp)) {
                 Text(record.patientName, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${record.patient.cin}  •  ${record.formType}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${record.patient.cin}  •  ${FrenchFormTitles.forForm(record.formType)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.CloudOff, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
                     Text(stringResource(if(record.reviewStatus) R.string.record_reviewed else R.string.needs_review), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 5.dp))

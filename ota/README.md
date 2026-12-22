@@ -112,3 +112,9 @@ The host API, shared resource IDs, Room schema 4, model weights, OCR routing and
 Sequence 5 replaces the feature APK only. Clinical accordion sections and independent history/visit rows reduce scrolling in review and saved records. Pregnancy visit fields are split into smaller clinical sections; schema keys and stored values are unchanged. The save action stays fixed, invalid fields reopen their section, and collapsed headers show filled/uncertain counts. English/French section titles and expansion accessibility state are included.
 
 This is a Drive-only feature release. The existing 1.5.0 installed host and model objects are reused; no APK reinstall or GitHub APK release is required. The preparation tool's local installer copy is the unchanged 1.5.0 host and is not published as a new 1.6.0 installer. Host API 1 and all 1,871 shared resource IDs remain compatible.
+
+## Patient sessions and printed French titles (Drive feature 1.7.0)
+
+Sequence 6 adds a patient-details page before capture/import. CIN and name are selected once, all forms in that session use the same patient, and Save returns to the patient page. Finish patient clears the active selection for the next person. App-private session preferences retain active details and saved-form links; no new Room tables or public patient configuration files are introduced. In-flight captures and review saves validate the session token, so late results cannot be assigned to a different patient. Review identity is read-only; a differing OCR CIN is flagged for checking.
+
+Form headings in review, saved-record views and the session form list use the French headings verified from the local forms/01–08 PDFs, independent of UI language. Internal form identifiers, schema 4 and model assets are unchanged. This remains a Drive-only API-1 feature update for the existing 1.5.0 host; no new APK installation is required.

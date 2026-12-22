@@ -3,16 +3,25 @@ package com.sanad.app.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.sanad.app.di.AppContainer
+import com.sanad.app.application.services.*
 import com.sanad.app.presentation.records.RecordsViewModel
 import com.sanad.app.presentation.review.ReviewViewModel
 import com.sanad.app.presentation.scanning.ScanViewModel
+import com.sanad.app.presentation.patients.PatientSessionViewModel
 
-class SanadViewModelFactory(private val container: AppContainer) : ViewModelProvider.Factory {
+class SanadViewModelFactory(
+    private val workflow: ScanWorkflowService,
+    private val records: RecordService,
+    private val sessions: PatientSessionService,
+    private val patients: PatientService,
+): ViewModelProvider.Factory {
+    constructor(container: AppContainer): this(container.scanWorkflowService,container.recordService,container.patientSessionService,container.patientService)
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T = when {
-        modelClass.isAssignableFrom(ScanViewModel::class.java) -> ScanViewModel(container.scanWorkflowService)
-        modelClass.isAssignableFrom(ReviewViewModel::class.java) -> ReviewViewModel(container.scanWorkflowService, container.recordService)
-        modelClass.isAssignableFrom(RecordsViewModel::class.java) -> RecordsViewModel(container.recordService)
+        modelClass.isAssignableFrom(ScanViewModel::class.java) -> ScanViewModel(workflow)
+        modelClass.isAssignableFrom(ReviewViewModel::class.java) -> ReviewViewModel(workflow,records)
+        modelClass.isAssignableFrom(RecordsViewModel::class.java) -> RecordsViewModel(records)
+        modelClass.isAssignableFrom(PatientSessionViewModel::class.java) -> PatientSessionViewModel(sessions,patients,workflow)
         else -> error("Unknown ViewModel: ${modelClass.name}")
     } as T
 }

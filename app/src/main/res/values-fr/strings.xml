@@ -136,4 +136,17 @@
     <string name="review_collapsed">Réduit</string>
     <string name="review_yes">Oui</string>
     <string name="review_no">Non</string>
+    <string name="session_title">Session patiente</string>
+    <string name="session_entry_hint">Saisissez le CIN et le nom de la patiente avant de numériser ses fiches. La date de naissance est facultative.</string>
+    <string name="session_active_hint">Chaque fiche numérisée ou importée sera enregistrée pour cette patiente.</string>
+    <string name="session_saved_forms">Fiches enregistrées (%1$d)</string>
+    <string name="session_no_forms">Aucune fiche enregistrée dans cette session.</string>
+    <string name="session_begin">Commencer la session</string>
+    <string name="session_finish">Terminer pour cette patiente</string>
+    <string name="session_cin_error">Saisissez le CIN de la patiente.</string>
+    <string name="session_name_error">Saisissez au moins un prénom ou un nom.</string>
+    <string name="session_date_error">Saisissez une date de naissance valide, par exemple 1995-06-24.</string>
+    <string name="session_start_error">Impossible de commencer la session. Veuillez réessayer.</string>
+    <string name="session_review_hint">Patiente sélectionnée avant la numérisation. Terminez la session pour passer à une autre patiente.</string>
+    <string name="session_cin_mismatch">Le CIN lu sur la fiche diffère de celui de la patiente sélectionnée. Vérifiez l’image avant d’enregistrer.</string>
 </resources>

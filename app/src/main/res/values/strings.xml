@@ -140,4 +140,17 @@
     <string name="review_collapsed">Collapsed</string>
     <string name="review_yes">Yes</string>
     <string name="review_no">No</string>
+    <string name="session_title">Patient session</string>
+    <string name="session_entry_hint">Enter the patient’s CIN and name before scanning their forms. Date of birth is optional.</string>
+    <string name="session_active_hint">Every form you scan or import now is saved for this patient.</string>
+    <string name="session_saved_forms">Saved forms (%1$d)</string>
+    <string name="session_no_forms">No forms saved in this session yet.</string>
+    <string name="session_begin">Start patient session</string>
+    <string name="session_finish">Finish patient</string>
+    <string name="session_cin_error">Enter the patient’s CIN.</string>
+    <string name="session_name_error">Enter at least a first name or a last name.</string>
+    <string name="session_date_error">Enter a valid date of birth, for example 1995-06-24.</string>
+    <string name="session_start_error">Could not start the patient session. Please try again.</string>
+    <string name="session_review_hint">Patient selected before scanning. Finish the session to start another patient.</string>
+    <string name="session_cin_mismatch">The form’s CIN differs from the selected patient. Check the image before saving.</string>
 </resources>

@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sanad.app.R
 import com.sanad.app.presentation.components.ScreenHeader
+import com.sanad.app.presentation.components.FrenchFormTitles
 import com.sanad.app.presentation.components.SectionTitle
 import com.sanad.app.presentation.components.formFieldLabels
 
@@ -47,7 +48,11 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
     val record by viewModel.selected.collectAsStateWithLifecycle()
     LaunchedEffect(id) { viewModel.load(id) }
     Column(Modifier.fillMaxSize()) {
-        Surface(shadowElevation = 1.dp) { ScreenHeader(R.string.record_details, onBack) }
+        Surface(shadowElevation = 1.dp) {
+            val current=record
+            if(current==null)ScreenHeader(R.string.record_details,onBack)
+            else ScreenHeader(FrenchFormTitles.forForm(current.formType),onBack)
+        }
         record?.let { item ->
             val labels=formFieldLabels(item.formType)
             val groups=remember(item.formType,item.fields.keys) { FormFieldGroups.build(item.formType,item.fields.keys) }
@@ -66,7 +71,6 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
                 }
                 Spacer(Modifier.height(24.dp))
                 RecordImagesSection(item.recordImages)
-                SectionTitle(item.formType, Icons.Rounded.Person)
                 DetailRow(stringResource(R.string.patient_cin),item.patient.cin)
                 }
                 items(groups,key={ it.id }) { group ->
