@@ -1,9 +1,7 @@
 <resources>
     <string name="app_name">Sanad</string>
-    <string name="brand_tagline">Des soins qui vous accompagnent</string>
     <string name="home_greeting">Les soins maternels, simplifiés</string>
     <string name="home_subtitle">Numérisez les formulaires papier et gardez chaque visite disponible, même hors ligne.</string>
-    <string name="offline_ready">Disponible hors ligne</string>
     <string name="scan_form">Scanner un formulaire</string>
     <string name="scan_form_hint">Utiliser l’appareil photo</string>
     <string name="upload_image">Importer une image</string>
@@ -54,7 +52,6 @@
     <string name="form_type">Type de formulaire</string>
     <string name="back">Retour</string>
     <string name="unknown">Non renseigné</string>
-    <string name="day1_footer">Une initiative de Day1 Technologies</string>
 
     <!-- Formulaire de surveillance de la grossesse -->
     <string name="form_record_details_title">Fiche de surveillance de la grossesse et du post-partum</string>
@@ -128,7 +125,6 @@
     <string name="review_screening">Résultats du dépistage</string>
     <string name="review_blood_tests">Analyses sanguines</string>
     <string name="review_treatment_examiner">Traitement et examinateur</string>
-    <string name="review_section_hint">Ouvrez une section pour vérifier ses champs. Vos modifications sont conservées à la fermeture.</string>
     <string name="review_filled_count">%1$d sur %2$d renseignés</string>
     <string name="review_attention_count">%1$d à vérifier</string>
     <string name="review_cin_required">CIN obligatoire</string>
@@ -138,7 +134,6 @@
     <string name="review_no">Non</string>
     <string name="session_title">Session patiente</string>
     <string name="session_entry_hint">Saisissez le CIN et le nom de la patiente avant de numériser ses fiches. La date de naissance est facultative.</string>
-    <string name="session_active_hint">Chaque fiche numérisée ou importée sera enregistrée pour cette patiente.</string>
     <string name="session_saved_forms">Fiches enregistrées (%1$d)</string>
     <string name="session_no_forms">Aucune fiche enregistrée dans cette session.</string>
     <string name="session_begin">Commencer la session</string>
@@ -147,6 +142,14 @@
     <string name="session_name_error">Saisissez au moins un prénom ou un nom.</string>
     <string name="session_date_error">Saisissez une date de naissance valide, par exemple 1995-06-24.</string>
     <string name="session_start_error">Impossible de commencer la session. Veuillez réessayer.</string>
-    <string name="session_review_hint">Patiente sélectionnée avant la numérisation. Terminez la session pour passer à une autre patiente.</string>
     <string name="session_cin_mismatch">Le CIN lu sur la fiche diffère de celui de la patiente sélectionnée. Vérifiez l’image avant d’enregistrer.</string>
+    <string name="last_synced_at">Dernière synchronisation le %1$s</string>
+    <string name="not_synced_yet">Pas encore synchronisé</string>
+    <string name="collapse_all">Tout réduire</string>
+    <string name="view_saved_patients">Voir les patients enregistrés</string>
+    <string name="saved_patients">Patients enregistrés</string>
+    <string name="search_patients">Rechercher par nom ou CIN</string>
+    <string name="no_saved_patients">Aucun patient enregistré sur cet appareil.</string>
+    <string name="open_patient">Ouvrir le dossier patient</string>
+    <string name="no_patient_forms">Aucune fiche enregistrée pour ce patient.</string>
 </resources>

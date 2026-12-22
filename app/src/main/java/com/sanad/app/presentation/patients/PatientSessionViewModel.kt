@@ -4,20 +4,26 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sanad.app.R
 import com.sanad.app.application.services.*
-import com.sanad.app.domain.model.SessionPatient
+import com.sanad.app.domain.model.*
 import com.sanad.app.infrastructure.persistence.repository.FieldValues
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import java.util.UUID
 
 data class PatientEntryState(val cin: String = "",val firstName: String = "",val lastName: String = "",val dateOfBirth: String = "",val busy: Boolean = false,val error: Int? = null)
-class PatientSessionViewModel(private val sessions: PatientSessionService,private val patients: PatientService,private val workflow: ScanWorkflowService): ViewModel() {
+class PatientSessionViewModel(
+    private val sessions: PatientSessionService,private val patients: PatientService,private val workflow: ScanWorkflowService,
+    records: RecordService,val lastSyncedAt: StateFlow<Long?> = MutableStateFlow(null),
+): ViewModel() {
     val active=sessions.active
+    val savedPatients=patients.observeAll().stateIn(viewModelScope,SharingStarted.WhileSubscribed(5000),emptyList())
+    val savedForms=combine(active,records.observeRecords()) { session,forms ->
+        if(session==null)emptyList() else forms.filter { if(session.patient.patientId!=null)it.patientId==session.patient.patientId else it.patient.cin==session.patient.cin }.sortedByDescending { it.createdAt }
+    }.stateIn(viewModelScope,SharingStarted.WhileSubscribed(5000),emptyList())
     private val mutable=MutableStateFlow(PatientEntryState())
     val entry=mutable.asStateFlow()
     fun update(key: String,value: String) {
-        if(active.value!=null || mutable.value.busy)return
+        if(mutable.value.busy)return
         mutable.update { old -> when(key) {
             "cin"->old.copy(cin=value,error=null)
             "first_name"->old.copy(firstName=value,error=null)
@@ -26,8 +32,8 @@ class PatientSessionViewModel(private val sessions: PatientSessionService,privat
             else->old
         } }
     }
-    fun begin() {
-        if(active.value!=null || mutable.value.busy)return
+    fun begin(onOpened: ()->Unit = {}) {
+        if(mutable.value.busy)return
         val draft=mutable.value
         if(draft.cin.isBlank()) { mutable.update { it.copy(error=R.string.session_cin_error) };return }
         mutable.update { it.copy(busy=true,error=null) }
@@ -41,9 +47,23 @@ class PatientSessionViewModel(private val sessions: PatientSessionService,privat
                 val date=runCatching { FieldValues(mapOf("date_of_birth" to rawDate)).date("date_of_birth").orEmpty() }.getOrElse {
                     mutable.update { it.copy(error=R.string.session_date_error) };return@launch
                 }
-                workflow.clear()
-                sessions.start(SessionPatient(draft.cin,first,last,date))
-                mutable.value=PatientEntryState()
+                val patient=Patient(existing?.id ?: UUID.randomUUID().toString(),draft.cin.trim(),first.ifBlank { null },last.ifBlank { null },date.ifBlank { null })
+                patients.save(patient)
+                workflow.clear();sessions.finish();sessions.selectSaved(patient)
+                mutable.value=PatientEntryState();onOpened()
+            } catch(cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch(_: Exception) { mutable.update { it.copy(error=R.string.session_start_error) } }
+            finally { mutable.update { it.copy(busy=false) } }
+        }
+    }
+    fun openSaved(id: String,onOpened: ()->Unit) {
+        if(mutable.value.busy)return
+        mutable.update { it.copy(busy=true,error=null) }
+        viewModelScope.launch {
+            try {
+                val patient=checkNotNull(patients.get(id))
+                workflow.clear();sessions.finish();sessions.selectSaved(patient)
+                mutable.value=PatientEntryState();onOpened()
             } catch(cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch(_: Exception) { mutable.update { it.copy(error=R.string.session_start_error) } }
             finally { mutable.update { it.copy(busy=false) } }

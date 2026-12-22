@@ -26,4 +26,5 @@ interface IConfidenceScoringService {
 
 interface IRecordSyncService {
     suspend fun sync(records: List<RecordWithForm>): Result<Int>
+    suspend fun syncPatients(patients: List<com.sanad.app.domain.model.Patient>): Result<Int>
 }

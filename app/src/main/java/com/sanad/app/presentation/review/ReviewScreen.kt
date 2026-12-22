@@ -32,6 +32,8 @@ import androidx.compose.material.icons.automirrored.rounded.Wysiwyg
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -80,32 +82,33 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
             var expanded by rememberSaveable(draft.sourceImageUri,draft.formType) { mutableStateOf<String?>(if(state.patientLocked)null else "patient") }
             val list=rememberLazyListState()
             val scope=rememberCoroutineScope()
+            val focus=LocalFocusManager.current
+            var collapseToken by rememberSaveable(draft.sourceImageUri,draft.formType) { mutableStateOf(0) }
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End) {
+                TextButton(onClick={ focus.clearFocus();expanded=null;collapseToken++;scope.launch { list.animateScrollToItem(0) } },modifier=Modifier.testTag("collapse-all")) { Text(stringResource(R.string.collapse_all)) }
+            }
             LaunchedEffect(state.error) {
                 val error=state.error ?: return@LaunchedEffect
                 if(draft.cin.isBlank() || error.contains("date_of_birth")) {
-                    expanded="patient";list.animateScrollToItem(1)
+                    expanded="patient";list.animateScrollToItem(0)
                 } else {
                     groups.indexOfFirst { group -> group.allKeys.any { error.contains(it) } }.takeIf { it>=0 }?.let { index ->
-                        expanded=groups[index].id;list.animateScrollToItem(index+2)
+                        expanded=groups[index].id;list.animateScrollToItem(index+1)
                     }
                 }
             }
             LazyColumn(Modifier.weight(1f).padding(horizontal=20.dp).testTag("review-list"),state=list,contentPadding=androidx.compose.foundation.layout.PaddingValues(vertical=16.dp)) {
-                item(key="intro") {
-                    Text(stringResource(R.string.review_section_hint),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=6.dp,bottom=16.dp))
-                }
                 item(key="patient") {
                     val patientValues=listOf(draft.cin,draft.firstName,draft.lastName,draft.dateOfBirth)
-                    val patientName=listOf(draft.firstName,draft.lastName).filter { it.isNotBlank() }.joinToString(" ")
+                    val patientName=listOf(draft.firstName,draft.lastName).filter { it.isNotBlank() }.joinToString(" ").ifBlank { draft.cin }
                     CollapsibleFieldCard("patient",if(state.patientLocked)patientName else stringResource(R.string.patient_details),if(state.patientLocked)"${stringResource(R.string.patient_cin)}: ${draft.cin}" else stringResource(R.string.review_filled_count,patientValues.count { it.isNotBlank() },4),expanded=="patient",{
                         expanded=if(expanded=="patient")null else "patient"
-                        if(expanded!=null)scope.launch { list.animateScrollToItem(1) }
-                    },preview=if(state.patientLocked)stringResource(R.string.session_review_hint) else listOf(draft.cin,patientName).filter { it.isNotBlank() }.joinToString(" · "),attention=when { state.patientCinMismatch->stringResource(R.string.session_cin_mismatch);draft.cin.isBlank()->stringResource(R.string.review_cin_required);else->null }) {
+                        if(expanded!=null)scope.launch { list.animateScrollToItem(0) }
+                    },preview=if(state.patientLocked)"" else listOf(draft.cin,patientName).filter { it.isNotBlank() }.joinToString(" · "),attention=when { state.patientCinMismatch->stringResource(R.string.session_cin_mismatch);draft.cin.isBlank()->stringResource(R.string.review_cin_required);else->null }) {
                         if(state.patientLocked) {
                             Text(patientName,style=MaterialTheme.typography.titleMedium)
                             Text("${stringResource(R.string.patient_cin)}: ${draft.cin}",modifier=Modifier.padding(vertical=8.dp))
                             if(draft.dateOfBirth.isNotBlank())Text("${stringResource(R.string.date_of_birth)}: ${draft.dateOfBirth}")
-                            Text(stringResource(R.string.session_review_hint),style=MaterialTheme.typography.bodySmall,modifier=Modifier.padding(vertical=8.dp))
                         } else {
                         ReviewField("cin",draft.cin,R.string.patient_cin,draft,viewModel::update)
                         ReviewField("first_name",draft.firstName,R.string.patient_first_name,draft,viewModel::update)
@@ -117,8 +120,8 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                 itemsIndexed(groups,key={ _,group -> group.id }) { index,group ->
                     FormFieldGroupPanel(group,draft.formFields,draft.lowConfidenceKeys,labels,expanded==group.id,{
                         expanded=if(expanded==group.id)null else group.id
-                        if(expanded!=null)scope.launch { list.animateScrollToItem(index+2) }
-                    },revealKey=draft.formFields.keys.firstOrNull { state.error?.contains(it)==true }) { key ->
+                        if(expanded!=null)scope.launch { list.animateScrollToItem(index+1) }
+                    },revealKey=draft.formFields.keys.firstOrNull { state.error?.contains(it)==true },collapseToken=collapseToken) { key ->
                         val value=draft.formFields[key].orEmpty()
                         if(types[key]=="BOOLEAN") {
                             Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically) {

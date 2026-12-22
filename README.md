@@ -10,9 +10,9 @@ Feature packages retain the existing Clean Architecture directories: `presentati
 
 Review and saved-record screens group fields into collapsible clinical sections. Pregnancy visits have independent sections for examination, screening and blood tests; previous pregnancy/delivery rows expand separately. Headers show filled-field counts, previews and uncertain populated readings. Patient CIN requirements and save errors stay visible, and closing a section preserves edits.
 
-Before camera capture or image import, the patient-session page collects CIN and name (date of birth is optional). Each reviewed form is bound to that selected identity; saving returns to the same patient page to capture another form. Finish patient clears the selection and entry fields, while saved records remain. Active identity and saved-form links are kept in app-private workflow preferences across recreation. Stale captures cannot attach to a new patient. Form headings use the original French PDF titles in every display language; database/model identifiers stay internal.
+The homepage collects patient CIN and name and links to the searchable list of patients saved on the device. Opening a patient shows all their saved forms and the only Scan/Import actions. Back returns to a cleared patient-entry homepage. Patient profiles are saved immediately, before their first form; each reviewed form stays bound to the selected patient ID. Active identity is kept in app-private workflow preferences across recreation, and stale captures cannot attach to a different patient. Form headings use the original French PDF titles in every display language; database/model identifiers stay internal.
 
-
+Review and saved-record screens include Collapse all, which closes nested sections without discarding edits. The homepage shows the actual last successful complete data synchronization date, or Not synced yet until one has occurred. Failed or idle retries do not advance that date.
 
 ## Database and forms
 

@@ -13,4 +13,5 @@ class PatientService(private val patientRepository: IPatientRepository) {
     suspend fun findByCin(cin: String) = patientRepository.findByCin(cin)
 
     suspend fun get(id: String) = patientRepository.findById(id)
+    fun observeAll() = patientRepository.observeAll()
 }

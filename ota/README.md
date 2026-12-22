@@ -118,3 +118,9 @@ This is a Drive-only feature release. The existing 1.5.0 installed host and mode
 Sequence 6 adds a patient-details page before capture/import. CIN and name are selected once, all forms in that session use the same patient, and Save returns to the patient page. Finish patient clears the active selection for the next person. App-private session preferences retain active details and saved-form links; no new Room tables or public patient configuration files are introduced. In-flight captures and review saves validate the session token, so late results cannot be assigned to a different patient. Review identity is read-only; a differing OCR CIN is flagged for checking.
 
 Form headings in review, saved-record views and the session form list use the French headings verified from the local forms/01–08 PDFs, independent of UI language. Internal form identifiers, schema 4 and model assets are unchanged. This remains a Drive-only API-1 feature update for the existing 1.5.0 host; no new APK installation is required.
+
+## Patient homepage and saved profiles (Drive feature 1.8.0)
+
+Sequence 7 replaces the feature APK only. Home is patient entry plus a searchable saved-patients list. Opening either a new or saved patient shows all historical forms with the sole Scan/Import controls; Back clears selection and returns home. Patients persist and synchronize before their first form. Exact patient IDs preserve existing record ownership, including legacy profiles with the same CIN. Existing Room version 4 and model files remain unchanged.
+
+Review and saved records offer Collapse all, including nested visit sections. The redundant hints, tagline and initiative footer are removed. Last synced shows a persisted timestamp only after a complete successful upload cycle; failed/idle cycles do not advance it. Patient-only edits synchronize without re-uploading unchanged record photos. This uses the existing 1.5.0 API-1 host without APK installation.

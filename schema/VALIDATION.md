@@ -1,3 +1,21 @@
+# Patient homepage and saved profiles — Drive feature 1.8.0
+
+| Check | Result |
+|---|---|
+| Schema gate | Passed: 13 tables, 342 columns, eight bundles, 19 capture TODOs |
+| App unit and opt-in live Supabase tests | Passed: 55 tests, zero skipped or failed |
+| Live patient-only sync before the first form | Passed; synthetic remote row removed afterward |
+| Exact patient ownership with duplicate legacy CINs; nameless saved profiles | Passed |
+| Android: homepage, saved-patient list, full form history and patient switching | Passed |
+| Android: nested Collapse all, retained edits and all-eight-form review/save | Passed |
+| Android: persisted sync timestamp, failure/idle retries and patient-only updates | Passed |
+| Existing 1.5 host loads the 1.8 feature without installing it | Passed: code, new resources, native bridge and patient-entry homepage |
+| Anonymous Drive object verification and active channel | Passed: 1.8.0 / sequence 7 / 89 logical files; exact root manifest and feature hash |
+
+This is a Drive-only API-1 UI/workflow update, sequence 7, using the existing 1.5 host. Room schema, model files, preprocessing and OCR quality are unchanged. Android tests use a software Android 14 x86_64 emulator and synthetic data; they do not establish phone OCR latency or accuracy.
+
+---
+
 # Patient sessions and French titles — Drive feature 1.7.0
 
 | Check | Result |

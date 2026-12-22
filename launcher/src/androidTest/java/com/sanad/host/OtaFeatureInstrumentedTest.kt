@@ -73,7 +73,8 @@ class OtaFeatureInstrumentedTest {
             val loaded = FeatureLoader(host, store).load(release)
             assertEquals(1, loaded.entry.apiVersion)
             assertNotEquals(host.classLoader, loaded.entry.javaClass.classLoader)
-            val id = loaded.context.resources.getIdentifier("scan_form", "string", "com.sanad.app")
+            val homeString = InstrumentationRegistry.getArguments().getString("expected_home_string") ?: "scan_form"
+            val id = loaded.context.resources.getIdentifier(homeString, "string", "com.sanad.app")
             assertTrue(id != 0)
             val expected = loaded.context.getString(id)
             InstrumentationRegistry.getArguments().getString("expected_feature_string")?.let { name ->

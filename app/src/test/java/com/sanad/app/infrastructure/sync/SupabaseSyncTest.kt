@@ -73,6 +73,16 @@ class SupabaseSyncTest {
             assertEquals(0,rows("Patient","id=eq.${patient.id}").length())
         }
     }
+    @Test fun livePatientOnlySyncWorksBeforeAnyFormIsCreated() = kotlinx.coroutines.runBlocking {
+        assumeTrue("Live project tests are explicitly opt in",System.getenv("SANAD_SUPABASE_LIVE")=="1")
+        val client=SupabaseClient(SupabaseConfig.DEFAULT)
+        val patient=Patient("sanad-patient-only-test-${UUID.randomUUID()}","SYNTHETIC_PATIENT_ONLY","Synthetic","Test")
+        try {
+            assertEquals(1,SupabaseRecordSyncService(client).syncPatients(listOf(patient)).getOrThrow())
+            val rows=JSONArray(String(client.request("GET","/rest/v1/Patient?id=eq.${patient.id}")))
+            assertEquals(1,rows.length());assertEquals(patient.cin,rows.getJSONObject(0).getString("cin"))
+        } finally { client.request("DELETE","/rest/v1/Patient?id=eq.${patient.id}") }
+    }
     @Test fun livePhotoSyncLinksOnlyUploadedOriginals() {
         assumeTrue("Live project tests are explicitly opt in",System.getenv("SANAD_SUPABASE_LIVE")=="1")
         val client=SupabaseClient(SupabaseConfig.DEFAULT)

@@ -3,6 +3,10 @@ package com.sanad.app.presentation.patients
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -51,12 +55,14 @@ class PatientSessionInstrumentedTest {
             } },
         ),sessions)
         val visible=mutableStateOf(true)
-        compose.setContent { if(visible.value)SanadTheme {
+        val owner=object:ViewModelStoreOwner { override val viewModelStore=ViewModelStore() }
+        compose.setContent { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { if(visible.value)SanadTheme {
             SanadNavigation(SanadViewModelFactory(workflow,records,sessions,patients),cameraContent={ _,captured ->
                 Button(onClick={ captures++;captured("test://session-form-$captures") },modifier=Modifier.testTag("test-capture")) { Text("Capture synthetic form") }
             })
-        } }
+        } } }
         fun enter(cin: String,name: String) {
+            android.util.Log.i("PatientFlowTest","Enter $cin")
             compose.onNodeWithTag("patient-entry-cin").performTextReplacement(cin)
             compose.onNodeWithTag("patient-entry-first_name").performTextReplacement(name)
             compose.onNodeWithTag("patient-entry-last_name").performTextReplacement("Test")
@@ -64,18 +70,22 @@ class PatientSessionInstrumentedTest {
             compose.waitUntil(15000) { sessions.active.value!=null }
         }
         fun scan(type: String) {
+            android.util.Log.i("PatientFlowTest","Scan $type")
             compose.onNodeWithTag("patient-scan").performClick()
             compose.onNodeWithTag("test-capture").performClick()
             compose.onNodeWithText(FrenchFormTitles.forForm(type)).assertIsDisplayed()
             compose.onNodeWithTag("review-field-cin").assertDoesNotExist()
         }
         fun save(count: Int) {
+            android.util.Log.i("PatientFlowTest","Save $count")
             compose.onNodeWithText(context.getString(R.string.save_record)).performClick()
             compose.waitUntil(15000) { sessions.active.value?.forms?.size==count }
             compose.onNodeWithTag("patient-scan").assertIsDisplayed()
         }
         try {
-            compose.onNodeWithText(context.getString(R.string.scan_form)).performClick()
+            compose.onNodeWithText(context.getString(R.string.scan_form)).assertDoesNotExist()
+            compose.onNodeWithText(context.getString(R.string.upload_image)).assertDoesNotExist()
+            compose.onNodeWithTag("last-synced").assertIsDisplayed()
             compose.onNodeWithTag("test-capture").assertDoesNotExist()
             compose.onNodeWithTag("patient-begin").performClick()
             compose.onNodeWithTag("patient-entry-error").assertIsDisplayed();assertEquals(0,pipelineCalls)
@@ -95,16 +105,43 @@ class PatientSessionInstrumentedTest {
             assertEquals("SESSION-A",savedA.single { it.formType=="MotherHistory" }.fields["cin"])
             assertEquals(ownerA,PatientSessionService(store).active.value?.id)
             assertEquals(2,PatientSessionService(store).active.value?.forms?.size)
-            compose.onNodeWithTag("patient-finish").performClick()
+            compose.onNodeWithContentDescription(context.getString(R.string.back)).performClick()
             assertNull(sessions.active.value);assertNull(store.load())
             compose.onNodeWithTag("patient-entry-cin").assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.EditableText,androidx.compose.ui.text.AnnotatedString("")))
+            // Saved patients must reopen all historical forms, not just this session's list.
+            compose.onNodeWithTag("saved-patients").performClick()
+            compose.waitUntil(15000) { compose.onAllNodesWithTag("saved-patient-SESSION-A").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("saved-patient-SESSION-A").performClick()
+            compose.waitUntil(15000) { sessions.active.value!=null }
+            assertTrue(sessions.active.value!!.forms.isEmpty())
+            val historyTitle=context.getString(R.string.session_saved_forms,2)
+            compose.waitUntil(15000) { compose.onAllNodesWithText(historyTitle).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText(historyTitle).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithContentDescription(context.getString(R.string.back)).performClick()
             enter("SESSION-B","Fatima")
             assertNotEquals(ownerA,sessions.active.value?.id)
+            // A new patient is saved even before a first form is scanned.
+            compose.onNodeWithContentDescription(context.getString(R.string.back)).performClick()
+            compose.onNodeWithTag("saved-patients").performClick()
+            compose.waitUntil(15000) { compose.onAllNodesWithTag("saved-patient-SESSION-B").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("saved-patient-SESSION-B").performClick()
+            compose.waitUntil(15000) { sessions.active.value?.patient?.cin=="SESSION-B" }
             scan("RecordDetails");save(1)
             val savedB=checkNotNull(records.get(checkNotNull(sessions.active.value).forms.single().recordId))
             assertEquals("SESSION-B",savedB.patient.cin);assertEquals("Fatima",savedB.patient.firstName)
             assertNotEquals(savedA.first().patientId,savedB.patientId)
             assertTrue(savedA.all { records.get(it.id)?.patient?.cin=="SESSION-A" })
-        } finally { compose.runOnIdle { visible.value=false };sessions.finish();db.close() }
+        } catch(error:Throwable) {
+            android.util.Log.e("PatientFlowTest","Patient navigation failed",error)
+            throw error
+        } finally {
+            compose.runOnIdle { visible.value=false;owner.viewModelStore.clear() }
+            sessions.finish()
+            // Cancel view-model collectors before closing their Room connection.
+            val drained=java.util.concurrent.CountDownLatch(1)
+            db.transactionExecutor.execute { drained.countDown() }
+            check(drained.await(15,java.util.concurrent.TimeUnit.SECONDS))
+            db.close()
+        }
     }
 }

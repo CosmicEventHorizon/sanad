@@ -1,9 +1,7 @@
 <resources>
     <string name="app_name">Sanad</string>
-    <string name="brand_tagline">Care that travels with you</string>
     <string name="home_greeting">Maternal care, made simpler</string>
     <string name="home_subtitle">Capture paper forms and keep every visit safely available—even offline.</string>
-    <string name="offline_ready">Offline ready</string>
     <string name="scan_form">Scan form</string>
     <string name="scan_form_hint">Use your camera</string>
     <string name="upload_image">Upload image</string>
@@ -54,7 +52,6 @@
     <string name="form_type">Form type</string>
     <string name="back">Back</string>
     <string name="unknown">Not provided</string>
-    <string name="day1_footer">A Day1 Technologies initiative</string>
 
     <!-- Pregnancy monitoring form -->
     <string name="form_record_details_title">Pregnancy and Postpartum Monitoring Form</string>
@@ -132,7 +129,6 @@
     <string name="review_screening">Screening results</string>
     <string name="review_blood_tests">Blood tests</string>
     <string name="review_treatment_examiner">Treatment and examiner</string>
-    <string name="review_section_hint">Open a section to review its fields. Edits are kept when you close it.</string>
     <string name="review_filled_count">%1$d of %2$d filled</string>
     <string name="review_attention_count">%1$d to review</string>
     <string name="review_cin_required">CIN required</string>
@@ -142,7 +138,6 @@
     <string name="review_no">No</string>
     <string name="session_title">Patient session</string>
     <string name="session_entry_hint">Enter the patient’s CIN and name before scanning their forms. Date of birth is optional.</string>
-    <string name="session_active_hint">Every form you scan or import now is saved for this patient.</string>
     <string name="session_saved_forms">Saved forms (%1$d)</string>
     <string name="session_no_forms">No forms saved in this session yet.</string>
     <string name="session_begin">Start patient session</string>
@@ -151,6 +146,14 @@
     <string name="session_name_error">Enter at least a first name or a last name.</string>
     <string name="session_date_error">Enter a valid date of birth, for example 1995-06-24.</string>
     <string name="session_start_error">Could not start the patient session. Please try again.</string>
-    <string name="session_review_hint">Patient selected before scanning. Finish the session to start another patient.</string>
     <string name="session_cin_mismatch">The form’s CIN differs from the selected patient. Check the image before saving.</string>
+    <string name="last_synced_at">Last synced on %1$s</string>
+    <string name="not_synced_yet">Not synced yet</string>
+    <string name="collapse_all">Collapse all</string>
+    <string name="view_saved_patients">View saved patients</string>
+    <string name="saved_patients">Saved patients</string>
+    <string name="search_patients">Search name or CIN</string>
+    <string name="no_saved_patients">No patients saved on this device yet.</string>
+    <string name="open_patient">Open patient</string>
+    <string name="no_patient_forms">No saved forms for this patient yet.</string>
 </resources>

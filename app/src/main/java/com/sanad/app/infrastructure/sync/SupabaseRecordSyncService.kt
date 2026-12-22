@@ -1,6 +1,7 @@
 package com.sanad.app.infrastructure.sync
 
 import com.sanad.app.domain.model.RecordWithForm
+import com.sanad.app.domain.model.Patient
 import com.sanad.app.domain.schema.SchemaFields
 import com.sanad.app.domain.service.IRecordSyncService
 import com.sanad.app.infrastructure.persistence.repository.FieldValues
@@ -16,6 +17,11 @@ import java.time.format.DateTimeFormatter
 
 /** Local Room remains authoritative offline. Upserts are repeatable after interruption. */
 class SupabaseRecordSyncService(private val client: SupabaseClient, private val imageFile: (String)->File? = { null }): IRecordSyncService {
+    override suspend fun syncPatients(patients: List<Patient>): Result<Int> = withContext(Dispatchers.IO) {
+        try { patients.forEach { client.upsert("Patient",SupabasePayload.patient(it)) };Result.success(patients.size) }
+        catch(cancelled: CancellationException) { throw cancelled }
+        catch(failure: Exception) { Result.failure(failure) }
+    }
     override suspend fun sync(records: List<RecordWithForm>): Result<Int> = withContext(Dispatchers.IO) {
         try { records.forEach { syncOne(it) };Result.success(records.size) }
         catch(cancelled: CancellationException) { throw cancelled }
@@ -47,10 +53,11 @@ class SupabaseRecordSyncService(private val client: SupabaseClient, private val 
 
 object SupabasePayload {
     private fun nullable(value: Any?) = value ?: JSONObject.NULL
+    fun patient(p: Patient) = JSONObject().put("id",p.id).put("cin",p.cin).put("first_name",nullable(p.firstName)).put("last_name",nullable(p.lastName)).put("date_of_birth",nullable(p.dateOfBirth))
     fun rows(item: RecordWithForm): Map<String,List<JSONObject>> {
         val p=item.patient
         val result=linkedMapOf(
-            "Patient" to listOf(JSONObject().put("id",p.id).put("cin",p.cin).put("first_name",nullable(p.firstName)).put("last_name",nullable(p.lastName)).put("date_of_birth",nullable(p.dateOfBirth))),
+            "Patient" to listOf(patient(p)),
             "Record" to listOf(JSONObject().put("id",item.id).put("patient_id",p.id).put("form_type",item.formType)
                 .put("created_at",DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(Instant.ofEpochMilli(item.createdAt).atOffset(ZoneOffset.UTC))).put("review_status",item.reviewStatus))
         )

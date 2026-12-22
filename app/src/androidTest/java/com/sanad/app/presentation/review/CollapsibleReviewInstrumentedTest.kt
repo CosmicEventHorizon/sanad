@@ -65,6 +65,15 @@ class CollapsibleReviewInstrumentedTest {
             compose.onNodeWithTag("review-group-PregnancyVisit[0]").performClick()
             scroll("review-field-PregnancyVisit[0].weight_kg")
             compose.onNodeWithTag("review-field-PregnancyVisit[0].weight_kg").assertTextContains("65.5")
+            compose.onNodeWithTag("collapse-all").performClick()
+            compose.onNodeWithTag("review-field-PregnancyVisit[0].weight_kg").assertDoesNotExist()
+            scroll("review-group-PregnancyVisit[0]")
+            compose.onNodeWithTag("review-group-PregnancyVisit[0]").performClick()
+            compose.onNodeWithTag("review-field-PregnancyVisit[0].weight_kg").assertDoesNotExist()
+            scroll("review-group-PregnancyVisit[0].exam")
+            compose.onNodeWithTag("review-group-PregnancyVisit[0].exam").performClick()
+            scroll("review-field-PregnancyVisit[0].weight_kg")
+            compose.onNodeWithTag("review-field-PregnancyVisit[0].weight_kg").assertTextContains("65.5")
             // An error must not hide behind a collapsed patient section or discard visit edits.
             compose.runOnIdle { vm.save() }
             compose.waitUntil(15000) { vm.state.value.error!=null }

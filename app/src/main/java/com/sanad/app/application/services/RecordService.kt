@@ -15,7 +15,10 @@ class RecordService(private val repository: IRecordRepository,private val patien
     suspend fun get(id: String) = repository.findById(id)
     suspend fun saveVerified(draft: RecordDraft): String {
         val cin=draft.cin.trim();require(cin.isNotBlank()) { "CIN is required" }
-        val type=FormType.valueOf(draft.formType);val existing=patientService.findByCin(cin)
+        val type=FormType.valueOf(draft.formType)
+        val existing=if(draft.selectedPatientId!=null)checkNotNull(patientService.get(draft.selectedPatientId)).also {
+            require(it.cin==cin) { "Selected patient and CIN must match" }
+        } else patientService.findByCin(cin)
         val dob=FieldValues(mapOf("date_of_birth" to draft.dateOfBirth)).date("date_of_birth")
         val patient=Patient(existing?.id ?: UUID.randomUUID().toString(),cin,draft.firstName.trim().ifBlank { null } ?: existing?.firstName,draft.lastName.trim().ifBlank { null } ?: existing?.lastName,dob ?: existing?.dateOfBirth)
         val fields=draft.formFields.mapValues { it.value.trim() }.toMutableMap()

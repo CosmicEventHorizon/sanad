@@ -23,6 +23,12 @@ class PatientSessionServiceTest {
         restored.recordSaved(selected.id,"late","Delivery")
         assertNotEquals(selected.id,next.id);assertTrue(restored.active.value!!.forms.isEmpty())
     }
+    @Test fun existingProfilesKeepTheirPrimaryKeyWithoutInventingMissingNames() {
+        val sessions=PatientSessionService()
+        val selected=sessions.selectSaved(Patient("saved-patient","A12"))
+        assertEquals("saved-patient",selected.patient.patientId)
+        assertTrue(selected.patient.firstName.isEmpty());assertTrue(selected.patient.lastName.isEmpty())
+    }
     @Test fun nameAndCinAreRequiredBeforeOpeningASession() {
         for(patient in listOf(SessionPatient("","Amina",""),SessionPatient("A12","",""))) {
             assertTrue(runCatching { PatientSessionService().start(patient) }.isFailure)

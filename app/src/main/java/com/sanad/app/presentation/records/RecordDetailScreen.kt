@@ -9,6 +9,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,7 +27,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Wysiwyg
-import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -57,24 +64,28 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
             val labels=formFieldLabels(item.formType)
             val groups=remember(item.formType,item.fields.keys) { FormFieldGroups.build(item.formType,item.fields.keys) }
             var expanded by rememberSaveable(id) { mutableStateOf<String?>(null) }
-            LazyColumn(Modifier.fillMaxSize().padding(horizontal=20.dp),contentPadding=androidx.compose.foundation.layout.PaddingValues(vertical=20.dp)) {
+            var collapseToken by rememberSaveable(id) { mutableStateOf(0) }
+            val list=rememberLazyListState();val scope=rememberCoroutineScope();val focus=LocalFocusManager.current
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End) {
+                TextButton(onClick={ focus.clearFocus();expanded=null;collapseToken++;scope.launch { list.animateScrollToItem(0) } },modifier=Modifier.testTag("collapse-all")) { Text(stringResource(R.string.collapse_all)) }
+            }
+            LazyColumn(Modifier.weight(1f).padding(horizontal=20.dp),state=list,contentPadding=androidx.compose.foundation.layout.PaddingValues(vertical=20.dp)) {
                 item(key="summary") {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
                     Column(Modifier.padding(20.dp)) {
                         Text(item.patientName, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                        Text(item.patientId, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Text("${stringResource(R.string.patient_cin)}: ${item.patient.cin}", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
                         Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.CloudOff, null, tint = MaterialTheme.colorScheme.primary)
+                            Icon(if(item.reviewStatus) Icons.Rounded.CheckCircle else Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.primary)
                             Text(stringResource(if(item.reviewStatus) R.string.record_reviewed else R.string.needs_review), modifier = Modifier.padding(start = 8.dp), color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }
                 Spacer(Modifier.height(24.dp))
                 RecordImagesSection(item.recordImages)
-                DetailRow(stringResource(R.string.patient_cin),item.patient.cin)
                 }
                 items(groups,key={ it.id }) { group ->
-                    FormFieldGroupPanel(group,item.fields,emptySet(),labels,expanded==group.id,{ expanded=if(expanded==group.id)null else group.id }) { key ->
+                    FormFieldGroupPanel(group,item.fields,emptySet(),labels,expanded==group.id,{ expanded=if(expanded==group.id)null else group.id },collapseToken=collapseToken) { key ->
                         DetailRow(labels[key] ?: readableFieldLabel(key),item.fields[key].orEmpty())
                     }
                 }

@@ -7,10 +7,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.UUID
 
-/** Patient identity is selected before capture and stays fixed until Finish patient. */
+/** Patient identity is selected before capture and stays fixed until returning to the patient-entry homepage. */
 class PatientSessionService(private val store: IPatientSessionStore? = null) {
     private val mutable = MutableStateFlow(runCatching { store?.load()?.also {
-        require(it.id.isNotBlank() && it.patient.cin.isNotBlank() && it.patient.fullName.isNotBlank())
+        require(it.id.isNotBlank() && it.patient.cin.isNotBlank())
     } }.getOrNull())
     val active=mutable.asStateFlow()
     @Synchronized fun start(patient: SessionPatient): PatientSession {
@@ -25,6 +25,12 @@ class PatientSessionService(private val store: IPatientSessionStore? = null) {
         if(current.id!=sessionId || current.forms.any { it.recordId==recordId })return
         val updated=current.copy(forms=current.forms+SessionForm(recordId,formType))
         store?.save(updated);mutable.value=updated
+    }
+    /** Older saved profiles may have no names; preserve their nullable schema data. */
+    @Synchronized fun selectSaved(patient: Patient): PatientSession {
+        check(mutable.value==null) { "Finish the current patient first" }
+        require(patient.cin.isNotBlank())
+        return PatientSession(UUID.randomUUID().toString(),SessionPatient(patient.cin,patient.firstName.orEmpty(),patient.lastName.orEmpty(),patient.dateOfBirth.orEmpty(),patient.id)).also { store?.save(it);mutable.value=it }
     }
     @Synchronized fun finish() { store?.save(null);mutable.value=null }
 }

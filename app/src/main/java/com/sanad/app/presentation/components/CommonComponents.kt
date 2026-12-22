@@ -16,7 +16,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudQueue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.testTag
+import java.text.DateFormat
+import java.util.Date
 import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,17 +46,18 @@ fun SanadBrand(modifier: Modifier = Modifier, compact: Boolean = false) {
         }
         Column {
             Text("SANAD", style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
-            if (!compact) Text(stringResource(R.string.brand_tagline), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
 
 @Composable
-fun OfflineBadge() {
-    Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = CircleShape) {
-        Row(Modifier.padding(horizontal = 11.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(Icons.Rounded.CloudOff, null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-            Text(stringResource(R.string.offline_ready), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
+fun LastSyncBadge(lastSyncedAt: Long?) {
+    val locale=LocalConfiguration.current.locales[0]
+    val date=remember(lastSyncedAt,locale) { lastSyncedAt?.let { DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT,locale).format(Date(it)) } }
+    Surface(shape=RoundedCornerShape(12.dp),color=MaterialTheme.colorScheme.surfaceVariant) {
+        Row(Modifier.padding(horizontal=12.dp,vertical=8.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            Icon(if(date==null)Icons.Rounded.CloudQueue else Icons.Rounded.CloudDone,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.primary)
+            Text(if(date==null)stringResource(R.string.not_synced_yet) else stringResource(R.string.last_synced_at,date),style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("last-synced"))
         }
     }
 }

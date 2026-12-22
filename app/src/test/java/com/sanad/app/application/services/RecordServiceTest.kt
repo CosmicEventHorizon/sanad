@@ -29,6 +29,19 @@ class RecordServiceTest {
         RecordService(records,PatientService(patients)).saveVerified(RecordDraft(cin="AB12"))
         assertEquals("patient-1",records.saved?.patientId);assertEquals("Amina Diallo",records.saved?.patientName)
     }
+    @Test fun explicitSavedPatientIdWinsWhenOldProfilesShareACin() = runTest {
+        val first=Patient("first","AB12","First")
+        val selected=Patient("selected","AB12","Selected")
+        val patients=object:IPatientRepository {
+            override suspend fun save(patient:Patient) { }
+            override suspend fun findById(id:String)=listOf(first,selected).firstOrNull { it.id==id }
+            override suspend fun findByCin(cin:String)=first
+            override fun observeAll():Flow<List<Patient>> = flowOf(listOf(first,selected))
+        }
+        val records=FakeRecords()
+        RecordService(records,PatientService(patients)).saveVerified(RecordDraft(cin="AB12",selectedPatientId="selected"))
+        assertEquals("selected",records.saved?.patientId)
+    }
     @Test(expected=IllegalArgumentException::class) fun cinIsRequired() = runTest { RecordService(FakeRecords(),PatientService(FakePatients())).saveVerified(RecordDraft()) }
     @Test(expected=IllegalArgumentException::class) fun conflictingCinIsRejected() = runTest {
         RecordService(FakeRecords(),PatientService(FakePatients())).saveVerified(RecordDraft(cin="AB12",formType="MotherHistory",formFields=mapOf("cin" to "XX99")))
