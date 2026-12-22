@@ -20,7 +20,7 @@ Nineteen field positions have no validated capture support yet. They remain avai
 
 Original scans are copied byte-for-byte into app-private `files/scans` when a reviewed record is saved. `record_images` stores durable relative references; cached input files and temporary gallery grants are not relied on. Record details show thumbnails and a larger view. Failed database saves remove newly copied images. Existing version-3 rows have no original URI to recover unless an exact legacy archive match is still readable.
 
-`schema/postgresql.sql` contains the supplied PostgreSQL contract and private `sanad-scans` bucket declaration. Backend storage upload remains TODO until an authenticated backend connection is configured; patient images are never uploaded to the public OTA Drive.
+`schema/postgresql.sql` contains the supplied PostgreSQL contract and private `sanad-scans` bucket declaration. The Supabase adapter syncs local records with the configured database while the feature is open and retries pending records at startup/every minute. `models/supabase.json` supplies the URL and publishable key through OTA, with the same project as a bootstrap fallback. No secret/service-role key is included. Patient images never enter public OTA Drive. The backend bucket policy permits publishable-key scan uploads; upload, private download, overwrite and deletion have been verified. Local originals stay intact, and remote image references are updated only after successful uploads. See [SUPABASE_CONNECTION.md](schema/SUPABASE_CONNECTION.md).
 
 ## Build and validation
 

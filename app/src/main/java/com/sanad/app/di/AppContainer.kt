@@ -41,7 +41,13 @@ class AppContainer(context: Context) : AutoCloseable {
     val patientService = PatientService(patientRepository)
     val recordImageStore = com.sanad.app.infrastructure.persistence.images.AndroidRecordImageStore(context.applicationContext)
     val recordService = RecordService(recordRepository, patientService, recordImageStore)
+    private val supabaseConfig = com.sanad.runtime.OtaAssets(context).file("models/supabase.json")?.readText()?.let {
+        com.sanad.app.infrastructure.sync.SupabaseConfig.fromJson(it)
+    } ?: com.sanad.app.infrastructure.sync.SupabaseConfig.DEFAULT
+    val supabaseClient = com.sanad.app.infrastructure.sync.SupabaseClient(supabaseConfig)
+    val recordSyncService = com.sanad.app.infrastructure.sync.SupabaseRecordSyncService(supabaseClient, recordImageStore::resolve)
+    private val recordSyncCoordinator = com.sanad.app.infrastructure.sync.RecordSyncCoordinator(context.applicationContext, recordRepository, recordSyncService)
     val scanService = ScanService(classificationService, recognitionService, extractionService, formProcessingService)
     val scanWorkflowService = ScanWorkflowService(scanService)
-    override fun close() { formProcessingService.close(); database.close() }
+    override fun close() { recordSyncCoordinator.close(); formProcessingService.close(); database.close() }
 }

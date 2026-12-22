@@ -100,3 +100,9 @@ Drive sequence 3 publishes Room schema 4: 13 tables, 342 columns, shared enum ty
 Database versions 1/2 migrate directly to 4 with the existing private archive policy; version 3 rebuilds all 13 tables transactionally without deleting rows. Schema 3 did not store photo URIs, so previously lost originals cannot be reconstructed. Recovery from archives only uses exact record IDs and still-readable original URIs.
 
 The supplied SQL creates the private `sanad-scans` bucket for a future authenticated backend. This app release stores scans locally; backend credentials/synchronization are not configured. Patient photos never enter the public model release folder. Downloaded feature rollback does not undo database migrations; recovery requires schema-4-compatible code.
+
+## Supabase record and image sync (1.5.0)
+
+Drive sequence 4 adds record/photo uploads through the project's publishable key. The versioned `models/supabase.json` config lives under `models/shared/configuration` in Drive; no secret key is packaged. Local Room remains available offline. Pending records retry every minute while the feature is open and again on startup. Uploads follow Patient → Record → subtype → children, then upload originals to the private `sanad-scans` bucket and link `record_images` only after successful uploads. Repeated sync uses unique keys and reconciles deleted child slots. Server-to-device sync, conflict resolution and closed-app scheduling are not implemented.
+
+The host API, shared resource IDs, Room schema 4, model weights, OCR routing and camera preprocessing stay compatible. Only the feature APK and 127-byte backend config are new OTA objects, about 12.8 MB. The release uses the existing ARM64 model-free installer signing certificate.

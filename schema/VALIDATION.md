@@ -1,4 +1,20 @@
-# Schema and scan persistence validation — 1.4.0
+# Supabase sync release validation — 1.5.0
+
+| Check | Result |
+| --- | --- |
+| App JVM tests, including opt-in live Supabase tests | 44 passed |
+| Runtime JVM tests | 22 passed |
+| Release tooling | 6 passed |
+| Existing Room/schema/form consistency gate | Passed: 13 tables, 342 columns |
+| Live database: all eight form types, all three child tables, upsert retry and removed child slot | Passed |
+| Live Kotlin photo sync: upload, linked Record.record_images, repeat sync and byte-exact download | Passed |
+| Live synthetic test data cleanup | Passed |
+| Downloaded feature/resources/native bridge and background-download lifecycle on Android 14 | 4 passed |
+| Anonymous download/hash validation of new feature and config; live Drive channel | Passed: 1.5.0, sequence 4, 89 logical files |
+
+Version 1.5.0 uses host API 1 and Room 4. New OTA objects are the feature APK (12,751,422 bytes) and Supabase public configuration (127 bytes); unchanged models are reused. The ARM64 model-free installer is 56,747,772 bytes and retains the existing signing certificate. Background record upload runs while the feature is open and retries on next launch. Server-to-device sync, conflict resolution and closed-app retry scheduling remain TODOs. OCR/detection models and preprocessing are unchanged, so this is not a new OCR accuracy or phone latency benchmark.
+
+## Previous release evidence — 1.4.0
 
 The supplied PostgreSQL contract is reflected in `DATABASE_SCHEMA.md`, both Drawio pages, generated SQL/Kotlin, Room 4 and downloaded `models/database_schema.json`: 13 tables, 342 columns and 18 native PostgreSQL enum types. The Record image array is stored as JSON TEXT locally. Foreign keys use NO ACTION. The backend SQL also declares the private `sanad-scans` bucket.
 
