@@ -14,6 +14,9 @@ class DayOnePortTests(unittest.TestCase):
     def setUpClass(cls):
         cls.assets=ROOT/'app/src/main/assets'
         cls.bundles=json.loads((ROOT/'ai/model_packs/dayone_port.json').read_text())['forms']
+        names=['RecordDetails','MotherHistory','Pregnancy','Delivery','MotherEarlyPP','NeonateEarlyPN','MotherLatePP','NeonateLatePN']
+        cls.aliases={b['form_id']:n for b,n in zip(cls.bundles,names)}
+        cls.bundles=[dict(b,form_id=n) for b,n in zip(cls.bundles,names)]
 
     def test_all_eight_forms_keep_every_detector_class_and_schema_field(self):
         self.assertEqual(8,len(self.bundles))
@@ -21,25 +24,25 @@ class DayOnePortTests(unittest.TestCase):
             anchors=json.loads((self.assets/f'forms/{bundle["form_id"]}/anchors.json').read_text())['classes']
             source=json.loads((ROOT/f'ai/model_packs/dayone/forms_config/{bundle["source_form"]}/spec.json').read_text())
             self.assertEqual(set(range(len(source['classes']))),{a['class_id'] for a in anchors})
-            self.assertEqual(set(source['bindings']),{a['source_key'] for a in anchors if 'source_key' in a})
+            expected=json.loads((self.assets/f'forms/{bundle["form_id"]}/template.json').read_text())['sections'][0]['fields']
+            supported={f['id'] for f in expected if f.get('capture_supported') and 'fixed_value' not in f}
+            captured={a['field_id'] for a in anchors if a['field_type']!='geometry'}
+            self.assertTrue(supported <= captured)
             ids=[a['field_id'] for a in anchors if a['field_type']!='geometry']
             self.assertEqual(len(ids),len(set(ids)))
 
-    def test_import_translates_center_coordinates_to_top_left(self):
+    def test_capture_coordinates_match_schema_capture_map(self):
+        capture=json.loads((ROOT/'schema/capture_map.json').read_text())
         for bundle in self.bundles:
             anchors=json.loads((self.assets/f'forms/{bundle["form_id"]}/anchors.json').read_text())['classes']
-            source=json.loads((ROOT/f'ai/model_packs/dayone/forms_config/{bundle["source_form"]}/spec.json').read_text())
             for anchor in anchors:
-                if 'source_key' not in anchor:continue
-                binding=source['bindings'][anchor['source_key']]
-                if binding['kind']=='choice':continue
-                points=np.array(binding['relative_region'])
-                expected=np.concatenate([points.min(0),points.max(0)])+.5
-                # Source polygon serialization used float32; error is below
-                # 0.002 pixel after restoring label-relative coordinates.
-                np.testing.assert_allclose(anchor['relative_crop'],expected,atol=1e-4,err_msg=anchor['field_id'])
+                if anchor['field_type']=='geometry':continue
+                expected=capture[bundle['form_id']][anchor['field_id']]
+                self.assertTrue(any(item['class_id']==anchor['class_id'] and np.allclose(anchor['relative_crop'],item['relative_crop'],atol=1e-4) for item in expected),anchor['field_id'])
 
     def rule(self,form,key):
+        form=self.aliases.get(form,form)
+        key=key.replace('visits[','PregnancyVisit[')
         return next(a for a in json.loads((self.assets/f'forms/{form}/anchors.json').read_text())['classes'] if a['field_id']==key)
 
     def test_units_and_arabic_digits_are_parsed_without_digit_repair(self):

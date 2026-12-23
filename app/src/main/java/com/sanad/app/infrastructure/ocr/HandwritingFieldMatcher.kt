@@ -30,6 +30,8 @@ internal data class AnchoredFieldRegion(
     /** Anchor-local x1, y1, x2, y2. The detected anchor occupies 0..1 on both axes. */
     val region: FloatArray,
     val requireCenterInside: Boolean = false,
+    val allowPressurePair: Boolean = false,
+    val numeric: Boolean = false,
 )
 
 /**
@@ -71,7 +73,8 @@ internal object HandwritingFieldMatcher {
                 var added = false
                 handwriting.forEachIndexed { index, candidate ->
                     val normalized = alignReadingAxis(candidate, field.anchor.angle)
-                    if (index !in used && compatibleFragment(field, primary, cluster, normalized)) {
+                    val ownedElsewhere = fields.any { it.fieldId != field.fieldId && containsCenter(it, candidate) }
+                    if (index !in used && !ownedElsewhere && compatibleFragment(field, primary, cluster, normalized)) {
                         cluster.add(normalized)
                         used.add(index)
                         added = true
@@ -83,7 +86,7 @@ internal object HandwritingFieldMatcher {
         return matches
     }
 
-    private fun alignReadingAxis(box: OrientedBox, fieldAngle: Float): OrientedBox {
+    fun alignReadingAxis(box: OrientedBox, fieldAngle: Float): OrientedBox {
         var delta = normalizeAngle(box.angle - fieldAngle)
         var width = box.width; var height = box.height
         if (delta > Math.PI / 4) {
@@ -133,15 +136,22 @@ internal object HandwritingFieldMatcher {
         val dy = candidate.centerY - anchor.centerY
         val x = 0.5f + (dx * cosine + dy * sine) / max(anchor.width, 1f)
         val y = 0.5f + (-dx * sine + dy * cosine) / max(anchor.height, 1f)
-        if (x < field.region[0] || x > field.region[2] || y < field.region[1] || y > field.region[3]) return false
+        // Baselines curve in camera photos. Permit a word crossing the search edge,
+        // while the owner check above protects neighboring rows/fields.
+        val marginX = candidate.height * .5f / max(anchor.width, 1f)
+        val marginY = candidate.height * .75f / max(anchor.height, 1f)
+        if (x < field.region[0]-marginX || x > field.region[2]+marginX ||
+            y < field.region[1]-marginY || y > field.region[3]+marginY) return false
         if (associationCost(field, candidate) >= UNASSIGNED_COST) return false
         val angle = kotlin.math.abs(normalizeAngle(candidate.angle - primary.angle))
         val ratio = candidate.height / max(primary.height, 1f)
         if (angle > Math.PI / 12 || ratio < 0.15f || ratio > 4f || candidate.width / max(candidate.height, 1f) > 60f) return false
         val target = projectedBox(candidate, primary)
         val height = max(primary.height, target[3] - target[1])
-        if (kotlin.math.abs((target[1] + target[3]) * 0.5f) > height * 0.75f) return false
         val extents = cluster.map { projectedBox(it, primary) }
+        if (extents.none { extent ->
+            kotlin.math.abs((target[1]+target[3]-extent[1]-extent[3])*.5f) <= height*.9f
+        }) return false
         val left = extents.minOf { it[0] }
         val right = extents.maxOf { it[2] }
         val gap = maxOf(left - target[2], target[0] - right, 0f)
@@ -174,7 +184,7 @@ internal object HandwritingFieldMatcher {
         val regionWidth = max(x2 - x1, 0.2f)
         val regionHeight = max(y2 - y1, 0.5f)
         if (detection.height > regionHeight * anchor.height * 3f ||
-            detection.width > regionWidth * anchor.width * 1.5f) return REJECTED_COST
+            detection.width > regionWidth * anchor.width * (if (field.allowPressurePair) 4f else if(field.numeric) 2.5f else 1.5f)) return REJECTED_COST
         val relativeAngle = detection.angle - anchor.angle
         val halfWidth = (kotlin.math.abs(cos(relativeAngle)) * detection.width +
             kotlin.math.abs(sin(relativeAngle)) * detection.height) / (2f * max(anchor.width, 1f))
@@ -189,7 +199,7 @@ internal object HandwritingFieldMatcher {
         val expectedY = (y1 + y2) * 0.5f
         val centerDistance = hypot((localX - expectedX) / regionWidth, (localY - expectedY) / regionHeight)
         val orientationDifference = kotlin.math.abs(normalizeAngle(detection.angle - anchor.angle))
-        return outside * 3f + centerDistance * 0.35f + orientationDifference * 0.08f + (1f - detection.confidence) * 0.15f
+        return outside * 3f + centerDistance * 0.35f + orientationDifference * 0.08f + (1f - detection.confidence) * 0.6f
     }
 
     /** Rectangular Hungarian assignment with one private dummy column per field. */

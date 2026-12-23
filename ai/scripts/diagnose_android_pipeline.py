@@ -42,12 +42,20 @@ class CheckboxLinearClassifier:
         artifact = json.loads(path.read_text())
         self.size = int(artifact["input_size"])
         self.threshold = float(artifact["threshold"])
-        self.intercept = float(artifact["intercept"])
-        self.weights = np.asarray(artifact["weights"], dtype=np.float32)
+        self.intercept = float(artifact.get("intercept",0))
+        self.weights = np.asarray(artifact.get("weights",[]), dtype=np.float32)
+        self.session = None
+        if artifact.get('model'):
+            options=ort.SessionOptions();options.intra_op_num_threads=2;options.inter_op_num_threads=1
+            self.session=ort.InferenceSession(str(path.parent.parent/artifact['model']),sess_options=options,providers=['CPUExecutionProvider'])
 
     def probability(self, crop: np.ndarray) -> float:
-        resized = cv2.resize(crop, (self.size, self.size), interpolation=cv2.INTER_AREA).astype(np.float32)
-        gray = cv2.cvtColor(resized.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
+        resized = cv2.resize(crop, (self.size, self.size), interpolation=cv2.INTER_LINEAR).astype(np.float32)
+        if self.session is not None:
+            tensor=(resized.transpose(2,0,1)[None]/127.5-1).astype(np.float32)
+            logit=float(self.session.run(None,{self.session.get_inputs()[0].name:tensor})[0].flat[0])
+            return 1./(1.+math.exp(-np.clip(logit,-30.,30.)))
+        gray = resized[:,:,2]*.299 + resized[:,:,1]*.587 + resized[:,:,0]*.114
         gray = (gray - gray.mean()) / max(8.0, float(gray.std()))
         blue, _, red = cv2.split(resized)
         vector = np.concatenate((gray.reshape(-1), [(blue - red).mean() / 64.0, (blue - red).std() / 64.0]))
@@ -199,7 +207,7 @@ def local_center(detection: Detection, anchor: Detection) -> tuple[float, float]
     )
 
 
-def association_cost(region: list[float], anchor: Detection, handwriting: Detection, presence_only: bool = False) -> float:
+def association_cost(region: list[float], anchor: Detection, handwriting: Detection, presence_only: bool = False, pressure_pair: bool = False, numeric: bool = False) -> float:
     x, y = local_center(handwriting, anchor)
     x1, y1, x2, y2 = region
     region_width = max(x2 - x1, 0.2)
@@ -207,7 +215,7 @@ def association_cost(region: list[float], anchor: Detection, handwriting: Detect
     # Screen/print grids sometimes create huge boxes covering several fields.
     # Keep those out of single-line assignments so close-range detection can
     # retry the field instead of sending a page heading to OCR.
-    if handwriting.height>region_height*anchor.height*3 or handwriting.width>region_width*anchor.width*1.5:
+    if handwriting.height>region_height*anchor.height*3 or handwriting.width>region_width*anchor.width*(4. if pressure_pair else 2.5 if numeric else 1.5):
         return 10.0
     relative_angle=handwriting.angle-anchor.angle
     half_width=(abs(math.cos(relative_angle))*handwriting.width+abs(math.sin(relative_angle))*handwriting.height)/(2*max(anchor.width,1.))
@@ -226,7 +234,7 @@ def association_cost(region: list[float], anchor: Detection, handwriting: Detect
     expected_y = (y1 + y2) / 2
     center = math.hypot((x - expected_x) / region_width, (y - expected_y) / region_height)
     angle = abs((handwriting.angle - anchor.angle + math.pi / 2) % math.pi - math.pi / 2)
-    return outside * 3 + center * 0.35 + angle * 0.08 + (1 - handwriting.confidence) * 0.15
+    return outside * 3 + center * 0.35 + angle * 0.08 + (1 - handwriting.confidence) * 0.6
 
 
 def hungarian(cost: np.ndarray) -> list[int]:
@@ -295,7 +303,7 @@ def match_handwriting(
     for row, field in enumerate(fields):
         detected_anchor = anchors_by_class[int(field["class_id"])]
         for column, hand in enumerate(handwriting):
-            costs[row, column] = association_cost(field["relative_crop"], detected_anchor, align_reading_axis(hand,detected_anchor.angle),field.get('presence_only',False))
+            costs[row, column] = association_cost(field["relative_crop"], detected_anchor, align_reading_axis(hand,detected_anchor.angle),field.get('presence_only',False),field['field_id'].endswith(('systolic_bp_mmhg','diastolic_bp_mmhg')),field.get('ocr_route') in ('numeric','date'))
     # An extra word belonging inside Province must not fill a blank Region
     # merely because that other field has no primary detection yet.
     for column,hand in enumerate(handwriting):
@@ -326,7 +334,8 @@ def match_handwriting(
             added=False
             for index,candidate in enumerate(handwriting):
                 candidate=align_reading_axis(candidate,anchor.angle)
-                if index in used or not compatible_fragment(primary,cluster,candidate,anchor,field['relative_crop']):continue
+                owned_elsewhere=any(other['field_id']!=field_id and all(a<=v<=b for v,a,b in zip(local_center(candidate,anchors_by_class[int(other['class_id'])]),other['relative_crop'][:2],other['relative_crop'][2:])) for other in fields)
+                if index in used or owned_elsewhere or not compatible_fragment(primary,cluster,candidate,anchor,field['relative_crop']):continue
                 cluster.append(candidate);used.add(index);added=True
             if not added:break
         if len(cluster)>1:
@@ -356,7 +365,8 @@ def projected_box(box,origin,angle):
 
 def compatible_fragment(primary,cluster,candidate,anchor,region):
     x,y=local_center(candidate,anchor)
-    if not (region[0]<=x<=region[2] and region[1]<=y<=region[3]):return False
+    mx=candidate.height*.5/max(anchor.width,1.);my=candidate.height*.75/max(anchor.height,1.)
+    if not (region[0]-mx<=x<=region[2]+mx and region[1]-my<=y<=region[3]+my):return False
     if association_cost(region,anchor,candidate)>=2.5:return False
     angle=abs((candidate.angle-primary.angle+math.pi/2)%math.pi-math.pi/2)
     ratio=candidate.height/max(primary.height,1.)
@@ -364,8 +374,8 @@ def compatible_fragment(primary,cluster,candidate,anchor,region):
     origin=(primary.center_x,primary.center_y)
     target=projected_box(candidate,origin,primary.angle)
     height=max(primary.height,target[3]-target[1])
-    if abs((target[1]+target[3])*.5)>height*.75:return False
     boxes=np.asarray([projected_box(box,origin,primary.angle) for box in cluster])
+    if not any(abs((target[1]+target[3]-b[1]-b[3])*.5)<=height*.9 for b in boxes):return False
     left,right=boxes[:,0].min(),boxes[:,2].max()
     gap=max(left-target[2],target[0]-right,0.)
     return gap<=max(4*height,(region[2]-region[0])*anchor.width*.12)
@@ -578,16 +588,29 @@ def rectify_detection(source: np.ndarray, detection: Detection, padding: float) 
     return rectify(source, padded, [0.0, 0.0, 1.0, 1.0])
 
 
-def canonical_anchor_geometry(detections,anchors):
-    """Use measured template coordinates for observed labels, without inferring labels."""
-    by_id={int(anchor['class_id']):anchor for anchor in anchors}
+def canonical_anchor_geometry(detections,anchors,observed=None):
+    """Template sizes plus local printed-label displacement; Android parity."""
+    observed=detections if observed is None else observed
+    refs={int(a['class_id']):a['canonical_anchor'] for a in anchors}
+    centers={i:((c[0]+c[2])*CANONICAL_WIDTH/2,(c[1]+c[3])*CANONICAL_HEIGHT/2) for i,c in refs.items()}
+    valid=[]
+    for i,raw in observed.items():
+        if i not in refs:continue
+        box=align_reading_axis(raw,0.);c=refs[i];x,y=centers[i]
+        dx,dy=box.center_x-x,box.center_y-y
+        if box.confidence<.45 or abs(dx)>180 or abs(dy)>180 or not .3<=box.width/max(1.,(c[2]-c[0])*CANONICAL_WIDTH)<=3 or not .3<=box.height/max(1.,(c[3]-c[1])*CANONICAL_HEIGHT)<=3:continue
+        valid.append((i,dx,dy,box))
     result={}
-    for class_id,detection in detections.items():
-        if class_id not in by_id: continue
-        x1,y1,x2,y2=by_id[class_id]['canonical_anchor']
-        result[class_id]=Detection((x1+x2)*CANONICAL_WIDTH/2,(y1+y2)*CANONICAL_HEIGHT/2,
-                                  (x2-x1)*CANONICAL_WIDTH,(y2-y1)*CANONICAL_HEIGHT,
-                                  0.,detection.confidence,class_id)
+    for i,detection in detections.items():
+        if i not in refs:continue
+        c=refs[i];x,y=centers[i]
+        near=sorted(valid,key=lambda a:math.hypot(x-centers[a[0]][0],y-centers[a[0]][1]))[:5]
+        dx=dy=angle=0.
+        if near:
+            dx=sorted(a[1] for a in near)[len(near)//2];dy=sorted(a[2] for a in near)[len(near)//2]
+            own=next((a for a in near if a[0]==i),None)
+            if own and math.hypot(own[1]-dx,own[2]-dy)<=50:_,dx,dy,box=own;angle=box.angle
+        result[i]=Detection(x+dx,y+dy,(c[2]-c[0])*CANONICAL_WIDTH,(c[3]-c[1])*CANONICAL_HEIGHT,angle,detection.confidence,i)
     return result
 
 
@@ -810,6 +833,7 @@ def process_form(
         if previous is None or candidate.confidence > previous.confidence:
             anchors_by_class[candidate.class_id] = candidate
     observed_anchor_count = len(anchors_by_class)
+    observed_anchors = dict(anchors_by_class)
     checkbox_source, checkbox_anchors = source, anchors_by_class
     if standardization_mode != "template_homography":
         checkbox_source, checkbox_anchors, _ = correct_perspective(source, anchors_by_class, anchors)
@@ -828,7 +852,7 @@ def process_form(
                 if anchor["field_type"] in {"text", "number", "numeric"}: inferred_text_anchors.append(anchor["field_id"])
         # Template registration has already measured page geometry. A label's
         # detector-box width must not rescale a 22-pixel checkbox or a field.
-        anchors_by_class=canonical_anchor_geometry(anchors_by_class,anchors)
+        anchors_by_class=canonical_anchor_geometry(anchors_by_class,anchors,observed_anchors)
         checkbox_source,checkbox_anchors=source,anchors_by_class
     matches, assignment_scores = match_handwriting(anchors_by_class, anchors, handwriting)
     refinement_attempts=[]
@@ -921,7 +945,7 @@ def process_form(
             evaluated_options = [] if (field_type == "single_choice" and handwriting_selected) else [
                 option for option in anchor.get("options", []) if not option.get("handwriting_presence", False)
             ]
-            use_registered = standardization_mode=="template_homography" or field_id in {"health_facility_type", "risk_factors"}
+            use_registered = standardization_mode=="template_homography" or anchor.get("registration_group",field_id) in {"health_facility_type", "risk_factors"}
             choice_source = checkbox_source if use_registered else source
             checkbox_anchor = checkbox_anchors.get(class_id, detected_anchor) if use_registered else detected_anchor
             for option in evaluated_options:

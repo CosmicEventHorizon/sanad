@@ -5,6 +5,17 @@ import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class HandwritingFieldMatcherTest {
+    @Test fun `curved baseline retains words crossing search boundary`() {
+        val field=AnchoredFieldRegion("reason",box(50f,50f,100f,20f),floatArrayOf(0f,0f,5f,1f))
+        val words=listOf(box(90f,50f,40f,20f),box(150f,60f,40f,20f),box(210f,68f,40f,20f))
+        val result=HandwritingFieldMatcher.match(listOf(field),words).getValue("reason")
+        assertEquals(160f,result.width,.001f)
+    }
+    @Test fun `blood pressure pair may span both component cells`() {
+        val field=AnchoredFieldRegion("systolic_bp_mmhg",box(50f,50f,100f,20f),floatArrayOf(0f,0f,1f,1f),allowPressurePair=true)
+        val pair=box(75f,50f,240f,20f)
+        assertEquals(pair,HandwritingFieldMatcher.match(listOf(field),listOf(pair))[field.fieldId])
+    }
     @Test
     fun `label entirely beside a blank field is not assigned`() {
         val field = AnchoredFieldRegion("name", box(50f, 50f, 100f, 20f), floatArrayOf(0f, 0f, 3f, 1f))

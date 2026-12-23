@@ -40,7 +40,7 @@ internal object FormOcrConfig {
     )
     const val USE_COMPACT_ARABIC = true
     const val INVALID_NUMERIC_SPECIALIST_FALLBACK = true
-    const val USE_PAGE_SCRIPT_CONTEXT = true
+    const val FAST_LATIN_NUMERICS = true
 
     fun needsSpecialist(issues: List<String>): Boolean = issues.any { it != "INFERRED_UNIT_REQUIRES_REVIEW" }
 
@@ -77,6 +77,8 @@ internal object FormOcrConfig {
             route in setOf("numeric", "date") && numericalScript == "arabic" ->
                 if (form in ARABIC_FAST_NUMERIC_FORMS) Reader(Engine.PP_OCR, ARABIC_NUMERIC_READER.directory)
                 else Reader(Engine.DAYONE, specialistDirectory)
+            route in setOf("numeric", "date") && FAST_LATIN_NUMERICS && form != "RecordDetails" ->
+                Reader(Engine.PP_OCR, FAST_LATIN_DIRECTORY)
             route != "arabic" && profile(form) == Profile.FAST_CTC -> Reader(Engine.PP_OCR, FAST_LATIN_DIRECTORY)
             else -> Reader(Engine.DAYONE, specialistDirectory)
         }

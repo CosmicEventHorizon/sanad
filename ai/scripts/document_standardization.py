@@ -134,10 +134,29 @@ def detect_page_quad(image: np.ndarray) -> np.ndarray | None:
             points = polygon.reshape(4, 2).astype(np.float32) / scale
             sums = points.sum(axis=1)
             differences = points[:, 0] - points[:, 1]
-            return np.float32(
-                [points[np.argmin(sums)], points[np.argmax(differences)], points[np.argmax(sums)], points[np.argmin(differences)]]
-            )
+            ordered = np.float32([points[np.argmin(sums)], points[np.argmax(differences)], points[np.argmax(sums)], points[np.argmin(differences)]])
+            if has_paper_boundary(small, ordered * scale):
+                return ordered
     return None
+
+
+def has_paper_boundary(image, corners):
+    """Same edge-strip test as Android: exclude rectangles printed inside paper."""
+    sides = 0
+    for a, b in zip(corners, np.roll(corners, -1, axis=0)):
+        delta=b-a; length=max(1.,float(np.linalg.norm(delta)))
+        normal=np.array([-delta[1],delta[0]])/length
+        contrasts=[]
+        for t in np.arange(2,19)/20:
+            point=a+delta*t; inside=[];outside=[]
+            for offset in range(7,14):
+                x,y=np.floor(point+normal*offset+.5).astype(int)
+                u,v=np.floor(point-normal*offset+.5).astype(int)
+                if 0<=x<image.shape[1] and 0<=u<image.shape[1] and 0<=y<image.shape[0] and 0<=v<image.shape[0]:
+                    inside.append(image[y,x,:3]);outside.append(image[v,u,:3])
+            if inside:contrasts.append(float(np.abs(np.mean(inside,axis=0)-np.mean(outside,axis=0)).mean()))
+        if len(contrasts)>=8 and sorted(contrasts)[len(contrasts)//2]>=18.:sides+=1
+    return sides>=2
 
 
 def deskew(image: np.ndarray) -> np.ndarray:

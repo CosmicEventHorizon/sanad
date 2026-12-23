@@ -46,7 +46,7 @@ if __name__=='__main__':
                 rng=np.random.default_rng(int(np.random.randint(0,2**32-1)))
                 image=augment_crop(data['image'],rng,float(rng.uniform(.3,1.7)))
                 mode=config.get('Global',{}).get('ocr_preprocessing','deskew')
-                data['image']=preprocess_crop(image,'deskew' if mode=='raw' else mode)
+                data['image']=image if mode in ('raw','none') else preprocess_crop(image,mode)
             return data
         RecAug.__call__=production_augmentation
     if config.get('Global',{}).get('ocr_resize_mode')=='stretch':

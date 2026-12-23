@@ -128,3 +128,17 @@ Review and saved records offer Collapse all, including nested visit sections. Th
 ## Saved scan viewer (Drive feature 1.8.1)
 
 Sequence 8 fixes image taps after OTA: a separate photo Dialog recreated a host resource context and could not resolve the feature's Close string. Saved scans now open an in-activity full-screen viewer, preserving downloaded resources. Pinch zoom (1–6×), bounded pan, double-tap, reset-to-fit and Close/Back are supported. Decoding is off the UI thread and bounded to a 3072-pixel side. Only the feature APK changes; host 1.5.0, originals, models and Room version 4 remain unchanged.
+
+## Camera recovery and Pregnancy labels (1.9.0)
+
+Sequence 9 publishes camera boundary checks, local label geometry, handwriting
+matching and line/script routing fixes, camera-trained compact Latin/Arabic readers,
+a tiny checkbox classifier, and the new Pregnancy label detector. Other form label
+detectors and specialist number/date readers are reused. The model-free ARM64 host
+installer is version 1.9.0 (11), with host API 1 and Room schema 4 retained. Existing
+compatible hosts receive the feature and changed assets automatically.
+
+On the held-out Drive Pregnancy photo, label classes increased 19→40 and assigned
+text fields 46→97. Header cropping and OCR/date errors remain; this release does
+not establish production accuracy or a phone latency target. Drive testdata was
+used for evaluation only. See `docs/CAMERA_RECOVERY.md` for training provenance.

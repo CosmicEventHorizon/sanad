@@ -32,7 +32,7 @@ import kotlin.math.sin
  * Offline form pipeline. A form-specific YOLO OBB locates printed labels and a shared YOLO OBB
  * independently locates handwriting. Label-relative regions are used only to assign handwriting
  * detections to fields; the routed OCR reader receives the detected handwriting crop.
- * Checkbox-like fields remain label-relative and are classified by ink density.
+ * Checkbox fields remain label-relative and use their configured lightweight classifier.
  */
 class OnDeviceFormProcessingService(
     private val context: Context,
@@ -124,13 +124,15 @@ class OnDeviceFormProcessingService(
                         }
                     }
                 }
-                anchors = canonicalAnchorGeometry(anchors, configuration.anchors)
+                anchors = canonicalAnchorGeometry(anchors, configuration.anchors, observedAnchors)
             }
             val handwritingFields = configuration.anchors.flatMap { anchor ->
                 val detectedAnchor = anchors[anchor.classId]
                 if (detectedAnchor == null) emptyList() else buildList {
                     if (anchor.type in TEXT_FIELD_TYPES) {
-                        add(AnchoredFieldRegion(anchor.fieldId, detectedAnchor, anchor.crop))
+                        add(AnchoredFieldRegion(anchor.fieldId, detectedAnchor, anchor.crop,
+                            allowPressurePair = anchor.fieldId.endsWith("systolic_bp_mmhg") || anchor.fieldId.endsWith("diastolic_bp_mmhg"),
+                            numeric = anchor.ocrRoute in setOf("numeric","date")))
                     }
                     anchor.options.firstOrNull(ChoiceOption::handwritingPresence)?.let { option ->
                         add(AnchoredFieldRegion(anchor.fieldId, detectedAnchor, option.crop, requireCenterInside = true))
@@ -160,7 +162,7 @@ class OnDeviceFormProcessingService(
                         val crop = rectify(if (useRegistration) registered!!.bitmap else source,
                             if (useRegistration) registered!!.anchors.getValue(anchor.classId) else detection, anchor.crop)
                         val probability = try {
-                            configuration.checkboxClassifier.probability(crop)
+                            checkboxProbability(configuration.checkboxClassifier, crop)
                         } finally {
                             crop.recycle()
                         }
@@ -187,7 +189,7 @@ class OnDeviceFormProcessingService(
                         val blueScores = crops.mapValues { (_, crop) -> blueInkRatio(crop) }
                         val fullScores = crops.mapValues { (_, crop) -> inkRatio(crop, trimBorder = false) }
                         val checkboxProbabilities = crops.mapValues { (_, crop) ->
-                            configuration.checkboxClassifier.probability(crop)
+                            checkboxProbability(configuration.checkboxClassifier, crop)
                         }
                         crops.values.forEach(Bitmap::recycle)
                         val checked = if (anchor.type == "single_choice") {
@@ -348,28 +350,20 @@ class OnDeviceFormProcessingService(
     private fun recognizeTextFields(source: Bitmap, configuration: Configuration, matches: Map<String, OrientedBox>): Map<String, PpOcrResult> {
         val fields = configuration.anchors.filter { it.type in TEXT_FIELD_TYPES && matches.containsKey(it.fieldId) }
         val routes = mutableMapOf<String, List<String>>()
-        // Classify crops first, then release script weights before any OCR model.
-        DayOneClassifier(context, environment, "script", 160).use { classifier ->
-            fields.forEach { field ->
-                routes[field.fieldId] = if (field.ocrRoute != "auto") {
-                    OcrReaderRouting.routes(field.ocrRoute,"latin",0f)
-                } else {
-                        val crop = rectifyDetection(source, matches.getValue(field.fieldId), configuration.handwritingCropPadding)
-                        val (index, confidence) = try { classifier.predict(crop) } finally { crop.recycle() }
-                        OcrReaderRouting.routes(field.ocrRoute,if (index == 0) "arabic" else "latin",confidence)
-                }
-            }
-        }
-        val scriptVotes = routes.values.filter { it.size == 1 }.flatten()
-        val numericalScript = if (scriptVotes.count { it == "arabic" } > scriptVotes.count { it == "latin" }) "arabic" else "latin"
-        if (FormOcrConfig.USE_PAGE_SCRIPT_CONTEXT && numericalScript == "arabic" && scriptVotes.count { it == "arabic" } >= 2) {
-            fields.filter { it.ocrRoute == "auto" }.forEach { routes[it.fieldId] = listOf("arabic") }
-        }
+        fields.forEach { field -> routes[field.fieldId] = OcrReaderRouting.routes(field.ocrRoute,"latin",0f) }
+        var numericalScript = "latin"
         val results = mutableMapOf<String, PpOcrResult>()
+        val scriptScores = mutableMapOf<String, MutableList<Float>>()
         val specialistRetries = mutableMapOf<String, Pair<String, String>>()
         val attempted = mutableSetOf<Pair<String,String>>()
         // Batch by reader so even mixed-script forms load each large reader once.
-        for ((route, directory) in listOf("latin" to configuration.textModelDirectory, "arabic" to configuration.arabicModelDirectory, "latin" to configuration.textModelDirectory, "arabic" to configuration.arabicModelDirectory, "numeric" to configuration.numericModelDirectory, "date" to configuration.dateModelDirectory)) {
+        for ((route, directory) in listOf("latin" to configuration.textModelDirectory, "arabic" to configuration.arabicModelDirectory, "numeric" to configuration.numericModelDirectory, "date" to configuration.dateModelDirectory)) {
+            if (route == "numeric") {
+                // Actual text readings may inform digit recognition; they never override text routes.
+                val readable = results.values.filter { it.confidence >= .5f && it.text.any(Char::isLetter) }
+                val arabic = readable.count { ArabicCtcDecoding.containsArabicLetters(it.text) }
+                numericalScript = if (arabic > readable.size-arabic) "arabic" else "latin"
+            }
             fields.filter { route in routes.getValue(it.fieldId) && attempted.add(it.fieldId to route) }.forEach { field ->
                 val crop = rectifyDetection(source, matches.getValue(field.fieldId), configuration.handwritingCropPadding)
                 val reader = FormOcrConfig.reader(configuration.formType, route, directory, numericalScript)
@@ -379,7 +373,7 @@ class OnDeviceFormProcessingService(
                         FormOcrConfig.Engine.DAYONE -> {
                             if (fastRecognizerDelegate.isInitialized()) fastRecognizer.close()
                             activeFastDirectory = null
-                            handwritingRecognizer.recognize(crop, reader.directory)
+                            readTextLines(crop, route) { handwritingRecognizer.recognize(it, reader.directory) }
                         }
                         FormOcrConfig.Engine.PP_OCR -> {
                             if (handwritingRecognizerDelegate.isInitialized()) handwritingRecognizer.close()
@@ -387,7 +381,7 @@ class OnDeviceFormProcessingService(
                                 fastRecognizer.close()
                                 activeFastDirectory = reader.directory
                             }
-                            fastRecognizer.recognize(crop, reader.directory)
+                            readTextLines(crop, route) { fastRecognizer.recognize(it, reader.directory) }
                         }
                     }
                     val numericIssues = if (route in setOf("numeric", "date"))
@@ -405,8 +399,10 @@ class OnDeviceFormProcessingService(
                     routes[field.fieldId] = listOf("latin","arabic")
                 }
                 val previous = results[field.fieldId]
-                if (previous == null || result.confidence > previous.confidence) {
-                    results[field.fieldId] = result
+                val scored = result.copy(confidence = OcrReaderRouting.score(result.text, result.confidence, route))
+                if(route in setOf("latin","arabic")) scriptScores.getOrPut(field.fieldId) { mutableListOf() }.add(scored.confidence)
+                if (previous == null || scored.confidence > previous.confidence) {
+                    results[field.fieldId] = scored
                 }
             }
         }
@@ -425,8 +421,18 @@ class OnDeviceFormProcessingService(
             }
         }
         return results.mapValues { (key,result) ->
-            if (routes.getValue(key).size > 1) result.copy(confidence = minOf(.5f,result.confidence)) else result
+            val scores=scriptScores[key].orEmpty().sortedDescending()
+            if (scores.size>1 && scores[0]-scores[1]<.15f) result.copy(confidence = minOf(.5f,result.confidence)) else result
         }
+    }
+
+    private fun readTextLines(crop: Bitmap, route: String, read: (Bitmap)->PpOcrResult): PpOcrResult {
+        if(route !in setOf("latin","arabic")) return read(crop)
+        val lines=OcrTextLines.split(crop)
+        return try {
+            val results=lines.map(read)
+            PpOcrResult(results.joinToString(" ") { it.text }.trim(),results.minOf { it.confidence })
+        } finally { lines.filter { it!==crop }.forEach(Bitmap::recycle) }
     }
 
     private fun JSONObject.toDetectorConfiguration() = DetectorConfiguration(
@@ -441,13 +447,33 @@ class OnDeviceFormProcessingService(
     )
 
     private fun JSONObject.toCheckboxLinearModel(): CheckboxLinearModel {
-        val values = getJSONArray("weights")
+        val values = optJSONArray("weights")
         return CheckboxLinearModel(
             inputSize = getInt("input_size"),
             threshold = getDouble("threshold").toFloat(),
-            intercept = getDouble("intercept").toFloat(),
-            weights = FloatArray(values.length()) { values.getDouble(it).toFloat() },
+            intercept = optDouble("intercept",0.0).toFloat(),
+            weights = FloatArray(values?.length() ?: 0) { values!!.getDouble(it).toFloat() },
+            modelPath = optString("model").takeIf { it.isNotEmpty() },
         )
+    }
+
+    private fun checkboxProbability(model: CheckboxLinearModel, bitmap: Bitmap): Float {
+        val path=model.modelPath ?: return model.probability(bitmap)
+        val session=sessions.getOrPut(path) { sessionLoader.load(path) }
+        val scaled=Bitmap.createScaledBitmap(bitmap,model.inputSize,model.inputSize,true)
+        val count=model.inputSize*model.inputSize;val pixels=IntArray(count)
+        scaled.getPixels(pixels,0,model.inputSize,0,0,model.inputSize,model.inputSize)
+        if(scaled!==bitmap) scaled.recycle()
+        val data=FloatArray(count*3)
+        pixels.forEachIndexed { i,p ->
+            data[i]=Color.blue(p)/127.5f-1f;data[count+i]=Color.green(p)/127.5f-1f;data[count*2+i]=Color.red(p)/127.5f-1f
+        }
+        OnnxTensor.createTensor(environment,FloatBuffer.wrap(data),longArrayOf(1,3,model.inputSize.toLong(),model.inputSize.toLong())).use { tensor ->
+            session.run(mapOf(session.inputNames.first() to tensor)).use { result ->
+                val logit=(result[0] as OnnxTensor).floatBuffer.get(0)
+                return (1.0/(1.0+kotlin.math.exp(-logit.toDouble()))).toFloat()
+            }
+        }
     }
 
     private fun runObbModel(bitmap: Bitmap, detector: DetectorConfiguration, expectedClassCount: Int): List<OrientedBox> {
@@ -587,17 +613,22 @@ class OnDeviceFormProcessingService(
         return false
     }
 
-    private fun canonicalAnchorGeometry(detections: Map<Int, OrientedBox>, specifications: List<Anchor>): Map<Int, OrientedBox> =
+    private fun canonicalAnchorGeometry(detections: Map<Int, OrientedBox>, specifications: List<Anchor>, observed: Map<Int, OrientedBox>): Map<Int, OrientedBox> =
         detections.mapValues { (classId, detection) ->
             val canonical = specifications.firstOrNull { it.classId == classId }?.canonicalAnchor
                 ?: return@mapValues detection
-            detection.copy(
+            val reference = detection.copy(
                 centerX = (canonical[0] + canonical[2]) * 0.5f * CANONICAL_WIDTH,
                 centerY = (canonical[1] + canonical[3]) * 0.5f * CANONICAL_HEIGHT,
                 width = (canonical[2] - canonical[0]) * CANONICAL_WIDTH,
-                height = (canonical[3] - canonical[1]) * CANONICAL_HEIGHT,
-                angle = 0f,
-            )
+                height = (canonical[3] - canonical[1]) * CANONICAL_HEIGHT, angle = 0f)
+            val references = specifications.mapNotNull { spec ->
+                val c = spec.canonicalAnchor ?: return@mapNotNull null
+                spec.classId to OrientedBox((c[0]+c[2])*.5f*CANONICAL_WIDTH,
+                    (c[1]+c[3])*.5f*CANONICAL_HEIGHT, (c[2]-c[0])*CANONICAL_WIDTH,
+                    (c[3]-c[1])*CANONICAL_HEIGHT, 0f, 1f, spec.classId)
+            }.toMap()
+            LocalFormGeometry.locate(reference, references, observed)
         }
 
     private fun rectify(source: Bitmap, anchor: OrientedBox, relative: FloatArray): Bitmap {
@@ -920,6 +951,7 @@ class OnDeviceFormProcessingService(
         val threshold: Float,
         val intercept: Float,
         val weights: FloatArray,
+        val modelPath: String? = null,
     ) {
         fun probability(bitmap: Bitmap): Float {
             val scaled = Bitmap.createScaledBitmap(bitmap, inputSize, inputSize, true)

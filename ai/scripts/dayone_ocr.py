@@ -4,6 +4,7 @@ Model sessions are sequential; the Python pipeline uses the same reader.json,
 normalization, greedy decoding and byte-BPE vocabulary as the Android adapter.
 """
 import gc
+import unicodedata
 import json
 import math
 from pathlib import Path
@@ -96,35 +97,44 @@ class DayOneOCR:
     def prepare_fields(self, source, anchors, matches, padding):
         from diagnose_android_pipeline import rectify_detection
         fields=[a for a in anchors if a['field_type'] in {'text','numeric','number'} and a['field_id'] in matches]
-        classifier=Classifier(self.assets/'models/dayone/script.onnx',160)
         routes={}
         for field in fields:
             key=field['field_id'];route=field.get('ocr_route','auto')
             if route!='auto':routes[key]=[route];continue
             if self.script_override!='auto':routes[key]=[self.script_override];continue
             crop,_=rectify_detection(source,matches[key],padding)
-            index,confidence=classifier.predict(crop)
-            routes[key]=['latin','arabic'] if confidence<.8 else [['arabic','latin'][index]]
-        del classifier;gc.collect();self.cache={}
-        votes=[r[0] for r in routes.values() if len(r)==1]
-        self.numerical_script='arabic' if votes.count('arabic')>votes.count('latin') else 'latin'
-        if getattr(self,'use_page_script_context',False) and self.numerical_script=='arabic' and votes.count('arabic')>=2:
-            for field in fields:
-                if field.get('ocr_route','auto')=='auto':routes[field['field_id']]=['arabic']
-        attempted=set()
-        for route in ['latin','arabic','latin','arabic','numeric','date']:
+            routes[key]=['latin','arabic']
+        gc.collect();self.cache={}
+        self.numerical_script='latin'
+        attempted=set();script_scores={}
+        for route in ['latin','arabic','numeric','date']:
+            if route=='numeric':
+                from form_configured_ocr import is_arabic_letter
+                readable=[r for r in self.cache.values() if r['confidence']>=.5 and any(c.isalpha() for c in r['text'])]
+                arabic=sum(any(is_arabic_letter(c) for c in r['text']) for r in readable)
+                self.numerical_script='arabic' if arabic>len(readable)-arabic else 'latin'
             for field in fields:
                 key=field['field_id']
                 if route not in routes[key] or (key,route) in attempted:continue
                 attempted.add((key,route))
                 crop,_=rectify_detection(source,matches[key],padding)
-                result=self.recognize_for_field(crop,route,field)
+                from ocr_text_lines import split_text_lines
+                lines=split_text_lines(crop) if route in ('latin','arabic') else [crop]
+                readings=[self.recognize_for_field(line,route,field) for line in lines]
+                result=dict(readings[0],text=' '.join(r['text'] for r in readings).strip(),confidence=min(r['confidence'] for r in readings))
                 if self.script_override=='auto' and result['confidence']<=.3 and route in ['latin','arabic']:routes[key]=['latin','arabic']
+                letters=[c for c in result['text'] if c.isalpha()]
+                if letters and route in ('latin','arabic'):
+                    from form_configured_ocr import is_arabic_letter
+                    purity=sum((is_arabic_letter(c) if route=='arabic' else 'LATIN' in unicodedata.name(c,'')) for c in letters)/len(letters)
+                    result['confidence']*=purity**2
+                if route in ('latin','arabic'):script_scores.setdefault(key,[]).append(result['confidence'])
                 previous=self.cache.get(key)
                 if previous is None or result['confidence']>previous['confidence']:self.cache[key]=result
         for key,result in self.cache.items():
             result['routes_tried']=routes[key]
-            if len(routes[key])>1:result['confidence']=min(.5,result['confidence'])
+            scores=sorted(script_scores.get(key,[]),reverse=True)
+            if len(scores)>1 and scores[0]-scores[1]<.15:result['confidence']=min(.5,result['confidence'])
         self.close()
 
     def recognize_routed(self, crop, anchor):return dict(self.cache[anchor['field_id']])

@@ -20,7 +20,7 @@ class FormOcrConfigTest {
     }
     @Test fun fasterFormsKeepTheirSpecialists() {
         for (form in listOf("RecordDetails", "Delivery", "MotherEarlyPP", "MotherLatePP")) {
-            for (route in listOf("latin", "numeric", "date")) {
+            for (route in if(form=="RecordDetails") listOf("latin", "numeric", "date") else listOf("latin")) {
                 assertEquals(FormOcrConfig.Reader(FormOcrConfig.Engine.DAYONE, "models/dayone/$route"),
                     FormOcrConfig.reader(form, route, "models/dayone/$route"))
             }

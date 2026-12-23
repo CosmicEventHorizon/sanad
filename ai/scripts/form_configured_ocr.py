@@ -35,9 +35,10 @@ class FormConfiguredOCR(DayOneOCR):
         config=(ROOT/'app/src/main/java/com/sanad/app/infrastructure/ocr/FormOcrConfig.kt').read_text()
         forms=json.loads((self.assets/'models/dayone/form_routing.json').read_text())['classes']
         number=forms.index(form_id)+1
+        self.form_id=form_id
+        self.fast_numeric='const val FAST_LATIN_NUMERICS = true' in config
         self.fast=re.search(rf'val FORM_{number} = Profile\.(\w+)',config)[1]=='FAST_CTC'
         self.compact_arabic='const val USE_COMPACT_ARABIC = true' in config
-        self.use_page_script_context='const val USE_PAGE_SCRIPT_CONTEXT = true' in config
         arabic_profile=re.search(rf'val ARABIC_FORM_{number} = ArabicModel\.(\w+)',config)[1]
         directories={name:re.search(rf'const val {constant} = "([^"]+)"',config)[1] for name,constant in (
             ('ORIGINAL','FAST_ARABIC_DIRECTORY'),('HANDWRITING','HANDWRITING_ARABIC_DIRECTORY'),('NUMERIC','NUMERIC_ARABIC_DIRECTORY'))}
@@ -82,6 +83,7 @@ class FormConfiguredOCR(DayOneOCR):
         if route=='arabic' and self.compact_arabic:language='arabic'
         elif route in ('numeric','date') and self.numerical_script=='arabic':
             if self.arabic_fast_numeric:language='arabic'
+        elif route in ('numeric','date') and self.fast_numeric and self.form_id!='RecordDetails':language='latin'
         elif self.fast and route!='arabic':
             language=self.numerical_script if route in ('numeric','date') else 'latin'
         if language is None:return super().recognize(crop,route)

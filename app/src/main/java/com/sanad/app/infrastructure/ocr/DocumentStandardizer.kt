@@ -374,10 +374,38 @@ internal class DocumentStandardizer {
                 val polygon = MatOfPoint2f().owned()
                 Imgproc.approxPolyDP(curve, polygon, Imgproc.arcLength(curve, true) * 0.025, true)
                 val points = polygon.toArray()
-                if (points.size != 4 || !Imgproc.isContourConvex(MatOfPoint(*points).owned())) null else points
+                if (points.size != 4 || !Imgproc.isContourConvex(MatOfPoint(*points).owned()) ||
+                    !hasPaperBoundary(small, orderCorners(points))) null else points
             }
             .firstOrNull() ?: return null
         return orderCorners(best).map { Point(it.x / scale, it.y / scale) }.toTypedArray()
+    }
+
+    /** A printed table has edges, but paper on both sides. Never crop to that table. */
+    private fun hasPaperBoundary(image: Mat, corners: List<Point>): Boolean {
+        var contrastingSides = 0
+        for (side in 0..3) {
+            val a = corners[side]; val b = corners[(side+1)%4]
+            val length = hypot(b.x-a.x, b.y-a.y).coerceAtLeast(1.0)
+            val nx = -(b.y-a.y)/length; val ny = (b.x-a.x)/length
+            val contrasts = mutableListOf<Double>()
+            for (sample in 2..18) {
+                val t = sample/20.0; val x = a.x+(b.x-a.x)*t; val y = a.y+(b.y-a.y)*t
+                val inside = DoubleArray(3); val outside = DoubleArray(3)
+                var count = 0
+                for (offset in 7..13) {
+                    val ix=(x+nx*offset).roundToInt(); val iy=(y+ny*offset).roundToInt()
+                    val ox=(x-nx*offset).roundToInt(); val oy=(y-ny*offset).roundToInt()
+                    if (ix !in 0 until image.cols() || ox !in 0 until image.cols() ||
+                        iy !in 0 until image.rows() || oy !in 0 until image.rows()) continue
+                    val p=image.get(iy,ix); val q=image.get(oy,ox)
+                    for (c in 0..2) { inside[c]+=p[c]; outside[c]+=q[c] }; count++
+                }
+                if (count > 0) contrasts.add((0..2).sumOf { abs(inside[it]-outside[it])/count }/3.0)
+            }
+            if (contrasts.size >= 8 && contrasts.sorted()[contrasts.size/2] >= 18.0) contrastingSides++
+        }
+        return contrastingSides >= 2
     }
 
     private fun deskew(rgba: Mat): Mat {
