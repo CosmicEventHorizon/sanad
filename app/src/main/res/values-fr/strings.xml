@@ -154,4 +154,9 @@
     <string name="no_saved_patients">Aucun patient enregistré sur cet appareil.</string>
     <string name="open_patient">Ouvrir le dossier patient</string>
     <string name="no_patient_forms">Aucune fiche enregistrée pour ce patient.</string>
+    <string name="review_manual_capture">La capture automatique de ce champ n’est pas encore disponible. Saisissez-le manuellement.</string>
+    <string name="review_invalid_value">Vérifiez l’original : nombre, date, unité ou option invalide.</string>
+    <string name="review_unusual_value">Valeur inhabituelle — vérifiez l’original. La valeur est conservée.</string>
+    <string name="review_pressure_order">Vérifiez l’original : la tension systolique doit dépasser la tension diastolique.</string>
+    <string name="review_parity_order">Vérifiez l’original : le nombre d’accouchements dépasse le nombre de grossesses.</string>
 </resources>

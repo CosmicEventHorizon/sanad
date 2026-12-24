@@ -55,7 +55,12 @@
         "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
         "numeric_edits": "Never drop or substitute numeric digits automatically.",
         "version": "field-units-v1"
-      }
+      },
+      "review_range": [
+        0,
+        365
+      ],
+      "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
     },
     "temperature_c": {
       "type": "double",
@@ -94,7 +99,12 @@
         "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
         "numeric_edits": "Never drop or substitute numeric digits automatically.",
         "version": "field-units-v1"
-      }
+      },
+      "review_range": [
+        35,
+        39
+      ],
+      "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
     },
     "weight_g": {
       "type": "double",
@@ -137,7 +147,12 @@
         "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
         "numeric_edits": "Never drop or substitute numeric digits automatically.",
         "version": "field-units-v1"
-      }
+      },
+      "review_range": [
+        500,
+        12000
+      ],
+      "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
     },
     "length_cm": {
       "type": "double",
@@ -171,7 +186,12 @@
         "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
         "numeric_edits": "Never drop or substitute numeric digits automatically.",
         "version": "field-units-v1"
-      }
+      },
+      "review_range": [
+        25,
+        90
+      ],
+      "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
     },
     "head_circumference_cm": {
       "type": "double",
@@ -205,7 +225,12 @@
         "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
         "numeric_edits": "Never drop or substitute numeric digits automatically.",
         "version": "field-units-v1"
-      }
+      },
+      "review_range": [
+        20,
+        60
+      ],
+      "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
     },
     "premature": {
       "type": "boolean",

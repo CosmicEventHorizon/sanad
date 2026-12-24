@@ -8,8 +8,10 @@ data class RecordDraft(val cin: String = "", val firstName: String = "", val las
             cin=form.fields.firstOrNull { it.key=="cin" }?.value.orEmpty(),
             // TODO(capture-patient): never guess first/last name or DOB from a combined
             // handwritten name. These can be supplied explicitly during review.
-            formFields=form.fields.associate { it.key to it.value },formType=form.formType,sourceImageUri=form.sourceImageUri,
-            lowConfidenceKeys=form.fields.filter { it.confidence<.8f }.mapTo(mutableSetOf()) { it.key },
+            // Every schema field stays available when a detector misses a label or crop.
+            formFields=com.sanad.app.domain.schema.SchemaFields.types.getValue(form.formType).keys.associateWith { "" }+form.fields.associate { it.key to it.value },formType=form.formType,sourceImageUri=form.sourceImageUri,
+            lowConfidenceKeys=form.fields.filter { it.confidence<.8f }.mapTo(mutableSetOf()) { it.key }+
+                com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(form.formType,form.fields.associate { it.key to it.value }).keys,
         )
     }
     fun forPatient(patient: com.sanad.app.domain.model.SessionPatient) = copy(

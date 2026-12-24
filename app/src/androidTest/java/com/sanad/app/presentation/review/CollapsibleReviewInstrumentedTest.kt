@@ -55,6 +55,9 @@ class CollapsibleReviewInstrumentedTest {
             scroll("review-group-PregnancyVisit[0]")
             compose.onNodeWithTag("review-group-PregnancyVisit[0]").performClick()
             scroll("review-field-PregnancyVisit[0].weight_kg")
+            val labelBounds=compose.onNodeWithTag("review-label-PregnancyVisit[0].weight_kg").fetchSemanticsNode().boundsInRoot
+            val inputBounds=compose.onNodeWithTag("review-field-PregnancyVisit[0].weight_kg").fetchSemanticsNode().boundsInRoot
+            assertTrue("The label must sit above the input, outside its border",labelBounds.bottom<=inputBounds.top)
             compose.onNodeWithTag("review-field-PregnancyVisit[0].weight_kg").performTextReplacement("65.5")
             scroll("review-group-PregnancyVisit[1]")
             compose.onNodeWithTag("review-group-PregnancyVisit[1]").performClick()

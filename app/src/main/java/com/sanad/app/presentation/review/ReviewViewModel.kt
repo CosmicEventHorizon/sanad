@@ -22,6 +22,7 @@ class ReviewViewModel(
     private val workflow: ScanWorkflowService,
     private val recordService: RecordService,
 ) : ViewModel() {
+    private val editedKeys=mutableSetOf<String>()
     private val patientSession=workflow.latestPatientSession
     val patientSessionId get() = patientSession?.id
     private val originalDraft=workflow.latestForm.value?.let(RecordDraft::from)
@@ -42,7 +43,11 @@ class ReviewViewModel(
             "date_of_birth" -> draft.copy(dateOfBirth=value)
             else -> if(key in draft.formFields) draft.copy(formFields=draft.formFields+(key to value)) else draft
         }
-        _state.value=_state.value.copy(draft=updated.copy(lowConfidenceKeys=updated.lowConfidenceKeys-key),error=null)
+        editedKeys+=key
+        val sourceFlags=originalDraft?.lowConfidenceKeys.orEmpty()-editedKeys-
+            (if(patientSession!=null)setOf("cin","first_name","last_name","date_of_birth") else emptySet())
+        val validationFlags=com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(updated.formType,updated.formFields).keys
+        _state.value=_state.value.copy(draft=updated.copy(lowConfidenceKeys=sourceFlags+validationFlags),error=null)
     }
 
     fun save() {

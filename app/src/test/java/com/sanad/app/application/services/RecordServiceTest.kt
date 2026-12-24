@@ -8,6 +8,17 @@ import org.junit.Assert.*
 import org.junit.Test
 import com.sanad.app.domain.service.IRecordImageStore
 class RecordServiceTest {
+    @Test fun malformedNumbersAreRejectedButConfirmedOutliersRemainSaveable() = runTest {
+        val records=FakeRecords();val service=RecordService(records,PatientService(FakePatients()))
+        val key="PregnancyVisit[0].platelets_per_ul"
+        try { service.saveVerified(RecordDraft(cin="AB12",formType="Pregnancy",formFields=mapOf(key to "2Z0")));fail("Letters must not reach a numeric column") }
+        catch(_:IllegalArgumentException) { }
+        assertNull(records.saved)
+        service.saveVerified(RecordDraft(cin="AB12",formType="Pregnancy",formFields=mapOf(key to "270")))
+        assertEquals("270",records.saved?.fields?.get(key))
+        service.saveVerified(RecordDraft(cin="AB12",formType="Pregnancy",formFields=mapOf(key to "270 ×10^9/L")))
+        assertEquals("270000",records.saved?.fields?.get(key))
+    }
     @Test fun reviewCommitsPatientRecordAndFieldsTogether() = runTest {
         val patients=FakePatients();val records=FakeRecords();val service=RecordService(records,PatientService(patients))
         val id=service.saveVerified(RecordDraft(cin=" AB12 ",firstName=" Amina ",lastName=" Diallo ",formType="MotherHistory",formFields=mapOf("cin" to "")))

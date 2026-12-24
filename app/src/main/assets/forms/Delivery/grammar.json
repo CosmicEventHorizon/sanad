@@ -159,7 +159,12 @@
         "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
         "numeric_edits": "Never drop or substitute numeric digits automatically.",
         "version": "field-units-v1"
-      }
+      },
+      "review_range": [
+        500,
+        6000
+      ],
+      "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
     },
     "head_circumference_cm": {
       "type": "double",
@@ -193,7 +198,12 @@
         "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
         "numeric_edits": "Never drop or substitute numeric digits automatically.",
         "version": "field-units-v1"
-      }
+      },
+      "review_range": [
+        20,
+        60
+      ],
+      "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
     },
     "newborn_abnormality": {
       "type": "string",
@@ -242,7 +252,12 @@
         "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
         "numeric_edits": "Never drop or substitute numeric digits automatically.",
         "version": "field-units-v1"
-      }
+      },
+      "review_range": [
+        0,
+        42
+      ],
+      "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
     },
     "delivery_setting": {
       "type": "enum",

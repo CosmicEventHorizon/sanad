@@ -322,7 +322,7 @@ class OnDeviceFormProcessingService(
         val value = parsed.opt("value")
         val text = when {
             value == null || value == JSONObject.NULL -> normalizeRecognizedText(result.text)
-            value is Number -> value.toString().removeSuffix(".0")
+            value is Number -> java.math.BigDecimal(value.toString()).stripTrailingZeros().toPlainString()
             else -> value.toString()
         }
         val confidence = if (parsed.getJSONArray("issues").length() == 0) result.confidence else minOf(.3f,result.confidence)
@@ -416,7 +416,16 @@ class OnDeviceFormProcessingService(
             for (field in retryFields) {
                 val crop = rectifyDetection(source, matches.getValue(field.fieldId), configuration.handwritingCropPadding)
                 results[field.fieldId] = try {
-                    handwritingRecognizer.recognize(crop, specialistRetries.getValue(field.fieldId).second)
+                    val fallback=handwritingRecognizer.recognize(crop, specialistRetries.getValue(field.fieldId).second)
+                    val previous=results.getValue(field.fieldId)
+                    val old=FormFieldValidation.check(configuration.formType,field.fieldId,previous.text,previous.confidence)
+                    val next=FormFieldValidation.check(configuration.formType,field.fieldId,fallback.text,fallback.confidence)
+                    when {
+                        old.malformed && !next.malformed -> fallback
+                        !old.malformed && next.malformed -> previous
+                        next.confidence > old.confidence -> fallback
+                        else -> previous
+                    }
                 } finally { crop.recycle() }
             }
         }

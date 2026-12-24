@@ -10,371 +10,415 @@
         {
           "id": "age_years",
           "type": "numeric",
-          "label": "age_years",
+          "label": "Âge (ans)",
           "sql_type": "INTEGER",
           "table": "MotherHistory",
           "column": "age_years",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Age (years)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "cin",
           "type": "text",
-          "label": "cin",
+          "label": "Carte d’identité nationale (CIN)",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "cin",
           "required": true,
           "capture_supported": false,
-          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
+          "label_en": "National identity number (CIN)"
         },
         {
           "id": "education_level",
           "type": "text",
-          "label": "education_level",
+          "label": "Niveau d’instruction",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "education_level",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Education level"
         },
         {
           "id": "occupation",
           "type": "text",
-          "label": "occupation",
+          "label": "Profession",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "occupation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Occupation"
         },
         {
           "id": "address",
           "type": "text",
-          "label": "address",
+          "label": "Adresse",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "address",
           "required": false,
           "capture_supported": false,
-          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
+          "label_en": "Address"
         },
         {
           "id": "phone",
           "type": "text",
-          "label": "phone",
+          "label": "Téléphone",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "phone",
           "required": false,
           "capture_supported": false,
-          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
+          "label_en": "Telephone"
         },
         {
           "id": "spouse_name",
           "type": "text",
-          "label": "spouse_name",
+          "label": "Nom du conjoint",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "spouse_name",
           "required": false,
           "capture_supported": false,
-          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
+          "label_en": "Spouse’s name"
         },
         {
           "id": "spouse_occupation",
           "type": "text",
-          "label": "spouse_occupation",
+          "label": "Profession du conjoint",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "spouse_occupation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Spouse’s occupation"
         },
         {
           "id": "consanguinity",
           "type": "boolean",
-          "label": "consanguinity",
+          "label": "Consanguinité",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "consanguinity",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Consanguinity"
         },
         {
           "id": "desired_pregnancy",
           "type": "boolean",
-          "label": "desired_pregnancy",
+          "label": "Grossesse désirée",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "desired_pregnancy",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Desired pregnancy"
         },
         {
           "id": "family_history_woman_family_hypertension",
           "type": "text",
-          "label": "family_history_woman_family_hypertension",
+          "label": "Famille de la femme : hypertension",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_woman_family_hypertension",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Woman’s family: hypertension"
         },
         {
           "id": "family_history_spouse_family_hypertension",
           "type": "text",
-          "label": "family_history_spouse_family_hypertension",
+          "label": "Famille du conjoint : hypertension",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_spouse_family_hypertension",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Spouse’s family: hypertension"
         },
         {
           "id": "family_history_woman_family_diabetes",
           "type": "text",
-          "label": "family_history_woman_family_diabetes",
+          "label": "Famille de la femme : diabète",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_woman_family_diabetes",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Woman’s family: diabetes"
         },
         {
           "id": "family_history_spouse_family_diabetes",
           "type": "text",
-          "label": "family_history_spouse_family_diabetes",
+          "label": "Famille du conjoint : diabète",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_spouse_family_diabetes",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Spouse’s family: diabetes"
         },
         {
           "id": "family_history_woman_family_hereditary_diseases",
           "type": "text",
-          "label": "family_history_woman_family_hereditary_diseases",
+          "label": "Famille de la femme : maladies héréditaires",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_woman_family_hereditary_diseases",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Woman’s family: hereditary diseases"
         },
         {
           "id": "family_history_spouse_family_hereditary_diseases",
           "type": "text",
-          "label": "family_history_spouse_family_hereditary_diseases",
+          "label": "Famille du conjoint : maladies héréditaires",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_spouse_family_hereditary_diseases",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Spouse’s family: hereditary diseases"
         },
         {
           "id": "family_history_woman_family_malformations",
           "type": "text",
-          "label": "family_history_woman_family_malformations",
+          "label": "Famille de la femme : malformations",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_woman_family_malformations",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Woman’s family: malformations"
         },
         {
           "id": "family_history_spouse_family_malformations",
           "type": "text",
-          "label": "family_history_spouse_family_malformations",
+          "label": "Famille du conjoint : malformations",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_spouse_family_malformations",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Spouse’s family: malformations"
         },
         {
           "id": "family_history_woman_family_allergies",
           "type": "text",
-          "label": "family_history_woman_family_allergies",
+          "label": "Famille de la femme : allergies",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_woman_family_allergies",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Woman’s family: allergies"
         },
         {
           "id": "family_history_spouse_family_allergies",
           "type": "text",
-          "label": "family_history_spouse_family_allergies",
+          "label": "Famille du conjoint : allergies",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "family_history_spouse_family_allergies",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Spouse’s family: allergies"
         },
         {
           "id": "woman_history_medical",
           "type": "text",
-          "label": "woman_history_medical",
+          "label": "Antécédents médicaux",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "woman_history_medical",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Medical history"
         },
         {
           "id": "woman_history_surgical",
           "type": "text",
-          "label": "woman_history_surgical",
+          "label": "Antécédents chirurgicaux",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "woman_history_surgical",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Surgical history"
         },
         {
           "id": "woman_history_gynecological",
           "type": "text",
-          "label": "woman_history_gynecological",
+          "label": "Antécédents gynécologiques",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "woman_history_gynecological",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gynecological history"
         },
         {
           "id": "gravidity",
           "type": "numeric",
-          "label": "gravidity",
+          "label": "Gestité (nombre de grossesses)",
           "sql_type": "INTEGER",
           "table": "MotherHistory",
           "column": "gravidity",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Total pregnancies",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "parity",
           "type": "numeric",
-          "label": "parity",
+          "label": "Parité (nombre d’accouchements)",
           "sql_type": "INTEGER",
           "table": "MotherHistory",
           "column": "parity",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Total deliveries",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "living_children",
           "type": "numeric",
-          "label": "living_children",
+          "label": "Enfants vivants",
           "sql_type": "INTEGER",
           "table": "MotherHistory",
           "column": "living_children",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Living children",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "tetanus_vaccination_dose_1",
           "type": "boolean",
-          "label": "tetanus_vaccination_dose_1",
+          "label": "Vaccin antitétanique : dose 1",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "tetanus_vaccination_dose_1",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Tetanus vaccine: dose 1"
         },
         {
           "id": "tetanus_vaccination_dose_2",
           "type": "boolean",
-          "label": "tetanus_vaccination_dose_2",
+          "label": "Vaccin antitétanique : dose 2",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "tetanus_vaccination_dose_2",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Tetanus vaccine: dose 2"
         },
         {
           "id": "tetanus_vaccination_dose_3",
           "type": "boolean",
-          "label": "tetanus_vaccination_dose_3",
+          "label": "Vaccin antitétanique : dose 3",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "tetanus_vaccination_dose_3",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Tetanus vaccine: dose 3"
         },
         {
           "id": "tetanus_vaccination_dose_4",
           "type": "boolean",
-          "label": "tetanus_vaccination_dose_4",
+          "label": "Vaccin antitétanique : dose 4",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "tetanus_vaccination_dose_4",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Tetanus vaccine: dose 4"
         },
         {
           "id": "tetanus_vaccination_dose_5",
           "type": "boolean",
-          "label": "tetanus_vaccination_dose_5",
+          "label": "Vaccin antitétanique : dose 5",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "tetanus_vaccination_dose_5",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Tetanus vaccine: dose 5"
         },
         {
           "id": "rubella_vaccinated",
           "type": "boolean",
-          "label": "rubella_vaccinated",
+          "label": "Vaccinée contre la rubéole",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "rubella_vaccinated",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Vaccinated against rubella"
         },
         {
           "id": "rubella_vaccination_date",
           "type": "text",
-          "label": "rubella_vaccination_date",
+          "label": "Date de vaccination contre la rubéole",
           "sql_type": "DATE",
           "table": "MotherHistory",
           "column": "rubella_vaccination_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella vaccination date"
         },
         {
           "id": "hepatitis_b_vaccinated",
           "type": "boolean",
-          "label": "hepatitis_b_vaccinated",
+          "label": "Vaccinée contre l’hépatite B",
           "sql_type": "BOOLEAN",
           "table": "MotherHistory",
           "column": "hepatitis_b_vaccinated",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Vaccinated against hepatitis B"
         },
         {
           "id": "hepatitis_b_vaccination_date",
           "type": "text",
-          "label": "hepatitis_b_vaccination_date",
+          "label": "Date de vaccination contre l’hépatite B",
           "sql_type": "DATE",
           "table": "MotherHistory",
           "column": "hepatitis_b_vaccination_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B vaccination date"
         },
         {
           "id": "cervical_smear_or_via_result",
           "type": "text",
-          "label": "cervical_smear_or_via_result",
+          "label": "Résultat du frottis cervical / IVA",
           "sql_type": "TEXT",
           "table": "MotherHistory",
           "column": "cervical_smear_or_via_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervical smear / VIA result"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[0].anomaly_type",
           "type": "printed",
-          "label": "MotherHistoryPregnancyAnomaly[0].anomaly_type",
+          "label": "Issue de la grossesse",
           "sql_type": "ENUM",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "anomaly_type",
@@ -398,63 +442,73 @@
               "id": "OTHER",
               "label": "OTHER"
             }
-          ]
+          ],
+          "label_en": "Pregnancy outcome"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[0].count",
           "type": "numeric",
-          "label": "MotherHistoryPregnancyAnomaly[0].count",
+          "label": "Nombre d’épisodes",
           "sql_type": "INTEGER",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "count",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Number of occurrences",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[0].date",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[0].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[0].place",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[0].place",
+          "label": "Lieu",
           "sql_type": "TEXT",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "place",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Place"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[0].gestational_age_weeks",
           "type": "numeric",
-          "label": "MotherHistoryPregnancyAnomaly[0].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[0].other_description",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[0].other_description",
+          "label": "Autre issue de grossesse (préciser)",
           "sql_type": "TEXT",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "other_description",
           "required": false,
           "capture_supported": false,
-          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
+          "label_en": "Other pregnancy outcome (details)"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[1].anomaly_type",
           "type": "printed",
-          "label": "MotherHistoryPregnancyAnomaly[1].anomaly_type",
+          "label": "Issue de la grossesse",
           "sql_type": "ENUM",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "anomaly_type",
@@ -478,63 +532,73 @@
               "id": "OTHER",
               "label": "OTHER"
             }
-          ]
+          ],
+          "label_en": "Pregnancy outcome"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[1].count",
           "type": "numeric",
-          "label": "MotherHistoryPregnancyAnomaly[1].count",
+          "label": "Nombre d’épisodes",
           "sql_type": "INTEGER",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "count",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Number of occurrences",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[1].date",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[1].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[1].place",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[1].place",
+          "label": "Lieu",
           "sql_type": "TEXT",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "place",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Place"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[1].gestational_age_weeks",
           "type": "numeric",
-          "label": "MotherHistoryPregnancyAnomaly[1].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[1].other_description",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[1].other_description",
+          "label": "Autre issue de grossesse (préciser)",
           "sql_type": "TEXT",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "other_description",
           "required": false,
           "capture_supported": false,
-          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
+          "label_en": "Other pregnancy outcome (details)"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[2].anomaly_type",
           "type": "printed",
-          "label": "MotherHistoryPregnancyAnomaly[2].anomaly_type",
+          "label": "Issue de la grossesse",
           "sql_type": "ENUM",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "anomaly_type",
@@ -558,63 +622,73 @@
               "id": "OTHER",
               "label": "OTHER"
             }
-          ]
+          ],
+          "label_en": "Pregnancy outcome"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[2].count",
           "type": "numeric",
-          "label": "MotherHistoryPregnancyAnomaly[2].count",
+          "label": "Nombre d’épisodes",
           "sql_type": "INTEGER",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "count",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Number of occurrences",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[2].date",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[2].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[2].place",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[2].place",
+          "label": "Lieu",
           "sql_type": "TEXT",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "place",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Place"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[2].gestational_age_weeks",
           "type": "numeric",
-          "label": "MotherHistoryPregnancyAnomaly[2].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[2].other_description",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[2].other_description",
+          "label": "Autre issue de grossesse (préciser)",
           "sql_type": "TEXT",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "other_description",
           "required": false,
           "capture_supported": false,
-          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
+          "label_en": "Other pregnancy outcome (details)"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[3].anomaly_type",
           "type": "printed",
-          "label": "MotherHistoryPregnancyAnomaly[3].anomaly_type",
+          "label": "Issue de la grossesse",
           "sql_type": "ENUM",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "anomaly_type",
@@ -638,412 +712,477 @@
               "id": "OTHER",
               "label": "OTHER"
             }
-          ]
+          ],
+          "label_en": "Pregnancy outcome"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[3].count",
           "type": "numeric",
-          "label": "MotherHistoryPregnancyAnomaly[3].count",
+          "label": "Nombre d’épisodes",
           "sql_type": "INTEGER",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "count",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Number of occurrences",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[3].date",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[3].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[3].place",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[3].place",
+          "label": "Lieu",
           "sql_type": "TEXT",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "place",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Place"
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[3].gestational_age_weeks",
           "type": "numeric",
-          "label": "MotherHistoryPregnancyAnomaly[3].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryPregnancyAnomaly[3].other_description",
           "type": "text",
-          "label": "MotherHistoryPregnancyAnomaly[3].other_description",
+          "label": "Autre issue de grossesse (préciser)",
           "sql_type": "TEXT",
           "table": "MotherHistoryPregnancyAnomaly",
           "column": "other_description",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Other pregnancy outcome (details)"
         },
         {
           "id": "MotherHistoryDelivery[0].delivery_number",
           "type": "printed",
-          "label": "MotherHistoryDelivery[0].delivery_number",
+          "label": "Numéro d’accouchement",
           "sql_type": "INTEGER",
           "table": "MotherHistoryDelivery",
           "column": "delivery_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "1"
+          "fixed_value": "1",
+          "label_en": "Delivery number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[0].date",
           "type": "text",
-          "label": "MotherHistoryDelivery[0].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryDelivery",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryDelivery[0].delivery_method",
           "type": "text",
-          "label": "MotherHistoryDelivery[0].delivery_method",
+          "label": "Mode d’accouchement",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "delivery_method",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Delivery method"
         },
         {
           "id": "MotherHistoryDelivery[0].cesarean_indication",
           "type": "text",
-          "label": "MotherHistoryDelivery[0].cesarean_indication",
+          "label": "Indication de la césarienne",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "cesarean_indication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Reason for cesarean"
         },
         {
           "id": "MotherHistoryDelivery[0].maternal_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[0].maternal_complication",
+          "label": "Complication maternelle",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "maternal_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Maternal complication"
         },
         {
           "id": "MotherHistoryDelivery[0].newborn_weight_g",
           "type": "numeric",
-          "label": "MotherHistoryDelivery[0].newborn_weight_g",
+          "label": "Poids du nouveau-né (g)",
           "sql_type": "REAL",
           "table": "MotherHistoryDelivery",
           "column": "newborn_weight_g",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn weight (g)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[0].newborn_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[0].newborn_complication",
+          "label": "Complication du nouveau-né",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "newborn_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn complication"
         },
         {
           "id": "MotherHistoryDelivery[1].delivery_number",
           "type": "printed",
-          "label": "MotherHistoryDelivery[1].delivery_number",
+          "label": "Numéro d’accouchement",
           "sql_type": "INTEGER",
           "table": "MotherHistoryDelivery",
           "column": "delivery_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "2"
+          "fixed_value": "2",
+          "label_en": "Delivery number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[1].date",
           "type": "text",
-          "label": "MotherHistoryDelivery[1].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryDelivery",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryDelivery[1].delivery_method",
           "type": "text",
-          "label": "MotherHistoryDelivery[1].delivery_method",
+          "label": "Mode d’accouchement",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "delivery_method",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Delivery method"
         },
         {
           "id": "MotherHistoryDelivery[1].cesarean_indication",
           "type": "text",
-          "label": "MotherHistoryDelivery[1].cesarean_indication",
+          "label": "Indication de la césarienne",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "cesarean_indication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Reason for cesarean"
         },
         {
           "id": "MotherHistoryDelivery[1].maternal_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[1].maternal_complication",
+          "label": "Complication maternelle",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "maternal_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Maternal complication"
         },
         {
           "id": "MotherHistoryDelivery[1].newborn_weight_g",
           "type": "numeric",
-          "label": "MotherHistoryDelivery[1].newborn_weight_g",
+          "label": "Poids du nouveau-né (g)",
           "sql_type": "REAL",
           "table": "MotherHistoryDelivery",
           "column": "newborn_weight_g",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn weight (g)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[1].newborn_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[1].newborn_complication",
+          "label": "Complication du nouveau-né",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "newborn_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn complication"
         },
         {
           "id": "MotherHistoryDelivery[2].delivery_number",
           "type": "printed",
-          "label": "MotherHistoryDelivery[2].delivery_number",
+          "label": "Numéro d’accouchement",
           "sql_type": "INTEGER",
           "table": "MotherHistoryDelivery",
           "column": "delivery_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "3"
+          "fixed_value": "3",
+          "label_en": "Delivery number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[2].date",
           "type": "text",
-          "label": "MotherHistoryDelivery[2].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryDelivery",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryDelivery[2].delivery_method",
           "type": "text",
-          "label": "MotherHistoryDelivery[2].delivery_method",
+          "label": "Mode d’accouchement",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "delivery_method",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Delivery method"
         },
         {
           "id": "MotherHistoryDelivery[2].cesarean_indication",
           "type": "text",
-          "label": "MotherHistoryDelivery[2].cesarean_indication",
+          "label": "Indication de la césarienne",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "cesarean_indication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Reason for cesarean"
         },
         {
           "id": "MotherHistoryDelivery[2].maternal_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[2].maternal_complication",
+          "label": "Complication maternelle",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "maternal_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Maternal complication"
         },
         {
           "id": "MotherHistoryDelivery[2].newborn_weight_g",
           "type": "numeric",
-          "label": "MotherHistoryDelivery[2].newborn_weight_g",
+          "label": "Poids du nouveau-né (g)",
           "sql_type": "REAL",
           "table": "MotherHistoryDelivery",
           "column": "newborn_weight_g",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn weight (g)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[2].newborn_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[2].newborn_complication",
+          "label": "Complication du nouveau-né",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "newborn_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn complication"
         },
         {
           "id": "MotherHistoryDelivery[3].delivery_number",
           "type": "printed",
-          "label": "MotherHistoryDelivery[3].delivery_number",
+          "label": "Numéro d’accouchement",
           "sql_type": "INTEGER",
           "table": "MotherHistoryDelivery",
           "column": "delivery_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "4"
+          "fixed_value": "4",
+          "label_en": "Delivery number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[3].date",
           "type": "text",
-          "label": "MotherHistoryDelivery[3].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryDelivery",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryDelivery[3].delivery_method",
           "type": "text",
-          "label": "MotherHistoryDelivery[3].delivery_method",
+          "label": "Mode d’accouchement",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "delivery_method",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Delivery method"
         },
         {
           "id": "MotherHistoryDelivery[3].cesarean_indication",
           "type": "text",
-          "label": "MotherHistoryDelivery[3].cesarean_indication",
+          "label": "Indication de la césarienne",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "cesarean_indication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Reason for cesarean"
         },
         {
           "id": "MotherHistoryDelivery[3].maternal_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[3].maternal_complication",
+          "label": "Complication maternelle",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "maternal_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Maternal complication"
         },
         {
           "id": "MotherHistoryDelivery[3].newborn_weight_g",
           "type": "numeric",
-          "label": "MotherHistoryDelivery[3].newborn_weight_g",
+          "label": "Poids du nouveau-né (g)",
           "sql_type": "REAL",
           "table": "MotherHistoryDelivery",
           "column": "newborn_weight_g",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn weight (g)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[3].newborn_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[3].newborn_complication",
+          "label": "Complication du nouveau-né",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "newborn_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn complication"
         },
         {
           "id": "MotherHistoryDelivery[4].delivery_number",
           "type": "printed",
-          "label": "MotherHistoryDelivery[4].delivery_number",
+          "label": "Numéro d’accouchement",
           "sql_type": "INTEGER",
           "table": "MotherHistoryDelivery",
           "column": "delivery_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "5"
+          "fixed_value": "5",
+          "label_en": "Delivery number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[4].date",
           "type": "text",
-          "label": "MotherHistoryDelivery[4].date",
+          "label": "Date",
           "sql_type": "DATE",
           "table": "MotherHistoryDelivery",
           "column": "date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Date"
         },
         {
           "id": "MotherHistoryDelivery[4].delivery_method",
           "type": "text",
-          "label": "MotherHistoryDelivery[4].delivery_method",
+          "label": "Mode d’accouchement",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "delivery_method",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Delivery method"
         },
         {
           "id": "MotherHistoryDelivery[4].cesarean_indication",
           "type": "text",
-          "label": "MotherHistoryDelivery[4].cesarean_indication",
+          "label": "Indication de la césarienne",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "cesarean_indication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Reason for cesarean"
         },
         {
           "id": "MotherHistoryDelivery[4].maternal_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[4].maternal_complication",
+          "label": "Complication maternelle",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "maternal_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Maternal complication"
         },
         {
           "id": "MotherHistoryDelivery[4].newborn_weight_g",
           "type": "numeric",
-          "label": "MotherHistoryDelivery[4].newborn_weight_g",
+          "label": "Poids du nouveau-né (g)",
           "sql_type": "REAL",
           "table": "MotherHistoryDelivery",
           "column": "newborn_weight_g",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn weight (g)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "MotherHistoryDelivery[4].newborn_complication",
           "type": "text",
-          "label": "MotherHistoryDelivery[4].newborn_complication",
+          "label": "Complication du nouveau-né",
           "sql_type": "TEXT",
           "table": "MotherHistoryDelivery",
           "column": "newborn_complication",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Newborn complication"
         }
       ]
     }

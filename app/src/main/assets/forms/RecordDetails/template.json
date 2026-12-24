@@ -10,47 +10,51 @@
         {
           "id": "form_number",
           "type": "text",
-          "label": "form_number",
+          "label": "Numéro de fiche",
           "sql_type": "TEXT",
           "table": "RecordDetails",
           "column": "form_number",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Form number"
         },
         {
           "id": "region",
           "type": "text",
-          "label": "region",
+          "label": "Région",
           "sql_type": "TEXT",
           "table": "RecordDetails",
           "column": "region",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Region"
         },
         {
           "id": "province",
           "type": "text",
-          "label": "province",
+          "label": "Province",
           "sql_type": "TEXT",
           "table": "RecordDetails",
           "column": "province",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Province"
         },
         {
           "id": "health_facility_name",
           "type": "text",
-          "label": "health_facility_name",
+          "label": "Nom de la formation sanitaire",
           "sql_type": "TEXT",
           "table": "RecordDetails",
           "column": "health_facility_name",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Health facility name"
         },
         {
           "id": "health_facility_type",
           "type": "single_choice",
-          "label": "health_facility_type",
+          "label": "Type de formation sanitaire",
           "sql_type": "ENUM",
           "table": "RecordDetails",
           "column": "health_facility_type",
@@ -81,12 +85,13 @@
               "id": "other",
               "label": "other"
             }
-          ]
+          ],
+          "label_en": "Health facility type"
         },
         {
           "id": "facility_mobility",
           "type": "single_choice",
-          "label": "facility_mobility",
+          "label": "Formation fixe / mobile",
           "sql_type": "ENUM",
           "table": "RecordDetails",
           "column": "facility_mobility",
@@ -101,118 +106,130 @@
               "id": "mobile",
               "label": "mobile"
             }
-          ]
+          ],
+          "label_en": "Fixed / mobile facility"
         },
         {
           "id": "parturient_name",
           "type": "text",
-          "label": "parturient_name",
+          "label": "Nom de la parturiente",
           "sql_type": "TEXT",
           "table": "RecordDetails",
           "column": "parturient_name",
           "required": false,
           "capture_supported": false,
-          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review."
+          "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
+          "label_en": "Parturient’s name"
         },
         {
           "id": "high_risk_pregnancy",
           "type": "boolean",
-          "label": "high_risk_pregnancy",
+          "label": "Grossesse à haut risque",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "high_risk_pregnancy",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "High-risk pregnancy"
         },
         {
           "id": "risk_factors_anemia",
           "type": "boolean",
-          "label": "risk_factors_anemia",
+          "label": "Facteur de risque : anémie",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "risk_factors_anemia",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Risk factor: anemia"
         },
         {
           "id": "risk_factors_metrorrhagia",
           "type": "boolean",
-          "label": "risk_factors_metrorrhagia",
+          "label": "Facteur de risque : métrorragie",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "risk_factors_metrorrhagia",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Risk factor: metrorrhagia"
         },
         {
           "id": "risk_factors_hypertension",
           "type": "boolean",
-          "label": "risk_factors_hypertension",
+          "label": "Facteur de risque : hypertension",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "risk_factors_hypertension",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Risk factor: hypertension"
         },
         {
           "id": "risk_factors_infection",
           "type": "boolean",
-          "label": "risk_factors_infection",
+          "label": "Facteur de risque : infection",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "risk_factors_infection",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Risk factor: infection"
         },
         {
           "id": "risk_factors_diabetes",
           "type": "boolean",
-          "label": "risk_factors_diabetes",
+          "label": "Facteur de risque : diabète",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "risk_factors_diabetes",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Risk factor: diabetes"
         },
         {
           "id": "risk_factors_preeclampsia",
           "type": "boolean",
-          "label": "risk_factors_preeclampsia",
+          "label": "Facteur de risque : prééclampsie",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "risk_factors_preeclampsia",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Risk factor: preeclampsia"
         },
         {
           "id": "risk_factors_cardiopathy",
           "type": "boolean",
-          "label": "risk_factors_cardiopathy",
+          "label": "Facteur de risque : cardiopathie",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "risk_factors_cardiopathy",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Risk factor: heart disease"
         },
         {
           "id": "risk_factors_eclampsia",
           "type": "boolean",
-          "label": "risk_factors_eclampsia",
+          "label": "Facteur de risque : éclampsie",
           "sql_type": "BOOLEAN",
           "table": "RecordDetails",
           "column": "risk_factors_eclampsia",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Risk factor: eclampsia"
         },
         {
           "id": "risk_factors_other",
           "type": "text",
-          "label": "risk_factors_other",
+          "label": "Autres facteurs de risque (préciser)",
           "sql_type": "TEXT",
           "table": "RecordDetails",
           "column": "risk_factors_other",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Other risk factors (details)"
         }
       ]
     }

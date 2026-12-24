@@ -142,3 +142,22 @@ On the held-out Drive Pregnancy photo, label classes increased 19→40 and assig
 text fields 46→97. Header cropping and OCR/date errors remain; this release does
 not establish production accuracy or a phone latency target. Drive testdata was
 used for evaluation only. See `docs/CAMERA_RECOVERY.md` for training provenance.
+
+## Clear labels, complete fields and transcription review (Drive feature 1.10.0)
+
+Sequence 10 publishes external English/French input labels with units, all schema
+fields available even when a scan omits them, and a shared typed grammar/range
+catalog used in OCR, manual edits and saved views. Pregnancy has nine visits with
+31 editable fields each plus its overview. Structural row identifiers remain in
+headings and MotherHistory CIN remains in the patient identity section.
+
+Malformed numeric text such as 2Z0 requires correction before a typed save.
+Unusual values lower confidence to at most 0.3 and remain saveable after review;
+they are never clamped or guessed into a normal range. Explicit platelet units
+convert to /µL, while ambiguous bare values keep their original scale and are
+flagged. Range bands are transcription heuristics, not diagnostic thresholds.
+See `docs/FIELD_REVIEW.md` and `schema/field_review.json`.
+
+This is a Drive-only update for the existing 1.9.0 API-1 host. Model weights,
+Room schema 4 and the host installer are unchanged. Preparation's installer copy
+is still the unchanged 1.9.0 host and is not published as a 1.10.0 APK.

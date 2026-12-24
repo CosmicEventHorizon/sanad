@@ -95,6 +95,8 @@ def parse_numeric(text,rule,key):
                     if lo<=mass<=hi:
                         alternatives.append(dict(value=int(mass) if mass.is_integer() else mass,unit=expected,source_interpretation=m[1][:-1]+' g',reason='Final 9 could be a fused g; original digit remains unchanged',requires_confirmation=True))
                         issues.append('AMBIGUOUS_FUSED_DIGIT_OR_UNIT')
+            if math.isfinite(value) and 'review_range' in rule and not rule['review_range'][0]<=value<=rule['review_range'][1]:
+                issues.append('OUTSIDE_TRANSCRIPTION_REVIEW_RANGE: confirm original image; value preserved')
             if rule['type']=='integer' and math.isfinite(value) and not value.is_integer():issues.append('INTEGER_REQUIRED')
             if math.isfinite(value) and value.is_integer():value=int(value)
     quantity=None

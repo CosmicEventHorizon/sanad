@@ -28,7 +28,7 @@
         "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
         "ocr_sanity_range": [
           8,
-          70
+          80
         ],
         "unit_aliases": {
           "year": 1,
@@ -52,7 +52,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          10,
+          60
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -240,7 +245,7 @@
         "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
         "ocr_sanity_range": [
           0,
-          30
+          40
         ],
         "unit_aliases": {},
         "unit_policy": {
@@ -254,7 +259,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          25
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -283,7 +293,7 @@
         "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
         "ocr_sanity_range": [
           0,
-          30
+          40
         ],
         "unit_aliases": {},
         "unit_policy": {
@@ -297,7 +307,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          25
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -340,7 +355,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          30
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -1186,7 +1206,7 @@
         "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
         "ocr_sanity_range": [
           0,
-          30
+          40
         ],
         "unit_aliases": {},
         "unit_policy": {
@@ -1200,7 +1220,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          30
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -1324,7 +1349,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          42
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -1387,7 +1417,7 @@
         "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
         "ocr_sanity_range": [
           0,
-          30
+          40
         ],
         "unit_aliases": {},
         "unit_policy": {
@@ -1401,7 +1431,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          30
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -1525,7 +1560,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          42
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -1588,7 +1628,7 @@
         "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
         "ocr_sanity_range": [
           0,
-          30
+          40
         ],
         "unit_aliases": {},
         "unit_policy": {
@@ -1602,7 +1642,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          30
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -1726,7 +1771,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          42
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -1789,7 +1839,7 @@
         "normalization": "Unicode digits and typography; explicit unit conversions; schema-scoped OCR unit corrections require review.",
         "ocr_sanity_range": [
           0,
-          30
+          40
         ],
         "unit_aliases": {},
         "unit_policy": {
@@ -1803,7 +1853,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          30
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -1927,7 +1982,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          0,
+          42
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -2176,7 +2236,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          500,
+          6000
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -2248,7 +2313,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          1,
+          5
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       },
       "fixed_value": "1"
     },
@@ -2435,7 +2505,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          500,
+          6000
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -2507,7 +2582,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          1,
+          5
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       },
       "fixed_value": "2"
     },
@@ -2694,7 +2774,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          500,
+          6000
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -2766,7 +2851,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          1,
+          5
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       },
       "fixed_value": "3"
     },
@@ -2953,7 +3043,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          500,
+          6000
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -3025,7 +3120,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          1,
+          5
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       },
       "fixed_value": "4"
     },
@@ -3212,7 +3312,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          500,
+          6000
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       }
     },
     {
@@ -3284,7 +3389,12 @@
           "incompatible_units": "Reject unknown/incompatible units; no unrestricted edit-distance matching.",
           "numeric_edits": "Never drop or substitute numeric digits automatically.",
           "version": "field-units-v1"
-        }
+        },
+        "review_range": [
+          1,
+          5
+        ],
+        "review_range_policy": "Transcription heuristic only; preserve the value and require review outside this range."
       },
       "fixed_value": "5"
     },

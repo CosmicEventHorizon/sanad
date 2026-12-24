@@ -22,6 +22,15 @@ class RecordService(private val repository: IRecordRepository,private val patien
         val dob=FieldValues(mapOf("date_of_birth" to draft.dateOfBirth)).date("date_of_birth")
         val patient=Patient(existing?.id ?: UUID.randomUUID().toString(),cin,draft.firstName.trim().ifBlank { null } ?: existing?.firstName,draft.lastName.trim().ifBlank { null } ?: existing?.lastName,dob ?: existing?.dateOfBirth)
         val fields=draft.formFields.mapValues { it.value.trim() }.toMutableMap()
+        // Typed syntax must be corrected before storage. Numeric outliers remain saveable:
+        // a genuinely unusual measurement is not evidence that its digits should change.
+        val types=com.sanad.app.domain.schema.SchemaFields.types.getValue(draft.formType)
+        for((key,value) in fields.toMap()) {
+            if(value.isBlank() || types[key] !in setOf("INTEGER","REAL","DATE","BOOLEAN","ENUM"))continue
+            val checked=com.sanad.app.infrastructure.ocr.FormFieldValidation.check(draft.formType,key,value)
+            require(!checked.malformed) { "Invalid value for $key; check the source image" }
+            fields[key]=checked.value
+        }
         if(type==FormType.MotherHistory) {
             require(fields["cin"].isNullOrBlank() || fields["cin"]==cin) { "Patient CIN and MotherHistory CIN must match" };fields["cin"]=cin
         }

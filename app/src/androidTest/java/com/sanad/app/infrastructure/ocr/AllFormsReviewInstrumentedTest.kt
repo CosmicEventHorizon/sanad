@@ -1,7 +1,7 @@
 package com.sanad.app.infrastructure.ocr
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTextReplacement
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
@@ -39,7 +39,7 @@ class AllFormsReviewInstrumentedTest {
     InstrumentationRegistry.getInstrumentation().context.assets.open("dayone/${type.name}.png").use { input -> image.outputStream().use { input.copyTo(it) } }
     workflow.process(android.net.Uri.fromFile(image).toString());val vm=ReviewViewModel(workflow,records)
     compose.runOnIdle { selected.value=vm }
-    compose.onNodeWithText(context.getString(R.string.patient_cin)).performTextReplacement("TEST-CIN-$index")
+    compose.onNodeWithTag("review-field-cin").performTextReplacement("TEST-CIN-$index")
     compose.runOnIdle { vm.update("first_name","Amina");vm.update("last_name","Test");vm.save() }
     compose.waitUntil(15000) { vm.state.value.savedRecordId!=null || vm.state.value.error!=null }
     assertNull(vm.state.value.error)

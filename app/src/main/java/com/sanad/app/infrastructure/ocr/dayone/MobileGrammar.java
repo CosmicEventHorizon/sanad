@@ -18,6 +18,7 @@ public final class MobileGrammar {
     public static JSONObject review(JSONObject field)throws JSONException{
         String status=field.optString("status");if(status.equals("ILLEGIBLE"))return field;
         boolean explicitMissing=status.equals("UNKNOWN")||status.equals("NOT_APPLICABLE")||status.equals("NOT_PROVIDED");
+        if(field.optJSONArray("issues").length()>0)field.put("confidence",Math.min(.3,field.optDouble("confidence")));
         boolean valid=field.optJSONArray("issues").length()==0&&field.optDouble("confidence")>=ACCEPT_CONFIDENCE;
         field.put("status",valid&&(!field.isNull("value")||explicitMissing)?(explicitMissing?status:"KNOWN"):"NEEDS_REVIEW");return field;
     }
@@ -53,6 +54,8 @@ public final class MobileGrammar {
         value*=factor;if(!Double.isFinite(value)){issue(out,"INVALID_NUMBER");return;}
         out.put("value",value).put("unit",expected).put("unit_source",source).put("source_unit",m.group(2)).put("grammar_version","mobile-field-units-v1");
         JSONArray range=rule.getJSONArray("ocr_sanity_range");if(value<range.getDouble(0)||value>range.getDouble(1))issue(out,"OUTSIDE_OCR_SANITY_RANGE");
+        JSONArray reviewRange=rule.optJSONArray("review_range");
+        if(reviewRange!=null&&(value<reviewRange.getDouble(0)||value>reviewRange.getDouble(1)))issue(out,"OUTSIDE_TRANSCRIPTION_REVIEW_RANGE");
         if(typeInteger(rule)&&value!=Math.rint(value))issue(out,"INTEGER_REQUIRED");
         // Never turn a bare 51789 into 5178. Preserve digits and flag the range.
     }

@@ -42,7 +42,10 @@ internal object FormOcrConfig {
     const val INVALID_NUMERIC_SPECIALIST_FALLBACK = true
     const val FAST_LATIN_NUMERICS = true
 
-    fun needsSpecialist(issues: List<String>): Boolean = issues.any { it != "INFERRED_UNIT_REQUIRES_REVIEW" }
+    // A real unusual value must be flagged, not repeatedly reread until it looks normal.
+    fun needsSpecialist(issues: List<String>): Boolean = issues.any {
+        it !in setOf("INFERRED_UNIT_REQUIRES_REVIEW", "OUTSIDE_OCR_SANITY_RANGE", "OUTSIDE_TRANSCRIPTION_REVIEW_RANGE")
+    }
 
     fun isArabicDirectory(directory: String): Boolean = ArabicModel.entries.any { it.directory == directory }
 

@@ -66,7 +66,9 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
         }
         record?.let { item ->
             val labels=formFieldLabels(item.formType)
-            val groups=remember(item.formType,item.fields.keys) { FormFieldGroups.build(item.formType,item.fields.keys) }
+            val values=remember(item.formType,item.fields) { com.sanad.app.domain.schema.SchemaFields.types.getValue(item.formType).keys.associateWith { "" }+item.fields }
+            val flags=remember(item.formType,values) { com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(item.formType,values).keys }
+            val groups=remember(item.formType,values.keys) { FormFieldGroups.build(item.formType,values.keys) }
             var expanded by rememberSaveable(id) { mutableStateOf<String?>(null) }
             var collapseToken by rememberSaveable(id) { mutableStateOf(0) }
             val list=rememberLazyListState();val scope=rememberCoroutineScope();val focus=LocalFocusManager.current
@@ -89,8 +91,8 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
                 RecordImagesSection(item.recordImages) { openedImage=it }
                 }
                 items(groups,key={ it.id }) { group ->
-                    FormFieldGroupPanel(group,item.fields,emptySet(),labels,expanded==group.id,{ expanded=if(expanded==group.id)null else group.id },collapseToken=collapseToken) { key ->
-                        DetailRow(labels[key] ?: readableFieldLabel(key),item.fields[key].orEmpty())
+                    FormFieldGroupPanel(group,values,flags,labels,expanded==group.id,{ expanded=if(expanded==group.id)null else group.id },collapseToken=collapseToken) { key ->
+                        DetailRow(labels[key] ?: readableFieldLabel(key),values[key].orEmpty(),key in flags)
                     }
                 }
 
@@ -102,9 +104,10 @@ fun RecordDetailScreen(id: String, viewModel: RecordsViewModel, onBack: () -> Un
 }
 
 @Composable
-private fun DetailRow(label: String, value: String) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(.48f))
-        Text(value.ifBlank { stringResource(R.string.unknown) }, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(.52f))
+private fun DetailRow(label: String, value: String, flagged: Boolean = false) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+        Text(label,style=MaterialTheme.typography.titleSmall,modifier=Modifier.padding(bottom=5.dp))
+        Text(value.ifBlank { stringResource(R.string.unknown) }, style = MaterialTheme.typography.bodyLarge)
+        if(flagged)Text(stringResource(R.string.review_unusual_value),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.error)
     }
 }

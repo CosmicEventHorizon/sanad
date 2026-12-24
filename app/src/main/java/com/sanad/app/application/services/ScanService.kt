@@ -16,9 +16,9 @@ class ScanService(
         require(imageUri.isNotBlank()) { "An image is required" }
         val formType = classificationService.classify(imageUri)
         formProcessingService?.let {
-            return ProcessedForm(formType, imageUri, it.process(imageUri, formType))
+            return ProcessedForm(formType, imageUri, com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,it.process(imageUri, formType)))
         }
         val rawText = recognitionService.recognizeText(imageUri)
-        return ProcessedForm(formType, imageUri, extractionService.extract(rawText, formType))
+        return ProcessedForm(formType, imageUri, com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,extractionService.extract(rawText, formType)))
     }
 }

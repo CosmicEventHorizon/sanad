@@ -158,4 +158,9 @@
     <string name="no_saved_patients">No patients saved on this device yet.</string>
     <string name="open_patient">Open patient</string>
     <string name="no_patient_forms">No saved forms for this patient yet.</string>
+    <string name="review_manual_capture">Automatic capture is not available for this field yet. Enter it manually.</string>
+    <string name="review_invalid_value">Check the original: invalid number, date, unit or option.</string>
+    <string name="review_unusual_value">Unusual value — check the original. The value has been kept.</string>
+    <string name="review_pressure_order">Check the original: systolic pressure should be greater than diastolic pressure.</string>
+    <string name="review_parity_order">Check the original: deliveries exceed the total number of pregnancies.</string>
 </resources>

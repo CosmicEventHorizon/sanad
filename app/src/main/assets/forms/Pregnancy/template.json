@@ -10,27 +10,31 @@
         {
           "id": "last_menstrual_period_date",
           "type": "text",
-          "label": "last_menstrual_period_date",
+          "label": "Date des dernières règles",
           "sql_type": "DATE",
           "table": "Pregnancy",
           "column": "last_menstrual_period_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Last menstrual period date"
         },
         {
           "id": "height_cm",
           "type": "numeric",
-          "label": "height_cm",
+          "label": "Taille (cm)",
           "sql_type": "REAL",
           "table": "Pregnancy",
           "column": "height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "blood_group",
           "type": "single_choice",
-          "label": "blood_group",
+          "label": "Groupe sanguin ABO",
           "sql_type": "ENUM",
           "table": "Pregnancy",
           "column": "blood_group",
@@ -53,12 +57,13 @@
               "id": "AB",
               "label": "AB"
             }
-          ]
+          ],
+          "label_en": "ABO blood group"
         },
         {
           "id": "rhesus_factor",
           "type": "single_choice",
-          "label": "rhesus_factor",
+          "label": "Facteur Rhésus",
           "sql_type": "ENUM",
           "table": "Pregnancy",
           "column": "rhesus_factor",
@@ -73,2916 +78,3387 @@
               "id": "NEGATIVE",
               "label": "NEGATIVE"
             }
-          ]
+          ],
+          "label_en": "Rhesus factor"
         },
         {
           "id": "expected_delivery_date",
           "type": "text",
-          "label": "expected_delivery_date",
+          "label": "Date prévue d’accouchement",
           "sql_type": "DATE",
           "table": "Pregnancy",
           "column": "expected_delivery_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Expected delivery date"
         },
         {
           "id": "post_term_date",
           "type": "text",
-          "label": "post_term_date",
+          "label": "Date du dépassement de terme",
           "sql_type": "DATE",
           "table": "Pregnancy",
           "column": "post_term_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Post-term date"
         },
         {
           "id": "PregnancyVisit[0].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[0].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "1"
+          "fixed_value": "1",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[0].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[0].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[0].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[0].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[0].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[0].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[0].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[0].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[0].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[0].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[0].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[0].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[0].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[0].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[0].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[0].edema",
           "type": "text",
-          "label": "PregnancyVisit[0].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[0].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[0].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[0].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[0].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[0].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[0].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[0].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[0].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[0].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[0].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[0].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[0].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[0].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[0].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[0].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[0].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[0].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[0].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[0].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[0].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[0].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[0].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[0].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[0].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[0].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[0].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[0].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[0].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[0].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[0].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[0].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[0].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[0].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[0].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[0].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[0].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[0].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         },
         {
           "id": "PregnancyVisit[1].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[1].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "2"
+          "fixed_value": "2",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[1].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[1].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[1].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[1].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[1].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[1].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[1].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[1].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[1].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[1].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[1].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[1].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[1].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[1].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[1].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[1].edema",
           "type": "text",
-          "label": "PregnancyVisit[1].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[1].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[1].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[1].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[1].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[1].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[1].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[1].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[1].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[1].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[1].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[1].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[1].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[1].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[1].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[1].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[1].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[1].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[1].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[1].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[1].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[1].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[1].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[1].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[1].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[1].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[1].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[1].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[1].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[1].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[1].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[1].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[1].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[1].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[1].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[1].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[1].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[1].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         },
         {
           "id": "PregnancyVisit[2].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[2].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "3"
+          "fixed_value": "3",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[2].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[2].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[2].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[2].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[2].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[2].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[2].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[2].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[2].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[2].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[2].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[2].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[2].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[2].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[2].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[2].edema",
           "type": "text",
-          "label": "PregnancyVisit[2].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[2].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[2].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[2].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[2].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[2].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[2].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[2].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[2].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[2].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[2].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[2].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[2].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[2].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[2].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[2].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[2].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[2].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[2].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[2].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[2].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[2].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[2].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[2].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[2].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[2].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[2].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[2].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[2].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[2].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[2].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[2].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[2].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[2].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[2].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[2].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[2].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[2].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         },
         {
           "id": "PregnancyVisit[3].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[3].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "4"
+          "fixed_value": "4",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[3].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[3].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[3].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[3].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[3].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[3].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[3].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[3].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[3].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[3].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[3].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[3].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[3].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[3].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[3].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[3].edema",
           "type": "text",
-          "label": "PregnancyVisit[3].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[3].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[3].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[3].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[3].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[3].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[3].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[3].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[3].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[3].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[3].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[3].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[3].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[3].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[3].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[3].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[3].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[3].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[3].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[3].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[3].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[3].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[3].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[3].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[3].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[3].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[3].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[3].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[3].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[3].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[3].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[3].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[3].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[3].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[3].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[3].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[3].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[3].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         },
         {
           "id": "PregnancyVisit[4].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[4].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "5"
+          "fixed_value": "5",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[4].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[4].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[4].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[4].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[4].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[4].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[4].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[4].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[4].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[4].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[4].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[4].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[4].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[4].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[4].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[4].edema",
           "type": "text",
-          "label": "PregnancyVisit[4].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[4].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[4].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[4].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[4].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[4].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[4].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[4].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[4].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[4].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[4].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[4].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[4].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[4].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[4].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[4].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[4].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[4].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[4].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[4].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[4].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[4].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[4].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[4].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[4].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[4].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[4].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[4].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[4].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[4].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[4].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[4].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[4].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[4].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[4].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[4].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[4].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[4].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         },
         {
           "id": "PregnancyVisit[5].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[5].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "6"
+          "fixed_value": "6",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[5].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[5].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[5].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[5].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[5].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[5].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[5].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[5].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[5].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[5].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[5].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[5].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[5].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[5].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[5].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[5].edema",
           "type": "text",
-          "label": "PregnancyVisit[5].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[5].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[5].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[5].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[5].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[5].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[5].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[5].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[5].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[5].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[5].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[5].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[5].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[5].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[5].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[5].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[5].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[5].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[5].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[5].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[5].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[5].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[5].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[5].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[5].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[5].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[5].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[5].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[5].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[5].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[5].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[5].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[5].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[5].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[5].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[5].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[5].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[5].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         },
         {
           "id": "PregnancyVisit[6].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[6].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "7"
+          "fixed_value": "7",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[6].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[6].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[6].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[6].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[6].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[6].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[6].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[6].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[6].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[6].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[6].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[6].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[6].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[6].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[6].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[6].edema",
           "type": "text",
-          "label": "PregnancyVisit[6].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[6].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[6].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[6].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[6].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[6].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[6].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[6].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[6].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[6].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[6].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[6].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[6].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[6].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[6].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[6].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[6].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[6].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[6].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[6].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[6].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[6].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[6].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[6].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[6].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[6].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[6].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[6].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[6].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[6].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[6].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[6].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[6].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[6].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[6].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[6].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[6].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[6].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         },
         {
           "id": "PregnancyVisit[7].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[7].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "8"
+          "fixed_value": "8",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[7].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[7].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[7].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[7].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[7].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[7].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[7].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[7].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[7].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[7].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[7].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[7].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[7].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[7].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[7].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[7].edema",
           "type": "text",
-          "label": "PregnancyVisit[7].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[7].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[7].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[7].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[7].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[7].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[7].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[7].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[7].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[7].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[7].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[7].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[7].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[7].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[7].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[7].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[7].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[7].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[7].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[7].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[7].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[7].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[7].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[7].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[7].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[7].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[7].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[7].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[7].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[7].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[7].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[7].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[7].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[7].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[7].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[7].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[7].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[7].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         },
         {
           "id": "PregnancyVisit[8].visit_number",
           "type": "printed",
-          "label": "PregnancyVisit[8].visit_number",
+          "label": "Numéro de consultation",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "visit_number",
           "required": true,
           "capture_supported": true,
-          "fixed_value": "9"
+          "fixed_value": "9",
+          "label_en": "Visit number",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].appointment_date",
           "type": "text",
-          "label": "PregnancyVisit[8].appointment_date",
+          "label": "Date du rendez-vous",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "appointment_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Scheduled appointment date"
         },
         {
           "id": "PregnancyVisit[8].attendance_date",
           "type": "text",
-          "label": "PregnancyVisit[8].attendance_date",
+          "label": "Date de présence",
           "sql_type": "DATE",
           "table": "PregnancyVisit",
           "column": "attendance_date",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Attendance date"
         },
         {
           "id": "PregnancyVisit[8].outreach_visits",
           "type": "text",
-          "label": "PregnancyVisit[8].outreach_visits",
+          "label": "Visites de relance",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "outreach_visits",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Outreach visits"
         },
         {
           "id": "PregnancyVisit[8].gestational_age_weeks",
           "type": "numeric",
-          "label": "PregnancyVisit[8].gestational_age_weeks",
+          "label": "Âge gestationnel (semaines)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "gestational_age_weeks",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Gestational age (weeks)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].weight_kg",
           "type": "numeric",
-          "label": "PregnancyVisit[8].weight_kg",
+          "label": "Poids (kg)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "weight_kg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Weight (kg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].systolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[8].systolic_bp_mmhg",
+          "label": "Tension artérielle systolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "systolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Systolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].diastolic_bp_mmhg",
           "type": "numeric",
-          "label": "PregnancyVisit[8].diastolic_bp_mmhg",
+          "label": "Tension artérielle diastolique (mmHg)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "diastolic_bp_mmhg",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Diastolic blood pressure (mmHg)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].skeletal_abnormalities",
           "type": "text",
-          "label": "PregnancyVisit[8].skeletal_abnormalities",
+          "label": "Anomalies du squelette",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "skeletal_abnormalities",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Skeletal abnormalities"
         },
         {
           "id": "PregnancyVisit[8].conjunctiva_condition",
           "type": "text",
-          "label": "PregnancyVisit[8].conjunctiva_condition",
+          "label": "État des conjonctives",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "conjunctiva_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Conjunctiva condition"
         },
         {
           "id": "PregnancyVisit[8].breast_exam",
           "type": "text",
-          "label": "PregnancyVisit[8].breast_exam",
+          "label": "Examen des seins",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "breast_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Breast examination"
         },
         {
           "id": "PregnancyVisit[8].edema",
           "type": "text",
-          "label": "PregnancyVisit[8].edema",
+          "label": "Œdèmes",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "edema",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Edema"
         },
         {
           "id": "PregnancyVisit[8].active_fetal_movements",
           "type": "text",
-          "label": "PregnancyVisit[8].active_fetal_movements",
+          "label": "Mouvements actifs du fœtus",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "active_fetal_movements",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Active fetal movements"
         },
         {
           "id": "PregnancyVisit[8].fundal_height_cm",
           "type": "numeric",
-          "label": "PregnancyVisit[8].fundal_height_cm",
+          "label": "Hauteur utérine (cm)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "fundal_height_cm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fundal height (cm)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].fetal_heart_rate_bpm",
           "type": "numeric",
-          "label": "PregnancyVisit[8].fetal_heart_rate_bpm",
+          "label": "Rythme cardiaque fœtal (battements/min)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "fetal_heart_rate_bpm",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal heart rate (beats/min)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].speculum_exam",
           "type": "text",
-          "label": "PregnancyVisit[8].speculum_exam",
+          "label": "Examen au spéculum",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "speculum_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Speculum examination"
         },
         {
           "id": "PregnancyVisit[8].cervix_condition",
           "type": "text",
-          "label": "PregnancyVisit[8].cervix_condition",
+          "label": "État du col",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "cervix_condition",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Cervix examination"
         },
         {
           "id": "PregnancyVisit[8].fetal_presentation",
           "type": "text",
-          "label": "PregnancyVisit[8].fetal_presentation",
+          "label": "Présentation fœtale",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "fetal_presentation",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Fetal presentation"
         },
         {
           "id": "PregnancyVisit[8].pelvis_exam",
           "type": "text",
-          "label": "PregnancyVisit[8].pelvis_exam",
+          "label": "Examen du bassin",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "pelvis_exam",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Pelvic examination"
         },
         {
           "id": "PregnancyVisit[8].glycosuria",
           "type": "text",
-          "label": "PregnancyVisit[8].glycosuria",
+          "label": "Glycosurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "glycosuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine glucose"
         },
         {
           "id": "PregnancyVisit[8].albuminuria",
           "type": "text",
-          "label": "PregnancyVisit[8].albuminuria",
+          "label": "Albuminurie",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "albuminuria",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Urine albumin"
         },
         {
           "id": "PregnancyVisit[8].rubella_result",
           "type": "text",
-          "label": "PregnancyVisit[8].rubella_result",
+          "label": "Résultat de la rubéole",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "rubella_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Rubella test result"
         },
         {
           "id": "PregnancyVisit[8].toxoplasmosis_result",
           "type": "text",
-          "label": "PregnancyVisit[8].toxoplasmosis_result",
+          "label": "Résultat de la toxoplasmose",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "toxoplasmosis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Toxoplasmosis test result"
         },
         {
           "id": "PregnancyVisit[8].syphilis_result",
           "type": "text",
-          "label": "PregnancyVisit[8].syphilis_result",
+          "label": "Résultat de la syphilis",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "syphilis_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Syphilis test result"
         },
         {
           "id": "PregnancyVisit[8].hepatitis_b_surface_antigen_result",
           "type": "text",
-          "label": "PregnancyVisit[8].hepatitis_b_surface_antigen_result",
+          "label": "Antigène HBs (hépatite B)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hepatitis_b_surface_antigen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hepatitis B surface antigen (HBsAg)"
         },
         {
           "id": "PregnancyVisit[8].hiv_result",
           "type": "text",
-          "label": "PregnancyVisit[8].hiv_result",
+          "label": "Résultat du test VIH",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "hiv_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "HIV test result"
         },
         {
           "id": "PregnancyVisit[8].hemoglobin_g_dl",
           "type": "numeric",
-          "label": "PregnancyVisit[8].hemoglobin_g_dl",
+          "label": "Hémoglobine (g/dL)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "hemoglobin_g_dl",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Hemoglobin (g/dL)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].platelets_per_ul",
           "type": "numeric",
-          "label": "PregnancyVisit[8].platelets_per_ul",
+          "label": "Plaquettes (/µL)",
           "sql_type": "INTEGER",
           "table": "PregnancyVisit",
           "column": "platelets_per_ul",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Platelet count (/µL)",
+          "input_hint": "Unité : /µL. Si la source indique 270 ×10⁹/L, saisir 270000. Un nombre seul comme 270 est conservé et signalé ; aucune échelle n’est devinée.",
+          "input_hint_en": "Unit: /µL. If the source says 270 ×10⁹/L, enter 270000. A bare 270 is kept and flagged; no scale is guessed."
         },
         {
           "id": "PregnancyVisit[8].blood_glucose_g_l",
           "type": "numeric",
-          "label": "PregnancyVisit[8].blood_glucose_g_l",
+          "label": "Glycémie (g/L)",
           "sql_type": "REAL",
           "table": "PregnancyVisit",
           "column": "blood_glucose_g_l",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Blood glucose (g/L)",
+          "input_hint": "",
+          "input_hint_en": ""
         },
         {
           "id": "PregnancyVisit[8].irregular_antibody_screen_result",
           "type": "text",
-          "label": "PregnancyVisit[8].irregular_antibody_screen_result",
+          "label": "Recherche d’agglutinines irrégulières (RAI)",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "irregular_antibody_screen_result",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Irregular antibody screen (RAI)"
         },
         {
           "id": "PregnancyVisit[8].iron_given",
           "type": "text",
-          "label": "PregnancyVisit[8].iron_given",
+          "label": "Fer donné",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "iron_given",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Iron given"
         },
         {
           "id": "PregnancyVisit[8].examiner_role",
           "type": "text",
-          "label": "PregnancyVisit[8].examiner_role",
+          "label": "Qualité de l’examinateur",
           "sql_type": "TEXT",
           "table": "PregnancyVisit",
           "column": "examiner_role",
           "required": false,
-          "capture_supported": true
+          "capture_supported": true,
+          "label_en": "Examiner’s role"
         }
       ]
     }
