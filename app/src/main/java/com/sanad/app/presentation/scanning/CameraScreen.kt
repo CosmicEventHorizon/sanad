@@ -44,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -69,26 +70,29 @@ fun CameraScreen(onBack: () -> Unit, onCaptured: (String) -> Unit) {
 private fun CameraContent(onCaptured: (String) -> Unit) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    var capture by remember { mutableStateOf<ImageCapture?>(null) }
+    val capture = remember { ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build() }
+    val previewView = remember(context) { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
+    var ready by remember { mutableStateOf(false) }
+    var capturing by remember { mutableStateOf(false) }
     var captureError by remember { mutableStateOf(false) }
+    DisposableEffect(previewView,lifecycleOwner) {
+        var disposed=false
+        var bound:ProcessCameraProvider?=null
+        val preview=Preview.Builder().build().also { it.setSurfaceProvider(previewView.surfaceProvider) }
+        val future=ProcessCameraProvider.getInstance(context)
+        future.addListener({
+            if(!disposed)runCatching {
+                val provider=future.get()
+                provider.bindToLifecycle(lifecycleOwner,CameraSelector.DEFAULT_BACK_CAMERA,preview,capture)
+                bound=provider;ready=true
+            }.onFailure { captureError=true }
+        },ContextCompat.getMainExecutor(context))
+        onDispose { disposed=true;ready=false;bound?.unbind(preview,capture) }
+    }
     Box(Modifier.fillMaxSize()) {
         AndroidView(
-            factory = { ctx ->
-                PreviewView(ctx).apply { scaleType = PreviewView.ScaleType.FILL_CENTER }
-            },
+            factory = { previewView },
             modifier = Modifier.fillMaxSize(),
-            update = { previewView ->
-                val providerFuture = ProcessCameraProvider.getInstance(context)
-                providerFuture.addListener({
-                    val provider = providerFuture.get()
-                    val preview = Preview.Builder().build().also { it.setSurfaceProvider(previewView.surfaceProvider) }
-                    capture = ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build()
-                    runCatching {
-                        provider.unbindAll()
-                        provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, capture)
-                    }
-                }, ContextCompat.getMainExecutor(context))
-            },
         )
         Box(Modifier.align(Alignment.Center).fillMaxWidth(.88f).height(430.dp).border(3.dp, Color.White.copy(alpha = .9f), RoundedCornerShape(18.dp)))
         Surface(Modifier.align(Alignment.TopCenter).padding(top = 24.dp), color = Color.Black.copy(alpha = .55f), shape = CircleShape) {
@@ -97,14 +101,18 @@ private fun CameraContent(onCaptured: (String) -> Unit) {
         IconButton(
             onClick = {
                 captureError = false
+                capturing = true
                 val file = File(context.cacheDir, "scan-${System.currentTimeMillis()}.jpg")
-                capture?.takePicture(ImageCapture.OutputFileOptions.Builder(file).build(), ContextCompat.getMainExecutor(context), object : ImageCapture.OnImageSavedCallback {
-                    override fun onImageSaved(result: ImageCapture.OutputFileResults) = onCaptured(Uri.fromFile(file).toString())
-                    override fun onError(exception: ImageCaptureException) { captureError = true }
+                capture.takePicture(ImageCapture.OutputFileOptions.Builder(file).build(), ContextCompat.getMainExecutor(context), object : ImageCapture.OnImageSavedCallback {
+                    override fun onImageSaved(result: ImageCapture.OutputFileResults) {
+                        capturing=false
+                        if(previewView.isAttachedToWindow)onCaptured(Uri.fromFile(file).toString()) else file.delete()
+                    }
+                    override fun onError(exception: ImageCaptureException) { capturing=false;captureError=true;file.delete() }
                 })
             },
-            enabled = capture != null,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 30.dp).size(76.dp).background(Color.White, CircleShape),
+            enabled = ready && !capturing,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 30.dp).size(76.dp).background(Color.White, CircleShape).testTag("camera-capture"),
         ) { Icon(Icons.Rounded.CameraAlt, stringResource(R.string.capture), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(34.dp)) }
         if (captureError) {
             Surface(Modifier.align(Alignment.BottomCenter).padding(bottom = 118.dp), color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(12.dp)) {

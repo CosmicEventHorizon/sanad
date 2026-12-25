@@ -40,6 +40,10 @@ the configured Supabase project.
 | `launcher` | Installed host, OTA setup and background download notifications. |
 | `runtime` | Shared host/feature interface, OTA transport and asset storage. |
 
+## Documentation
+
+[Database schema and architecture](docs/README.md)
+
 ## License
 
 **Proprietary. All rights reserved.** Prior written permission is required to

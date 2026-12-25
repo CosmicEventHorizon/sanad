@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -29,7 +30,7 @@ fun ProcessingScreen(imageUri: String, viewModel: ScanViewModel, onComplete: () 
     Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         if (state is ScanUiState.Error) {
             Icon(Icons.Rounded.DocumentScanner, null, tint = MaterialTheme.colorScheme.error)
-            Text(stringResource(R.string.processing_failed), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(vertical = 18.dp))
+            Text(stringResource(R.string.processing_failed), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(vertical = 18.dp).testTag("processing-error"))
             val message = (state as ScanUiState.Error).message
             if (message.isNotBlank()) {
                 Text(message, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 18.dp))

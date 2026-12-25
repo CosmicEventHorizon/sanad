@@ -71,4 +71,5 @@ class RecordSyncCoordinator(
     }
     private fun fingerprint(value: String) = MessageDigest.getInstance("SHA-256").digest(value.toByteArray()).joinToString("") { "%02x".format(it) }
     override fun close() { scope.cancel() }
+    suspend fun closeAndJoin() { checkNotNull(scope.coroutineContext[Job]).cancelAndJoin() }
 }

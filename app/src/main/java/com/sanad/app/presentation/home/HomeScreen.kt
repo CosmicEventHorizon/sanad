@@ -76,13 +76,13 @@ private fun LanguageToggle() {
     val current = AppCompatDelegate.getApplicationLocales().get(0)?.language ?: java.util.Locale.getDefault().language
     var expanded by remember { mutableStateOf(false) }
     Box {
-        TextButton(onClick={expanded=true}) {
+        TextButton(onClick={expanded=true},modifier=Modifier.testTag("language-menu")) {
             Text(if(current=="fr")"FR" else "EN",color=MaterialTheme.colorScheme.onSurfaceVariant)
             Icon(Icons.Rounded.ExpandMore,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
         }
         DropdownMenu(expanded,{expanded=false}) {
             listOf("en" to R.string.english,"fr" to R.string.french).forEach { (code,label)->
-                DropdownMenuItem(text={Text(stringResource(label))},onClick={expanded=false;AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))})
+                DropdownMenuItem(text={Text(stringResource(label))},modifier=Modifier.testTag("language-$code"),onClick={expanded=false;AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))})
             }
         }
     }

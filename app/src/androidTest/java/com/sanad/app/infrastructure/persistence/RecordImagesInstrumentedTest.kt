@@ -35,7 +35,7 @@ class RecordImagesInstrumentedTest {
   val db=Room.inMemoryDatabaseBuilder(context,SanadDatabase::class.java).build()
   try {
    val service=RecordService(RecordRepository(db),PatientService(PatientRepository(db.schemaDao())),AndroidRecordImageStore(context))
-   try { service.saveVerified(RecordDraft(cin="IMAGE-FAIL",sourceImageUri=Uri.fromFile(original).toString(),formFields=mapOf("high_risk_pregnancy" to "invalid")));fail("Invalid save accepted") } catch(_:IllegalArgumentException) { }
+   try { service.saveVerified(RecordDraft(cin="IMAGE-FAIL",sourceImageUri=Uri.fromFile(original).toString(),formFields=mapOf("unsupported_field" to "invalid")));fail("Unknown schema field accepted") } catch(_:IllegalArgumentException) { }
    assertEquals(before,root.walkTopDown().filter { it.isFile }.map { it.path }.toSet());assertNull(db.schemaDao().patientByCin("IMAGE-FAIL"))
   } finally { db.close();original.delete() }
  }

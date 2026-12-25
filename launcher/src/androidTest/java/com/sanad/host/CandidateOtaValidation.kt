@@ -14,7 +14,7 @@ import javax.net.ssl.*
 
 /** Test-only pinned HTTPS channel and isolated store. Never changes the installed channel. */
 internal object CandidateOtaValidation {
-    fun prepare(host: Context,base: String,pin: String): Pair<Context,OtaStore> {
+    fun prepare(host: Context,base: String,pin: String, isolatedData: Boolean = false): Pair<Context,OtaStore> {
         require(base=="https://localhost:8766")
         require(Regex("[0-9a-f]{64}").matches(pin))
         val trust=object: X509TrustManager {
@@ -32,11 +32,16 @@ internal object CandidateOtaValidation {
             sslSocketFactory=ssl.socketFactory;connectTimeout=20000;readTimeout=60000
         }
         val root=File(host.filesDir,"pipeline-validation").apply { mkdirs() }
+        val namespace="candidate-ui-"+java.util.UUID.randomUUID().toString()
         val context=object: ContextWrapper(host) {
             override fun getFilesDir()=root
             override fun getCacheDir()=File(root,"cache").apply { mkdirs() }
             override fun getCodeCacheDir()=File(root,"code-cache").apply { mkdirs() }
             override fun getApplicationContext(): Context=this
+            override fun getDatabasePath(name: String): File = if(isolatedData)
+                File(root,"databases/$namespace/$name").apply { parentFile!!.mkdirs() } else super.getDatabasePath(name)
+            override fun getSharedPreferences(name: String, mode: Int) =
+                super.getSharedPreferences(if(isolatedData)"$namespace-$name" else name,mode)
         }
         val store=OtaStore(File(root,"ota"));val installed=OtaStore(File(host.filesDir,"ota"))
         // Same filesystem/UID: unchanged weights need neither copying nor downloading.

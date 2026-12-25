@@ -34,6 +34,11 @@ class ReviewViewModel(
             PostReadParser.identifier(originalDraft!!.cin)!=PostReadParser.identifier(patientSession.patient.cin),
     ))
     val state = _state.asStateFlow()
+    fun markFieldSeen(key:String) {
+        val draft=_state.value.draft ?: return
+        if(key !in draft.lowConfidenceKeys || key in draft.seenFieldKeys)return
+        _state.value=_state.value.copy(draft=draft.copy(seenFieldKeys=draft.seenFieldKeys+key))
+    }
 
     fun update(key: String, value: String) {
         val draft=_state.value.draft ?: return

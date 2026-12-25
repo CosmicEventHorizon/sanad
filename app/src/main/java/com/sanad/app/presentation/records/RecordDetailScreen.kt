@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
@@ -38,7 +39,7 @@ fun RecordDetailScreen(id:String,viewModel:RecordsViewModel,onBack:()->Unit) {
                 remember(current.createdAt,locale) { DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT,locale).format(Date(current.createdAt)) })
             record?.let { item->
                 val labels=formFieldLabels(item.formType)
-                val values=remember(item.formType,item.fields) { com.sanad.app.domain.schema.SchemaFields.types.getValue(item.formType).keys.associateWith { "" }+item.fields }
+                val values=remember(item.formType,item.fields,item.review) { com.sanad.app.domain.schema.SchemaFields.types.getValue(item.formType).keys.associateWith { "" }+item.displayFields }
                 val flags=remember(item.formType,values) { com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(item.formType,values).keys }
                 val groups=remember(item.formType,values.keys) { FormFieldGroups.build(item.formType,values.keys) }
                 var expanded by rememberSaveable(id) { mutableStateOf<String?>(null) }
@@ -59,8 +60,10 @@ fun RecordDetailScreen(id:String,viewModel:RecordsViewModel,onBack:()->Unit) {
                         FormDataHeader { focus.clearFocus();expanded=null;collapseToken++;scope.launch { list.animateScrollToItem(0) } }
                     }
                     items(groups,key={it.id}) { group->
-                        FormFieldGroupPanel(group,values,flags,labels,expanded==group.id,{expanded=if(expanded==group.id)null else group.id},collapseToken) { key->
+                        FormFieldGroupPanel(group,values,flags-item.review?.seenKeys.orEmpty(),labels,expanded==group.id,{expanded=if(expanded==group.id)null else group.id},collapseToken) { key->
+                            Box(Modifier.fillMaxWidth().testTag("saved-field-$key").fieldSeen(key,key in flags && key !in item.review?.seenKeys.orEmpty(),{ viewModel.markFieldSeen(id,it) })) {
                             DetailRow(labels[key] ?: readableFieldLabel(key),values[key].orEmpty(),key in flags)
+                            }
                         }
                     }
                 }

@@ -8,27 +8,66 @@ import org.junit.Assert.*
 import org.junit.Test
 import com.sanad.app.domain.service.IRecordImageStore
 class RecordServiceTest {
-    @Test fun partialDatesNeverBecomeInventedYearsOrTriggerImageWrites() = runTest {
+    @Test fun partialDatesSaveWithoutInventingYearsAndRemainReadable() = runTest {
         val records=FakeRecords();val images=FakeImages();val service=RecordService(records,PatientService(FakePatients()),images)
         val draft=RecordDraft(cin="AB12",formType="NeonateEarlyPN",sourceImageUri="content://camera/one",
             formFields=mapOf("consultation_date" to "24/05","weight_g" to "2.6 kg"))
-        try { service.saveVerified(draft);fail("Partial dates need their actual year") }
-        catch(e:IllegalArgumentException) { assertTrue(e.message.orEmpty().contains("consultation_date")) }
-        assertNull(records.saved);assertTrue(images.sources.isEmpty())
+        val id=service.saveVerified(draft)
+        assertEquals("",records.saved?.fields?.get("consultation_date"))
+        assertEquals("24/05",service.get(id)?.displayFields?.get("consultation_date"))
+        assertFalse(records.saved!!.reviewStatus);assertEquals(listOf("content://camera/one"),images.sources)
         service.saveVerified(draft.copy(formFields=draft.formFields+("consultation_date" to "24/05/2026")))
         assertEquals("2026-05-24",records.saved?.fields?.get("consultation_date"))
         assertEquals("2600",records.saved?.fields?.get("weight_g"))
     }
-    @Test fun malformedNumbersAreRejectedButConfirmedOutliersRemainSaveable() = runTest {
+    @Test fun malformedNumbersSaveSeparatelyFromTypedColumnsAndOutliersRemainSaveable() = runTest {
         val records=FakeRecords();val service=RecordService(records,PatientService(FakePatients()))
         val key="PregnancyVisit[0].platelets_per_ul"
-        try { service.saveVerified(RecordDraft(cin="AB12",formType="Pregnancy",formFields=mapOf(key to "2Z0")));fail("Letters must not reach a numeric column") }
-        catch(_:IllegalArgumentException) { }
-        assertNull(records.saved)
+        val id=service.saveVerified(RecordDraft(cin="AB12",formType="Pregnancy",formFields=mapOf(key to "2Z0")))
+        assertEquals("",records.saved?.fields?.get(key))
+        assertEquals("2Z0",service.get(id)?.displayFields?.get(key));assertFalse(records.saved!!.reviewStatus)
         service.saveVerified(RecordDraft(cin="AB12",formType="Pregnancy",formFields=mapOf(key to "270")))
         assertEquals("270",records.saved?.fields?.get(key))
         service.saveVerified(RecordDraft(cin="AB12",formType="Pregnancy",formFields=mapOf(key to "270 ×10^9/L")))
         assertEquals("270000",records.saved?.fields?.get(key))
+    }
+    @Test fun seeingAllFlaggedFieldsReviewsRecordEvenIfValueRemainsUnusual() = runTest {
+        val records=FakeRecords();val store=com.sanad.app.domain.service.MemoryRecordReviewStore()
+        val service=RecordService(records,PatientService(FakePatients()),reviews=store)
+        val fields=mapOf("consultation_date" to "24/05","weight_g" to "99999999")
+        val id=service.saveVerified(RecordDraft(cin="AB12",formType="NeonateEarlyPN",formFields=fields))
+        assertFalse(service.get(id)!!.reviewStatus)
+        service.markFieldSeen(id,"consultation_date");assertFalse(service.get(id)!!.reviewStatus)
+        service.markFieldSeen(id,"weight_g");assertTrue(service.get(id)!!.reviewStatus)
+        assertEquals("24/05",service.get(id)!!.displayFields["consultation_date"])
+        assertEquals("99999999",service.get(id)!!.fields["weight_g"])
+        val reopened=RecordService(records,PatientService(FakePatients()),reviews=store)
+        assertTrue(reopened.get(id)!!.reviewStatus)
+        assertEquals(setOf("consultation_date","weight_g"),reopened.get(id)!!.review!!.seenKeys)
+    }
+    @Test fun fieldsSeenBeforeSavingProduceReviewedRecordWithoutCorrections() = runTest {
+        val records=FakeRecords();val service=RecordService(records,PatientService(FakePatients()))
+        val id=service.saveVerified(RecordDraft(cin="AB12",formType="NeonateEarlyPN",
+            formFields=mapOf("consultation_date" to "24/05"),seenFieldKeys=setOf("consultation_date")))
+        assertTrue(records.saved!!.reviewStatus)
+        assertEquals("24/05",service.get(id)!!.displayFields["consultation_date"])
+    }
+    @Test fun openingAnUnrelatedFieldDoesNotReviewHiddenWarnings() = runTest {
+        val records=FakeRecords();val service=RecordService(records,PatientService(FakePatients()))
+        val id=service.saveVerified(RecordDraft(cin="AB12",formType="NeonateEarlyPN",formFields=mapOf("consultation_date" to "24/05")))
+        service.markFieldSeen(id,"weight_g")
+        assertFalse(service.get(id)!!.reviewStatus)
+        assertTrue(service.get(id)!!.review!!.seenKeys.isEmpty())
+    }
+    @Test fun persistedSeenProgressRepairsInterruptedDatabaseFlagUpdate() = runTest {
+        val records=FakeRecords();val store=com.sanad.app.domain.service.MemoryRecordReviewStore()
+        val service=RecordService(records,PatientService(FakePatients()),reviews=store)
+        val id=service.saveVerified(RecordDraft(cin="AB12",formType="NeonateEarlyPN",formFields=mapOf("consultation_date" to "24/05")))
+        val pending=store.read(id)!!
+        store.write(id,pending.copy(seenKeys=pending.requiredKeys))
+        assertFalse(records.saved!!.reviewStatus)
+        assertTrue(service.get(id)!!.reviewStatus)
+        assertTrue(records.saved!!.reviewStatus)
     }
     @Test fun reviewCommitsPatientRecordAndFieldsTogether() = runTest {
         val patients=FakePatients();val records=FakeRecords();val service=RecordService(records,PatientService(patients))

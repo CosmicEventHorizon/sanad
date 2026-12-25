@@ -38,6 +38,16 @@ class SupabaseSyncTest {
         val details=SupabasePayload.rows(sample(FormType.RecordDetails)).getValue("RecordDetails").single()
         assertEquals(false,details.getBoolean("high_risk_pregnancy"))
     }
+    @Test fun rawUnrepresentableReadingsStayOutOfTypedPayloadAndReviewFlagIsPreserved() {
+        val item=sample(FormType.NeonateEarlyPN).let { it.copy(
+            record=it.record.copy(reviewStatus=false),fields=it.fields+("consultation_date" to ""),
+            review=com.sanad.app.domain.service.RecordReview(mapOf("consultation_date" to "24/05"),setOf("consultation_date"))) }
+        val pending=SupabasePayload.rows(item)
+        assertTrue(pending.getValue("NeonateEarlyPN").single().isNull("consultation_date"))
+        assertFalse(pending.getValue("Record").single().getBoolean("review_status"))
+        assertTrue(SupabasePayload.rows(item.copy(record=item.record.copy(reviewStatus=true))).getValue("Record").single().getBoolean("review_status"))
+        assertEquals("24/05",item.displayFields["consultation_date"])
+    }
     @Test fun liveDatabaseRoundTripAllEightFormsAndAllThirteenTables() {
         assumeTrue("Live project tests are explicitly opt in",System.getenv("SANAD_SUPABASE_LIVE")=="1")
         val client=SupabaseClient(SupabaseConfig.DEFAULT)

@@ -62,6 +62,7 @@ import com.sanad.app.presentation.components.SectionTitle
 import com.sanad.app.presentation.components.formFieldLabels
 import com.sanad.app.presentation.components.ParsedDateField
 import com.sanad.app.presentation.components.ParsedFieldHeader
+import com.sanad.app.presentation.components.fieldSeen
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -135,10 +136,11 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                     }
                 }
                 itemsIndexed(groups,key={ _,group -> group.id }) { index,group ->
-                    FormFieldGroupPanel(group,draft.formFields,draft.lowConfidenceKeys,labels,expanded==group.id,{
+                    FormFieldGroupPanel(group,draft.formFields,draft.lowConfidenceKeys-draft.seenFieldKeys,labels,expanded==group.id,{
                         expanded=if(expanded==group.id)null else group.id
                         if(expanded!=null)scope.launch { list.animateScrollToItem(index+1) }
                     },collapseToken=collapseToken) { key ->
+                        Box(Modifier.fillMaxWidth().fieldSeen(key,key in draft.lowConfidenceKeys && key !in draft.seenFieldKeys,viewModel::markFieldSeen)) {
                         val value=draft.formFields[key].orEmpty()
                         if(types[key]=="BOOLEAN") {
                             Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -156,6 +158,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                             labelText=labels[key] ?: readableFieldLabel(key),
                             keyboardType=when(types[key]) { "INTEGER"->KeyboardType.Number;"REAL"->KeyboardType.Decimal;else->KeyboardType.Text },
                             onCommit=viewModel::normalize)
+                        }
                     }
                 }
             }
@@ -165,7 +168,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                 Button(
                     onClick = viewModel::save,
                     enabled = !state.saving,
-                    modifier = Modifier.fillMaxWidth().padding(20.dp).height(56.dp).navigationBarsPadding(),
+                    modifier = Modifier.fillMaxWidth().padding(20.dp).height(56.dp).navigationBarsPadding().testTag("review-save"),
                     shape = RoundedCornerShape(5.dp),
                 ) {
                     if (state.saving) CircularProgressIndicator(Modifier.height(22.dp), strokeWidth = 2.dp, color = Color.White)

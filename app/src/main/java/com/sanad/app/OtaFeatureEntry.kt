@@ -5,6 +5,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberCompositionContext
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.activity.compose.LocalActivityResultRegistryOwner
@@ -20,9 +27,14 @@ import com.sanad.runtime.HOST_API
 import com.sanad.runtime.OtaAssets
 import com.sanad.app.infrastructure.assets.AndroidFormAssetCatalog
 import org.json.JSONObject
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /** The entire existing UI and pipeline live in this downloadable module. */
 class OtaFeatureEntry : FeatureEntry {
+    private val cleanup = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     override val apiVersion = HOST_API
     override fun validate(context: Context) {
         val assets = OtaAssets(context)
@@ -64,14 +76,34 @@ class OtaFeatureEntry : FeatureEntry {
         val activityResults=checkNotNull(LocalActivityResultRegistryOwner.current)
         val backDispatcher=checkNotNull(LocalOnBackPressedDispatcherOwner.current)
         val owner = remember(context) { object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() } }
-        DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
         val container = remember(context) { AppContainer(context) }
-        DisposableEffect(container) { onDispose { container.close() } }
         val factory = remember(container) { SanadViewModelFactory(container) }
-        CompositionLocalProvider(LocalContext provides context, LocalConfiguration provides context.resources.configuration,
-            LocalViewModelStoreOwner provides owner,LocalActivityResultRegistryOwner provides activityResults,
-            LocalOnBackPressedDispatcherOwner provides backDispatcher) {
-            SanadTheme { SanadNavigation(factory) }
+        DisposableEffect(owner, container, factory) {
+            onDispose {
+                owner.viewModelStore.clear()
+                // Room's observer cleanup is asynchronous. Wait for cancelled
+                // collectors and sync work before closing their database.
+                cleanup.launch { factory.awaitCleared(); container.shutdown() }
+            }
+        }
+        val composition = rememberCompositionContext()
+        // Popups/dialogs create a new Android composition from their parent View's
+        // Context. A LocalContext override alone leaves that View using host-only
+        // resources. Give the feature its own View so every window uses its APK.
+        key(context) {
+            AndroidView(modifier = Modifier.fillMaxSize(), factory = {
+                ComposeView(context).apply {
+                    setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+                    setParentCompositionContext(composition)
+                    setContent {
+                        CompositionLocalProvider(LocalContext provides context, LocalConfiguration provides context.resources.configuration,
+                            LocalViewModelStoreOwner provides owner, LocalActivityResultRegistryOwner provides activityResults,
+                            LocalOnBackPressedDispatcherOwner provides backDispatcher) {
+                            SanadTheme { SanadNavigation(factory) }
+                        }
+                    }
+                }
+            })
         }
     }
 }

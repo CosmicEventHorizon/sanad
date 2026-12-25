@@ -2,6 +2,9 @@ package com.sanad.app.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.joinAll
 import com.sanad.app.di.AppContainer
 import com.sanad.app.application.services.*
 import com.sanad.app.presentation.records.RecordsViewModel
@@ -16,6 +19,8 @@ class SanadViewModelFactory(
     private val patients: PatientService,
     private val lastSyncedAt: kotlinx.coroutines.flow.StateFlow<Long?> = kotlinx.coroutines.flow.MutableStateFlow(null),
 ): ViewModelProvider.Factory {
+    private val jobs = mutableListOf<Job>()
+    suspend fun awaitCleared() { jobs.toList().joinAll() }
     constructor(container: AppContainer): this(container.scanWorkflowService,container.recordService,container.patientSessionService,container.patientService,container.lastSyncedAt)
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T = when {
@@ -24,5 +29,5 @@ class SanadViewModelFactory(
         modelClass.isAssignableFrom(RecordsViewModel::class.java) -> RecordsViewModel(records)
         modelClass.isAssignableFrom(PatientSessionViewModel::class.java) -> PatientSessionViewModel(sessions,patients,workflow,records,lastSyncedAt)
         else -> error("Unknown ViewModel: ${modelClass.name}")
-    } as T
+    }.also { jobs += checkNotNull(it.viewModelScope.coroutineContext[Job]) } as T
 }

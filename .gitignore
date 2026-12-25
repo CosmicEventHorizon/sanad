@@ -8,11 +8,19 @@
 !/launcher/
 !/runtime/
 !/gradle/
+!/docs/
 !/settings.gradle.kts
 !/build.gradle.kts
 !/gradle.properties
 !/gradlew
 !/gradlew.bat
+
+/docs/**
+!/docs/README.md
+!/docs/database/
+!/docs/database/DATABASE_SCHEMA.md
+!/docs/database/DATABASE_SCHEMA.drawio
+!/docs/database/postgresql.sql
 
 *.iml
 /.gradle/

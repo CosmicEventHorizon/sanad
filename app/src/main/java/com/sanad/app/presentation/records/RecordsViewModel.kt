@@ -23,4 +23,11 @@ class RecordsViewModel(private val service: RecordService) : ViewModel() {
 
     fun setQuery(value: String) { _query.value = value }
     fun load(id: String) { viewModelScope.launch { _selected.value = service.get(id) } }
+    fun markFieldSeen(id:String,key:String) {
+        viewModelScope.launch {
+            runCatching { service.markFieldSeen(id,key) }.onSuccess { item->
+                if(_selected.value?.id==id && item!=null)_selected.value=item
+            }
+        }
+    }
 }

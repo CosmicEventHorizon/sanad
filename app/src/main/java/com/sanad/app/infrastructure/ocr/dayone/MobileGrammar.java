@@ -45,7 +45,22 @@ public final class MobileGrammar {
         else if(type.equals("boolean")){String v=fold(text.replaceFirst("^[123]\\s*[:.)-]\\s*",""));if(Arrays.asList("yes","oui","true","1","نعم","checked","x").contains(v))out.put("value",true);else if(Arrays.asList("no","non","false","0","لا","unchecked").contains(v))out.put("value",false);else issue(out,"UNRECOGNIZED_BOOLEAN");}
         else if(type.equals("enum")||type.equals("array")){
             JSONArray allowed=type.equals("array")?rule.getJSONObject("items").getJSONArray("values"):rule.getJSONArray("values"),values=new JSONArray();
-            for(String part:text.split(type.equals("array")?"[,;،]":"(?!)")){String f=fold(part.replace('_',' ')),found=null;for(int i=0;i<allowed.length();i++)if(f.equals(fold(allowed.getString(i).replace('_',' '))))found=allowed.getString(i);JSONObject aliases=config.getJSONObject("aliases");for(Iterator<String> it=aliases.keys();it.hasNext();){String a=it.next();if(f.equals(fold(a))&&contains(allowed,aliases.getString(a)))found=aliases.getString(a);}if(found!=null)values.put(found);else issue(out,"UNRECOGNIZED_OPTION");}
+            for(String part:text.split(type.equals("array")?"[,;،]":"(?!)")) {
+                String f=fold(part.replace('_',' ')),found=null;
+                for(int i=0;i<allowed.length();i++)
+                    if(f.equals(fold(allowed.getString(i).replace('_',' '))))found=allowed.getString(i);
+                JSONObject aliases=config.getJSONObject("aliases");
+                for(Iterator<String> it=aliases.keys();it.hasNext();) {
+                    String a=it.next();
+                    if(f.equals(fold(a))) {
+                        // Aliases are shared by forms with different enum casing.
+                        // Return the declared value, never the alias's spelling.
+                        for(int i=0;i<allowed.length();i++)
+                            if(allowed.getString(i).equalsIgnoreCase(aliases.getString(a)))found=allowed.getString(i);
+                    }
+                }
+                if(found!=null)values.put(found);else issue(out,"UNRECOGNIZED_OPTION");
+            }
             if(type.equals("array"))out.put("value",values);else if(values.length()==1)out.put("value",values.get(0));
         }else{out.put("value",text);if(text.length()>rule.optInt("max_length",500))issue(out,"TEXT_TOO_LONG");if(rule.has("pattern")&&!Pattern.matches(rule.getString("pattern"),text))issue(out,"INVALID_FIELD_PATTERN");if(text.indexOf('\ufffd')>=0)issue(out,"CORRUPTED_TEXT");}
         return review(out);
