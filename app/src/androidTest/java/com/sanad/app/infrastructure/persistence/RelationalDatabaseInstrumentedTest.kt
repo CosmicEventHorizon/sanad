@@ -99,7 +99,7 @@ class RelationalDatabaseInstrumentedTest {
             }
             sql.version=2
         }
-        val db=Room.databaseBuilder(context,SanadDatabase::class.java,name).addMigrations(RelationalMigration(context,2)).build()
+        val db=Room.databaseBuilder(context,SanadDatabase::class.java,name).addMigrations(RelationalMigration(context,2),RecordDataMigration()).build()
         try {
             val dao=db.schemaDao();assertEquals("AB123",dao.getPatient("identified")?.cin)
             assertNotNull(dao.getMotherHistory("history"));assertNotNull(dao.getDelivery("delivery"));assertNull(dao.getRecord("archived"))

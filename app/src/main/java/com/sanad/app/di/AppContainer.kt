@@ -23,7 +23,7 @@ import com.sanad.app.infrastructure.persistence.repository.PatientRepository
 
 class AppContainer(context: Context) : AutoCloseable {
     private val database = Room.databaseBuilder(context, SanadDatabase::class.java, "sanad.db")
-        .addMigrations(com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 1), com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 2), com.sanad.app.infrastructure.persistence.database.RecordImagesMigration(context))
+        .addMigrations(com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 1), com.sanad.app.infrastructure.persistence.database.RelationalMigration(context, 2), com.sanad.app.infrastructure.persistence.database.RecordImagesMigration(context), com.sanad.app.infrastructure.persistence.database.RecordDataMigration())
         .addCallback(object : androidx.room.RoomDatabase.Callback() {
             override fun onCreate(db: androidx.sqlite.db.SupportSQLiteDatabase) { com.sanad.app.infrastructure.persistence.database.SchemaSql.installChecks(db) }
         })

@@ -11,3 +11,6 @@ entries use child tables. Original scan references belong to the record.
 
 Saving does not require review. `review_status` is true when every flagged
 field has been shown on screen, or no fields needed review.
+
+`Record.record_data` stores the original recognition snapshot as JSON text, before
+field parsing, corrections or review. Existing records without a snapshot use `{}`.

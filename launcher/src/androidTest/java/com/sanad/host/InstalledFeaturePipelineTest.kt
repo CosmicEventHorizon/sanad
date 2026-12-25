@@ -53,6 +53,7 @@ class InstalledFeaturePipelineTest {
                     while(cursor.moveToNext()) {
                         count++
                         for(column in 0 until cursor.columnCount) {
+                            if(InstrumentationRegistry.getArguments().getString("ignore_record_data")=="true" && cursor.getColumnName(column)=="record_data")continue
                             val value=if(cursor.isNull(column))JSONObject.NULL else cursor.getString(column)
                             hash.update(JSONArray().put(cursor.getType(column)).put(value).toString().toByteArray(Charsets.UTF_8))
                         }

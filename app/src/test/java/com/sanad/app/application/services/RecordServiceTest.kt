@@ -8,6 +8,22 @@ import org.junit.Assert.*
 import org.junit.Test
 import com.sanad.app.domain.service.IRecordImageStore
 class RecordServiceTest {
+    @Test fun originalRecognitionSnapshotSurvivesNormalizationEditsSavingAndReview() = runTest {
+        val original=listOf(RecognizedField("weight_g","2.6 kg",.8f," 2.6 kg "),RecognizedField("consultation_date","24/05",.8f,"24/05"))
+        val raw=com.sanad.app.infrastructure.ocr.RawRecordData.fromFields("NeonateEarlyPN",original)
+        val form=ProcessedForm("NeonateEarlyPN","content://scan",original,recordData=raw)
+        val draft=RecordDraft.from(form).copy(sourceImageUri=null,formFields=RecordDraft.from(form).formFields+("weight_g" to "3100"))
+        val records=FakeRecords();val service=RecordService(records,PatientService(FakePatients()))
+        val id=service.saveVerified(draft.copy(cin="AB12"))
+        assertEquals(raw,records.saved!!.record.recordData)
+        assertEquals("3100",records.saved!!.fields["weight_g"])
+        service.markFieldSeen(id,"consultation_date")
+        assertTrue(service.get(id)!!.reviewStatus)
+        assertEquals(raw,service.get(id)!!.record.recordData)
+        val payload=com.sanad.app.infrastructure.sync.SupabasePayload.rows(service.get(id)!!)
+        assertEquals(raw,payload.getValue("Record").single().getString("record_data"))
+        assertEquals(" 2.6 kg ",org.json.JSONObject(raw).getJSONObject("fields").getJSONObject("weight_g").getString("raw_value"))
+    }
     @Test fun partialDatesSaveWithoutInventingYearsAndRemainReadable() = runTest {
         val records=FakeRecords();val images=FakeImages();val service=RecordService(records,PatientService(FakePatients()),images)
         val draft=RecordDraft(cin="AB12",formType="NeonateEarlyPN",sourceImageUri="content://camera/one",

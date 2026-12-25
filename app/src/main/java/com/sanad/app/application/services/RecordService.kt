@@ -87,7 +87,7 @@ class RecordService(private val repository: IRecordRepository,private val patien
         val review=RecordReview(raw,required,draft.seenFieldKeys.intersect(required))
         try {
             reviews.write(id,review)
-            repository.save(patient,Record(id,patient.id,type,reviewStatus=review.reviewed,recordImages=savedImages),fields)
+            repository.save(patient,Record(id,patient.id,type,reviewStatus=review.reviewed,recordImages=savedImages,recordData=draft.recordData),fields)
         } catch (failure: Exception) {
             withContext(NonCancellable) {
                 // A cancellation after commit must not remove an image already referenced by Room.

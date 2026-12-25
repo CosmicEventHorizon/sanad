@@ -14,4 +14,5 @@ data class RecordEntity(
     val created_at: Long,
     @ColumnInfo(defaultValue = "0") val review_status: Boolean = false,
     val record_images: List<String>? = null,
+    @ColumnInfo(defaultValue = "'{}'") val record_data: String = "{}",
 )

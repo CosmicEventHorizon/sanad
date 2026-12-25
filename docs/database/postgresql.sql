@@ -34,6 +34,7 @@ CREATE TABLE public."Record" (
     created_at TIMESTAMP NOT NULL,
     review_status BOOLEAN NOT NULL DEFAULT false,
     record_images TEXT[],
+    record_data TEXT NOT NULL,
     FOREIGN KEY (patient_id) REFERENCES public."Patient"(id)
 );
 

@@ -20,9 +20,11 @@ data class ProcessedForm(
     val fields: List<RecognizedField>,
     val formTypeNeedsReview: Boolean = false,
     val pageAlignmentNeedsReview: Boolean = false,
+    val recordData: String = "{}",
 )
 
 data class FormProcessingResult(
     val fields: List<RecognizedField>,
     val pageAlignmentNeedsReview: Boolean = false,
+    val recordData: String? = null,
 )

@@ -59,7 +59,8 @@ object SupabasePayload {
         val result=linkedMapOf(
             "Patient" to listOf(patient(p)),
             "Record" to listOf(JSONObject().put("id",item.id).put("patient_id",p.id).put("form_type",item.formType)
-                .put("created_at",DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(Instant.ofEpochMilli(item.createdAt).atOffset(ZoneOffset.UTC))).put("review_status",item.reviewStatus))
+                .put("created_at",DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(Instant.ofEpochMilli(item.createdAt).atOffset(ZoneOffset.UTC))).put("review_status",item.reviewStatus)
+                .put("record_data",item.record.recordData))
         )
         val types=SchemaFields.types.getValue(item.formType)
         val fields=FieldValues(item.fields)

@@ -14,9 +14,8 @@ import java.io.File
 import java.io.FileNotFoundException
 import java.security.MessageDigest
 
-/** Local review metadata; the relational schema and original scans stay unchanged.
- * TODO(sync-review-readings): back up unrepresentable readings to private Storage.
- * Remote typed columns remain null for these readings; original scans already sync.
+/** Pending values and seen-field progress. Original model readings sync separately
+ * through Record.record_data; typed columns remain null for unrepresentable values.
  */
 class AndroidRecordReviewStore(context:Context): IRecordReviewStore {
     private val root=File(context.filesDir,"record-review")

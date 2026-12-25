@@ -20,12 +20,13 @@ class RecordRepository(private val database: SanadDatabase): IRecordRepository {
         val prior=dao.getRecord(record.id)
         require(prior==null || prior.form_type==record.formType) { "A Record's form type cannot change" }
         dao.putPatient(patient.entity())
-        dao.putRecord(RecordEntity(record.id,record.patientId,record.formType,record.createdAt,record.reviewStatus,record.recordImages))
+        // Raw recognition is a first-write snapshot, independent of later edits/review.
+        dao.putRecord(RecordEntity(record.id,record.patientId,record.formType,record.createdAt,record.reviewStatus,record.recordImages,prior?.record_data ?: record.recordData))
         FormRows.write(dao,record.formType,record.id,fields)
         // Record and its concrete subtype commit atomically, or both roll back.
     }
     override suspend fun findById(id: String): RecordWithForm? = database.withTransaction {
-        dao.getRecord(id)?.let { row -> RecordWithForm(Record(row.id,row.patient_id,row.form_type,row.created_at,row.review_status,row.record_images),checkNotNull(dao.getPatient(row.patient_id)).domain(),FormRows.read(dao,row.form_type,row.id)) }
+        dao.getRecord(id)?.let { row -> RecordWithForm(Record(row.id,row.patient_id,row.form_type,row.created_at,row.review_status,row.record_images,row.record_data),checkNotNull(dao.getPatient(row.patient_id)).domain(),FormRows.read(dao,row.form_type,row.id)) }
     }
     override fun observeAll() = dao.records().map { rows -> rows.mapNotNull { findById(it.id) } }
     override fun search(query: String) = observeAll().map { rows -> rows.filter { record -> listOf(record.patient.cin,record.patientName,record.patientId,record.visitDate,record.formType).any { it.contains(query,ignoreCase=true) } } }

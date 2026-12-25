@@ -11,6 +11,7 @@ results, and save patient records with their original scans.
 - Eight form types with Latin and Arabic handwriting recognition.
 - Patient records stored locally in Room, with Supabase synchronization.
 - Original scan viewer with pinch zoom.
+- Original recognition JSON saved in Room and synced for training.
 - Background OTA downloads for models, configuration and app features.
 
 ## Build

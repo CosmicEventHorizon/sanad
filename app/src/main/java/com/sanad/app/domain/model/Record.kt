@@ -1,7 +1,7 @@
 package com.sanad.app.domain.model
 import com.sanad.app.domain.schema.FormType
 
-data class Record(val id: String, val patientId: String, val formType: FormType, val createdAt: Long = System.currentTimeMillis(), val reviewStatus: Boolean = false, val recordImages: List<String>? = null)
+data class Record(val id: String, val patientId: String, val formType: FormType, val createdAt: Long = System.currentTimeMillis(), val reviewStatus: Boolean = false, val recordImages: List<String>? = null, val recordData: String = "{}")
 /** Reconstructed read model; never persisted as a JSON payload. */
 data class RecordWithForm(val record: Record, val patient: Patient, val fields: Map<String,String>, val review: com.sanad.app.domain.service.RecordReview? = null) {
     val displayFields get() = fields + review?.rawValues.orEmpty()

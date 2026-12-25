@@ -16,8 +16,9 @@
 | `patient_id` | `TEXT` | Yes | FK → Patient.id |
 | `form_type` | `ENUM` | Yes | Values: RecordDetails, MotherHistory, Pregnancy, Delivery, MotherEarlyPP, NeonateEarlyPN, MotherLatePP, NeonateLatePN |
 | `created_at` | `TIMESTAMP` | Yes | - |
-| `review_status` | `BOOLEAN` | Yes | DEFAULT false; False until human review is completed. |
+| `review_status` | `BOOLEAN` | Yes | DEFAULT false |
 | `record_images` | `TEXT[]` | No | - |
+| `record_data` | `TEXT` | Yes | Raw recognition JSON. |
 
 ## RecordDetails
 

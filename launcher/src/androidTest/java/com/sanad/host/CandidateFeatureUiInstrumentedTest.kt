@@ -305,13 +305,27 @@ class CandidateFeatureUiInstrumentedTest {
             compose.onNodeWithText(title(form),ignoreCase=true).assertExists()
             compose.onNodeWithTag("collapse-all").performClick()
             compose.onNodeWithTag("review-save").performClick()
-            compose.waitUntil(30000) {
+            try { compose.waitUntil(30000) {
                 compose.onAllNodesWithTag("patient-scan").fetchSemanticsNodes().isNotEmpty() ||
                     compose.onAllNodesWithTag("review-error").fetchSemanticsNodes().isNotEmpty()
+            } } catch(error:Exception) {
+                instrumentation.sendStatus(0,android.os.Bundle().apply {
+                    putString("stream","SAVE_TIMEOUT=$form\n"+compose.onRoot().printToString())
+                });throw error
             }
             val errors=compose.onAllNodesWithTag("review-error").fetchSemanticsNodes()
             assertTrue("Cannot save $form: "+errors.joinToString { it.config.toString() },errors.isEmpty())
             waitFor("patient-scan",30000)
+            android.database.sqlite.SQLiteDatabase.openDatabase(context.getDatabasePath("sanad.db").absolutePath,null,
+                android.database.sqlite.SQLiteDatabase.OPEN_READONLY).use { db ->
+                db.rawQuery("SELECT record_data FROM `Record` WHERE form_type = ? ORDER BY created_at DESC LIMIT 1",arrayOf(form)).use { cursor ->
+                    assertTrue(cursor.moveToFirst());val snapshot=org.json.JSONObject(cursor.getString(0))
+                    assertEquals(form,snapshot.getString("form_type"))
+                    assertEquals("before_field_processing",snapshot.getString("stage"))
+                    assertTrue(snapshot.getJSONObject("fields").length()>0)
+                    assertTrue(snapshot.getJSONArray("observations").length()>0)
+                }
+            }
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("patient-folder-$form"))
             compose.onNodeWithTag("patient-folder-$form").performClick()
             val record=SemanticsMatcher("saved form row") { it.config.contains(SemanticsProperties.TestTag) && it.config[SemanticsProperties.TestTag].startsWith("patient-form-") }

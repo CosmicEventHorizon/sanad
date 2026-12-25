@@ -45,8 +45,10 @@ class CandidateCloudInstrumentedTest {
             upsert(client,"Patient",JSONObject().put("id",patient).put("cin",cin).put("first_name","Release test"))
             for(form in forms) {
                 val record="$patient-$form"
+                val snapshot=JSONObject().put("schema_version",1).put("form_type",form)
+                    .put("raw_text"," 2Z0\nعائشة ").toString()
                 upsert(client,"Record",JSONObject().put("id",record).put("patient_id",patient).put("form_type",form)
-                    .put("created_at","2026-12-25T00:00:00").put("review_status",false))
+                    .put("created_at","2026-12-25T00:00:00").put("review_status",false).put("record_data",snapshot))
                 val row=JSONObject().put("id",record).put("record_id",record)
                 if(form=="MotherHistory")row.put("cin",cin)
                 upsert(client,form,row,"record_id")
@@ -54,8 +56,10 @@ class CandidateCloudInstrumentedTest {
                 assertEquals(1,result.length());assertEquals(record,result.getJSONObject(0).getString("record_id"))
                 assertFalse(JSONArray(String(request(client,"GET","/rest/v1/Record?id=eq.$record&select=review_status"))).getJSONObject(0).getBoolean("review_status"))
                 upsert(client,"Record",JSONObject().put("id",record).put("patient_id",patient).put("form_type",form)
-                    .put("created_at","2026-12-25T00:00:00").put("review_status",true))
+                    .put("created_at","2026-12-25T00:00:00").put("review_status",true).put("record_data",snapshot))
                 assertTrue(JSONArray(String(request(client,"GET","/rest/v1/Record?id=eq.$record&select=review_status"))).getJSONObject(0).getBoolean("review_status"))
+                val stored=JSONArray(String(request(client,"GET","/rest/v1/Record?id=eq.$record&select=record_data"))).getJSONObject(0)
+                assertTrue(stored.get("record_data") is String);assertEquals(snapshot,stored.getString("record_data"))
             }
             client.javaClass.getMethod("uploadScan",String::class.java,File::class.java).invoke(client,scan,file)
             assertArrayEquals(file.readBytes(),request(client,"GET","/storage/v1/object/authenticated/sanad-scans/$scan"))

@@ -21,12 +21,15 @@ class ScanService(
             return ProcessedForm(formType,imageUri,
                 com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,
                     com.sanad.app.infrastructure.ocr.PostReadParser.fields(formType,result.fields)),
-                formTypeNeedsReview=classification.needsReview,pageAlignmentNeedsReview=result.pageAlignmentNeedsReview)
+                formTypeNeedsReview=classification.needsReview,pageAlignmentNeedsReview=result.pageAlignmentNeedsReview,
+                recordData=result.recordData ?: com.sanad.app.infrastructure.ocr.RawRecordData.fromFields(formType,result.fields))
         }
         val rawText = recognitionService.recognizeText(imageUri)
+        val rawFields=extractionService.extract(rawText,formType)
         return ProcessedForm(formType,imageUri,
             com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,
-                com.sanad.app.infrastructure.ocr.PostReadParser.fields(formType,extractionService.extract(rawText,formType))),
-            formTypeNeedsReview=classification.needsReview)
+                com.sanad.app.infrastructure.ocr.PostReadParser.fields(formType,rawFields)),
+            formTypeNeedsReview=classification.needsReview,
+            recordData=com.sanad.app.infrastructure.ocr.RawRecordData.fromFields(formType,rawFields,rawText))
     }
 }

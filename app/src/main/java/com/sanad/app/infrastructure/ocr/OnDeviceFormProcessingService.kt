@@ -81,6 +81,7 @@ class OnDeviceFormProcessingService(
             }
             try {
             val configuration = loadConfiguration(formType)
+            val rawData=RawRecordData(formType,com.sanad.runtime.OtaStore(java.io.File(context.filesDir,"ota")).active()?.release)
             val original = openBitmap(imageUri)
             val decoded = OnDeviceDocumentOrientation(context, environment).correct(original)
             if (decoded !== original) original.recycle()
@@ -226,7 +227,11 @@ class OnDeviceFormProcessingService(
                 try { !InkPresence.hasInk(crop) } finally { crop.recycle() }
             }
             mark("handwriting_matching")
-            val recognizedText = recognizeTextFields(source, configuration, handwritingMatches)
+            rawData.geometry(source.width,source.height,JSONObject(geometryDiagnostic),JSONObject().also { boxes ->
+                handwritingMatches.forEach { (key,box)->boxes.put(key,JSONObject().put("center_x",box.centerX).put("center_y",box.centerY)
+                    .put("width",box.width).put("height",box.height).put("angle",box.angle).put("padding",configuration.handwritingCropPadding)) }
+            })
+            val recognizedText = recognizeTextFields(source, configuration, handwritingMatches,rawData)
             mark("ocr")
             val templateRegistered = canonicalRegistered
             val registered = if (templateRegistered) null else registerFormForCheckboxes(source, observedAnchors, configuration.anchors)
@@ -248,6 +253,7 @@ class OnDeviceFormProcessingService(
                         } finally {
                             crop.recycle()
                         }
+                        rawData.checkbox(anchor.fieldId,null,probability,observable)
                         if(!observable)return@map RecognizedField(anchor.fieldId,"",0f)
                         val checked = probability >= configuration.checkboxClassifier.threshold
                         RecognizedField(
@@ -277,6 +283,7 @@ class OnDeviceFormProcessingService(
                         val checkboxProbabilities = crops.mapValues { (option, crop) ->
                             diagnosticCrop(crop,"checkbox",anchor.fieldId+"."+option.id)
                             val probability=checkboxProbability(configuration.checkboxClassifier, crop)
+                            rawData.checkbox(anchor.fieldId,option.id,probability,observable.getValue(option))
                             if(observable.getValue(option))probability else 0f
                         }
                         crops.values.forEach(Bitmap::recycle)
@@ -331,7 +338,7 @@ class OnDeviceFormProcessingService(
                 // Page uncertainty belongs to the whole scan. Preserve each
                 // field's own evidence instead of lowering every field's score.
                 FormProcessingResult(fields,initial.mode !in setOf(
-                    StandardizationMode.TEMPLATE_HOMOGRAPHY,StandardizationMode.ANCHOR_HOMOGRAPHY))
+                    StandardizationMode.TEMPLATE_HOMOGRAPHY,StandardizationMode.ANCHOR_HOMOGRAPHY),rawData.finish(fields))
             }
             } finally {
                 registered?.bitmap?.takeIf { it !== source }?.recycle()
@@ -438,12 +445,12 @@ class OnDeviceFormProcessingService(
             if (parsed.values.any { it.confidence <= .3f }) continue
             if (parsed.any { (field,value) -> field.fieldId != anchor.fieldId && updated[field.fieldId]?.value?.let { it.isNotBlank() && it != value.text } == true }) continue
             val confidence = updated[anchor.fieldId]?.confidence ?: result.confidence
-            parsed.forEach { (field,value) -> updated[field.fieldId] = RecognizedField(field.fieldId,value.text,minOf(confidence,value.confidence),result.text) }
+            parsed.forEach { (field,value) -> updated[field.fieldId] = RecognizedField(field.fieldId,value.text,minOf(confidence,value.confidence),result.unconstrainedText ?: result.text) }
         }
         return fields.map { updated.getValue(it.key) }
     }
 
-    private fun recognizeTextFields(source: Bitmap, configuration: Configuration, matches: Map<String, OrientedBox>): Map<String, PpOcrResult> {
+    private fun recognizeTextFields(source: Bitmap, configuration: Configuration, matches: Map<String, OrientedBox>,rawData:RawRecordData): Map<String, PpOcrResult> {
         val pressurePairCache=mutableMapOf<String,PpOcrResult?>()
         val fields = configuration.anchors.filter { it.type in TEXT_FIELD_TYPES && matches.containsKey(it.fieldId) }
         val routes = mutableMapOf<String, List<String>>()
@@ -458,7 +465,7 @@ class OnDeviceFormProcessingService(
             val crop=rectifyDetection(source,matches.getValue(field.fieldId),configuration.handwritingCropPadding)
             diagnosticCrop(crop,"ocr",field.fieldId)
             val mark=try { HandwrittenMarkReader.recognize(crop) } finally { crop.recycle() }
-            if(mark!=null) { results[field.fieldId]=mark;routes[field.fieldId]=emptyList() }
+            if(mark!=null) { rawData.mark(field.fieldId,mark.text,mark.confidence);results[field.fieldId]=mark;routes[field.fieldId]=emptyList() }
         }
         // Batch by reader so even mixed-script forms load each large reader once.
         for ((route, directory) in listOf("latin" to configuration.textModelDirectory, "arabic" to configuration.arabicModelDirectory, "numeric" to configuration.numericModelDirectory, "date" to configuration.dateModelDirectory)) {
@@ -479,7 +486,8 @@ class OnDeviceFormProcessingService(
                         FormOcrConfig.Engine.DAYONE -> {
                             if (fastRecognizerDelegate.isInitialized()) fastRecognizer.close()
                             activeFastDirectory = null
-                            readTextLines(crop, route) { handwritingRecognizer.recognize(it, reader.directory) }
+                            readTextLines(crop, route) { pixels -> handwritingRecognizer.recognize(pixels, reader.directory,
+                                rawReading={ text,score->rawData.ocr(field.fieldId,route,reader.directory,text,text,score,pixels.width,pixels.height) }) }
                         }
                         FormOcrConfig.Engine.PP_OCR -> {
                             if (handwritingRecognizerDelegate.isInitialized()) handwritingRecognizer.close()
@@ -501,7 +509,9 @@ class OnDeviceFormProcessingService(
                                     java.io.File(file.path+".json").writeText(JSONObject().put("field",field.fieldId).put("form",configuration.formType)
                                         .put("model",reader.directory).put("time_steps",steps).put("dictionary",org.json.JSONArray(dictionary))
                                         .put("raw",raw.text).put("confidence",raw.confidence).toString())
-                                } })
+                                } },rawReading={ greedy,decoded,score ->
+                                    rawData.ocr(field.fieldId,route,reader.directory,greedy,decoded,score,pixels.width,pixels.height)
+                                })
                             readTextLines(crop,route) { pixels->
                                 val original=readFast(pixels)
                                 if(route=="numeric" && reader.directory==FormOcrConfig.FAST_NUMERIC_DIRECTORY && field.sourceKey.endsWith("bp_mmhg") &&
@@ -568,7 +578,8 @@ class OnDeviceFormProcessingService(
                 val crop = rectifyDetection(source, matches.getValue(field.fieldId), configuration.handwritingCropPadding)
                 results[field.fieldId] = try {
                     val fallback=handwritingRecognizer.recognize(crop, specialistRetries.getValue(field.fieldId).second,
-                        retryStarted+FormOcrConfig.SPECIALIST_RETRY_BUDGET_MS)
+                        retryStarted+FormOcrConfig.SPECIALIST_RETRY_BUDGET_MS,
+                        rawReading={ text,score->rawData.ocr(field.fieldId,route,specialistRetries.getValue(field.fieldId).second,text,text,score,crop.width,crop.height) })
                     val previous=results.getValue(field.fieldId)
                     val old=FormFieldValidation.check(configuration.formType,field.fieldId,previous.text,previous.confidence)
                     val next=FormFieldValidation.check(configuration.formType,field.fieldId,fallback.text,fallback.confidence)
@@ -604,7 +615,8 @@ class OnDeviceFormProcessingService(
                             reads++
                             parts.add(fastRecognizer.recognize(line,FormOcrConfig.LATIN_HANDWRITING_DIRECTORY,useLatinPrior=true,
                                 diagnosticView={ view->diagnosticCrop(view,"ocr",field.fieldId+"_latin_handwriting_"+index) },
-                                fieldGrammar=CtcFieldGrammar(configuration.grammar,field.sourceKey)))
+                                fieldGrammar=CtcFieldGrammar(configuration.grammar,field.sourceKey),
+                                rawReading={ greedy,decoded,score->rawData.ocr(field.fieldId,"latin",FormOcrConfig.LATIN_HANDWRITING_DIRECTORY,greedy,decoded,score,line.width,line.height) }))
                         }
                         if(parts.size==lines.size) {
                             val candidate=PpOcrResult(parts.joinToString(" ") { it.text }.trim(),parts.minOf { it.confidence })

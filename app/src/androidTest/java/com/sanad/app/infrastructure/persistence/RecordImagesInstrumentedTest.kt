@@ -55,7 +55,7 @@ class RecordImagesInstrumentedTest {
    sql.execSQL("INSERT INTO MotherHistoryDelivery(id,record_id,delivery_number,newborn_weight_g) VALUES ('d','schema3-MotherHistory',1,3210)")
    sql.execSQL("INSERT INTO PregnancyVisit(id,record_id,visit_number,weight_kg) VALUES ('v','schema3-Pregnancy',1,55.5)");sql.version=3
   }
-  val db=Room.databaseBuilder(context,SanadDatabase::class.java,name).addMigrations(RecordImagesMigration(context)).build()
+  val db=Room.databaseBuilder(context,SanadDatabase::class.java,name).addMigrations(RecordImagesMigration(context),RecordDataMigration()).build()
   try {
    val sql=db.openHelper.writableDatabase
    SchemaSql.tableNames.forEach { table -> assertTrue(sql.query("SELECT COUNT(*) FROM `$table`").use { it.moveToFirst();it.getInt(0)>0 }) }

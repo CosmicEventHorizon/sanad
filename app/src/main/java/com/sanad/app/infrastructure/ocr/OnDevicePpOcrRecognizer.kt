@@ -52,7 +52,8 @@ class OnDevicePpOcrRecognizer(
     }
 
     fun recognize(bitmap: Bitmap, modelDirectory: String, numericAlphabet: String? = null, validNumeric: ((String)->Boolean)? = null, useLatinPrior: Boolean=false,useNumericBeam: Boolean=false,horizontalScale: Double=1.0,diagnosticView:((Bitmap)->Unit)?=null,fieldGrammar:CtcFieldGrammar?=null,
-                  diagnosticOutput:((FloatArray,Int,List<String>,PpOcrResult)->Unit)?=null): PpOcrResult {
+                  diagnosticOutput:((FloatArray,Int,List<String>,PpOcrResult)->Unit)?=null,
+                  rawReading:((String,String,Float)->Unit)?=null): PpOcrResult {
         val session = sessions.getOrPut(modelDirectory) {
             sessionLoader.load("$modelDirectory/recognizer.onnx")
         }
@@ -116,6 +117,8 @@ class OnDevicePpOcrRecognizer(
                         if (emitted == 0) 0f else (confidenceSum / emitted).coerceIn(0f, 1f)),
                 )
                 val logical:(String)->String=if(FormOcrConfig.isArabicDirectory(modelDirectory))ArabicCtcDecoding::logicalOrder else { text->text }
+                // Capture the greedy sequence before grammar/beam decoding or field cleanup.
+                rawReading?.invoke(text.toString(),raw.text,if(emitted==0)0f else confidenceSum/emitted)
                 diagnosticOutput?.invoke(values,timeSteps,dictionary,raw)
                 if(fieldGrammar!=null && !fieldGrammar.plausible(raw.text)) {
                     return FieldCtcDecoder.alternative(raw,values,timeSteps,dictionary,fieldGrammar,logical) ?: raw

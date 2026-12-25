@@ -1,12 +1,12 @@
 {
-  "version": 4,
+  "version": 5,
   "storage_buckets": {
     "sanad-scans": {
       "public": false
     }
   },
-  "source": "DATABASE_SCHEMA.md",
-  "source_sha256": "32944539803d2cefb00a52ff8ad3fb19a7305d2d22a96ebe81d9df6dfeaa3594",
+  "source": "docs/database/DATABASE_SCHEMA.md",
+  "source_sha256": "62677da4d7cdeb2b484414f7b4e4430829bd0e88c2926ec56c74349fe83c096b",
   "forms": [
     "RecordDetails",
     "MotherHistory",
@@ -115,7 +115,7 @@
         "name": "review_status",
         "type": "BOOLEAN",
         "required": true,
-        "notes": "DEFAULT false; False until human review is completed.",
+        "notes": "DEFAULT false",
         "values": []
       },
       {
@@ -123,6 +123,13 @@
         "type": "TEXT[]",
         "required": false,
         "notes": "-",
+        "values": []
+      },
+      {
+        "name": "record_data",
+        "type": "TEXT",
+        "required": true,
+        "notes": "Raw recognition JSON.",
         "values": []
       }
     ],

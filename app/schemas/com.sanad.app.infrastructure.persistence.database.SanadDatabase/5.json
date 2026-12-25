@@ -1,0 +1,2575 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 5,
+    "identityHash": "482b99b6840f5977697617f3d4163c27",
+    "entities": [
+      {
+        "tableName": "Patient",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `cin` TEXT NOT NULL, `first_name` TEXT, `last_name` TEXT, `date_of_birth` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cin",
+            "columnName": "cin",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "first_name",
+            "columnName": "first_name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "last_name",
+            "columnName": "last_name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "date_of_birth",
+            "columnName": "date_of_birth",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "Record",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `patient_id` TEXT NOT NULL, `form_type` TEXT NOT NULL, `created_at` INTEGER NOT NULL, `review_status` INTEGER NOT NULL DEFAULT 0, `record_images` TEXT, `record_data` TEXT NOT NULL DEFAULT '{}', PRIMARY KEY(`id`), FOREIGN KEY(`patient_id`) REFERENCES `Patient`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patient_id",
+            "columnName": "patient_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "form_type",
+            "columnName": "form_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "created_at",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "review_status",
+            "columnName": "review_status",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "record_images",
+            "columnName": "record_images",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "record_data",
+            "columnName": "record_data",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'{}'"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_Record_patient_id",
+            "unique": false,
+            "columnNames": [
+              "patient_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_Record_patient_id` ON `${TABLE_NAME}` (`patient_id`)"
+          },
+          {
+            "name": "index_Record_created_at",
+            "unique": false,
+            "columnNames": [
+              "created_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_Record_created_at` ON `${TABLE_NAME}` (`created_at`)"
+          },
+          {
+            "name": "index_Record_review_status_created_at",
+            "unique": false,
+            "columnNames": [
+              "review_status",
+              "created_at"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_Record_review_status_created_at` ON `${TABLE_NAME}` (`review_status`, `created_at`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Patient",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "patient_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "RecordDetails",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `form_number` TEXT, `region` TEXT, `province` TEXT, `health_facility_name` TEXT, `health_facility_type` TEXT, `facility_mobility` TEXT, `parturient_name` TEXT, `high_risk_pregnancy` INTEGER, `risk_factors_anemia` INTEGER, `risk_factors_metrorrhagia` INTEGER, `risk_factors_hypertension` INTEGER, `risk_factors_infection` INTEGER, `risk_factors_diabetes` INTEGER, `risk_factors_preeclampsia` INTEGER, `risk_factors_cardiopathy` INTEGER, `risk_factors_eclampsia` INTEGER, `risk_factors_other` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "form_number",
+            "columnName": "form_number",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "region",
+            "columnName": "region",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "province",
+            "columnName": "province",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "health_facility_name",
+            "columnName": "health_facility_name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "health_facility_type",
+            "columnName": "health_facility_type",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "facility_mobility",
+            "columnName": "facility_mobility",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "parturient_name",
+            "columnName": "parturient_name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "high_risk_pregnancy",
+            "columnName": "high_risk_pregnancy",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_anemia",
+            "columnName": "risk_factors_anemia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_metrorrhagia",
+            "columnName": "risk_factors_metrorrhagia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_hypertension",
+            "columnName": "risk_factors_hypertension",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_infection",
+            "columnName": "risk_factors_infection",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_diabetes",
+            "columnName": "risk_factors_diabetes",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_preeclampsia",
+            "columnName": "risk_factors_preeclampsia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_cardiopathy",
+            "columnName": "risk_factors_cardiopathy",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_eclampsia",
+            "columnName": "risk_factors_eclampsia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "risk_factors_other",
+            "columnName": "risk_factors_other",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_RecordDetails_record_id",
+            "unique": true,
+            "columnNames": [
+              "record_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_RecordDetails_record_id` ON `${TABLE_NAME}` (`record_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "MotherHistory",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `age_years` INTEGER, `cin` TEXT NOT NULL, `education_level` TEXT, `occupation` TEXT, `address` TEXT, `phone` TEXT, `spouse_name` TEXT, `spouse_occupation` TEXT, `consanguinity` INTEGER, `desired_pregnancy` INTEGER, `family_history_woman_family_hypertension` TEXT, `family_history_spouse_family_hypertension` TEXT, `family_history_woman_family_diabetes` TEXT, `family_history_spouse_family_diabetes` TEXT, `family_history_woman_family_hereditary_diseases` TEXT, `family_history_spouse_family_hereditary_diseases` TEXT, `family_history_woman_family_malformations` TEXT, `family_history_spouse_family_malformations` TEXT, `family_history_woman_family_allergies` TEXT, `family_history_spouse_family_allergies` TEXT, `woman_history_medical` TEXT, `woman_history_surgical` TEXT, `woman_history_gynecological` TEXT, `gravidity` INTEGER, `parity` INTEGER, `living_children` INTEGER, `tetanus_vaccination_dose_1` INTEGER, `tetanus_vaccination_dose_2` INTEGER, `tetanus_vaccination_dose_3` INTEGER, `tetanus_vaccination_dose_4` INTEGER, `tetanus_vaccination_dose_5` INTEGER, `rubella_vaccinated` INTEGER, `rubella_vaccination_date` TEXT, `hepatitis_b_vaccinated` INTEGER, `hepatitis_b_vaccination_date` TEXT, `cervical_smear_or_via_result` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "age_years",
+            "columnName": "age_years",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cin",
+            "columnName": "cin",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "education_level",
+            "columnName": "education_level",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "occupation",
+            "columnName": "occupation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "address",
+            "columnName": "address",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "phone",
+            "columnName": "phone",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse_name",
+            "columnName": "spouse_name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "spouse_occupation",
+            "columnName": "spouse_occupation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "consanguinity",
+            "columnName": "consanguinity",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "desired_pregnancy",
+            "columnName": "desired_pregnancy",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_woman_family_hypertension",
+            "columnName": "family_history_woman_family_hypertension",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_spouse_family_hypertension",
+            "columnName": "family_history_spouse_family_hypertension",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_woman_family_diabetes",
+            "columnName": "family_history_woman_family_diabetes",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_spouse_family_diabetes",
+            "columnName": "family_history_spouse_family_diabetes",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_woman_family_hereditary_diseases",
+            "columnName": "family_history_woman_family_hereditary_diseases",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_spouse_family_hereditary_diseases",
+            "columnName": "family_history_spouse_family_hereditary_diseases",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_woman_family_malformations",
+            "columnName": "family_history_woman_family_malformations",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_spouse_family_malformations",
+            "columnName": "family_history_spouse_family_malformations",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_woman_family_allergies",
+            "columnName": "family_history_woman_family_allergies",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_history_spouse_family_allergies",
+            "columnName": "family_history_spouse_family_allergies",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "woman_history_medical",
+            "columnName": "woman_history_medical",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "woman_history_surgical",
+            "columnName": "woman_history_surgical",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "woman_history_gynecological",
+            "columnName": "woman_history_gynecological",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "gravidity",
+            "columnName": "gravidity",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "parity",
+            "columnName": "parity",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "living_children",
+            "columnName": "living_children",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "tetanus_vaccination_dose_1",
+            "columnName": "tetanus_vaccination_dose_1",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "tetanus_vaccination_dose_2",
+            "columnName": "tetanus_vaccination_dose_2",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "tetanus_vaccination_dose_3",
+            "columnName": "tetanus_vaccination_dose_3",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "tetanus_vaccination_dose_4",
+            "columnName": "tetanus_vaccination_dose_4",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "tetanus_vaccination_dose_5",
+            "columnName": "tetanus_vaccination_dose_5",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rubella_vaccinated",
+            "columnName": "rubella_vaccinated",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rubella_vaccination_date",
+            "columnName": "rubella_vaccination_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "hepatitis_b_vaccinated",
+            "columnName": "hepatitis_b_vaccinated",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "hepatitis_b_vaccination_date",
+            "columnName": "hepatitis_b_vaccination_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cervical_smear_or_via_result",
+            "columnName": "cervical_smear_or_via_result",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_MotherHistory_record_id",
+            "unique": true,
+            "columnNames": [
+              "record_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_MotherHistory_record_id` ON `${TABLE_NAME}` (`record_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "MotherHistoryPregnancyAnomaly",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `anomaly_type` TEXT NOT NULL, `count` INTEGER, `date` TEXT, `place` TEXT, `gestational_age_weeks` REAL, `other_description` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`record_id`) REFERENCES `MotherHistory`(`record_id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anomaly_type",
+            "columnName": "anomaly_type",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "count",
+            "columnName": "count",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "place",
+            "columnName": "place",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "gestational_age_weeks",
+            "columnName": "gestational_age_weeks",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_description",
+            "columnName": "other_description",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_MotherHistoryPregnancyAnomaly_record_id_anomaly_type",
+            "unique": true,
+            "columnNames": [
+              "record_id",
+              "anomaly_type"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_MotherHistoryPregnancyAnomaly_record_id_anomaly_type` ON `${TABLE_NAME}` (`record_id`, `anomaly_type`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "MotherHistory",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "record_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "MotherHistoryDelivery",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `delivery_number` INTEGER NOT NULL, `date` TEXT, `delivery_method` TEXT, `cesarean_indication` TEXT, `maternal_complication` TEXT, `newborn_weight_g` REAL, `newborn_complication` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`record_id`) REFERENCES `MotherHistory`(`record_id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "delivery_number",
+            "columnName": "delivery_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "delivery_method",
+            "columnName": "delivery_method",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cesarean_indication",
+            "columnName": "cesarean_indication",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "maternal_complication",
+            "columnName": "maternal_complication",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "newborn_weight_g",
+            "columnName": "newborn_weight_g",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "newborn_complication",
+            "columnName": "newborn_complication",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_MotherHistoryDelivery_record_id_delivery_number",
+            "unique": true,
+            "columnNames": [
+              "record_id",
+              "delivery_number"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_MotherHistoryDelivery_record_id_delivery_number` ON `${TABLE_NAME}` (`record_id`, `delivery_number`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "MotherHistory",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "record_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "Pregnancy",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `last_menstrual_period_date` TEXT, `height_cm` REAL, `blood_group` TEXT, `rhesus_factor` TEXT, `expected_delivery_date` TEXT, `post_term_date` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "last_menstrual_period_date",
+            "columnName": "last_menstrual_period_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "height_cm",
+            "columnName": "height_cm",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "blood_group",
+            "columnName": "blood_group",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rhesus_factor",
+            "columnName": "rhesus_factor",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "expected_delivery_date",
+            "columnName": "expected_delivery_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "post_term_date",
+            "columnName": "post_term_date",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_Pregnancy_record_id",
+            "unique": true,
+            "columnNames": [
+              "record_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_Pregnancy_record_id` ON `${TABLE_NAME}` (`record_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "PregnancyVisit",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `visit_number` INTEGER NOT NULL, `appointment_date` TEXT, `attendance_date` TEXT, `outreach_visits` TEXT, `gestational_age_weeks` REAL, `weight_kg` REAL, `systolic_bp_mmhg` INTEGER, `diastolic_bp_mmhg` INTEGER, `skeletal_abnormalities` TEXT, `conjunctiva_condition` TEXT, `breast_exam` TEXT, `edema` TEXT, `active_fetal_movements` TEXT, `fundal_height_cm` REAL, `fetal_heart_rate_bpm` INTEGER, `speculum_exam` TEXT, `cervix_condition` TEXT, `fetal_presentation` TEXT, `pelvis_exam` TEXT, `glycosuria` TEXT, `albuminuria` TEXT, `rubella_result` TEXT, `toxoplasmosis_result` TEXT, `syphilis_result` TEXT, `hepatitis_b_surface_antigen_result` TEXT, `hiv_result` TEXT, `hemoglobin_g_dl` REAL, `platelets_per_ul` INTEGER, `blood_glucose_g_l` REAL, `irregular_antibody_screen_result` TEXT, `iron_given` TEXT, `examiner_role` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION , FOREIGN KEY(`record_id`) REFERENCES `Pregnancy`(`record_id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "visit_number",
+            "columnName": "visit_number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "appointment_date",
+            "columnName": "appointment_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "attendance_date",
+            "columnName": "attendance_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "outreach_visits",
+            "columnName": "outreach_visits",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "gestational_age_weeks",
+            "columnName": "gestational_age_weeks",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "weight_kg",
+            "columnName": "weight_kg",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "systolic_bp_mmhg",
+            "columnName": "systolic_bp_mmhg",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "diastolic_bp_mmhg",
+            "columnName": "diastolic_bp_mmhg",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "skeletal_abnormalities",
+            "columnName": "skeletal_abnormalities",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "conjunctiva_condition",
+            "columnName": "conjunctiva_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breast_exam",
+            "columnName": "breast_exam",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "edema",
+            "columnName": "edema",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "active_fetal_movements",
+            "columnName": "active_fetal_movements",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fundal_height_cm",
+            "columnName": "fundal_height_cm",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fetal_heart_rate_bpm",
+            "columnName": "fetal_heart_rate_bpm",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "speculum_exam",
+            "columnName": "speculum_exam",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cervix_condition",
+            "columnName": "cervix_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fetal_presentation",
+            "columnName": "fetal_presentation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "pelvis_exam",
+            "columnName": "pelvis_exam",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "glycosuria",
+            "columnName": "glycosuria",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "albuminuria",
+            "columnName": "albuminuria",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rubella_result",
+            "columnName": "rubella_result",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "toxoplasmosis_result",
+            "columnName": "toxoplasmosis_result",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "syphilis_result",
+            "columnName": "syphilis_result",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "hepatitis_b_surface_antigen_result",
+            "columnName": "hepatitis_b_surface_antigen_result",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "hiv_result",
+            "columnName": "hiv_result",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "hemoglobin_g_dl",
+            "columnName": "hemoglobin_g_dl",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "platelets_per_ul",
+            "columnName": "platelets_per_ul",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "blood_glucose_g_l",
+            "columnName": "blood_glucose_g_l",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "irregular_antibody_screen_result",
+            "columnName": "irregular_antibody_screen_result",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "iron_given",
+            "columnName": "iron_given",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "examiner_role",
+            "columnName": "examiner_role",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_PregnancyVisit_record_id_visit_number",
+            "unique": true,
+            "columnNames": [
+              "record_id",
+              "visit_number"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_PregnancyVisit_record_id_visit_number` ON `${TABLE_NAME}` (`record_id`, `visit_number`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "Pregnancy",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "record_id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "Delivery",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `patient_name` TEXT, `delivery_setting` TEXT, `facility_type` TEXT, `other_facility_type` TEXT, `qualified_attendant_present` INTEGER, `other_attendant` TEXT, `delivery_date` TEXT, `delivery_mode` TEXT, `instruments_forceps` INTEGER, `instruments_vacuum` INTEGER, `episiotomy` INTEGER, `cesarean_indication` TEXT, `complications_present` INTEGER, `complication_timing_during_delivery` INTEGER, `complication_timing_postpartum` INTEGER, `complication_types_preeclampsia` INTEGER, `complication_types_eclampsia` INTEGER, `complication_types_hemorrhage` INTEGER, `complication_types_infection` INTEGER, `complication_types_other` INTEGER, `other_complication` TEXT, `newborn_status` TEXT, `newborn_sex` TEXT, `birth_weight_g` REAL, `head_circumference_cm` REAL, `newborn_abnormality` TEXT, `gestational_age_weeks` REAL, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "patient_name",
+            "columnName": "patient_name",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "delivery_setting",
+            "columnName": "delivery_setting",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "facility_type",
+            "columnName": "facility_type",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_facility_type",
+            "columnName": "other_facility_type",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "qualified_attendant_present",
+            "columnName": "qualified_attendant_present",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_attendant",
+            "columnName": "other_attendant",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "delivery_date",
+            "columnName": "delivery_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "delivery_mode",
+            "columnName": "delivery_mode",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "instruments_forceps",
+            "columnName": "instruments_forceps",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "instruments_vacuum",
+            "columnName": "instruments_vacuum",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "episiotomy",
+            "columnName": "episiotomy",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cesarean_indication",
+            "columnName": "cesarean_indication",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_present",
+            "columnName": "complications_present",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complication_timing_during_delivery",
+            "columnName": "complication_timing_during_delivery",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complication_timing_postpartum",
+            "columnName": "complication_timing_postpartum",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complication_types_preeclampsia",
+            "columnName": "complication_types_preeclampsia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complication_types_eclampsia",
+            "columnName": "complication_types_eclampsia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complication_types_hemorrhage",
+            "columnName": "complication_types_hemorrhage",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complication_types_infection",
+            "columnName": "complication_types_infection",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complication_types_other",
+            "columnName": "complication_types_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_complication",
+            "columnName": "other_complication",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "newborn_status",
+            "columnName": "newborn_status",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "newborn_sex",
+            "columnName": "newborn_sex",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "birth_weight_g",
+            "columnName": "birth_weight_g",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "head_circumference_cm",
+            "columnName": "head_circumference_cm",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "newborn_abnormality",
+            "columnName": "newborn_abnormality",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "gestational_age_weeks",
+            "columnName": "gestational_age_weeks",
+            "affinity": "REAL",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_Delivery_record_id",
+            "unique": true,
+            "columnNames": [
+              "record_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_Delivery_record_id` ON `${TABLE_NAME}` (`record_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "MotherEarlyPP",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `visit_timing` TEXT, `consultation_date` TEXT, `temperature_c` REAL, `systolic_bp_mmhg` INTEGER, `diastolic_bp_mmhg` INTEGER, `pulse_bpm` INTEGER, `weight_kg` REAL, `conjunctiva_condition` TEXT, `uterine_globe_present` INTEGER, `lochia_odorless` INTEGER, `lochia_foul_smelling` INTEGER, `lochia_clear` INTEGER, `lochia_bloody` INTEGER, `lochia_yellowish` INTEGER, `perineum_condition` TEXT, `perineum_repaired` INTEGER, `sphincter_condition` TEXT, `cesarean_performed` INTEGER, `cesarean_scar_condition` TEXT, `breast_conditions_normal` INTEGER, `breast_conditions_lymphangitis` INTEGER, `breast_conditions_mastitis_or_abscess` INTEGER, `calf_findings_normal` INTEGER, `calf_findings_red` INTEGER, `calf_findings_warm` INTEGER, `calf_findings_painful_dorsiflexion` INTEGER, `complications_present` INTEGER, `complications_hemorrhage` INTEGER, `complications_breast_complication` INTEGER, `complications_infection` INTEGER, `complications_anemia` INTEGER, `complications_eclampsia` INTEGER, `complications_other` INTEGER, `complications_phlebitis` INTEGER, `medications_taken` INTEGER, `iron_prescribed` INTEGER, `vitamin_a_prescribed` INTEGER, `other_treatment` TEXT, `next_appointment_date` TEXT, `wants_family_planning` INTEGER, `family_planning_method` TEXT, `other_family_planning_method` TEXT, `contraception_prescribed` INTEGER, `family_planning_referral` INTEGER, `reason_declined_family_planning` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "visit_timing",
+            "columnName": "visit_timing",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "consultation_date",
+            "columnName": "consultation_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "temperature_c",
+            "columnName": "temperature_c",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "systolic_bp_mmhg",
+            "columnName": "systolic_bp_mmhg",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "diastolic_bp_mmhg",
+            "columnName": "diastolic_bp_mmhg",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "pulse_bpm",
+            "columnName": "pulse_bpm",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "weight_kg",
+            "columnName": "weight_kg",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "conjunctiva_condition",
+            "columnName": "conjunctiva_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "uterine_globe_present",
+            "columnName": "uterine_globe_present",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_odorless",
+            "columnName": "lochia_odorless",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_foul_smelling",
+            "columnName": "lochia_foul_smelling",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_clear",
+            "columnName": "lochia_clear",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_bloody",
+            "columnName": "lochia_bloody",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_yellowish",
+            "columnName": "lochia_yellowish",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "perineum_condition",
+            "columnName": "perineum_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "perineum_repaired",
+            "columnName": "perineum_repaired",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "sphincter_condition",
+            "columnName": "sphincter_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cesarean_performed",
+            "columnName": "cesarean_performed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cesarean_scar_condition",
+            "columnName": "cesarean_scar_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breast_conditions_normal",
+            "columnName": "breast_conditions_normal",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breast_conditions_lymphangitis",
+            "columnName": "breast_conditions_lymphangitis",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breast_conditions_mastitis_or_abscess",
+            "columnName": "breast_conditions_mastitis_or_abscess",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calf_findings_normal",
+            "columnName": "calf_findings_normal",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calf_findings_red",
+            "columnName": "calf_findings_red",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calf_findings_warm",
+            "columnName": "calf_findings_warm",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calf_findings_painful_dorsiflexion",
+            "columnName": "calf_findings_painful_dorsiflexion",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_present",
+            "columnName": "complications_present",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_hemorrhage",
+            "columnName": "complications_hemorrhage",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_breast_complication",
+            "columnName": "complications_breast_complication",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_infection",
+            "columnName": "complications_infection",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_anemia",
+            "columnName": "complications_anemia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_eclampsia",
+            "columnName": "complications_eclampsia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_other",
+            "columnName": "complications_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_phlebitis",
+            "columnName": "complications_phlebitis",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medications_taken",
+            "columnName": "medications_taken",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "iron_prescribed",
+            "columnName": "iron_prescribed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vitamin_a_prescribed",
+            "columnName": "vitamin_a_prescribed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_treatment",
+            "columnName": "other_treatment",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "next_appointment_date",
+            "columnName": "next_appointment_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "wants_family_planning",
+            "columnName": "wants_family_planning",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_planning_method",
+            "columnName": "family_planning_method",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_family_planning_method",
+            "columnName": "other_family_planning_method",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "contraception_prescribed",
+            "columnName": "contraception_prescribed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_planning_referral",
+            "columnName": "family_planning_referral",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "reason_declined_family_planning",
+            "columnName": "reason_declined_family_planning",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_MotherEarlyPP_record_id",
+            "unique": true,
+            "columnNames": [
+              "record_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_MotherEarlyPP_record_id` ON `${TABLE_NAME}` (`record_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "NeonateEarlyPN",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `consultation_date` TEXT, `age_days` INTEGER, `temperature_c` REAL, `weight_g` REAL, `length_cm` REAL, `head_circumference_cm` REAL, `premature` INTEGER, `small_for_gestational_age` INTEGER, `feeding_method` TEXT, `danger_signs_convulsions` INTEGER, `danger_signs_refusal_to_feed` INTEGER, `danger_signs_hematemesis` INTEGER, `danger_signs_melena` INTEGER, `danger_signs_diarrhea` INTEGER, `danger_signs_jaundice` INTEGER, `danger_signs_subcostal_retractions` INTEGER, `danger_signs_cough` INTEGER, `danger_signs_abnormal_respiratory_rate` INTEGER, `danger_signs_fever` INTEGER, `danger_signs_hypothermia` INTEGER, `danger_signs_other` INTEGER, `other_danger_sign` TEXT, `trauma_or_malformations_caput_or_cephalohematoma` INTEGER, `trauma_or_malformations_congenital_hip_dislocation` INTEGER, `trauma_or_malformations_reduced_limb_mobility` INTEGER, `trauma_or_malformations_other` INTEGER, `other_trauma_or_malformation` TEXT, `breastfeeding_evaluation` TEXT, `vaccines_given_today_bcg` INTEGER, `vaccines_given_today_hepatitis_b` INTEGER, `vitamin_d_supplementation` INTEGER, `complications_or_malformations_jaundice` INTEGER, `complications_or_malformations_infection` INTEGER, `complications_or_malformations_conjunctivitis` INTEGER, `complications_or_malformations_trauma` INTEGER, `complications_or_malformations_malformation` INTEGER, `complications_or_malformations_other` INTEGER, `examiner_role` TEXT, `decision` TEXT, `treatment` TEXT, `transferred` INTEGER, `referral_facility` TEXT, `advice_given` INTEGER, `follow_up_date` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "consultation_date",
+            "columnName": "consultation_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "age_days",
+            "columnName": "age_days",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "temperature_c",
+            "columnName": "temperature_c",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "weight_g",
+            "columnName": "weight_g",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "length_cm",
+            "columnName": "length_cm",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "head_circumference_cm",
+            "columnName": "head_circumference_cm",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "premature",
+            "columnName": "premature",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "small_for_gestational_age",
+            "columnName": "small_for_gestational_age",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "feeding_method",
+            "columnName": "feeding_method",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_convulsions",
+            "columnName": "danger_signs_convulsions",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_refusal_to_feed",
+            "columnName": "danger_signs_refusal_to_feed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_hematemesis",
+            "columnName": "danger_signs_hematemesis",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_melena",
+            "columnName": "danger_signs_melena",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_diarrhea",
+            "columnName": "danger_signs_diarrhea",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_jaundice",
+            "columnName": "danger_signs_jaundice",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_subcostal_retractions",
+            "columnName": "danger_signs_subcostal_retractions",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_cough",
+            "columnName": "danger_signs_cough",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_abnormal_respiratory_rate",
+            "columnName": "danger_signs_abnormal_respiratory_rate",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_fever",
+            "columnName": "danger_signs_fever",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_hypothermia",
+            "columnName": "danger_signs_hypothermia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_other",
+            "columnName": "danger_signs_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_danger_sign",
+            "columnName": "other_danger_sign",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "trauma_or_malformations_caput_or_cephalohematoma",
+            "columnName": "trauma_or_malformations_caput_or_cephalohematoma",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "trauma_or_malformations_congenital_hip_dislocation",
+            "columnName": "trauma_or_malformations_congenital_hip_dislocation",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "trauma_or_malformations_reduced_limb_mobility",
+            "columnName": "trauma_or_malformations_reduced_limb_mobility",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "trauma_or_malformations_other",
+            "columnName": "trauma_or_malformations_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_trauma_or_malformation",
+            "columnName": "other_trauma_or_malformation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breastfeeding_evaluation",
+            "columnName": "breastfeeding_evaluation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vaccines_given_today_bcg",
+            "columnName": "vaccines_given_today_bcg",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vaccines_given_today_hepatitis_b",
+            "columnName": "vaccines_given_today_hepatitis_b",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vitamin_d_supplementation",
+            "columnName": "vitamin_d_supplementation",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_jaundice",
+            "columnName": "complications_or_malformations_jaundice",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_infection",
+            "columnName": "complications_or_malformations_infection",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_conjunctivitis",
+            "columnName": "complications_or_malformations_conjunctivitis",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_trauma",
+            "columnName": "complications_or_malformations_trauma",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_malformation",
+            "columnName": "complications_or_malformations_malformation",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_other",
+            "columnName": "complications_or_malformations_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "examiner_role",
+            "columnName": "examiner_role",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "decision",
+            "columnName": "decision",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "treatment",
+            "columnName": "treatment",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "transferred",
+            "columnName": "transferred",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "referral_facility",
+            "columnName": "referral_facility",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "advice_given",
+            "columnName": "advice_given",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "follow_up_date",
+            "columnName": "follow_up_date",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_NeonateEarlyPN_record_id",
+            "unique": true,
+            "columnNames": [
+              "record_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_NeonateEarlyPN_record_id` ON `${TABLE_NAME}` (`record_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "MotherLatePP",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `visit_timing` TEXT, `consultation_date` TEXT, `temperature_c` REAL, `systolic_bp_mmhg` INTEGER, `diastolic_bp_mmhg` INTEGER, `pulse_bpm` INTEGER, `weight_kg` REAL, `conjunctiva_condition` TEXT, `uterine_globe_present` INTEGER, `lochia_odorless` INTEGER, `lochia_foul_smelling` INTEGER, `lochia_clear` INTEGER, `lochia_bloody` INTEGER, `lochia_yellowish` INTEGER, `perineum_condition` TEXT, `perineum_repaired` INTEGER, `sphincter_condition` TEXT, `cesarean_performed` INTEGER, `cesarean_scar_condition` TEXT, `breast_conditions_normal` INTEGER, `breast_conditions_lymphangitis` INTEGER, `breast_conditions_mastitis_or_abscess` INTEGER, `calf_findings_normal` INTEGER, `calf_findings_red` INTEGER, `calf_findings_warm` INTEGER, `calf_findings_painful_dorsiflexion` INTEGER, `complications_present` INTEGER, `complications_hemorrhage` INTEGER, `complications_breast_complication` INTEGER, `complications_infection` INTEGER, `complications_anemia` INTEGER, `complications_eclampsia` INTEGER, `complications_other` INTEGER, `complications_phlebitis` INTEGER, `medications_taken` INTEGER, `iron_prescribed` INTEGER, `vitamin_a_prescribed` INTEGER, `other_treatment` TEXT, `next_appointment_date` TEXT, `wants_family_planning` INTEGER, `family_planning_method` TEXT, `other_family_planning_method` TEXT, `contraception_prescribed` INTEGER, `family_planning_referral` INTEGER, `reason_declined_family_planning` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "visit_timing",
+            "columnName": "visit_timing",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "consultation_date",
+            "columnName": "consultation_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "temperature_c",
+            "columnName": "temperature_c",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "systolic_bp_mmhg",
+            "columnName": "systolic_bp_mmhg",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "diastolic_bp_mmhg",
+            "columnName": "diastolic_bp_mmhg",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "pulse_bpm",
+            "columnName": "pulse_bpm",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "weight_kg",
+            "columnName": "weight_kg",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "conjunctiva_condition",
+            "columnName": "conjunctiva_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "uterine_globe_present",
+            "columnName": "uterine_globe_present",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_odorless",
+            "columnName": "lochia_odorless",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_foul_smelling",
+            "columnName": "lochia_foul_smelling",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_clear",
+            "columnName": "lochia_clear",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_bloody",
+            "columnName": "lochia_bloody",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lochia_yellowish",
+            "columnName": "lochia_yellowish",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "perineum_condition",
+            "columnName": "perineum_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "perineum_repaired",
+            "columnName": "perineum_repaired",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "sphincter_condition",
+            "columnName": "sphincter_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cesarean_performed",
+            "columnName": "cesarean_performed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "cesarean_scar_condition",
+            "columnName": "cesarean_scar_condition",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breast_conditions_normal",
+            "columnName": "breast_conditions_normal",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breast_conditions_lymphangitis",
+            "columnName": "breast_conditions_lymphangitis",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breast_conditions_mastitis_or_abscess",
+            "columnName": "breast_conditions_mastitis_or_abscess",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calf_findings_normal",
+            "columnName": "calf_findings_normal",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calf_findings_red",
+            "columnName": "calf_findings_red",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calf_findings_warm",
+            "columnName": "calf_findings_warm",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "calf_findings_painful_dorsiflexion",
+            "columnName": "calf_findings_painful_dorsiflexion",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_present",
+            "columnName": "complications_present",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_hemorrhage",
+            "columnName": "complications_hemorrhage",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_breast_complication",
+            "columnName": "complications_breast_complication",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_infection",
+            "columnName": "complications_infection",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_anemia",
+            "columnName": "complications_anemia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_eclampsia",
+            "columnName": "complications_eclampsia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_other",
+            "columnName": "complications_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_phlebitis",
+            "columnName": "complications_phlebitis",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "medications_taken",
+            "columnName": "medications_taken",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "iron_prescribed",
+            "columnName": "iron_prescribed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vitamin_a_prescribed",
+            "columnName": "vitamin_a_prescribed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_treatment",
+            "columnName": "other_treatment",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "next_appointment_date",
+            "columnName": "next_appointment_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "wants_family_planning",
+            "columnName": "wants_family_planning",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_planning_method",
+            "columnName": "family_planning_method",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_family_planning_method",
+            "columnName": "other_family_planning_method",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "contraception_prescribed",
+            "columnName": "contraception_prescribed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "family_planning_referral",
+            "columnName": "family_planning_referral",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "reason_declined_family_planning",
+            "columnName": "reason_declined_family_planning",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_MotherLatePP_record_id",
+            "unique": true,
+            "columnNames": [
+              "record_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_MotherLatePP_record_id` ON `${TABLE_NAME}` (`record_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "NeonateLatePN",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `record_id` TEXT NOT NULL, `consultation_date` TEXT, `age_days` INTEGER, `temperature_c` REAL, `weight_g` REAL, `length_cm` REAL, `head_circumference_cm` REAL, `premature` INTEGER, `small_for_gestational_age` INTEGER, `feeding_method` TEXT, `danger_signs_convulsions` INTEGER, `danger_signs_refusal_to_feed` INTEGER, `danger_signs_hematemesis` INTEGER, `danger_signs_melena` INTEGER, `danger_signs_diarrhea` INTEGER, `danger_signs_jaundice` INTEGER, `danger_signs_subcostal_retractions` INTEGER, `danger_signs_cough` INTEGER, `danger_signs_abnormal_respiratory_rate` INTEGER, `danger_signs_fever` INTEGER, `danger_signs_hypothermia` INTEGER, `danger_signs_other` INTEGER, `other_danger_sign` TEXT, `trauma_or_malformations_caput_or_cephalohematoma` INTEGER, `trauma_or_malformations_congenital_hip_dislocation` INTEGER, `trauma_or_malformations_reduced_limb_mobility` INTEGER, `trauma_or_malformations_other` INTEGER, `other_trauma_or_malformation` TEXT, `breastfeeding_evaluation` TEXT, `vaccines_given_today_bcg` INTEGER, `vaccines_given_today_hepatitis_b` INTEGER, `vitamin_d_supplementation` INTEGER, `complications_or_malformations_jaundice` INTEGER, `complications_or_malformations_infection` INTEGER, `complications_or_malformations_conjunctivitis` INTEGER, `complications_or_malformations_trauma` INTEGER, `complications_or_malformations_malformation` INTEGER, `complications_or_malformations_other` INTEGER, `examiner_role` TEXT, `decision` TEXT, `treatment` TEXT, `transferred` INTEGER, `referral_facility` TEXT, `advice_given` INTEGER, `follow_up_date` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`record_id`) REFERENCES `Record`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "record_id",
+            "columnName": "record_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "consultation_date",
+            "columnName": "consultation_date",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "age_days",
+            "columnName": "age_days",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "temperature_c",
+            "columnName": "temperature_c",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "weight_g",
+            "columnName": "weight_g",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "length_cm",
+            "columnName": "length_cm",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "head_circumference_cm",
+            "columnName": "head_circumference_cm",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "premature",
+            "columnName": "premature",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "small_for_gestational_age",
+            "columnName": "small_for_gestational_age",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "feeding_method",
+            "columnName": "feeding_method",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_convulsions",
+            "columnName": "danger_signs_convulsions",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_refusal_to_feed",
+            "columnName": "danger_signs_refusal_to_feed",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_hematemesis",
+            "columnName": "danger_signs_hematemesis",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_melena",
+            "columnName": "danger_signs_melena",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_diarrhea",
+            "columnName": "danger_signs_diarrhea",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_jaundice",
+            "columnName": "danger_signs_jaundice",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_subcostal_retractions",
+            "columnName": "danger_signs_subcostal_retractions",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_cough",
+            "columnName": "danger_signs_cough",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_abnormal_respiratory_rate",
+            "columnName": "danger_signs_abnormal_respiratory_rate",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_fever",
+            "columnName": "danger_signs_fever",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_hypothermia",
+            "columnName": "danger_signs_hypothermia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "danger_signs_other",
+            "columnName": "danger_signs_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_danger_sign",
+            "columnName": "other_danger_sign",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "trauma_or_malformations_caput_or_cephalohematoma",
+            "columnName": "trauma_or_malformations_caput_or_cephalohematoma",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "trauma_or_malformations_congenital_hip_dislocation",
+            "columnName": "trauma_or_malformations_congenital_hip_dislocation",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "trauma_or_malformations_reduced_limb_mobility",
+            "columnName": "trauma_or_malformations_reduced_limb_mobility",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "trauma_or_malformations_other",
+            "columnName": "trauma_or_malformations_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "other_trauma_or_malformation",
+            "columnName": "other_trauma_or_malformation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "breastfeeding_evaluation",
+            "columnName": "breastfeeding_evaluation",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vaccines_given_today_bcg",
+            "columnName": "vaccines_given_today_bcg",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vaccines_given_today_hepatitis_b",
+            "columnName": "vaccines_given_today_hepatitis_b",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "vitamin_d_supplementation",
+            "columnName": "vitamin_d_supplementation",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_jaundice",
+            "columnName": "complications_or_malformations_jaundice",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_infection",
+            "columnName": "complications_or_malformations_infection",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_conjunctivitis",
+            "columnName": "complications_or_malformations_conjunctivitis",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_trauma",
+            "columnName": "complications_or_malformations_trauma",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_malformation",
+            "columnName": "complications_or_malformations_malformation",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "complications_or_malformations_other",
+            "columnName": "complications_or_malformations_other",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "examiner_role",
+            "columnName": "examiner_role",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "decision",
+            "columnName": "decision",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "treatment",
+            "columnName": "treatment",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "transferred",
+            "columnName": "transferred",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "referral_facility",
+            "columnName": "referral_facility",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "advice_given",
+            "columnName": "advice_given",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "follow_up_date",
+            "columnName": "follow_up_date",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_NeonateLatePN_record_id",
+            "unique": true,
+            "columnNames": [
+              "record_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_NeonateLatePN_record_id` ON `${TABLE_NAME}` (`record_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "Record",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "record_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '482b99b6840f5977697617f3d4163c27')"
+    ]
+  }
+}
