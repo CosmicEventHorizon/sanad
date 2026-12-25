@@ -1,51 +1,52 @@
 # Field review policy
 
-Empty or whitespace-only fields are neutral, including missed and unsupported
-captures. They remain editable. An unchecked checkbox (`false`) and a numeric
-zero are actual values and are checked normally.
+## Current policy — 1.12.2
 
-`FieldReviewPolicy` owns the operating thresholds for the existing composite
-scores: 0.35 for text/numbers/dates, 0.65 for checkboxes, and 0.60 for enums.
-Text scores already multiply OCR and localization evidence, and a reliable
-secondary reader is capped at 0.65 before multiplication. The previous 0.80
-cutoff incorrectly treated these products as accuracy probabilities.
+Field warnings depend only on the current value and related fields. OCR and
+YOLO confidence never trigger a field warning, even for a zero confidence score.
+Plausible text, numbers, dates, choices and checkbox values are left unflagged.
+Empty, whitespace-only, missing and unsupported captures are neutral and editable.
+An unchecked checkbox (`false`) and numeric zero are actual values and are checked
+normally: for example, zero birth weight is out of range.
 
-Invalid formats, units, dates, out-of-range values and cross-field contradictions
-still require review at any confidence. Unusually high/low readings are preserved,
-never silently clamped or replaced. A correctly transcribed unusual value may
-therefore still receive a warning.
+`FieldReviewPolicy.flaggedKeys()` delegates to `FormFieldValidation.issues()`.
+Existing format/type/unit rules, valid-date checks, realistic ranges and cross-field
+contradictions remain. Values are preserved, never silently clamped or replaced.
+Complete date formats still matter because Room/Supabase DATE values require a
+full date. Correctly transcribed unusual or incomplete values may need correction
+or review even though their OCR transcription is accurate.
 
-Form classification and page alignment uncertainty each produce one notice for
-the scan. They no longer lower every field score. Manual corrections clear the
-original confidence warning; any remaining validation problem stays flagged.
-Saving remains an explicit human action. Unflagged fields are not automatically
-marked as human-verified in Room or Supabase.
+Warnings are recomputed from current values after every edit. Correcting one side
+of a contradiction clears both sides when the pair is now plausible. Original
+warning flags are not carried forward after the underlying issue is resolved.
 
-## Evaluation
+Form classification and page alignment uncertainty remain scan-level notices.
+They do not lower field scores or add individual field warnings. Confidence still
+helps choose OCR readings internally, but does not control the warning UI. The
+legacy DTO name `lowConfidenceKeys` now holds value-validation warnings only.
+Saving remains an explicit human action; no field or record is automatically
+marked human-verified because a value looks plausible.
 
-The thresholds are an adjustment to the operating policy, not a newly trained
-probability calibration model. They were chosen from the score construction and
-reader caps, not fitted to Drive testdata. The camera cohort is evaluation only.
+## Validation
 
-Replaying 611 frozen native phone readings through the actual Kotlin review
-policy reduced warnings from 474 to 76. All 252 empty fields became neutral.
-117 of 124 correctly read written fields with no validation issues were
-unflagged (94.4%). Of all 144 correctly read written fields, 27 still required
-review, including 20 with validation issues. Grammar, range and contradiction
-checks retained all 34 existing validation warnings.
+On 611 frozen native phone outputs, the production Kotlin policy produced 34
+warnings, all attributable to existing value-validation rules. All 252 empty
+fields and all 124 correctly read, format-valid written values were unflagged.
+Compared with the previous 1.12.1 phone run, the 11 remaining confidence-only
+warnings are removed (45 to 34). No OCR models, field values or ranges changed.
 
-Scores cannot identify every wrong transcription: 13 of 35 nonempty written
-errors were flagged in this replay; 22 were unflagged. Lower false-warning rates
-do not improve OCR accuracy. The cohort has one photograph per form and is not
-proof of production-wide error detection. No new OCR training was performed.
+Plausibility cannot establish transcription accuracy: 22 of 35 wrong written
+readings in this small cohort look valid and remain unflagged. Testdata was used
+only for evaluation, not model training or threshold fitting. The camera cohort
+contains one image per form and is not a production-wide accuracy guarantee.
 
-The replay conservatively retains the former global score caps from its frozen
-inputs. A fresh native run also checks the current pipeline without those caps.
-Local measurements and provenance are under `ai/runs/review-policy/`.
+JVM tests cover plausible values at zero/low/nonfinite OCR confidence, empty fields
+across all forms, unchecked boxes, impossible dates, invalid numbers, out-of-range
+measurements, and clearing both sides of a corrected contradiction. A private
+native phone check loads the exact candidate feature and confirms that plausible
+low-confidence values pass while impossible high-confidence values are flagged.
 
-The fresh native run produced 45 warnings across the same 611 fields after
-removing the global score caps. All 252 empty fields were neutral, all 34
-validation warnings remained, and OCR values were identical. All eight forms
-were classified correctly; full processing took 4.60–19.01 seconds on that run.
-Patients and saved scan images were unchanged. Release 1.12.1 carries this as a
-code-only OTA update for the existing 1.12.0 host, with no new models.
+Release 1.12.2 is a code-only OTA patch for the existing 1.12.0 ARM64 host. Models,
+Room schema, saved patients and scans remain unchanged. Measurements and release
+verification are retained under `ai/runs/value-only-review/` and
+`ai/runs/review-policy/plausibility_evaluation.json`.

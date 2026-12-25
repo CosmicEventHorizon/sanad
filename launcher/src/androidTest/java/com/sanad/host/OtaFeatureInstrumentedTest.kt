@@ -80,6 +80,25 @@ class OtaFeatureInstrumentedTest {
         val (context,store)=CandidateOtaValidation.prepare(host,
             checkNotNull(args.getString("candidate")),checkNotNull(args.getString("certificate_sha256")))
         val loaded=FeatureLoader(context,store).load(checkNotNull(store.active()))
+        if(args.getString("value_only_review")=="true") {
+            val field=loaded.context.classLoader.loadClass("com.sanad.app.domain.model.RecognizedField")
+            val constructor=field.getConstructor(String::class.java,String::class.java,Float::class.javaPrimitiveType)
+            val policy=loaded.context.classLoader.loadClass("com.sanad.app.infrastructure.ocr.FieldReviewPolicy")
+            val instance=policy.getField("INSTANCE").get(null)
+            val evaluate=policy.getMethod("flaggedKeys",String::class.java,List::class.java)
+            val plausible=listOf(constructor.newInstance("patient_name","Amina",0f),
+                constructor.newInstance("birth_weight_g","3200",.01f),
+                constructor.newInstance("delivery_date","2026-12-25",.1f),
+                constructor.newInstance("instruments_forceps","false",.1f))
+            assertTrue((evaluate.invoke(instance,"Delivery",plausible) as Set<*>).isEmpty())
+            val impossible=listOf(constructor.newInstance("birth_weight_g","99999999",.99f),
+                constructor.newInstance("delivery_date","31/02/2026",.99f),
+                constructor.newInstance("patient_name","",0f))
+            assertEquals(setOf("birth_weight_g","delivery_date"),evaluate.invoke(instance,"Delivery",impossible))
+            instrumentation.sendStatus(0,android.os.Bundle().apply { putString("stream","SANAD_VALUE_ONLY_REVIEW=passed\n") })
+            store.healthy()
+            return
+        }
         val artwork=loaded.context.resources.getIdentifier("day1_mark","drawable","com.sanad.app")
         assertTrue("Downloaded feature must resolve its Day1 artwork",artwork!=0)
         ActivityScenario.launch(MainActivity::class.java).use { scenario->

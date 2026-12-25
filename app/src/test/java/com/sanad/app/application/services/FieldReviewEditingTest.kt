@@ -15,7 +15,10 @@ class FieldReviewEditingTest {
             object:IFormClassificationService { override suspend fun classify(imageUri:String)="Pregnancy" },
             object:IFormRecognitionService { override suspend fun recognizeText(imageUri:String)="" },
             object:IFieldExtractionService { override suspend fun extract(rawText:String,formType:String)=emptyList<RecognizedField>() },
-            object:IFormProcessingService { override suspend fun process(imageUri:String,formType:String)=listOf(RecognizedField("PregnancyVisit[0].platelets_per_ul","270000",.99f)) },
+            object:IFormProcessingService { override suspend fun process(imageUri:String,formType:String)=listOf(
+                RecognizedField("PregnancyVisit[0].platelets_per_ul","270000",.99f),
+                RecognizedField("PregnancyVisit[0].systolic_bp_mmhg","70",.99f),
+                RecognizedField("PregnancyVisit[0].diastolic_bp_mmhg","90",.99f)) },
         ))
         workflow.process("test://review")
         val patients=object:IPatientRepository {
@@ -33,6 +36,12 @@ class FieldReviewEditingTest {
         val vm=ReviewViewModel(workflow,RecordService(records,PatientService(patients)))
         val key="PregnancyVisit[0].platelets_per_ul"
         assertEquals(294,vm.state.value.draft!!.formFields.size)
+        val systolic="PregnancyVisit[0].systolic_bp_mmhg";val diastolic="PregnancyVisit[0].diastolic_bp_mmhg"
+        assertTrue(systolic in vm.state.value.draft!!.lowConfidenceKeys)
+        assertTrue(diastolic in vm.state.value.draft!!.lowConfidenceKeys)
+        vm.update(systolic,"120")
+        assertFalse(systolic in vm.state.value.draft!!.lowConfidenceKeys)
+        assertFalse(diastolic in vm.state.value.draft!!.lowConfidenceKeys)
         vm.update(key,"2Z0");assertTrue(key in vm.state.value.draft!!.lowConfidenceKeys)
         vm.update(key,"270");assertTrue(key in vm.state.value.draft!!.lowConfidenceKeys)
         vm.update(key,"270 ");assertTrue(key in vm.state.value.draft!!.lowConfidenceKeys)

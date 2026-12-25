@@ -25,15 +25,19 @@ class FieldReviewPolicyTest {
         assertTrue(FieldReviewPolicy.flaggedKeys("Delivery",fields).isEmpty())
     }
 
-    @Test fun veryWeakOrNonfiniteNonblankReadingsStillNeedReview() {
-        for(confidence in listOf(.1f,Float.NaN,Float.POSITIVE_INFINITY)) {
-            assertEquals(setOf("patient_name"),FieldReviewPolicy.flaggedKeys("Delivery",
-                listOf(RecognizedField("patient_name","Amina",confidence))))
+    @Test fun plausibleValuesAreNotFlaggedAtAnyOcrConfidence() {
+        for(confidence in listOf(0f,.1f,.5f,.99f,Float.NaN,Float.POSITIVE_INFINITY)) {
+            assertTrue(FieldReviewPolicy.flaggedKeys("Delivery",listOf(
+                RecognizedField("patient_name","Amina",confidence),
+                RecognizedField("birth_weight_g","3200",confidence),
+                RecognizedField("delivery_date","2026-12-25",confidence),
+                RecognizedField("instruments_forceps","false",confidence),
+                RecognizedField("delivery_setting","SUPERVISED",confidence))).isEmpty())
         }
     }
 
     @Test fun checkboxFalseAndNumericZeroAreNotTreatedAsEmpty() {
-        assertEquals(setOf("instruments_forceps","birth_weight_g"),FieldReviewPolicy.flaggedKeys("Delivery",
+        assertEquals(setOf("birth_weight_g"),FieldReviewPolicy.flaggedKeys("Delivery",
             listOf(RecognizedField("instruments_forceps","false",.5f),RecognizedField("birth_weight_g","0",.99f))))
         assertTrue(FieldReviewPolicy.flaggedKeys("Delivery",listOf(RecognizedField("instruments_forceps","false",.9f))).isEmpty())
     }

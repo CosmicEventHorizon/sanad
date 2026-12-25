@@ -22,7 +22,6 @@ class ReviewViewModel(
     private val workflow: ScanWorkflowService,
     private val recordService: RecordService,
 ) : ViewModel() {
-    private val editedKeys=mutableSetOf<String>()
     private val patientSession=workflow.latestPatientSession
     val patientSessionId get() = patientSession?.id
     private val originalDraft=workflow.latestForm.value?.let(RecordDraft::from)
@@ -43,11 +42,10 @@ class ReviewViewModel(
             "date_of_birth" -> draft.copy(dateOfBirth=value)
             else -> if(key in draft.formFields) draft.copy(formFields=draft.formFields+(key to value)) else draft
         }
-        editedKeys+=key
-        val sourceFlags=originalDraft?.lowConfidenceKeys.orEmpty()-editedKeys-
-            (if(patientSession!=null)setOf("cin","first_name","last_name","date_of_birth") else emptySet())
+        // Every field warning is derived from current values. Correcting one
+        // side of a contradiction must also clear the other side's old warning.
         val validationFlags=com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(updated.formType,updated.formFields).keys
-        val nonblankFlags=(sourceFlags+validationFlags).filterTo(mutableSetOf()) { key->
+        val nonblankFlags=validationFlags.filterTo(mutableSetOf()) { key->
             when(key) {
                 "cin" -> updated.cin
                 "first_name" -> updated.firstName

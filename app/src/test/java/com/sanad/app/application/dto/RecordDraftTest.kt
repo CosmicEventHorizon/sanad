@@ -6,7 +6,7 @@ class RecordDraftTest {
     @Test fun formNumberIsNeverUsedAsPatientIdentity() {
         val draft=RecordDraft.from(ProcessedForm("RecordDetails","fixture://form",listOf(RecognizedField("form_number","12345",.9f),RecognizedField("parturient_name","Combined handwritten name",.2f))))
         assertEquals("",draft.cin);assertEquals("",draft.firstName);assertEquals("",draft.lastName)
-        assertEquals("12345",draft.formFields["form_number"]);assertTrue("parturient_name" in draft.lowConfidenceKeys)
+        assertEquals("12345",draft.formFields["form_number"]);assertFalse("parturient_name" in draft.lowConfidenceKeys)
     }
     @Test fun onlyExplicitCinIsUsed() {
         val draft=RecordDraft.from(ProcessedForm("MotherHistory","fixture://form",listOf(RecognizedField("cin","AB123",.9f))))
