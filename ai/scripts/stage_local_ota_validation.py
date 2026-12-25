@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT/'ota'))
 from build_release import asset_sources,sha256,strip_feature
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--serve',action='store_true');p.add_argument('--sequence',type=int,default=11);p.add_argument('--camera-fixtures',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--serve',action='store_true');p.add_argument('--sequence',type=int,default=11);p.add_argument('--camera-fixtures',action='store_true');p.add_argument('--asset-override',action='append',default=[],metavar='LOGICAL_PATH=LOCAL_FILE');a=p.parse_args()
     folder=ROOT/'ai/runs/production-completion/candidate-https'
     if a.serve:
         assert os.environ.get('SANAD_ARCH_ONLY')=='1'
@@ -23,6 +23,11 @@ def main():
         server.serve_forever();return
     feature=folder/'feature.apk';strip_feature(ROOT/'app/build/outputs/apk/release/app-release-unsigned.apk',feature)
     rows=[];sources={'feature.apk':feature,**asset_sources()}
+    for override in a.asset_override:
+        relative,local=override.split('=',1);path=Path(local).resolve()
+        assert relative in sources and relative!='feature.apk'
+        assert path.is_relative_to(ROOT/'ai/runs') and path.is_file() and path.stat().st_dev==ROOT.stat().st_dev
+        sources[relative]=path
     if a.camera_fixtures:
         # Test artifacts only; never copied into app assets or a public OTA release.
         sys.path.insert(0,str(ROOT/'ai/scripts'))

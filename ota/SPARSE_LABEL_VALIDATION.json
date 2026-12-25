@@ -1,0 +1,303 @@
+{
+  "release": "1.11.1",
+  "phone": "S200 Plus",
+  "forms": {
+    "Pregnancy": {
+      "ms": 19427,
+      "cohort": "camera",
+      "geometry": {
+        "mode": "ANCHOR_HOMOGRAPHY",
+        "registration_confidence": 0.9,
+        "observed_labels": 50,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 360,
+        "observed_checkboxes": 6,
+        "observed_cells": 354
+      },
+      "groups": {
+        "nonblank_text": {
+          "correct": 90,
+          "total": 106
+        },
+        "blank_text": {
+          "correct": 176,
+          "total": 176
+        },
+        "choice_or_printed": {
+          "correct": 11,
+          "total": 11
+        }
+      }
+    },
+    "MotherHistory": {
+      "ms": 14272,
+      "cohort": "camera",
+      "geometry": {
+        "mode": "ANCHOR_HOMOGRAPHY",
+        "registration_confidence": 0.9,
+        "observed_labels": 49,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 100,
+        "observed_checkboxes": 9,
+        "observed_cells": 91
+      },
+      "groups": {
+        "nonblank_text": {
+          "correct": 27,
+          "total": 38
+        },
+        "checkbox": {
+          "correct": 9,
+          "total": 9
+        },
+        "blank_text": {
+          "correct": 36,
+          "total": 36
+        },
+        "choice_or_printed": {
+          "correct": 9,
+          "total": 9
+        }
+      }
+    },
+    "RecordDetails": {
+      "ms": 5248,
+      "cohort": "camera_decoded_pixels",
+      "geometry": {
+        "mode": "ANCHOR_HOMOGRAPHY",
+        "registration_confidence": 0.9,
+        "observed_labels": 21,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 16,
+        "observed_checkboxes": 16,
+        "observed_cells": 0
+      },
+      "groups": {
+        "nonblank_text": {
+          "correct": 2,
+          "total": 5
+        },
+        "choice_or_printed": {
+          "correct": 2,
+          "total": 2
+        },
+        "checkbox": {
+          "correct": 9,
+          "total": 9
+        },
+        "blank_text": {
+          "correct": 1,
+          "total": 1
+        }
+      }
+    },
+    "Delivery": {
+      "ms": 4865,
+      "cohort": "camera_decoded_pixels",
+      "geometry": {
+        "mode": "ANCHOR_HOMOGRAPHY",
+        "registration_confidence": 0.9,
+        "observed_labels": 32,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 24,
+        "observed_checkboxes": 24,
+        "observed_cells": 0
+      },
+      "groups": {
+        "nonblank_text": {
+          "correct": 3,
+          "total": 6
+        },
+        "choice_or_printed": {
+          "correct": 4,
+          "total": 4
+        },
+        "blank_text": {
+          "correct": 5,
+          "total": 5
+        },
+        "checkbox": {
+          "correct": 12,
+          "total": 12
+        }
+      }
+    },
+    "NeonateLatePN": {
+      "ms": 5412,
+      "cohort": "camera_decoded_pixels",
+      "geometry": {
+        "mode": "ANCHOR_HOMOGRAPHY",
+        "registration_confidence": 0.9,
+        "observed_labels": 43,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 31,
+        "observed_checkboxes": 31,
+        "observed_cells": 0
+      },
+      "groups": {
+        "nonblank_text": {
+          "correct": 10,
+          "total": 12
+        },
+        "checkbox": {
+          "correct": 26,
+          "total": 26
+        },
+        "choice_or_printed": {
+          "correct": 2,
+          "total": 2
+        },
+        "blank_text": {
+          "correct": 1,
+          "total": 1
+        }
+      }
+    },
+    "NeonateEarlyPN": {
+      "ms": 4609,
+      "cohort": "camera_decoded_pixels",
+      "geometry": {
+        "mode": "ANCHOR_HOMOGRAPHY",
+        "registration_confidence": 0.9,
+        "observed_labels": 45,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 31,
+        "observed_checkboxes": 31,
+        "observed_cells": 0
+      },
+      "groups": {
+        "nonblank_text": {
+          "correct": 4,
+          "total": 4
+        },
+        "blank_text": {
+          "correct": 10,
+          "total": 10
+        },
+        "checkbox": {
+          "correct": 26,
+          "total": 26
+        },
+        "choice_or_printed": {
+          "correct": 1,
+          "total": 1
+        }
+      }
+    },
+    "MotherLatePP": {
+      "ms": 4500,
+      "cohort": "camera_decoded_pixels",
+      "geometry": {
+        "mode": "ANCHOR_HOMOGRAPHY",
+        "registration_confidence": 0.9,
+        "observed_labels": 44,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 40,
+        "observed_checkboxes": 40,
+        "observed_cells": 0
+      },
+      "groups": {
+        "choice_or_printed": {
+          "correct": 4,
+          "total": 4
+        },
+        "nonblank_text": {
+          "correct": 7,
+          "total": 7
+        },
+        "checkbox": {
+          "correct": 29,
+          "total": 29
+        },
+        "blank_text": {
+          "correct": 5,
+          "total": 5
+        }
+      }
+    },
+    "MotherEarlyPP": {
+      "ms": 4160,
+      "cohort": "camera_decoded_pixels",
+      "geometry": {
+        "mode": "ANCHOR_HOMOGRAPHY",
+        "registration_confidence": 0.9,
+        "observed_labels": 44,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 40,
+        "observed_checkboxes": 40,
+        "observed_cells": 0
+      },
+      "groups": {
+        "choice_or_printed": {
+          "correct": 2,
+          "total": 2
+        },
+        "blank_text": {
+          "correct": 13,
+          "total": 13
+        },
+        "checkbox": {
+          "correct": 29,
+          "total": 29
+        },
+        "nonblank_text": {
+          "correct": 1,
+          "total": 1
+        }
+      }
+    }
+  },
+  "all_eight_values_unchanged": true,
+  "all_eight_under_30_seconds": true,
+  "fault_cases": [
+    {
+      "case": "no_labels",
+      "ms": 4927,
+      "geometry": {
+        "mode": "DESKEW_ONLY",
+        "registration_confidence": 0.25,
+        "observed_labels": 0,
+        "inferred_labels": 0,
+        "outline_detector_ran": true,
+        "outlines": 360,
+        "observed_checkboxes": 6,
+        "observed_cells": 354
+      },
+      "maximum_nonfixed_field_confidence": 0
+    },
+    {
+      "case": "two_labels",
+      "ms": 20076,
+      "geometry": {
+        "mode": "ANCHOR_SIMILARITY",
+        "registration_confidence": 0.35000002,
+        "observed_labels": 2,
+        "inferred_labels": 48,
+        "outline_detector_ran": true,
+        "outlines": 360,
+        "observed_checkboxes": 6,
+        "observed_cells": 354
+      },
+      "maximum_nonfixed_field_confidence": 0.35000002
+    }
+  ],
+  "python_tests_passed": 73,
+  "app_jvm_tests_passed": 88,
+  "ota_tests_passed": 6,
+  "exact_release_assets_match_validated_candidate": true,
+  "ocr_models_unchanged": true,
+  "limitations": [
+    "Eight evaluation photos only, not a production accuracy guarantee",
+    "Sparse label positions are approximate and require review",
+    "Two original camera JPEGs; six lossless decoded-pixel fixtures",
+    "No Drive testdata used for training"
+  ]
+}

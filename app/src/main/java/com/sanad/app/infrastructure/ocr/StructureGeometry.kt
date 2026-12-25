@@ -16,6 +16,7 @@ internal class StructureGeometry(
     observedLabels: Map<Int,OrientedBox>,
     private val offsetX: Float,
     private val offsetY: Float,
+    private val registrationConfidence: Float = 1f,
 ) {
     data class Located(val box: OrientedBox,val witness: Float,val method: String)
     private data class Shift(val x: Float,val y: Float,val dx: Float,val dy: Float)
@@ -88,7 +89,7 @@ internal class StructureGeometry(
         if(checkbox) {
             val index=outlines.indices.filter { outlines[it].classId==0 }.minByOrNull { hypot(outlines[it].centerX-cx,outlines[it].centerY-cy) }
             if(index!=null && hypot(outlines[index].centerX-cx,outlines[index].centerY-cy)<max(10f,width*.8f)) {
-                matched[index]?.let { b->return Located(b.copy(width=b.width*1.16f,height=b.height*1.16f),b.confidence,"observed_checkbox") }
+                matched[index]?.let { b->return Located(b.copy(width=b.width*1.16f,height=b.height*1.16f,confidence=min(b.confidence,registrationConfidence)),min(b.confidence,registrationConfidence),"observed_checkbox") }
             }
         } else {
             val index=outlines.indices.filter { i->
@@ -98,13 +99,14 @@ internal class StructureGeometry(
             }.minByOrNull { outlines[it].width*outlines[it].height }
             if(index!=null) {
                 val b=matched.getValue(index)
-                return Located(b.copy(width=b.width*.94f,height=b.height*.94f),b.confidence,"observed_cell")
+                return Located(b.copy(width=b.width*.94f,height=b.height*.94f,confidence=min(b.confidence,registrationConfidence)),min(b.confidence,registrationConfidence),"observed_cell")
             }
         }
         val shift=displacement((canonical[0]+canonical[2])*827f+offsetX,(canonical[1]+canonical[3])*1169.5f+offsetY)
         val mx=if(checkbox || !expandForInk)0f else max(70f,min(200f,max(width*.5f,height*3f)))
         val my=if(checkbox || !expandForInk)0f else max(24f,min(64f,height*1.2f))
-        return Located(OrientedBox(cx+shift.first,cy+shift.second,width+2*mx,height+2*my,0f,.5f),.5f,"label_interpolation")
+        val confidence=min(.5f,registrationConfidence)
+        return Located(OrientedBox(cx+shift.first,cy+shift.second,width+2*mx,height+2*my,0f,confidence),confidence,"label_interpolation")
     }
 
     companion object {

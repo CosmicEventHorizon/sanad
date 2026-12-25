@@ -809,37 +809,17 @@ def process_form(
         previous = bootstrap_by_class.get(candidate.class_id)
         if previous is None or candidate.confidence > previous.confidence:
             bootstrap_by_class[candidate.class_id] = candidate
-    if standardization_mode == "deskew_only" and len(bootstrap_by_class) >= 2:
-        by_id = {int(anchor["class_id"]): anchor for anchor in anchors}
-        available = [class_id for class_id in bootstrap_by_class if class_id in by_id]
-        source_points = np.float32(
-            [[bootstrap_by_class[class_id].center_x, bootstrap_by_class[class_id].center_y] for class_id in available]
-        )
-        target_points = np.float32(
-            [
-                [
-                    (by_id[class_id]["canonical_anchor"][0] + by_id[class_id]["canonical_anchor"][2]) * 0.5 * CANONICAL_WIDTH,
-                    (by_id[class_id]["canonical_anchor"][1] + by_id[class_id]["canonical_anchor"][3]) * 0.5 * CANONICAL_HEIGHT,
-                ]
-                for class_id in available
-            ]
-        )
-        registered = register_from_anchors(source, source_points, target_points, return_geometry=True)
-        if registered is not None:
-            registered_source, registered_mode, registered_offset = registered
-            registered_candidates, registered_input, registered_shape = run_detector(
-                registered_source, anchor_detector, anchor_config, class_count
-            )
-            registered_classes = {candidate.class_id for candidate in registered_candidates}
-            original_score = sum(candidate.confidence for candidate in bootstrap_by_class.values())
-            registered_score = sum(
-                max(candidate.confidence for candidate in registered_candidates if candidate.class_id == class_id)
-                for class_id in registered_classes
-            )
-            if len(registered_classes) >= len(bootstrap_by_class) and registered_score >= original_score * 0.8:
-                source, standardization_mode = registered_source, registered_mode
-                canonical_offset=registered_offset
-                anchor_candidates, anchor_input, anchor_shape = registered_candidates, registered_input, registered_shape
+    sparse_confidence=1.
+    if standardization_mode == "deskew_only" and bootstrap_by_class:
+        from sparse_label_geometry import estimate_sparse_labels,references_from_anchors,transform_box
+        from document_standardization import preserving_canvas
+        sparse=estimate_sparse_labels(references_from_anchors(anchors),bootstrap_by_class)
+        fitted=preserving_canvas(sparse.inverse,source.shape[1],source.shape[0]) if sparse else None
+        if fitted is not None:
+            matrix,size,canonical_offset=fitted
+            source=normalize_illumination(cv2.warpPerspective(source,matrix,size,borderValue=(255,255,255)))
+            standardization_mode='anchor_similarity';sparse_confidence=sparse.confidence
+            anchor_candidates=[transform_box(box,matrix) for box in anchor_candidates]
     if debug_pages: save_image(form_dir / "00_input.png", source)
     handwriting, handwriting_input, handwriting_shape = run_detector(source, handwriting_detector, handwriting_config, 1)
     if debug_pages:
@@ -853,7 +833,7 @@ def process_form(
     observed_anchor_count = len(anchors_by_class)
     observed_anchors = dict(anchors_by_class)
     checkbox_source, checkbox_anchors = source, anchors_by_class
-    canonical_registered=standardization_mode in {'template_homography','anchor_homography'}
+    canonical_registered=standardization_mode in {'template_homography','anchor_homography','anchor_similarity'}
     if not canonical_registered:
         checkbox_source, checkbox_anchors, _ = correct_perspective(source, anchors_by_class, anchors)
     inferred_text_anchors = []
@@ -865,7 +845,7 @@ def process_form(
                 x1, y1, x2, y2 = anchor["canonical_anchor"]
                 anchors_by_class[class_id] = Detection(
                     (x1+x2)*CANONICAL_WIDTH/2+canonical_offset[0], (y1+y2)*CANONICAL_HEIGHT/2+canonical_offset[1],
-                    (x2-x1)*CANONICAL_WIDTH, (y2-y1)*CANONICAL_HEIGHT, 0., .5, class_id,
+                    (x2-x1)*CANONICAL_WIDTH, (y2-y1)*CANONICAL_HEIGHT, 0., min(.5,sparse_confidence*.65), class_id,
                 )
                 inferred_field_anchors.append(anchor["field_id"])
                 if anchor["field_type"] in {"text", "number", "numeric"}: inferred_text_anchors.append(anchor["field_id"])
@@ -882,24 +862,35 @@ def process_form(
             if partners:relative=[min(p[0] for p in partners),min(p[1] for p in partners),max(p[2] for p in partners),max(p[3] for p in partners)]
         return relative
     matching_anchors,matching_boxes=anchors,anchors_by_class
-    if canonical_registered and spec['pipeline'].get('structure_detection'):
+    from structure_geometry import StructureGeometry,colored_handwriting,is_checkbox_mark,locate_relative_outline,relative_box as box_from_relative
+    if spec['pipeline'].get('structure_detection'):
         from dayone_ocr import session as model_session
-        from structure_geometry import StructureGeometry,colored_handwriting,is_checkbox_mark
         configuration=spec['pipeline']['structure_detection']
         structure_session=model_session(recognizer.assets/configuration['model'])
         structure_observations,_,_=run_detector(source,structure_session,configuration,2)
         del structure_session
-        layout=json.loads((recognizer.assets/configuration['layout']).read_text())
-        geometry=StructureGeometry(layout,structure_observations,anchors,observed_anchors,canonical_offset)
-        for anchor in anchors:
-            relative=[anchor['relative_crop']] if anchor['field_type']=='boolean' else [o['relative_crop'] for o in anchor.get('options',[]) if not o.get('handwriting_presence')]
-            for rect in relative:checkbox_regions.append(geometry.region(anchor,rect,checkbox=True)[0])
-        handwriting=[box for box in handwriting if not is_checkbox_mark(box,checkbox_regions)]
+        if canonical_registered:
+            layout=json.loads((recognizer.assets/configuration['layout']).read_text())
+            geometry=StructureGeometry(layout,structure_observations,anchors,observed_anchors,canonical_offset,sparse_confidence)
+    def located_region(anchor,relative,checkbox=False,expand_for_ink=False):
+        if geometry is not None:return geometry.region(anchor,relative,checkbox,expand_for_ink)
+        observed=observed_anchors.get(anchor['class_id'])
+        return locate_relative_outline(observed,relative,structure_observations,checkbox) if observed else None
+    for anchor in anchors:
+        relative=[anchor['relative_crop']] if anchor['field_type']=='boolean' else [o['relative_crop'] for o in anchor.get('options',[]) if not o.get('handwriting_presence')]
+        for rect in relative:
+            located=located_region(anchor,rect,checkbox=True)
+            if located is not None:checkbox_regions.append(located[0])
+    handwriting=[box for box in handwriting if not is_checkbox_mark(box,checkbox_regions)]
+    if geometry is not None or structure_observations:
         matching_anchors=[];matching_boxes={}
         for index,anchor in enumerate(anchors):
             presence=next((o for o in anchor.get('options',[]) if o.get('handwriting_presence')),None)
             if anchor['field_type'] not in {'text','number','numeric'} and presence is None:continue
-            region,_,_=geometry.region(anchor,presence['relative_crop'] if presence else text_relative(anchor))
+            if anchor['class_id'] not in anchors_by_class:continue
+            relative=presence['relative_crop'] if presence else text_relative(anchor)
+            located=located_region(anchor,relative)
+            region=located[0] if located else box_from_relative(anchors_by_class[anchor['class_id']],relative)
             matching_boxes[index]=region
             item=dict(anchor,class_id=index,relative_crop=[0.,0.,1.,1.])
             if presence:item['options']=[dict(presence,relative_crop=[0.,0.,1.,1.])]
@@ -946,8 +937,9 @@ def process_form(
             detection=replace(detection,center_x=detection.center_x+shift[0],center_y=detection.center_y+shift[1])
         return rectify(image,detection,relative)
     def observed_checkbox(anchor,relative):
-        if geometry is not None:
-            region,witness,method=geometry.region(anchor,relative,checkbox=True)
+        located=located_region(anchor,relative,checkbox=True)
+        if located is not None:
+            region,witness,method=located
             return (*rectify(source,region,[0.,0.,1.,1.]),witness,method)
         crop,corners=checkbox_crop_at(checkbox_source,checkbox_anchors[anchor['class_id']],relative)
         return crop,corners,1.,'legacy_relative'
@@ -1207,12 +1199,21 @@ def process_form(
         if crop_path.exists():
             contact_rows.append(row)
 
+    if standardization_mode not in {'anchor_homography','template_homography'}:
+        confidence_cap=min(.55,sparse_confidence if standardization_mode=='anchor_similarity' else .25)
+        for field in fields:
+            if field.get('type')!='printed':field['confidence']=min(field.get('confidence',0),confidence_cap)
     make_contact_sheet(form_dir / "05_crop_contact_sheet.png", image_path.name, contact_rows)
     report = {
         "image": str(image_path),
         "source_size": {"width": source.shape[1], "height": source.shape[0]},
         "standardization_mode": standardization_mode,
         "canonical_offset": list(canonical_offset),
+        "layout_confidence_cap": sparse_confidence,
+        "outline_detector_ran": bool(spec['pipeline'].get('structure_detection')),
+        "outline_detection_count": len(structure_observations),
+        "observed_checkbox_count": sum(box.class_id==0 for box in structure_observations),
+        "observed_cell_count": sum(box.class_id==1 for box in structure_observations),
         "anchor_detector_output_shape": list(anchor_shape),
         "handwriting_detector_output_shape": list(handwriting_shape),
         "accepted_anchor_count": observed_anchor_count,

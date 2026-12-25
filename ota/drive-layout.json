@@ -74,6 +74,8 @@
     "models/shared/ocr/ppocrv5_numeric": "1dMHWUx5iZHRTFVCBAvIcorchttb3ljm_",
     "releases/1.11.0": "1WXUnPHvvk6NAZabxVRTZy9UXUsPzmsWs",
     "releases/1.11.0/features": "1c9eyzC8XfKRSPWH-bD3pSWPiMbUbG_5b",
-    "models/shared/ocr/pylaia_french_handwriting": "1EpATuVAkK7hZVxRAj9aY9TcPg5Mqndrx"
+    "models/shared/ocr/pylaia_french_handwriting": "1EpATuVAkK7hZVxRAj9aY9TcPg5Mqndrx",
+    "releases/1.11.1": "1Ym2H_P4ksL4sR6Sn68FD0ijaZo7UEC3H",
+    "releases/1.11.1/features": "1NH2bwZK1UD7NTOtP90SzrEJ7ZScfT_08"
   }
 }

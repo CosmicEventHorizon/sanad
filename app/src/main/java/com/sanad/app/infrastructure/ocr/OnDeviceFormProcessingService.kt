@@ -48,6 +48,8 @@ class OnDeviceFormProcessingService(
     private val documentStandardizer by lazy { DocumentStandardizer() }
     private val processingMutex = Mutex()
     private var diagnosticDirectory: java.io.File? = null
+    private var geometryDiagnostic="{}"
+    fun getGeometryDiagnostic():String=geometryDiagnostic
 
     /** Explicit diagnostic opt-in; ordinary scans never write intermediate images. */
     fun setDiagnosticDirectory(path: String) {
@@ -103,41 +105,23 @@ class OnDeviceFormProcessingService(
             var anchors = runObbModel(source, configuration.anchorDetector, classCount)
                 .groupBy(OrientedBox::classId)
                 .mapValues { (_, detections) -> detections.maxBy(OrientedBox::confidence) }
-            if (initial.mode == StandardizationMode.DESKEW_ONLY && anchors.size >= 2) {
-                val specifications = configuration.anchors.associateBy(Anchor::classId)
-                val points = anchors.mapNotNull { (classId, detected) ->
-                    val canonical = specifications[classId]?.canonicalAnchor ?: return@mapNotNull null
-                    AnchorRegistrationPoint(
-                        sourceX = detected.centerX,
-                        sourceY = detected.centerY,
-                        targetX = (canonical[0] + canonical[2]) * 0.5f * CANONICAL_WIDTH,
-                        targetY = (canonical[1] + canonical[3]) * 0.5f * CANONICAL_HEIGHT,
-                    )
-                }
-                documentStandardizer.registerFromAnchors(source, points)?.let { registered ->
-                    val registeredAnchors = runObbModel(
-                        registered.bitmap,
-                        configuration.anchorDetector,
-                        classCount,
-                    )
-                        .groupBy(OrientedBox::classId)
-                        .mapValues { (_, detections) -> detections.maxBy(OrientedBox::confidence) }
-                    val originalScore = anchors.values.sumOf { it.confidence.toDouble() }
-                    val registeredScore = registeredAnchors.values.sumOf { it.confidence.toDouble() }
-                    if (registeredAnchors.size >= anchors.size && registeredScore >= originalScore * 0.80) {
-                        if (source !== registered.bitmap) source.recycle()
-                        source = registered.bitmap
-                        initial = registered
-                        anchors = registeredAnchors
-                    } else {
-                        registered.bitmap.recycle()
-                    }
+            if (initial.mode == StandardizationMode.DESKEW_ONLY && anchors.isNotEmpty()) {
+                val references=configuration.anchors.mapNotNull { a->a.canonicalAnchor?.let { c->
+                    a.classId to OrientedBox((c[0]+c[2])*.5f*CANONICAL_WIDTH,(c[1]+c[3])*.5f*CANONICAL_HEIGHT,
+                        (c[2]-c[0])*CANONICAL_WIDTH,(c[3]-c[1])*CANONICAL_HEIGHT,0f,1f,a.classId)
+                } }.toMap()
+                documentStandardizer.registerFromSparseLabels(source,references,anchors)?.let { registered ->
+                    // The fit supplies an exact transform for existing observations.
+                    // Do not discard them because a second detector pass missed one.
+                    anchors=anchors.mapValues { (_,box)->SparseLabelGeometry.transform(box,checkNotNull(registered.sourceTransform)) }
+                    if(source!==registered.bitmap)source.recycle()
+                    source=registered.bitmap;initial=registered
                 }
             }
             // Anchor registration is complete; retain boxes, release model weights.
             sessions.remove(configuration.anchorDetector.modelPath)?.close()
             val observedAnchors = anchors
-            val canonicalRegistered=initial.mode in setOf(StandardizationMode.TEMPLATE_HOMOGRAPHY,StandardizationMode.ANCHOR_HOMOGRAPHY)
+            val canonicalRegistered=initial.mode in setOf(StandardizationMode.TEMPLATE_HOMOGRAPHY,StandardizationMode.ANCHOR_HOMOGRAPHY,StandardizationMode.ANCHOR_SIMILARITY)
             if (canonicalRegistered) {
                 anchors = anchors.toMutableMap().apply {
                     configuration.anchors.forEach { anchor ->
@@ -161,16 +145,29 @@ class OnDeviceFormProcessingService(
                 anchors = canonicalAnchorGeometry(anchors, configuration.anchors, observedAnchors,initial.canonicalOffsetX,initial.canonicalOffsetY)
             }
             mark("labels")
-            val structureGeometry=if(canonicalRegistered && configuration.structureDetector!=null && configuration.structureLayoutPath!=null) {
-                val detector=configuration.structureDetector
-                val observations=try { runObbModel(source,detector,2) } finally { sessions.remove(detector.modelPath)?.close() }
+            // Detection is independent of registration; uncertain page geometry
+            // must not hide useful observed checkbox/cell boundaries.
+            val structureObservations=configuration.structureDetector?.let { detector->
+                try { runObbModel(source,detector,2) } finally { sessions.remove(detector.modelPath)?.close() }
+            }.orEmpty()
+            val structureGeometry=if(canonicalRegistered && configuration.structureLayoutPath!=null) {
                 val references=configuration.anchors.mapNotNull { a->a.canonicalAnchor?.let { c->a.classId to OrientedBox(
                     (c[0]+c[2])*827f+initial.canonicalOffsetX,(c[1]+c[3])*1169.5f+initial.canonicalOffsetY,
                     (c[2]-c[0])*1654f,(c[3]-c[1])*2339f,0f,1f,a.classId)
                 } }.toMap()
-                StructureGeometry(OtaAssets(context).readJson(configuration.structureLayoutPath),observations,references,observedAnchors,
-                    initial.canonicalOffsetX,initial.canonicalOffsetY)
+                StructureGeometry(OtaAssets(context).readJson(configuration.structureLayoutPath),structureObservations,references,observedAnchors,
+                    initial.canonicalOffsetX,initial.canonicalOffsetY,if(initial.mode==StandardizationMode.ANCHOR_SIMILARITY)initial.confidence else 1f)
             } else null
+            geometryDiagnostic=JSONObject().put("mode",initial.mode.name).put("registration_confidence",initial.confidence)
+                .put("observed_labels",observedAnchors.size).put("inferred_labels",anchors.size-observedAnchors.size)
+                .put("outline_detector_ran",configuration.structureDetector!=null).put("outlines",structureObservations.size)
+                .put("observed_checkboxes",structureObservations.count { it.classId==0 }).put("observed_cells",structureObservations.count { it.classId==1 }).toString()
+            fun locate(anchor:Anchor,relative:FloatArray,checkbox:Boolean=false,expandForInk:Boolean=false):StructureGeometry.Located? {
+                anchor.canonicalAnchor?.let { canonical->structureGeometry?.let { return it.region(canonical,relative,checkbox,expandForInk) } }
+                val observed=observedAnchors[anchor.classId] ?: return null
+                val match=OutlineEvidence.locate(observed,relative,structureObservations,checkbox) ?: return null
+                return StructureGeometry.Located(match.box,match.confidence,if(checkbox)"observed_relative_checkbox" else "observed_relative_cell")
+            }
             mark("structure")
             fun textCrop(anchor: Anchor): FloatArray {
                 if(!anchor.fieldId.endsWith("systolic_bp_mmhg") && !anchor.fieldId.endsWith("diastolic_bp_mmhg"))return anchor.crop
@@ -183,23 +180,22 @@ class OnDeviceFormProcessingService(
                 val detectedAnchor = anchors[anchor.classId]
                 if (detectedAnchor == null) emptyList() else buildList {
                     if (anchor.type in TEXT_FIELD_TYPES) {
-                        val located=anchor.canonicalAnchor?.let { structureGeometry?.region(it,textCrop(anchor)) }
+                        val located=locate(anchor,textCrop(anchor))
                         add(AnchoredFieldRegion(anchor.fieldId, located?.box ?: detectedAnchor,if(located==null)anchor.crop else UNIT_CROP,
                             allowPressurePair = anchor.fieldId.endsWith("systolic_bp_mmhg") || anchor.fieldId.endsWith("diastolic_bp_mmhg"),
                             numeric = anchor.ocrRoute in setOf("numeric","date")))
                     }
                     anchor.options.firstOrNull(ChoiceOption::handwritingPresence)?.let { option ->
-                        val located=anchor.canonicalAnchor?.let { structureGeometry?.region(it,option.crop) }
+                        val located=locate(anchor,option.crop)
                         add(AnchoredFieldRegion(anchor.fieldId,located?.box ?: detectedAnchor,if(located==null)option.crop else UNIT_CROP,requireCenterInside=true))
                     }
                 }
             }
-            val checkboxRegions=if(structureGeometry==null)emptyList() else configuration.anchors.flatMap { anchor->
-                val canonical=anchor.canonicalAnchor
-                if(canonical==null)emptyList() else {
-                    val rectangles=if(anchor.type=="boolean")listOf(anchor.crop) else anchor.options.filterNot(ChoiceOption::handwritingPresence).map(ChoiceOption::crop)
-                    rectangles.map { structureGeometry.region(canonical,it,checkbox=true).box }
-                }
+            val checkboxRegions=configuration.anchors.flatMap { anchor->
+                val rectangles=if(anchor.type=="boolean")listOf(anchor.crop) else anchor.options.filterNot(ChoiceOption::handwritingPresence).map(ChoiceOption::crop)
+                // An unmatched square is evidence, not proof that nearby writing
+                // is a checkbox mark. Require a field association before masking.
+                rectangles.mapNotNull { locate(anchor,it,checkbox=true)?.box }
             }
             val handwriting = try {
                 val detected = runObbModel(source, configuration.handwritingDetector, expectedClassCount = 1).filterNot { StructureGeometry.isCheckboxMark(it,checkboxRegions) }
@@ -238,7 +234,7 @@ class OnDeviceFormProcessingService(
                     anchor.type == "printed" -> RecognizedField(anchor.fieldId, anchor.fixedValue, detection.confidence)
                     anchor.type == "boolean" -> {
                         val useRegistration = !templateRegistered && anchor.registeredChoice && registered != null
-                        val located=anchor.canonicalAnchor?.let { structureGeometry?.region(it,anchor.crop,checkbox=true) }
+                        val located=locate(anchor,anchor.crop,checkbox=true)
                         val crop = if(located!=null)rectify(source,located.box,UNIT_CROP) else rectify(if (useRegistration) registered!!.bitmap else source,
                             if (useRegistration) registered!!.anchors.getValue(anchor.classId) else detection,anchor.crop)
                         val observable=CheckboxMarkEvidence.hasVisiblePixels(crop)
@@ -263,7 +259,7 @@ class OnDeviceFormProcessingService(
                         val useRegistration = !templateRegistered && anchor.fieldId in REGISTERED_CHOICE_FIELDS && registered != null
                         val choiceSource = if (useRegistration) registered!!.bitmap else source
                         val choiceAnchor = if (useRegistration) registered!!.anchors.getValue(anchor.classId) else detection
-                        val locations=checkboxOptions.associateWith { option->anchor.canonicalAnchor?.let { structureGeometry?.region(it,option.crop,checkbox=true) } }
+                        val locations=checkboxOptions.associateWith { option->locate(anchor,option.crop,checkbox=true) }
                         val crops = if (handwritingOption != null && anchor.type == "single_choice") {
                             emptyMap()
                         } else checkboxOptions.associateWith { option ->
@@ -319,6 +315,11 @@ class OnDeviceFormProcessingService(
                     else -> RecognizedField(anchor.fieldId, "", detection.confidence * 0.25f)
                 }
                 recognized
+            }.let { fields ->
+                // A clear OCR reading does not establish which inferred cell owns it.
+                if(initial.mode !in setOf(StandardizationMode.TEMPLATE_HOMOGRAPHY,StandardizationMode.ANCHOR_HOMOGRAPHY))fields.map { field->
+                    field.copy(confidence=min(field.confidence,min(.55f,initial.confidence)))
+                } else fields
             }.let { applyExplicitBloodPressure(it, recognizedText, configuration) }.let { captured ->
                 val byKey = captured.associateBy { it.key }
                 configuration.fields.map { field ->

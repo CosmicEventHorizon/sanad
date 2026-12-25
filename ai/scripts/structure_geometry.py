@@ -23,9 +23,9 @@ def box_from_points(points,confidence=1.,class_id=0):
 
 
 class StructureGeometry:
-    def __init__(self,layout,observations,anchors,observed_labels,offset=(0,0)):
+    def __init__(self,layout,observations,anchors,observed_labels,offset=(0,0),registration_confidence=1.):
         from diagnose_android_pipeline import local_corners
-        self.offset=np.float32(offset);self.matches={};self.layout=[];self.label_shifts=[]
+        self.offset=np.float32(offset);self.matches={};self.layout=[];self.label_shifts=[];self.registration_confidence=registration_confidence
         refs={a['class_id']:a for a in anchors if a.get('canonical_anchor')}
         for cls,box in observed_labels.items():
             if cls not in refs or box.confidence<.5:continue
@@ -81,7 +81,8 @@ class StructureGeometry:
                 if distance<max(10,expected_size*.8) and index in self.matches:
                     found=self.matches[index];q=found['points'];c=q.mean(0)
                     # Retain border and pen strokes slightly outside the square.
-                    return box_from_points(c+(q-c)*1.16,found['confidence']),found['confidence'],'observed_checkbox'
+                    confidence=min(found['confidence'],self.registration_confidence)
+                    return box_from_points(c+(q-c)*1.16,confidence),confidence,'observed_checkbox'
         else:
             # A table field belongs to its actual cell; use the whole cell so a
             # word at an edge or on a second line is not discarded.
@@ -94,7 +95,8 @@ class StructureGeometry:
                     if area>=cv2.contourArea(points)*.35:cells.append((area,i))
             if cells:
                 _,index=min(cells);found=self.matches[index];q=found['points'];c=q.mean(0)
-                return box_from_points(c+(q-c)*.94,found['confidence']),found['confidence'],'observed_cell'
+                confidence=min(found['confidence'],self.registration_confidence)
+                return box_from_points(c+(q-c)*.94,confidence),confidence,'observed_cell'
         shifted=points+self.displacement(np.float32([ref.center_x,ref.center_y]))
         if not checkbox and expand_for_ink:
             u=(shifted[1]-shifted[0]);v=(shifted[3]-shifted[0]);height=np.linalg.norm(v)
@@ -105,7 +107,37 @@ class StructureGeometry:
             width=np.linalg.norm(shifted[1]-shifted[0])
             mx=max(70,min(200,max(width*.5,height*3)));my=max(24,min(64,height*1.2))
             shifted=shifted+np.float32([-u*mx-v*my,u*mx-v*my,u*mx+v*my,-u*mx+v*my])
-        return box_from_points(shifted,.5),.5,'label_interpolation'
+        confidence=min(.5,self.registration_confidence)
+        return box_from_points(shifted,confidence),confidence,'label_interpolation'
+
+
+def relative_box(anchor,relative):
+    x=((relative[0]+relative[2])*.5-.5)*anchor.width;y=((relative[1]+relative[3])*.5-.5)*anchor.height
+    c,s=math.cos(anchor.angle),math.sin(anchor.angle)
+    return replace(anchor,center_x=anchor.center_x+x*c-y*s,center_y=anchor.center_y+x*s+y*c,
+                   width=(relative[2]-relative[0])*anchor.width,height=(relative[3]-relative[1])*anchor.height)
+
+
+def locate_relative_outline(anchor,relative,observations,checkbox=False):
+    """Use observed boundaries beside a detected label without page registration."""
+    from diagnose_android_pipeline import align_reading_axis
+    expected=relative_box(anchor,relative);candidates=[]
+    def inside(box,x,y):
+        dx=x-box.center_x;dy=y-box.center_y;c,s=math.cos(box.angle),math.sin(box.angle)
+        return abs(dx*c+dy*s)<=box.width*.5 and abs(-dx*s+dy*c)<=box.height*.5
+    for raw in observations:
+        if raw.class_id!=(0 if checkbox else 1):continue
+        box=align_reading_axis(raw,anchor.angle);rw=box.width/max(1,expected.width);rh=box.height/max(1,expected.height)
+        distance=math.hypot(box.center_x-expected.center_x,box.center_y-expected.center_y)
+        if box.confidence<.25 or min(rw,rh)<.4 or max(rw,rh)>(2.5 if checkbox else 3.):continue
+        if checkbox:
+            if distance>max(10,max(expected.width,expected.height)*.8):continue
+        elif not inside(box,expected.center_x,expected.center_y) or inside(box,anchor.center_x,anchor.center_y):continue
+        cost=distance/max(8,min(expected.width,expected.height))+.6*(abs(math.log(rw))+abs(math.log(rh)))
+        candidates.append((cost,box))
+    if not candidates:return None
+    box=min(candidates,key=lambda p:p[0])[1];factor=1.16 if checkbox else .94
+    return replace(box,width=box.width*factor,height=box.height*factor),min(.5,anchor.confidence,box.confidence),'observed_relative_checkbox' if checkbox else 'observed_relative_cell'
 
 
 def is_checkbox_mark(box,checkboxes):

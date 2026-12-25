@@ -136,6 +136,13 @@ internal class DocumentStandardizer {
         )
     }
 
+    fun registerFromSparseLabels(source: Bitmap,references:Map<Int,OrientedBox>,observed:Map<Int,OrientedBox>):StandardizedDocument? = nativeStage {
+        val labels=SparseLabelGeometry.estimate(references,observed) ?: return null
+        val fit=PageWarpCanvas.fit(labels.inverse,source.width,source.height) ?: return null
+        StandardizedDocument(normalizeIllumination(renderPreserving(source,fit)).toBitmap(),
+            StandardizationMode.ANCHOR_SIMILARITY,labels.confidence,fit.offsetX,fit.offsetY,fit.matrix)
+    }
+
     private fun estimateTemplateHomography(source: Bitmap, canonicalTemplate: Bitmap, useSift: Boolean = false, featureBlur: Double = 0.0): Pair<Mat, Int>? {
         val sourceScale = minOf(1.0, TEMPLATE_MAX_SIDE / max(source.width, source.height).toDouble())
         val templateScale = minOf(

@@ -189,3 +189,18 @@ Final activation on the development phone reuses already verified candidate file
 through the actual public OTA manifest. No host APK replacement or direct model
 transfer is needed. Evaluation fixtures and transcriptions never enter the public
 manifest or GitHub release.
+
+## Always-on outlines and sparse label recovery (Drive feature 1.11.1)
+
+Sequence 12 changes only the feature APK, approximately 12.9 MB. All model objects,
+host API 1, resource IDs and Room schema 4 are reused. The installed host and
+GitHub installation APK remain 1.11.0; no host replacement is necessary.
+
+The shared checkbox/table-cell detector now runs even when full page alignment
+fails. Visible labels can establish a conservative similarity estimate and infer
+missing label positions; field confidence remains limited by registration quality.
+Without registration, label-relative outline association can still refine crops.
+Unassigned outline detections cannot erase handwriting evidence without a
+checkbox-field association. See `docs/SPARSE_LABEL_RECOVERY.md` and
+`ota/SPARSE_LABEL_VALIDATION.json` for the fault-injection and all-eight-phone
+checks. Ordinary testdata readings remain unchanged, including existing OCR errors.

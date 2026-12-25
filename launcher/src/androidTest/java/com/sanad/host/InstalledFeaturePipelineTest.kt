@@ -158,7 +158,9 @@ class InstalledFeaturePipelineTest {
         ).map { Triple(it.first,"/sdcard/Pictures/Sanad-Examples/"+it.second,"reference") }
         val report=JSONObject().put("release",loaded.release).put("device",android.os.Build.MODEL)
         val pages=JSONArray();report.put("pages",pages)
-        val suffix=if(rotation==0)"" else "_rotation_$rotation"
+        val diagnosticSuffix=args.getString("diagnostic_suffix").orEmpty()
+        require(Regex("[A-Za-z0-9_-]{0,64}").matches(diagnosticSuffix))
+        val suffix=(if(rotation==0)"" else "_rotation_$rotation")+(if(diagnosticSuffix.isEmpty())"" else "_$diagnosticSuffix")
         val destination=File(context.filesDir,"installed_feature_"+(if(camera)"camera" else "reference")+suffix+".json")
         fun emit(text: String) {
             instrumentation.sendStatus(0,android.os.Bundle().apply { putString("stream","SANAD_AUDIT_REPORT="+text+"\n") })
@@ -209,6 +211,8 @@ class InstalledFeaturePipelineTest {
                 (processor as? AutoCloseable)?.close();sampling.set(false);sampler?.join(1000)
             }
             val elapsed=SystemClock.elapsedRealtime()-began
+            val geometry=processor.javaClass.methods.firstOrNull { it.name=="getGeometryDiagnostic" && it.parameterCount==0 }
+                ?.let { JSONObject(it.invoke(processor) as String) }
             val values=JSONObject()
             for(field in fields.filterNotNull()) {
                 val key=field.javaClass.getMethod("getKey").invoke(field) as String
@@ -220,6 +224,7 @@ class InstalledFeaturePipelineTest {
                 .forEach { file->cropHashes.put(file.relativeTo(directory).invariantSeparatorsPath,OtaStore.sha256(file)) } }
             pages.put(JSONObject().put("expected_form",expected).put("form",form).put("cohort",if(rotation==0)cohort else "camera_decoded_rotation")
                 .put("rotation_degrees",rotation)
+                .put("geometry",geometry ?: JSONObject.NULL)
                 .put("sampled_peak_process_pss_kib",if(sampler!=null)peakPss.get() else JSONObject.NULL)
                 .put("input_crops_sha256",cropHashes)
                 .put("classification_ms",classified-began).put("elapsed_ms",elapsed).put("under_30_seconds",elapsed<30000).put("fields",values))
