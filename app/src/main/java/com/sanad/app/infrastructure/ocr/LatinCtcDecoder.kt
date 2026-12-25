@@ -31,7 +31,7 @@ internal class LatinCtcDecoder(artifact: JSONObject?) {
         }
         return ln(max(1e-7,probability(context))).also { probabilities[key]=it }
     }
-    private data class Prefix(val id: Int,val token: Int,val text: String,val context: String,val prior: Double)
+    private data class Prefix(val id: Int,val token: Int,val text: String,val context: String,val prior: Double,val permitted:Boolean=true)
     private data class Beam(val prefix: Prefix,var blank: Double=Double.NEGATIVE_INFINITY,var nonblank: Double=Double.NEGATIVE_INFINITY)
     private fun logadd(a: Double,b: Double): Double {
         if(a==Double.NEGATIVE_INFINITY)return b
@@ -41,7 +41,8 @@ internal class LatinCtcDecoder(artifact: JSONObject?) {
 
     fun decode(values: FloatArray,timeSteps: Int,dictionary: List<String>,raw: PpOcrResult,weight: Double=.2,
                alphabet: Set<Char>?=null,valid: ((String)->Boolean)?=null,preserveNumbers: Boolean=true,
-               transform: (String)->String={it}): PpOcrResult {
+               transform: (String)->String={it},prefixValid:((String)->Boolean)?=null,
+               maxPathLoss:Double=4.6,beamWidth:Int=8,tokenLimit:Int=8,skipConfidentBlanks:Boolean=true): PpOcrResult {
         val classes=dictionary.size;var nextId=1
         val root=Prefix(0,-1,"","\u0002".repeat(order-1),0.0)
         var beams=listOf(Beam(root,0.0))
@@ -55,31 +56,39 @@ internal class LatinCtcDecoder(artifact: JSONObject?) {
                     prior+=logProbability(context,character.toString())+1.5
                     context=(context+character).takeLast(order-1)
                 }
-                Prefix(nextId++,token,parent.text+dictionary[token],context,prior)
+                val text=parent.text+dictionary[token]
+                Prefix(nextId++,token,text,context,prior,prefixValid?.invoke(transform(text)) ?: true)
             }
         }
         for(t in 0 until timeSteps) {
-            val offset=t*classes;val best=IntArray(minOf(8,classes)) { -1 }
-            if(values[offset]>.9995f) {
+            val offset=t*classes;val best=IntArray(minOf(tokenLimit,classes)) { -1 }
+            if((values[offset]==1f && (1 until classes).none { values[offset+it]>0f }) || (skipConfidentBlanks && values[offset]>.9995f)) {
                 val blank=ln(values[offset].toDouble());greedyScore+=blank
                 beams=beams.map { Beam(it.prefix,logadd(it.blank,it.nonblank)+blank) }
                 continue
             }
             val scores=FloatArray(best.size) { -1f }
+            // The calendar search considers every supported allowed token. It
+            // needs no sorting/truncation before the prefix beam ranks paths.
+            val all=if(tokenLimit==0)ArrayList<Int>() else null
             var maximum=1e-30
             for(token in 0 until classes) {
                 maximum=max(maximum,values[offset+token].toDouble())
                 if(token!=0 && alphabet!=null && dictionary[token].any { it !in alphabet })continue
-                val p=values[offset+token];if(p<=scores.last())continue
+                val p=values[offset+token]
+                if(p<=0f)continue
+                if(all!=null) { all+=token;continue }
+                if(p<=scores.last())continue
                 var i=scores.lastIndex
                 while(i>0 && p>scores[i-1]) { scores[i]=scores[i-1];best[i]=best[i-1];i-- }
                 scores[i]=p;best[i]=token
             }
             greedyScore+=ln(maximum)
-            val tokens=(best.filter { it>=0 }+0).distinct()
-            val logs=tokens.associateWith { ln(max(1e-30,values[offset+it].toDouble())) }
+            val tokens=((all ?: best.filter { it>=0 })+0).distinct()
+            val logs=tokens.associateWith { if(values[offset+it]>0f)ln(values[offset+it].toDouble()) else Double.NEGATIVE_INFINITY }
             val next=HashMap<Int,Beam>()
             fun add(prefix: Prefix,blank: Double=Double.NEGATIVE_INFINITY,nonblank: Double=Double.NEGATIVE_INFINITY) {
+                if(!prefix.permitted)return
                 val beam=next.getOrPut(prefix.id){Beam(prefix)}
                 beam.blank=logadd(beam.blank,blank);beam.nonblank=logadd(beam.nonblank,nonblank)
             }
@@ -95,9 +104,9 @@ internal class LatinCtcDecoder(artifact: JSONObject?) {
                     } else add(extend(prefix,token),nonblank=total+probability)
                 }
             }
-            beams=next.values.sortedByDescending { logadd(it.blank,it.nonblank)+weight*it.prefix.prior }.take(8)
+            beams=next.values.sortedByDescending { logadd(it.blank,it.nonblank)+weight*it.prefix.prior }.take(beamWidth)
         }
-        val chosen=beams.map { it to transform(it.prefix.text.trim()) }.filter { (beam,text)->logadd(beam.blank,beam.nonblank)>=greedyScore-4.6 &&
+        val chosen=beams.map { it to transform(it.prefix.text.trim()) }.filter { (beam,text)->logadd(beam.blank,beam.nonblank)>Double.NEGATIVE_INFINITY && logadd(beam.blank,beam.nonblank)>=greedyScore-maxPathLoss &&
             (!preserveNumbers || preservesNumbers(raw.text,text)) && (valid==null || valid(text)) }
             .maxByOrNull { (beam,_)->logadd(beam.blank,beam.nonblank)+weight*beam.prefix.prior }
         val text=chosen?.second.orEmpty()

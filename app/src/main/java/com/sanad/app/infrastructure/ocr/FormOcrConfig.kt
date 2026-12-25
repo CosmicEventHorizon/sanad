@@ -63,6 +63,14 @@ internal object FormOcrConfig {
     const val MAX_SPECIALIST_RETRIES = 2
     const val SPECIALIST_RETRY_BUDGET_MS = 8000L
 
+    // Turning a digit stroke into a separator can make two different dates
+    // plausible. Keep the existing bounded independent reread for such repairs.
+    fun needsDateConfirmation(result:PpOcrResult):Boolean {
+        val raw=result.unconstrainedText ?: return false
+        if(raw.isBlank() || raw==result.text)return false
+        return raw.count(Char::isDigit)!=result.text.count(Char::isDigit)
+    }
+
     // A real unusual value must be flagged, not repeatedly reread until it looks normal.
     fun needsSpecialist(issues: List<String>): Boolean = issues.any {
         it !in setOf("INFERRED_UNIT_REQUIRES_REVIEW", "OUTSIDE_OCR_SANITY_RANGE", "OUTSIDE_TRANSCRIPTION_REVIEW_RANGE", "INCOMPLETE_DATE_REQUIRES_REVIEW", "AMBIGUOUS_CENTURY_REQUIRES_REVIEW")

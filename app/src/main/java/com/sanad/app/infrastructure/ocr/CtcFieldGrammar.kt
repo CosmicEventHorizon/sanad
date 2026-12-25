@@ -3,7 +3,7 @@ package com.sanad.app.infrastructure.ocr
 import com.sanad.app.infrastructure.ocr.dayone.MobileGrammar
 import java.util.Locale
 
-/** Syntax/character constraints only. Plausibility and warnings run after parsing. */
+/** Field syntax and candidate plausibility. UI warnings run only after final parsing. */
 class CtcFieldGrammar(private val grammar:MobileGrammar,private val key:String) {
     private val rule=grammar.ruleFor(key)
     private val type=rule.getString("type")
@@ -76,6 +76,62 @@ class CtcFieldGrammar(private val grammar:MobileGrammar,private val key:String) 
         val issues=parsed.getJSONArray("issues")
         return (0 until issues.length()).all { issues.getString(it) in setOf(
             "OUTSIDE_OCR_SANITY_RANGE","OUTSIDE_TRANSCRIPTION_REVIEW_RANGE","INTEGER_REQUIRED") }
+    }
+    fun plausible(raw:String):Boolean {
+        if(!complete(raw))return false
+        if(date)return PostReadParser.date(raw).problems().values.none {
+            it==com.sanad.app.domain.model.DatePartProblem.INVALID
+        }
+        val issues=grammar.parse(key,raw,1.0).getJSONArray("issues")
+        // A review band is a warning heuristic, not proof that a rare but
+        // physically possible value's correctly supported digits must change.
+        return (0 until issues.length()).all { issues.getString(it)=="OUTSIDE_TRANSCRIPTION_REVIEW_RANGE" }
+    }
+    fun preservesDateParts(raw:String,candidate:String):Boolean {
+        if(!date)return true
+        val original=PostReadParser.date(raw);val result=PostReadParser.date(candidate)
+        val compact=MobileGrammar.normalize(raw).replace(" ","")
+        val digitGroups=Regex("[0-9]+").findAll(compact).map { it.value }.toList()
+        // A lost separator can fuse day/month or month/year into a group too
+        // long for one component. The year is already present in those glyphs;
+        // treating it as absent would block recovery of the complete date.
+        if(digitGroups.any { it.length>4 } && digitGroups.sumOf { it.length }>=6)
+            return result.day.isNotBlank() && result.month.isNotBlank() && result.year.isNotBlank()
+        if(compact.all(Char::isDigit) && compact.length>=5) {
+            return result.day.isNotBlank() && result.month.isNotBlank() &&
+                (result.year.isNotBlank()==(compact.length>=6))
+        }
+        return original.day.isNotBlank()==result.day.isNotBlank() &&
+            original.month.isNotBlank()==result.month.isNotBlank() && original.year.isNotBlank()==result.year.isNotBlank()
+    }
+    fun searchPrefix(raw:String):Boolean {
+        if(!prefix(raw))return false
+        if(!date)return true
+        val text=MobileGrammar.normalize(raw).replace(" ","")
+        fun possible(part:String,range:IntRange,width:Int):Boolean {
+            if(part.isEmpty())return true
+            val n=part.toIntOrNull() ?: return false
+            if(part.length>width)return false
+            if(n in range)return true
+            val factor=when(width-part.length) { 0->1;1->10;2->100;else->1000 }
+            return n*factor<=range.last && n*factor+factor-1>=range.first
+        }
+        fun calendar(day:String,month:String,year:String):Boolean {
+            if(!possible(day,1..31,2) || !possible(month,1..12,2) || !possible(year,1900..2100,4))return false
+            val d=day.toIntOrNull();val m=month.toIntOrNull()
+            return d==null || m==null || m !in 1..12 || d<=java.time.YearMonth.of(if(year.length==4)year.toInt() else 2000,m).lengthOfMonth()
+        }
+        if(text.all(Char::isDigit)) {
+            fun section(start:Int,end:Int)=text.drop(start).take(end-start)
+            return calendar(section(0,2),section(2,4),section(4,8)) ||
+                calendar(section(6,8),section(4,6),section(0,4))
+        }
+        if(text.all { it.isDigit() || it in "/.-" }) {
+            val p=text.split(Regex("[/.-]"));val yearFirst=p[0].length==4
+            return if(yearFirst)calendar(p.getOrElse(2) { "" },p[1],p[0])
+                else calendar(p[0],p[1],p.getOrElse(2) { "" })
+        }
+        return true
     }
     private fun datePrefix(text:String):Boolean {
         val compact=text.replace(" ","")

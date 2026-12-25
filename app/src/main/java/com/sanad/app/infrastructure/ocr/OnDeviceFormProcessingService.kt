@@ -493,7 +493,15 @@ class OnDeviceFormProcessingService(
                                 !FormOcrConfig.needsSpecialist((0 until issues.length()).map(issues::getString))
                             },useLatinPrior=route=="latin",useNumericBeam=route in setOf("numeric","date"),
                                 horizontalScale=if(route in setOf("numeric","date") && reader.directory==FormOcrConfig.FAST_NUMERIC_DIRECTORY)FormOcrConfig.LATIN_NUMERIC_HORIZONTAL_SCALE else 1.0,
-                                fieldGrammar=CtcFieldGrammar(configuration.grammar,field.sourceKey))
+                                fieldGrammar=CtcFieldGrammar(configuration.grammar,field.sourceKey),
+                                diagnosticOutput=if(route!="date")null else diagnosticDirectory?.let { root->{ values,steps,dictionary,raw->
+                                    val directory=java.io.File(root,"posteriors").apply { mkdirs() }
+                                    val file=java.io.File.createTempFile(field.fieldId.replace(Regex("[^A-Za-z0-9_-]"),"_")+"_",".f32.gz",directory)
+                                    java.io.DataOutputStream(java.util.zip.GZIPOutputStream(file.outputStream())).use { output->values.forEach(output::writeFloat) }
+                                    java.io.File(file.path+".json").writeText(JSONObject().put("field",field.fieldId).put("form",configuration.formType)
+                                        .put("model",reader.directory).put("time_steps",steps).put("dictionary",org.json.JSONArray(dictionary))
+                                        .put("raw",raw.text).put("confidence",raw.confidence).toString())
+                                } })
                             readTextLines(crop,route) { pixels->
                                 val original=readFast(pixels)
                                 if(route=="numeric" && reader.directory==FormOcrConfig.FAST_NUMERIC_DIRECTORY && field.sourceKey.endsWith("bp_mmhg") &&
@@ -521,7 +529,8 @@ class OnDeviceFormProcessingService(
                     val numericIssues = if (route in setOf("numeric", "date"))
                         configuration.grammar.parse(field.sourceKey, candidate.text, candidate.confidence.toDouble()).getJSONArray("issues") else null
                     if (FormOcrConfig.INVALID_NUMERIC_SPECIALIST_FALLBACK && reader.engine == FormOcrConfig.Engine.PP_OCR &&
-                        numericIssues != null && FormOcrConfig.needsSpecialist((0 until numericIssues.length()).map(numericIssues::getString))) {
+                        numericIssues != null && (FormOcrConfig.needsSpecialist((0 until numericIssues.length()).map(numericIssues::getString)) ||
+                            (route=="date" && FormOcrConfig.needsDateConfirmation(candidate)))) {
                         specialistRetries[field.fieldId] = route to directory
                         candidate.copy(confidence = minOf(.3f, candidate.confidence))
                     } else if (route == "arabic" && reader.engine == FormOcrConfig.Engine.PP_OCR &&
@@ -563,11 +572,13 @@ class OnDeviceFormProcessingService(
                     val previous=results.getValue(field.fieldId)
                     val old=FormFieldValidation.check(configuration.formType,field.fieldId,previous.text,previous.confidence)
                     val next=FormFieldValidation.check(configuration.formType,field.fieldId,fallback.text,fallback.confidence)
+                    val supportedFallback=fallback.copy(unconstrainedText=previous.unconstrainedText ?: previous.text)
                     when {
                         !fallback.completed || fallback.text.isBlank() -> previous
-                        old.malformed && !next.malformed -> fallback
+                        route=="date" && !CtcFieldGrammar(configuration.grammar,field.sourceKey).preservesDateParts(previous.text,fallback.text) -> previous
+                        old.malformed && !next.malformed -> supportedFallback
                         !old.malformed && next.malformed -> previous
-                        next.confidence > old.confidence -> fallback
+                        next.confidence > old.confidence -> supportedFallback
                         else -> previous
                     }
                 } finally { crop.recycle() }
