@@ -13,15 +13,15 @@ class FormOcrConfigTest {
     @Test fun slowerFormsUseCtcForLatinNumbersAndDates() {
         for (form in listOf("MotherHistory", "Pregnancy", "NeonateEarlyPN", "NeonateLatePN")) {
             for (route in listOf("latin", "numeric", "date")) {
-                assertEquals(FormOcrConfig.Reader(FormOcrConfig.Engine.PP_OCR, FormOcrConfig.FAST_LATIN_DIRECTORY),
+                assertEquals(FormOcrConfig.Reader(FormOcrConfig.Engine.PP_OCR, if(route=="latin")FormOcrConfig.FAST_LATIN_DIRECTORY else FormOcrConfig.FAST_NUMERIC_DIRECTORY),
                     FormOcrConfig.reader(form, route, "models/dayone/$route"))
             }
         }
     }
-    @Test fun fasterFormsKeepTheirSpecialists() {
+    @Test fun textHeavyFormsAlsoUseTheCompactReader() {
         for (form in listOf("RecordDetails", "Delivery", "MotherEarlyPP", "MotherLatePP")) {
             for (route in if(form=="RecordDetails") listOf("latin", "numeric", "date") else listOf("latin")) {
-                assertEquals(FormOcrConfig.Reader(FormOcrConfig.Engine.DAYONE, "models/dayone/$route"),
+                assertEquals(FormOcrConfig.Reader(FormOcrConfig.Engine.PP_OCR, if(route=="latin")FormOcrConfig.FAST_LATIN_DIRECTORY else FormOcrConfig.FAST_NUMERIC_DIRECTORY),
                     FormOcrConfig.reader(form, route, "models/dayone/$route"))
             }
         }

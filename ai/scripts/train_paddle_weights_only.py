@@ -24,6 +24,10 @@ def save_best_weights(value,path,*args,**kwargs):
 
 
 if __name__=='__main__':
+    # DataLoader workers already run in parallel. Nested OpenCV thread pools
+    # made illumination augmentation 3.5x slower in the four-worker benchmark.
+    import cv2
+    cv2.setNumThreads(1)
     paddle.save=save_best_weights
     script=ROOT/'.tools/PaddleOCR/tools/train.py'
     sys.path.insert(0,str(script.parent.parent))
@@ -40,13 +44,19 @@ if __name__=='__main__':
     if config.get('Global',{}).get('pipeline_crop_augmentation'):
         import numpy as np
         from ppocr.data.imaug.rec_img_aug import RecAug
-        from robust_crop_processing import augment_crop,preprocess_crop
+        from robust_crop_processing import augment_crop,preprocess_crop,normalize_crop,recolor_handwriting
         def production_augmentation(self,data):
+            if np.random.random()<config.get('Global',{}).get('pipeline_ink_recolor_probability',0):
+                data['image']=recolor_handwriting(data['image'],np.random.default_rng(int(np.random.randint(0,2**32-1))))
             if np.random.random()<.7:
                 rng=np.random.default_rng(int(np.random.randint(0,2**32-1)))
                 image=augment_crop(data['image'],rng,float(rng.uniform(.3,1.7)))
                 mode=config.get('Global',{}).get('ocr_preprocessing','deskew')
                 data['image']=image if mode in ('raw','none') else preprocess_crop(image,mode)
+            if np.random.random()<config.get('Global',{}).get('training_ink_view_probability',0):
+                # Train illumination invariance without changing the transcription
+                # or forcing colour-based foreground extraction on black ink.
+                data['image']=normalize_crop(data['image'])
             return data
         RecAug.__call__=production_augmentation
     if config.get('Global',{}).get('ocr_resize_mode')=='stretch':

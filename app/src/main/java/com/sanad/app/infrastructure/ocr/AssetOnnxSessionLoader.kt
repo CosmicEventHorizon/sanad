@@ -12,10 +12,12 @@ internal class AssetOnnxSessionLoader(private val context: Context, private val 
         return sessionOptions().use { environment.createSession(file.absolutePath, it) }
     }
     private fun sessionOptions() = OrtSession.SessionOptions().apply {
-        setIntraOpNumThreads(2)
+        // Sequential pipeline: give the active model up to four CPU workers.
+        // Physical-device checks preserve FP32 outputs while reducing YOLO/CTC time.
+        setIntraOpNumThreads(minOf(4,Runtime.getRuntime().availableProcessors()).coerceAtLeast(1))
         setInterOpNumThreads(1)
         setExecutionMode(OrtSession.SessionOptions.ExecutionMode.SEQUENTIAL)
-        setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
+        setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
         setCPUArenaAllocator(false)
         setMemoryPatternOptimization(false)
     }

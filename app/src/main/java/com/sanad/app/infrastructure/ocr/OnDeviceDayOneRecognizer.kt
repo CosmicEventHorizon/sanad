@@ -12,7 +12,8 @@ internal class OnDeviceDayOneRecognizer(context: Context, environment: OrtEnviro
     private var route: String? = null
     private var reader: MobileOcr? = null
 
-    fun recognize(bitmap: Bitmap, directory: String): PpOcrResult {
+    fun recognize(bitmap: Bitmap, directory: String, deadlineMillis: Long = Long.MAX_VALUE): PpOcrResult {
+        if(android.os.SystemClock.elapsedRealtime()>=deadlineMillis)return PpOcrResult("",0f,completed=false)
         val selected = directory.substringAfterLast('/')
         require(selected in setOf("latin", "arabic", "numeric", "date"))
         if (route != selected) {
@@ -20,9 +21,10 @@ internal class OnDeviceDayOneRecognizer(context: Context, environment: OrtEnviro
             reader = MobileOcr(models, selected)
             route = selected
         }
-        val result = checkNotNull(reader).read(bitmap)
+        val result = checkNotNull(reader).read(bitmap,deadlineMillis)
         val confidence = result.getDouble("token_confidence").toFloat()
-        return PpOcrResult(result.getString("text"), if (result.getJSONArray("warnings").length() == 0) confidence else minOf(.3f, confidence))
+        return PpOcrResult(result.getString("text"), if (result.getJSONArray("warnings").length() == 0) confidence else minOf(.3f, confidence),
+            completed=!result.getBoolean("generation_limit"))
     }
 
     override fun close() {

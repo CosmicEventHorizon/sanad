@@ -8,7 +8,6 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -54,7 +53,7 @@ fun CollapsibleFieldCard(
 @Composable
 fun FormFieldGroupPanel(
     group: FormFieldGroup, values: Map<String,String>, flags: Set<String>, labels: Map<String,String>,
-    expanded: Boolean, onToggle: ()->Unit, revealKey: String? = null, collapseToken: Int = 0, field: @Composable (String)->Unit,
+    expanded: Boolean, onToggle: ()->Unit, collapseToken: Int = 0, field: @Composable (String)->Unit,
 ) {
     val keys=group.allKeys
     val filled=keys.count { !values[it].isNullOrBlank() }
@@ -71,13 +70,12 @@ fun FormFieldGroupPanel(
         preview=preview,attention=if(uncertain>0)stringResource(R.string.review_attention_count,uncertain) else null) {
         if(group.children.isEmpty())group.keys.forEach { field(it) }
         else {
-            var selected by rememberSaveable(group.id,collapseToken) { mutableStateOf(if(collapseToken>0)null else group.children.firstOrNull { child -> child.allKeys.any { !values[it].isNullOrBlank() } }?.id ?: group.children.firstOrNull()?.id) }
-            LaunchedEffect(revealKey) {
-                if(revealKey!=null)group.children.firstOrNull { revealKey in it.allKeys }?.let { selected=it.id }
-            }
+            // This state exists only while the parent is open. Closing the parent
+            // disposes it (and every descendant), so reopening always starts collapsed.
+            var selected by remember(group.id,collapseToken) { mutableStateOf<String?>(null) }
             group.children.forEach { child ->
                 key(child.id) {
-                    FormFieldGroupPanel(child,values,flags,labels,selected==child.id,{ selected=if(selected==child.id)null else child.id },revealKey,collapseToken,field)
+                    FormFieldGroupPanel(child,values,flags,labels,selected==child.id,{ selected=if(selected==child.id)null else child.id },collapseToken,field)
                 }
             }
         }

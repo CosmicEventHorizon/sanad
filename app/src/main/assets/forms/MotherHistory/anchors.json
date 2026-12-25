@@ -3652,6 +3652,106 @@
         0.8545798495744128,
         0.5942485900265356
       ]
+    },
+    {
+      "class_id": 2,
+      "field_id": "cin",
+      "field_type": "text",
+      "relative_crop": [
+        0.5521814063929443,
+        -2.327487243819147,
+        3.695837973226251,
+        -0.740560832147538
+      ],
+      "canonical_anchor": [
+        0.5072547458498646,
+        0.12284435947541172,
+        0.5820658679718383,
+        0.13623752149741017
+      ],
+      "ocr_route": "numeric",
+      "source_key": "cin",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": false,
+        "raw_text_preserved": true
+      },
+      "label_evidence": "layout_reference_only; TODO: dedicated printed-label training class"
+    },
+    {
+      "class_id": 1,
+      "field_id": "address",
+      "field_type": "text",
+      "relative_crop": [
+        0.5226888470548234,
+        1.5555291898391403,
+        2.488764053370934,
+        3.119993698815335
+      ],
+      "canonical_anchor": [
+        0.08392989794416997,
+        0.12093404244398204,
+        0.21209341335661508,
+        0.13456796965996068
+      ],
+      "ocr_route": "auto",
+      "source_key": "address",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true
+      },
+      "label_evidence": "layout_reference_only; TODO: dedicated printed-label training class"
+    },
+    {
+      "class_id": 5,
+      "field_id": "phone",
+      "field_type": "text",
+      "relative_crop": [
+        0.5509562118340418,
+        -4.569048538654904,
+        2.6480795762807148,
+        -3.0018322777577993
+      ],
+      "canonical_anchor": [
+        0.5266626302997182,
+        0.20608003525133028,
+        0.6388069510955353,
+        0.2196416368495298
+      ],
+      "ocr_route": "numeric",
+      "source_key": "phone",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true
+      },
+      "label_evidence": "layout_reference_only; TODO: dedicated printed-label training class"
+    },
+    {
+      "class_id": 20,
+      "field_id": "spouse_name",
+      "field_type": "text",
+      "relative_crop": [
+        -0.5140920605038546,
+        -7.975531476983702,
+        2.046945745417257,
+        -6.045516044758389
+      ],
+      "canonical_anchor": [
+        0.2288818204049115,
+        0.25654028028519477,
+        0.327271263852796,
+        0.26759189929881577
+      ],
+      "ocr_route": "auto",
+      "source_key": "spouse_name",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true
+      },
+      "label_evidence": "layout_reference_only; TODO: dedicated printed-label training class"
     }
   ],
   "detector_class_count": 49

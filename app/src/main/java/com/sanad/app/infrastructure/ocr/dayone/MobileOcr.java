@@ -21,6 +21,9 @@ public final class MobileOcr implements AutoCloseable {
         OrtSession e=models.open(route+"/"+config.getString("encoder"));try{decoder=models.open(route+"/"+config.getString("decoder"));}catch(Exception ex){e.close();throw ex;}encoder=e;
     }
     public JSONObject read(Bitmap crop) throws Exception {
+        return read(crop,Long.MAX_VALUE);
+    }
+    public JSONObject read(Bitmap crop,long deadlineMillis) throws Exception {
         long started=android.os.SystemClock.elapsedRealtime(),encoderFinished=started;
         JSONObject proc=config.getJSONObject("processor");int height=config.getInt("height"),width=config.getInt("width");
         Bitmap input=prepareInput(crop,config);
@@ -32,6 +35,7 @@ public final class MobileOcr implements AutoCloseable {
             OnnxTensor hidden=(OnnxTensor)encoded.get(0);
             for(int step=0;step<config.getInt("max_new_tokens");step++) {
                 if(Thread.currentThread().isInterrupted())throw new InterruptedException("OCR cancelled");
+                if(android.os.SystemClock.elapsedRealtime()>=deadlineMillis)break;
                 try(OnnxTensor ids=OnnxTensor.createTensor(models.environment,LongBuffer.wrap(sequence),new long[]{1,sequence.length})) {
                     Map<String,OnnxTensor> inputs=new HashMap<>();inputs.put("ids",ids);inputs.put("hidden",hidden);
                     try(OrtSession.Result result=decoder.run(inputs)) {

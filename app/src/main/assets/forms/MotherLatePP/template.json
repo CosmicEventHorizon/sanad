@@ -355,7 +355,7 @@
           "table": "MotherLatePP",
           "column": "complications_present",
           "required": false,
-          "capture_supported": false,
+          "capture_supported": true,
           "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
           "label_en": "Complications present"
         },
@@ -444,7 +444,7 @@
           "table": "MotherLatePP",
           "column": "medications_taken",
           "required": false,
-          "capture_supported": false,
+          "capture_supported": true,
           "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
           "label_en": "Medications taken"
         },

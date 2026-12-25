@@ -31,21 +31,24 @@ internal object OcrCropPreprocessor {
         override fun close() = matrices.asReversed().forEach(Mat::release)
     }
 
-    fun prepare(source: Bitmap, height: Int, width: Int, stretch: Boolean, deskew: Boolean, protectCenter: Double = 0.0): FloatArray {
+    fun prepare(source: Bitmap, height: Int, width: Int, stretch: Boolean, deskew: Boolean, protectCenter: Double = 0.0, horizontalScale: Double = 1.0, paddingValue: Float = 0f): FloatArray {
         check(OpenCVLoader.initLocal()) { "Unable to initialize OCR crop processing" }
         MatScope().use { scope ->
             val rgba = scope.mat()
             Utils.bitmapToMat(source, rgba)
             val bgr = scope.mat()
             Imgproc.cvtColor(rgba, bgr, Imgproc.COLOR_RGBA2BGR)
-            val crop = if (deskew) straighten(bgr, scope, protectCenter) else bgr
+            val sampled=if(horizontalScale==1.0)bgr else scope.mat().also {
+                Imgproc.resize(bgr,it,Size(kotlin.math.round(bgr.cols()*horizontalScale),bgr.rows().toDouble()),0.0,0.0,Imgproc.INTER_CUBIC)
+            }
+            val crop = if (deskew) straighten(sampled, scope, protectCenter) else sampled
             val resizedWidth = if (stretch) width else min(width, ceil(height * crop.cols().toDouble() / crop.rows()).toInt()).coerceAtLeast(1)
             val resized = scope.mat()
             Imgproc.resize(crop, resized, Size(resizedWidth.toDouble(), height.toDouble()), 0.0, 0.0, Imgproc.INTER_LINEAR)
             val bytes = ByteArray(height * resizedWidth * 3)
             resized.get(0, 0, bytes)
             val plane = height * width
-            val pixels = FloatArray(plane * 3)
+            val pixels = FloatArray(plane * 3) { paddingValue }
             for (y in 0 until height) {
                 for (x in 0 until resizedWidth) {
                     val sourceIndex = (y * resizedWidth + x) * 3

@@ -53,6 +53,17 @@
       "model": "models/checkbox_linear.json",
       "engine": "linear_classifier",
       "minimum_ink_ratio": 0.08
+    },
+    "structure_detection": {
+      "model": "models/structure_outline.onnx",
+      "layout": "forms/Pregnancy/structure.json",
+      "input": {
+        "width": 1600,
+        "height": 1600
+      },
+      "confidence_threshold": 0.25,
+      "iou_threshold": 0.45,
+      "maximum_detections": 650
     }
   },
   "grammar": "forms/Pregnancy/grammar.json"

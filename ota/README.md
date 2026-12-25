@@ -161,3 +161,31 @@ See `docs/FIELD_REVIEW.md` and `schema/field_review.json`.
 This is a Drive-only update for the existing 1.9.0 API-1 host. Model weights,
 Room schema 4 and the host installer are unchanged. Preparation's installer copy
 is still the unchanged 1.9.0 host and is not published as a 1.10.0 APK.
+
+## Full-frame camera recovery and compact readers (1.11.0)
+
+Sequence 11 updates the feature, all eight label detectors, shared outline
+detection, compact Latin text and number/date readers, and their configuration.
+Page registration retains visible headers/footers, and handwriting/outline/label
+evidence refines crops. Ambiguous values remain reviewable. Nested review panels
+start collapsed whenever their parent is reopened. Host API 1 and Room schema 4
+remain compatible with installed hosts; existing SANAD installations update by OTA.
+
+The signed ARM64 model-free installer is 56,747,776 bytes. Existing 1.10.0 caches
+download approximately 131 MiB of changed objects; a first setup still requires
+the complete model pack. Features remain under `releases/1.11.0/features`, with
+model/configuration objects under their respective model folders. The immutable
+manifest is archived in `ota/releases/1.11.0.json`.
+
+The final existing-host phone validation tested 32 form/quarter-turn combinations:
+all field values were orientation-invariant and all cases were below 30 seconds
+(maximum 17.975 seconds). This small Latin camera cohort still has significant
+handwriting errors, particularly names, dates and unit suffixes. Latency and
+checkbox success do not establish production-grade OCR. See
+`docs/PRODUCTION_CAMERA_RECOVERY.md` and `ota/PRODUCTION_CAMERA_VALIDATION.json`
+for separate written-field, blank and printed-choice results and fixture limitations.
+
+Final activation on the development phone reuses already verified candidate files
+through the actual public OTA manifest. No host APK replacement or direct model
+transfer is needed. Evaluation fixtures and transcriptions never enter the public
+manifest or GitHub release.

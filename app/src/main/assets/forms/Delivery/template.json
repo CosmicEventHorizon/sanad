@@ -15,7 +15,7 @@
           "table": "Delivery",
           "column": "patient_name",
           "required": false,
-          "capture_supported": false,
+          "capture_supported": true,
           "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
           "label_en": "Patient’s name"
         },

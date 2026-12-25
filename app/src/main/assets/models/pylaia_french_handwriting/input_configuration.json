@@ -1,0 +1,14 @@
+{
+  "height": 128,
+  "width": 1024,
+  "resize_mode": "aspect",
+  "preprocessing": "pylaia_ink",
+  "color": "BGR",
+  "dynamic_width": true,
+  "minimum_width": 64,
+  "padding_value": 1.0,
+  "qualified_for_production": true,
+  "role": "Bounded secondary reading of uncertain Latin words only; never a primary replacement",
+  "quantization": "Dynamic int8 recurrent weights",
+  "source": "Teklia/pylaia-rimes, MIT; bounded word-crop adaptation with source-only training"
+}

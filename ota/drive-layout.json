@@ -70,6 +70,10 @@
     "releases/1.9.0/features": "1-huc2EGXhu3CFbvdW_mqyvrE2xpTJcVq",
     "models/shared/ocr/common": "1VWmdbdsMysFcIlFHeq4XqNMd6CR7uhf0",
     "releases/1.10.0": "1g0O86Sne8M0w3ZJJ9H2WfMJtsDOipqSV",
-    "releases/1.10.0/features": "1_Jv0grpUXMFyQjWttuExNI3URtq7bM8d"
+    "releases/1.10.0/features": "1_Jv0grpUXMFyQjWttuExNI3URtq7bM8d",
+    "models/shared/ocr/ppocrv5_numeric": "1dMHWUx5iZHRTFVCBAvIcorchttb3ljm_",
+    "releases/1.11.0": "1WXUnPHvvk6NAZabxVRTZy9UXUsPzmsWs",
+    "releases/1.11.0/features": "1c9eyzC8XfKRSPWH-bD3pSWPiMbUbG_5b",
+    "models/shared/ocr/pylaia_french_handwriting": "1EpATuVAkK7hZVxRAj9aY9TcPg5Mqndrx"
   }
 }

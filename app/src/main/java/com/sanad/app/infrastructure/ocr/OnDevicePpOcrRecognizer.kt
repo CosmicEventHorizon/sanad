@@ -14,7 +14,7 @@ import java.nio.FloatBuffer
 import kotlin.math.ceil
 import kotlin.math.min
 
-data class PpOcrResult(val text: String, val confidence: Float)
+data class PpOcrResult(val text: String, val confidence: Float, val unconstrainedText: String? = null, val completed: Boolean = true)
 
 /** Offline PP-OCRv6 recognition with PaddleOCR-compatible resize, normalization, and CTC decoding. */
 class OnDevicePpOcrRecognizer(
@@ -25,8 +25,10 @@ class OnDevicePpOcrRecognizer(
     private val dictionaries = mutableMapOf<String, List<String>>()
     private val sessionLoader = AssetOnnxSessionLoader(context, environment)
     private val inputProfiles = mutableMapOf<String, InputProfile>()
+    private var latinDecoder: LatinCtcDecoder? = null
+    private val pathDecoder=LatinCtcDecoder(null)
 
-    private data class InputProfile(val height: Int, val width: Int, val stretch: Boolean, val deskew: Boolean, val useOpenCv: Boolean, val protectCenter: Double)
+    private data class InputProfile(val height: Int, val width: Int, val stretch: Boolean, val deskew: Boolean, val useOpenCv: Boolean, val protectCenter: Double, val dynamicWidth: Boolean, val minimumWidth: Int, val paddingValue: Float, val inkView: Boolean)
 
     private fun inputProfile(directory: String, session: OrtSession): InputProfile {
         val shape = (session.inputInfo.values.first().info as TensorInfo).shape
@@ -45,10 +47,11 @@ class OnDevicePpOcrRecognizer(
                 "protected_deskew" -> .8
                 "detector_deskew" -> .6
                 else -> 0.0
-            })
+            },metadata?.optBoolean("dynamic_width",false) ?: false,
+            metadata?.optInt("minimum_width",8) ?: 8,metadata?.optDouble("padding_value",0.0)?.toFloat() ?: 0f,metadata?.optString("preprocessing")=="pylaia_ink")
     }
 
-    fun recognize(bitmap: Bitmap, modelDirectory: String): PpOcrResult {
+    fun recognize(bitmap: Bitmap, modelDirectory: String, numericAlphabet: String? = null, validNumeric: ((String)->Boolean)? = null, useLatinPrior: Boolean=false,useNumericBeam: Boolean=false,horizontalScale: Double=1.0,diagnosticView:((Bitmap)->Unit)?=null): PpOcrResult {
         val session = sessions.getOrPut(modelDirectory) {
             sessionLoader.load("$modelDirectory/recognizer.onnx")
         }
@@ -59,13 +62,17 @@ class OnDevicePpOcrRecognizer(
                 .use { it.readLines() } + " "
         }
         val profile = inputProfiles.getOrPut(modelDirectory) { inputProfile(modelDirectory, session) }
-        val pixels = if (profile.useOpenCv) {
-            OcrCropPreprocessor.prepare(bitmap, profile.height, profile.width, profile.stretch, profile.deskew, profile.protectCenter)
-        } else preprocess(bitmap)
+        val actualWidth=if(profile.dynamicWidth)min(profile.width,maxOf(profile.minimumWidth,ceil(profile.height*bitmap.width.toDouble()*horizontalScale/bitmap.height/32).toInt()*32)) else profile.width
+        val view=if(profile.inkView)PylaiaCropPreprocessor.prepare(bitmap) else bitmap
+        val pixels=try {
+            diagnosticView?.invoke(view)
+            if (profile.useOpenCv) OcrCropPreprocessor.prepare(view, profile.height, actualWidth, profile.stretch, profile.deskew, profile.protectCenter,horizontalScale,profile.paddingValue)
+            else preprocess(view)
+        } finally { if(view!==bitmap)view.recycle() }
         OnnxTensor.createTensor(
             environment,
             FloatBuffer.wrap(pixels),
-            longArrayOf(1, CHANNELS.toLong(), profile.height.toLong(), profile.width.toLong()),
+            longArrayOf(1, CHANNELS.toLong(), profile.height.toLong(), actualWidth.toLong()),
         ).use { input ->
             session.run(mapOf(session.inputNames.first() to input)).use { result ->
                 val output = result[0] as OnnxTensor
@@ -102,11 +109,20 @@ class OnDevicePpOcrRecognizer(
                     previous = bestIndex
                 }
                 val decoded = text.toString().trim()
-                return PpOcrResult(
+                val raw=PpOcrResult(
                     text = if (FormOcrConfig.isArabicDirectory(modelDirectory)) ArabicCtcDecoding.logicalOrder(decoded) else decoded,
                     confidence = OcrReaderRouting.confidenceForText(decoded,
                         if (emitted == 0) 0f else (confidenceSum / emitted).coerceIn(0f, 1f)),
                 )
+                if(useLatinPrior && modelDirectory in setOf(FormOcrConfig.FAST_LATIN_DIRECTORY,FormOcrConfig.LATIN_HANDWRITING_DIRECTORY)) {
+                    val decoder=latinDecoder ?: OtaAssets(context).open("${FormOcrConfig.FAST_LATIN_DIRECTORY}/character_prior.json").bufferedReader().use { LatinCtcDecoder(JSONObject(it.readText())) }.also { latinDecoder=it }
+                    return decoder.decode(values,timeSteps,dictionary,raw)
+                }
+                val logical:(String)->String=if(FormOcrConfig.isArabicDirectory(modelDirectory))ArabicCtcDecoding::logicalOrder else { text->text }
+                val initial=if(useNumericBeam)pathDecoder.decode(values,timeSteps,dictionary,raw,weight=0.0,preserveNumbers=false,transform=logical) else raw
+                return if(numericAlphabet!=null && validNumeric!=null)
+                    NumericCtcConstraint.alternative(initial,values,timeSteps,dictionary,numericAlphabet,transform=logical,valid=validNumeric) ?: initial
+                    else initial
             }
         }
     }
@@ -138,6 +154,7 @@ class OnDevicePpOcrRecognizer(
         sessions.clear()
         dictionaries.clear()
         inputProfiles.clear()
+        latinDecoder=null
     }
 
     private companion object {

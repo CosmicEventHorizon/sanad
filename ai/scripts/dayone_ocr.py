@@ -7,6 +7,7 @@ import gc
 import unicodedata
 import json
 import math
+import time
 from pathlib import Path
 
 import cv2
@@ -56,7 +57,7 @@ class DayOneOCR:
         self.decoder=session(self.pack/route/self.config['decoder'])
         self.route=route
 
-    def recognize(self, crop, directory):
+    def recognize(self, crop, directory, deadline=None):
         route=directory.rsplit('/',1)[-1];self._load(route);config=self.config
         image=Image.fromarray(cv2.cvtColor(crop,cv2.COLOR_BGR2RGB))
         width,height=config['width'],config['height'];processor=config['processor']
@@ -79,6 +80,7 @@ class DayOneOCR:
         hidden=self.encoder.run(None,{'pixels':pixels})[0]
         ids=np.array([[config['start_id']]],np.int64);tokens=[];logp=0.;ended=False
         for _ in range(config['max_new_tokens']):
+            if deadline is not None and time.monotonic()>=deadline:break
             logits=self.decoder.run(None,{'ids':ids,'hidden':hidden})[0].reshape(-1)
             token=int(logits.argmax());tokens.append(token)
             logp-=math.log(float(np.exp(logits-logits[token]).sum()))
@@ -92,27 +94,36 @@ class DayOneOCR:
                 else:raw.extend(character.encode('utf-8'))
         text=raw.decode('utf-8',errors='replace').strip();confidence=math.exp(logp/max(1,len(tokens)))
         if not ended or not any(c.isalnum() for c in text) or any(x in text for x in ['##','[MISSING_PAGE','![','***','\ufffd']):confidence=min(.3,confidence)
-        return dict(text=text,confidence=confidence,tokens=tokens,pieces=pieces,route=route,ocr_input=cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR))
+        return dict(text=text,confidence=confidence,tokens=tokens,pieces=pieces,route=route,completed=ended,ocr_input=cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR))
 
     def prepare_fields(self, source, anchors, matches, padding):
         from diagnose_android_pipeline import rectify_detection
         fields=[a for a in anchors if a['field_type'] in {'text','numeric','number'} and a['field_id'] in matches]
         routes={}
+        marks={}
         for field in fields:
             key=field['field_id'];route=field.get('ocr_route','auto')
+            if route=='auto':
+                from handwritten_marks import recognize_mark
+                crop,_=rectify_detection(source,matches[key],padding)
+                mark=recognize_mark(crop)
+                if mark is not None:
+                    marks[key]=dict(text=mark[0],confidence=mark[1],route='symbol',tokens=[],pieces=[],ocr_input=crop)
+                    routes[key]=[];continue
             if route!='auto':routes[key]=[route];continue
             if self.script_override!='auto':routes[key]=[self.script_override];continue
             crop,_=rectify_detection(source,matches[key],padding)
             routes[key]=['latin','arabic']
-        gc.collect();self.cache={}
+        gc.collect();self.cache=marks
         self.numerical_script='latin'
         attempted=set();script_scores={}
         for route in ['latin','arabic','numeric','date']:
             if route=='numeric':
                 from form_configured_ocr import is_arabic_letter
-                readable=[r for r in self.cache.values() if r['confidence']>=.5 and any(c.isalpha() for c in r['text'])]
-                arabic=sum(any(is_arabic_letter(c) for c in r['text']) for r in readable)
-                self.numerical_script='arabic' if arabic>len(readable)-arabic else 'latin'
+                readable=[r for r in self.cache.values() if r['confidence']>=.5 and r.get('route')!='symbol' and sum(c.isalpha() for c in r['text'])>=3]
+                arabic=sum(sum(is_arabic_letter(c) for c in r['text']) for r in readable)
+                latin=sum(sum(c.isalpha() and not is_arabic_letter(c) for c in r['text']) for r in readable)
+                self.numerical_script='arabic' if arabic>latin else 'latin'
             for field in fields:
                 key=field['field_id']
                 if route not in routes[key] or (key,route) in attempted:continue
@@ -134,7 +145,9 @@ class DayOneOCR:
         for key,result in self.cache.items():
             result['routes_tried']=routes[key]
             scores=sorted(script_scores.get(key,[]),reverse=True)
-            if len(scores)>1 and scores[0]-scores[1]<.15:result['confidence']=min(.5,result['confidence'])
+            if len(scores)>1 and scores[0]-scores[1]<.15:
+                result['script_confidence_before_clamp']=result['confidence']
+                result['confidence']=min(.5,result['confidence'])
         self.close()
 
     def recognize_routed(self, crop, anchor):return dict(self.cache[anchor['field_id']])

@@ -29,8 +29,17 @@ public final class MobileGrammar {
         if(text.isEmpty()){issue(out,"NO_OCR_TEXT");out.put("status","ILLEGIBLE");return out;}
         if(contains(config.getJSONArray("unknown"),text)){out.put("status","UNKNOWN");return review(out);}
         if(contains(config.getJSONArray("not_applicable"),text)){out.put("status","NOT_APPLICABLE");return review(out);}
-        if(type.equals("double")||type.equals("integer"))numeric(out,text,rule);
-        else if(type.equals("date")){String date=parseDate(text);if(date==null)issue(out,"INVALID_OR_AMBIGUOUS_DATE");else out.put("value",date);}
+        if(type.equals("double")||type.equals("integer")){
+            Matcher pair=Pattern.compile("(\\d{1,3}(?:[.,]\\d+)?)\\s*/\\s*(\\d{1,3}(?:[.,]\\d+)?)\\s*(mm\\s*hg|cm\\s*hg|kpa)?",Pattern.CASE_INSENSITIVE).matcher(text);
+            if(key.endsWith("bp_mmhg")&&pair.matches())text=pair.group(key.endsWith("systolic_bp_mmhg")?1:2)+(pair.group(3)==null?"":" "+pair.group(3));
+            numeric(out,text,rule);
+        }
+        else if(type.equals("date")){
+            String date=parseDate(text);
+            if(date!=null)out.put("value",date);
+            else if(isPartialDate(text)){out.put("value",text);issue(out,text.replaceAll("[^/.-]","").length()==2?"AMBIGUOUS_CENTURY_REQUIRES_REVIEW":"INCOMPLETE_DATE_REQUIRES_REVIEW");}
+            else issue(out,"INVALID_OR_AMBIGUOUS_DATE");
+        }
         else if(type.equals("boolean")){String v=fold(text.replaceFirst("^[123]\\s*[:.)-]\\s*",""));if(Arrays.asList("yes","oui","true","1","نعم","checked","x").contains(v))out.put("value",true);else if(Arrays.asList("no","non","false","0","لا","unchecked").contains(v))out.put("value",false);else issue(out,"UNRECOGNIZED_BOOLEAN");}
         else if(type.equals("enum")||type.equals("array")){
             JSONArray allowed=type.equals("array")?rule.getJSONObject("items").getJSONArray("values"):rule.getJSONArray("values"),values=new JSONArray();
@@ -60,8 +69,23 @@ public final class MobileGrammar {
         // Never turn a bare 51789 into 5178. Preserve digits and flag the range.
     }
     private static boolean typeInteger(JSONObject rule){return rule.optString("type").equals("integer");}
+    public String ocrAlphabet(String key)throws JSONException {
+        JSONObject rule=rules.optJSONObject(key);if(rule==null)rule=rules.optJSONObject(key.replaceAll("\\[\\d+\\]","[]"));
+        if(rule==null||!Arrays.asList("integer","double","date").contains(rule.optString("type")))return null;
+        StringBuilder alphabet=new StringBuilder("0123456789٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹ .,/-+:");
+        if(!rule.optString("type").equals("date")) {
+            JSONObject units=rule.optJSONObject("unit_aliases");
+            if(units!=null)for(Iterator<String> it=units.keys();it.hasNext();) { String u=it.next();alphabet.append(u.toLowerCase(Locale.ROOT)).append(u.toUpperCase(Locale.ROOT)); }
+        }
+        return alphabet.toString();
+    }
+    private static boolean isPartialDate(String text){
+        Matcher m=Pattern.compile("(\\d{1,2})\\s*[/.-]\\s*(\\d{1,2})(?:\\s*[/.-]\\s*(\\d{2}))?").matcher(text.replaceAll("(?<=\\d)\\s+(?=\\d)",""));
+        if(!m.matches())return false;
+        try{LocalDate.of(2000+(m.group(3)==null?0:Integer.parseInt(m.group(3))),Integer.parseInt(m.group(2)),Integer.parseInt(m.group(1)));return true;}catch(Exception e){return false;}
+    }
     public static String parseDate(String raw){
-        String text=fold(raw);Matcher m=Pattern.compile("(\\d{1,4})\\s*([/.-])\\s*(\\d{1,2})\\s*\\2\\s*(\\d{1,4})").matcher(text);
+        String text=fold(raw).replaceAll("(?<=\\d)\\s+(?=\\d)","");Matcher m=Pattern.compile("(\\d{1,4})\\s*([/.-])\\s*(\\d{1,2})\\s*\\2\\s*(\\d{1,4})").matcher(text);
         int day,month,year;
         if(m.matches()){
             int a=Integer.parseInt(m.group(1)),b=Integer.parseInt(m.group(3)),c=Integer.parseInt(m.group(4));if(m.group(1).length()==4){year=a;month=b;day=c;}else{if(m.group(4).length()!=4)return null;year=c;day=a;month=b;if(month>12&&day<=12){month=a;day=b;}}

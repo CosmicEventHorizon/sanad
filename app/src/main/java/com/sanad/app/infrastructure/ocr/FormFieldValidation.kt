@@ -7,7 +7,7 @@ import org.json.JSONObject
 /** Shared by OCR, manual review and saved views. Outliers are preserved, never clamped. */
 object FormFieldValidation {
     data class Result(val value: String, val issues: List<String>, val confidence: Float) {
-        val malformed get() = issues.any { it !in setOf("OUTSIDE_OCR_SANITY_RANGE", "OUTSIDE_TRANSCRIPTION_REVIEW_RANGE", "INFERRED_UNIT_REQUIRES_REVIEW", "SYSTOLIC_NOT_GREATER_THAN_DIASTOLIC", "PARITY_EXCEEDS_GRAVIDITY") }
+        val malformed get() = issues.any { it !in setOf("OUTSIDE_OCR_SANITY_RANGE", "OUTSIDE_TRANSCRIPTION_REVIEW_RANGE", "INFERRED_UNIT_REQUIRES_REVIEW", "INCOMPLETE_DATE_REQUIRES_REVIEW", "AMBIGUOUS_CENTURY_REQUIRES_REVIEW", "SYSTOLIC_NOT_GREATER_THAN_DIASTOLIC", "PARITY_EXCEEDS_GRAVIDITY") }
     }
     private val grammars by lazy { com.sanad.app.domain.schema.SchemaFields.types.keys.associateWith {
         MobileGrammar(FieldRuleCatalog.configuration(it))

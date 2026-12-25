@@ -1,10 +1,7 @@
 package com.sanad.app.infrastructure.ocr
 
 import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Matrix
-import android.graphics.Paint
 import org.opencv.android.OpenCVLoader
 import org.opencv.android.Utils
 import org.opencv.calib3d.Calib3d
@@ -41,6 +38,9 @@ internal data class StandardizedDocument(
     val bitmap: Bitmap,
     val mode: StandardizationMode,
     val confidence: Float,
+    val canonicalOffsetX: Float = 0f,
+    val canonicalOffsetY: Float = 0f,
+    val sourceTransform: DoubleArray? = null,
 )
 
 internal data class AnchorRegistrationPoint(
@@ -92,34 +92,31 @@ internal class DocumentStandardizer {
         )
     }
 
-    fun registerFromAnchors(source: Bitmap, points: List<AnchorRegistrationPoint>): StandardizedDocument? = nativeStage {
+    fun standardizeForAnchors(source: Bitmap): StandardizedDocument = nativeStage {
+        StandardizedDocument(normalizeIllumination(source.toRgbaMat()).toBitmap(),StandardizationMode.DESKEW_ONLY,.25f)
+    }
+
+    fun registerFromAnchors(source: Bitmap, points: List<AnchorRegistrationPoint>, requireCoverage: Boolean = false): StandardizedDocument? = nativeStage {
         if (points.size < 2) return null
-        val registered = if (points.size >= 4 && nonCollinear(points)) {
+        if (points.size >= 4 && nonCollinear(points)) {
             val from = MatOfPoint2f(*points.map { Point(it.sourceX.toDouble(), it.sourceY.toDouble()) }.toTypedArray()).owned()
             val to = MatOfPoint2f(*points.map { Point(it.targetX.toDouble(), it.targetY.toDouble()) }.toTypedArray()).owned()
-            val homography = Calib3d.findHomography(from, to, Calib3d.RANSAC, 4.0).owned()
-            if (homography.empty()) null else {
-                val input = source.toRgbaMat()
-                Mat().owned().also {
-                    Imgproc.warpPerspective(
-                        input,
-                        it,
-                        homography,
-                        Size(CANONICAL_WIDTH.toDouble(), CANONICAL_HEIGHT.toDouble()),
-                        Imgproc.INTER_LINEAR,
-                        Core.BORDER_CONSTANT,
-                        Scalar(255.0, 255.0, 255.0, 255.0),
-                    )
+            val mask=Mat().owned()
+            val homography = Calib3d.findHomography(from, to, Calib3d.RANSAC, 5.0, mask).owned()
+            if (!homography.empty()) {
+                val kept=points.indices.filter { mask.get(it,0)?.firstOrNull()==1.0 }.map(points::get)
+                val covered=kept.size>=max(8f,points.size*0.4f).toInt() &&
+                    kept.maxOf { it.targetX }-kept.minOf { it.targetX }>1654*.2 &&
+                    kept.maxOf { it.targetY }-kept.minOf { it.targetY }>2339*.3
+                val fit=PageWarpCanvas.fit(homography.values(),source.width,source.height)
+                if(fit!=null && (!requireCoverage || covered)) {
+                    return StandardizedDocument(normalizeIllumination(renderPreserving(source,fit)).toBitmap(),
+                        StandardizationMode.ANCHOR_HOMOGRAPHY,(.45f+kept.size*.07f).coerceAtMost(.90f),
+                        fit.offsetX,fit.offsetY,fit.matrix)
                 }
             }
-        } else null
-        if (registered != null) {
-            return StandardizedDocument(
-                normalizeIllumination(registered).toBitmap(),
-                StandardizationMode.ANCHOR_HOMOGRAPHY,
-                (0.45f + points.size * 0.07f).coerceAtMost(0.90f),
-            )
         }
+        if(requireCoverage)return null
 
         val first = points[0]
         val second = points.maxBy { hypot(it.sourceX - first.sourceX, it.sourceY - first.sourceY) }
@@ -128,16 +125,14 @@ internal class DocumentStandardizer {
         val targetPoints = floatArrayOf(first.targetX, first.targetY, second.targetX, second.targetY)
         val matrix = Matrix()
         if (!matrix.setPolyToPoly(sourcePoints, 0, targetPoints, 0, 2)) return null
-        val output = Bitmap.createBitmap(CANONICAL_WIDTH, CANONICAL_HEIGHT, Bitmap.Config.ARGB_8888).also { bitmap ->
-            Canvas(bitmap).apply {
-                drawColor(Color.WHITE)
-                drawBitmap(source, matrix, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
-            }
-        }
+        val values=FloatArray(9).also(matrix::getValues)
+        val fit=PageWarpCanvas.fit(DoubleArray(9) { values[it].toDouble() },source.width,source.height) ?: return null
+        val output=renderPreserving(source,fit).toBitmap()
         return StandardizedDocument(
             normalizeIllumination(output.toRgbaMat()).toBitmap(),
             StandardizationMode.ANCHOR_SIMILARITY,
             0.38f,
+            fit.offsetX,fit.offsetY,fit.matrix,
         )
     }
 
@@ -209,6 +204,25 @@ internal class DocumentStandardizer {
     }
 
     fun registerFromTemplate(source: Bitmap, canonicalTemplate: Bitmap, allowRotationRetry: Boolean = true, featureBlur: Double = 0.0): StandardizedDocument? = nativeStage {
+        val canonical=registerTemplateCanonical(source,canonicalTemplate,allowRotationRetry,featureBlur) ?: return null
+        val fit=PageWarpCanvas.fit(checkNotNull(canonical.sourceTransform),source.width,source.height)
+        if(fit==null) { canonical.bitmap.recycle();return null }
+        canonical.bitmap.recycle()
+        return canonical.copy(bitmap=normalizeIllumination(renderPreserving(source,fit)).toBitmap(),
+            canonicalOffsetX=fit.offsetX,canonicalOffsetY=fit.offsetY,sourceTransform=fit.matrix)
+    }
+
+    private fun Mat.values() = DoubleArray(9).also { get(0,0,it) }
+
+    private fun renderPreserving(source: Bitmap, fit: PageWarpCanvas.Fit): Mat {
+        val transform=Mat(3,3,CvType.CV_64F).owned().also { it.put(0,0,*fit.matrix) }
+        return Mat().owned().also {
+            Imgproc.warpPerspective(source.toRgbaMat(),it,transform,Size(fit.width.toDouble(),fit.height.toDouble()),
+                Imgproc.INTER_LINEAR,Core.BORDER_CONSTANT,Scalar(255.0,255.0,255.0,255.0))
+        }
+    }
+
+    private fun registerTemplateCanonical(source: Bitmap, canonicalTemplate: Bitmap, allowRotationRetry: Boolean = true, featureBlur: Double = 0.0): StandardizedDocument? = nativeStage {
         val coarse = estimateTemplateHomography(source, canonicalTemplate, featureBlur = featureBlur)
         if (coarse == null) {
             if (!allowRotationRetry) return null
@@ -294,6 +308,7 @@ internal class DocumentStandardizer {
             normalizeIllumination(registered).toBitmap(),
             StandardizationMode.TEMPLATE_HOMOGRAPHY,
             (0.55f + inliers.coerceAtMost(400) / 1000f).coerceAtMost(0.95f),
+            sourceTransform=homography.values(),
         )
         if (allowRotationRetry && templateAlignmentScore(result.bitmap.toRgbaMat(), canonicalTemplate.toRgbaMat()) < 0.30) {
             return retryTemplateOrientations(source, canonicalTemplate, result)
@@ -310,8 +325,14 @@ internal class DocumentStandardizer {
             val rotated = Mat().owned()
             Core.rotate(input, rotated, rotation)
             val bitmap = rotated.toBitmap()
-            val candidate = try { registerFromTemplate(bitmap, template, allowRotationRetry = false) }
+            val raw = try { registerTemplateCanonical(bitmap, template, allowRotationRetry = false) }
                 finally { bitmap.recycle() }
+            val rotationMatrix=when(rotation) {
+                Core.ROTATE_90_COUNTERCLOCKWISE -> doubleArrayOf(0.0,1.0,0.0,-1.0,0.0,source.width-1.0,0.0,0.0,1.0)
+                Core.ROTATE_180 -> doubleArrayOf(-1.0,0.0,source.width-1.0,0.0,-1.0,source.height-1.0,0.0,0.0,1.0)
+                else -> doubleArrayOf(0.0,-1.0,source.height-1.0,1.0,0.0,0.0,0.0,0.0,1.0)
+            }
+            val candidate=raw?.copy(sourceTransform=PageWarpCanvas.multiply(checkNotNull(raw.sourceTransform),rotationMatrix))
             if (candidate != null) {
                 val score = templateAlignmentScore(candidate.bitmap.toRgbaMat(), reference)
                 if (score > bestScore) {
@@ -321,7 +342,7 @@ internal class DocumentStandardizer {
                 } else candidate.bitmap.recycle()
             }
         }
-        val smoothed = registerFromTemplate(source, template, allowRotationRetry = false, featureBlur = 0.6)
+        val smoothed = registerTemplateCanonical(source, template, allowRotationRetry = false, featureBlur = 0.6)
         if (smoothed != null) {
             val score = templateAlignmentScore(smoothed.bitmap.toRgbaMat(), reference)
             if (score > bestScore) {
@@ -426,12 +447,22 @@ internal class DocumentStandardizer {
         val angle = angles[angles.size / 2]
         if (abs(angle) < 0.35) return rgba
         val rotation = Imgproc.getRotationMatrix2D(Point(rgba.cols() / 2.0, rgba.rows() / 2.0), angle, 1.0).owned()
+        val values=DoubleArray(6).also { rotation.get(0,0,it) }
+        val corners=listOf(0.0 to 0.0,rgba.cols()-1.0 to 0.0,rgba.cols()-1.0 to rgba.rows()-1.0,0.0 to rgba.rows()-1.0)
+            .map { (x,y) -> values[0]*x+values[1]*y+values[2] to values[3]*x+values[4]*y+values[5] }
+        val left=kotlin.math.floor(corners.minOf { it.first });val top=kotlin.math.floor(corners.minOf { it.second })
+        val width=kotlin.math.ceil(corners.maxOf { it.first })-left+1
+        val height=kotlin.math.ceil(corners.maxOf { it.second })-top+1
+        val scale=minOf(1.0,4096.0/maxOf(width,height),kotlin.math.sqrt(8_000_000.0/(width*height)))
+        values[2]-=left;values[5]-=top
+        for(i in values.indices)values[i]*=scale
+        rotation.put(0,0,*values)
         return Mat().owned().also {
             Imgproc.warpAffine(
                 rgba,
                 it,
                 rotation,
-                rgba.size(),
+                Size(kotlin.math.ceil(width*scale),kotlin.math.ceil(height*scale)),
                 Imgproc.INTER_LINEAR,
                 Core.BORDER_CONSTANT,
                 Scalar(255.0, 255.0, 255.0, 255.0),

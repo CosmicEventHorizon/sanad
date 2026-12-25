@@ -15,6 +15,9 @@ def parse_field(raw,anchor):
     text=normalize(raw);rule=anchor.get('schema_rule',{});kind=rule.get('type','string');key=anchor.get('source_key',anchor['field_id'])
     if not text:return '',[]
     if kind in ['integer','double']:
+        pair=PAIR.fullmatch(text)
+        if pair and key.endswith(('systolic_bp_mmhg','diastolic_bp_mmhg')):
+            text=pair[1 if key.endswith('systolic_bp_mmhg') else 2]+(' '+pair[3] if pair[3] else '')
         result=parse_numeric(text,rule,key)
         if any(issue.startswith(('UNKNOWN_OR_WRONG_UNIT','INVALID_NUMERIC_SYNTAX')) for issue in result['issues']):return text,result['issues']
         return (str(result['value']) if result['value'] is not None else text),result['issues']
@@ -24,8 +27,17 @@ def parse_field(raw,anchor):
         if word in ['no','non','false','0','لا','unchecked']:return 'false',[]
         return text,['UNRECOGNIZED_BOOLEAN']
     if kind=='date':
+        date_text=re.sub(r'(?<=\d)\s+(?=\d)','',text)
         for pattern in ['%Y-%m-%d','%d/%m/%Y','%d-%m-%Y','%d.%m.%Y']:
-            try:return datetime.datetime.strptime(text,pattern).date().isoformat(),[]
+            try:
+                value=datetime.datetime.strptime(date_text,pattern).date()
+                if 1900<=value.year<=2100:return value.isoformat(),[]
+            except ValueError:pass
+        partial=re.fullmatch(r'(\d{1,2})\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{2}))?',date_text)
+        if partial:
+            try:
+                day,month=map(int,partial.groups()[:2]);datetime.date(2000+(int(partial[3]) if partial[3] else 0),month,day)
+                return text,['AMBIGUOUS_CENTURY_REQUIRES_REVIEW' if partial[3] else 'INCOMPLETE_DATE_REQUIRES_REVIEW']
             except ValueError:pass
         return text,['INVALID_OR_AMBIGUOUS_DATE']
     return text,[]

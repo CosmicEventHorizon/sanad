@@ -48,9 +48,10 @@ class OtaFeatureEntry : FeatureEntry {
         val weights = assets.open("models/dayone/weights_manifest.json").bufferedReader().use { JSONObject(it.readText()).getJSONObject("files") }
         weights.keys().forEach { requireFile("models/dayone/$it") }
         listOf("models/dayone/forms.onnx", "models/dayone/script.onnx", "models/document_orientation.onnx").forEach(::requireFile)
-        listOf("models/ppocrv5_latin", "models/ppocrv5_arabic", "models/ppocrv5_arabic_handwriting", "models/ppocrv5_arabic_numeric").forEach { directory ->
+        listOf("models/ppocrv5_latin", "models/ppocrv5_numeric", "models/ppocrv5_arabic", "models/ppocrv5_arabic_handwriting", "models/ppocrv5_arabic_numeric").forEach { directory ->
             listOf("recognizer.onnx", "ppocrv6_dict.txt", "input_configuration.json").forEach { requireFile("$directory/$it") }
         }
+        requireFile("models/ppocrv5_latin/character_prior.json")
         require(context.getString(R.string.app_name).isNotBlank()) { "Feature resources could not be loaded" }
         // Exercise the same native inference bridge used by scanning before unlocking.
         val env = ai.onnxruntime.OrtEnvironment.getEnvironment()

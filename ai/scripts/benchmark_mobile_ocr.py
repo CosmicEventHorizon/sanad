@@ -48,17 +48,24 @@ class PaddleRecognizer:
         metadata=model.parent/'input_configuration.json'
         profile=json.loads(metadata.read_text()) if metadata.exists() else {}
         self.resize_mode=profile.get('resize_mode','aspect')
+        self.preprocessing=profile.get('preprocessing','none')
+        self.dynamic_width=profile.get('dynamic_width',False)
+        self.minimum_width=int(profile.get('minimum_width',8))
+        self.padding_value=float(profile.get('padding_value',0.))
         shape=self.session.get_inputs()[0].shape
         self.height=int(shape[2]) if isinstance(shape[2],int) else 48
         self.base_width=int(profile.get('width',round(320*self.height/48/32)*32))
         self.max_width=round(max_width*self.height/48) if max_width is not None else self.base_width
 
     def prepare(self,image):
+        if getattr(self,'preprocessing','none')=='pylaia_ink':
+            from pylaia_crop_processing import prepare_pylaia_crop
+            image=prepare_pylaia_crop(image)
         h,w=image.shape[:2]
         width=self.max_width if getattr(self,'resize_mode','aspect')=='stretch' else min(self.max_width,max(1,int(np.ceil(self.height*w/h))))
-        input_width=max(self.base_width,int(np.ceil(width/32))*32) if self.max_width>self.base_width else self.base_width
+        input_width=int(np.ceil(max(width,getattr(self,'minimum_width',8))/32))*32 if getattr(self,'dynamic_width',False) else max(self.base_width,int(np.ceil(width/32))*32) if self.max_width>self.base_width else self.base_width
         resized=cv2.resize(image,(width,self.height),interpolation=cv2.INTER_LINEAR)
-        tensor=np.zeros((1,3,self.height,input_width),np.float32)
+        tensor=np.full((1,3,self.height,input_width),getattr(self,'padding_value',0.),np.float32)
         tensor[0,:,:,:width]=resized.transpose(2,0,1)/127.5-1
         return tensor
 

@@ -23,6 +23,7 @@ from document_standardization import (
     register_from_anchors,
     register_from_template,
     standardize_initial,
+    normalize_illumination,
 )
 
 
@@ -54,7 +55,8 @@ class CheckboxLinearClassifier:
         if self.session is not None:
             tensor=(resized.transpose(2,0,1)[None]/127.5-1).astype(np.float32)
             logit=float(self.session.run(None,{self.session.get_inputs()[0].name:tensor})[0].flat[0])
-            return 1./(1.+math.exp(-np.clip(logit,-30.,30.)))
+            from checkbox_mark_evidence import refine_probability
+            return refine_probability(crop,1./(1.+math.exp(-np.clip(logit,-30.,30.))))
         gray = resized[:,:,2]*.299 + resized[:,:,1]*.587 + resized[:,:,0]*.114
         gray = (gray - gray.mean()) / max(8.0, float(gray.std()))
         blue, _, red = cv2.split(resized)
@@ -588,11 +590,11 @@ def rectify_detection(source: np.ndarray, detection: Detection, padding: float) 
     return rectify(source, padded, [0.0, 0.0, 1.0, 1.0])
 
 
-def canonical_anchor_geometry(detections,anchors,observed=None):
+def canonical_anchor_geometry(detections,anchors,observed=None,offset=(0,0)):
     """Template sizes plus local printed-label displacement; Android parity."""
     observed=detections if observed is None else observed
     refs={int(a['class_id']):a['canonical_anchor'] for a in anchors}
-    centers={i:((c[0]+c[2])*CANONICAL_WIDTH/2,(c[1]+c[3])*CANONICAL_HEIGHT/2) for i,c in refs.items()}
+    centers={i:((c[0]+c[2])*CANONICAL_WIDTH/2+offset[0],(c[1]+c[3])*CANONICAL_HEIGHT/2+offset[1]) for i,c in refs.items()}
     valid=[]
     for i,raw in observed.items():
         if i not in refs:continue
@@ -765,6 +767,10 @@ def process_form(
     form_dir = output_dir / image_path.stem
     form_dir.mkdir(parents=True, exist_ok=True)
     original = load_image(image_path)
+    canonical_offset = (0, 0)
+    anchor_config = spec['pipeline']['anchor_detection']
+    class_count = max(int(a['class_id']) for a in anchors)+1
+    oriented=original
     orientation_path = recognizer.assets / "models/document_orientation.onnx"
     if orientation_path.exists():
         from benchmark_document_orientation import DocumentOrientation
@@ -772,17 +778,28 @@ def process_form(
         quarter, _ = orientation.predict(original)
         oriented = np.ascontiguousarray(np.rot90(original, quarter))
         del orientation
-        template_result = register_from_template(oriented, registration_template)
-        if template_result is not None:
-            source, standardization_mode, _ = template_result
-        else:
-            source, standardization_mode = standardize_initial(oriented)
+    # Labels on the FULL frame are a form-specific page locator. An inner table
+    # must never remove the header before this registration has had a chance.
+    bootstrap,_,_=run_detector(oriented,anchor_detector,anchor_config,class_count)
+    best={}
+    for box in sorted(bootstrap,key=lambda b:b.confidence):best[box.class_id]=box
+    refs={int(a['class_id']):a['canonical_anchor'] for a in anchors if a.get('canonical_anchor')}
+    available=[k for k in best if k in refs and best[k].confidence>=.5]
+    label_registration=None
+    if len(available)>=max(8,round(class_count*.4)):
+        points=np.float32([[best[k].center_x,best[k].center_y] for k in available])
+        targets=np.float32([[(refs[k][0]+refs[k][2])*827,(refs[k][1]+refs[k][3])*1169.5] for k in available])
+        matrix,mask=cv2.findHomography(points,targets,cv2.RANSAC,5.)
+        if matrix is not None and mask is not None and mask.sum()>=max(8,len(available)*.4):
+            selected=targets[mask.ravel().astype(bool)]
+            if np.ptp(selected[:,0])>1654*.2 and np.ptp(selected[:,1])>2339*.3:
+                label_registration=register_from_anchors(oriented,points,targets,return_geometry=True)
+    if label_registration is not None:
+        source,standardization_mode,canonical_offset=label_registration
     else:
-        source, standardization_mode = standardize_initial(original)
-        if standardization_mode == "deskew_only":
-            template_result = register_from_template(original, registration_template)
-            if template_result is not None:
-                source, standardization_mode, _ = template_result
+        template_result=register_from_template(oriented,registration_template,return_geometry=True)
+        if template_result is not None:source,standardization_mode,_,canonical_offset=template_result
+        else:source,standardization_mode=normalize_illumination(oriented),'deskew_only'
     anchor_config = spec["pipeline"]["anchor_detection"]
     handwriting_config = spec["pipeline"]["handwriting_detection"]
     class_count = max(int(a['class_id']) for a in anchors)+1
@@ -807,9 +824,9 @@ def process_form(
                 for class_id in available
             ]
         )
-        registered = register_from_anchors(source, source_points, target_points)
+        registered = register_from_anchors(source, source_points, target_points, return_geometry=True)
         if registered is not None:
-            registered_source, registered_mode = registered
+            registered_source, registered_mode, registered_offset = registered
             registered_candidates, registered_input, registered_shape = run_detector(
                 registered_source, anchor_detector, anchor_config, class_count
             )
@@ -821,6 +838,7 @@ def process_form(
             )
             if len(registered_classes) >= len(bootstrap_by_class) and registered_score >= original_score * 0.8:
                 source, standardization_mode = registered_source, registered_mode
+                canonical_offset=registered_offset
                 anchor_candidates, anchor_input, anchor_shape = registered_candidates, registered_input, registered_shape
     if debug_pages: save_image(form_dir / "00_input.png", source)
     handwriting, handwriting_input, handwriting_shape = run_detector(source, handwriting_detector, handwriting_config, 1)
@@ -835,31 +853,77 @@ def process_form(
     observed_anchor_count = len(anchors_by_class)
     observed_anchors = dict(anchors_by_class)
     checkbox_source, checkbox_anchors = source, anchors_by_class
-    if standardization_mode != "template_homography":
+    canonical_registered=standardization_mode in {'template_homography','anchor_homography'}
+    if not canonical_registered:
         checkbox_source, checkbox_anchors, _ = correct_perspective(source, anchors_by_class, anchors)
     inferred_text_anchors = []
     inferred_field_anchors = []
-    if standardization_mode == "template_homography":
+    if canonical_registered:
         for anchor in anchors:
             class_id = int(anchor["class_id"])
             if class_id not in anchors_by_class:
                 x1, y1, x2, y2 = anchor["canonical_anchor"]
                 anchors_by_class[class_id] = Detection(
-                    (x1+x2)*CANONICAL_WIDTH/2, (y1+y2)*CANONICAL_HEIGHT/2,
+                    (x1+x2)*CANONICAL_WIDTH/2+canonical_offset[0], (y1+y2)*CANONICAL_HEIGHT/2+canonical_offset[1],
                     (x2-x1)*CANONICAL_WIDTH, (y2-y1)*CANONICAL_HEIGHT, 0., .5, class_id,
                 )
                 inferred_field_anchors.append(anchor["field_id"])
                 if anchor["field_type"] in {"text", "number", "numeric"}: inferred_text_anchors.append(anchor["field_id"])
         # Template registration has already measured page geometry. A label's
         # detector-box width must not rescale a 22-pixel checkbox or a field.
-        anchors_by_class=canonical_anchor_geometry(anchors_by_class,anchors,observed_anchors)
+        anchors_by_class=canonical_anchor_geometry(anchors_by_class,anchors,observed_anchors,canonical_offset)
         checkbox_source,checkbox_anchors=source,anchors_by_class
-    matches, assignment_scores = match_handwriting(anchors_by_class, anchors, handwriting)
+    geometry=None;structure_observations=[];checkbox_regions=[]
+    def text_relative(anchor):
+        relative=anchor['relative_crop']
+        if anchor['field_id'].endswith(('systolic_bp_mmhg','diastolic_bp_mmhg')):
+            prefix=anchor['field_id'].rsplit('.',1)[0]+'.' if '.' in anchor['field_id'] else ''
+            partners=[a['relative_crop'] for a in anchors if a['class_id']==anchor['class_id'] and a['field_id'] in {prefix+'systolic_bp_mmhg',prefix+'diastolic_bp_mmhg'}]
+            if partners:relative=[min(p[0] for p in partners),min(p[1] for p in partners),max(p[2] for p in partners),max(p[3] for p in partners)]
+        return relative
+    matching_anchors,matching_boxes=anchors,anchors_by_class
+    if canonical_registered and spec['pipeline'].get('structure_detection'):
+        from dayone_ocr import session as model_session
+        from structure_geometry import StructureGeometry,colored_handwriting,is_checkbox_mark
+        configuration=spec['pipeline']['structure_detection']
+        structure_session=model_session(recognizer.assets/configuration['model'])
+        structure_observations,_,_=run_detector(source,structure_session,configuration,2)
+        del structure_session
+        layout=json.loads((recognizer.assets/configuration['layout']).read_text())
+        geometry=StructureGeometry(layout,structure_observations,anchors,observed_anchors,canonical_offset)
+        for anchor in anchors:
+            relative=[anchor['relative_crop']] if anchor['field_type']=='boolean' else [o['relative_crop'] for o in anchor.get('options',[]) if not o.get('handwriting_presence')]
+            for rect in relative:checkbox_regions.append(geometry.region(anchor,rect,checkbox=True)[0])
+        handwriting=[box for box in handwriting if not is_checkbox_mark(box,checkbox_regions)]
+        matching_anchors=[];matching_boxes={}
+        for index,anchor in enumerate(anchors):
+            presence=next((o for o in anchor.get('options',[]) if o.get('handwriting_presence')),None)
+            if anchor['field_type'] not in {'text','number','numeric'} and presence is None:continue
+            region,_,_=geometry.region(anchor,presence['relative_crop'] if presence else text_relative(anchor))
+            matching_boxes[index]=region
+            item=dict(anchor,class_id=index,relative_crop=[0.,0.,1.,1.])
+            if presence:item['options']=[dict(presence,relative_crop=[0.,0.,1.,1.])]
+            matching_anchors.append(item)
+    matches, assignment_scores = match_handwriting(matching_boxes, matching_anchors, handwriting)
+    if geometry is not None:
+        neural_matches=dict(matches)
+        for item in matching_anchors:
+            if item['field_type'] not in {'text','number','numeric'}:continue
+            original_anchor=next(a for a in anchors if a['field_id']==item['field_id'])
+            region,_,_=geometry.region(original_anchor,text_relative(original_anchor),expand_for_ink=True)
+            ink=colored_handwriting(source,region,item.get('ocr_route') in {'numeric','date'},
+                matching_boxes[item['class_id']],list(matching_boxes.values()),checkbox_regions,neural_matches.get(item['field_id']),
+                [b for b in observed_anchors.values() if b.confidence>=.5])
+            if ink is not None:
+                # Include the complete visible writing in its observed cell/field.
+                matches[item['field_id']]=ink;assignment_scores[item['field_id']]=0.
     refinement_attempts=[]
-    if handwriting_config.get('field_refinement',False):
+    if handwriting_config.get('field_refinement',False) and geometry is None:
         handwriting,refinement_attempts=refine_missing_handwriting(
             source,handwriting_detector,handwriting_config,anchors_by_class,anchors,handwriting)
         matches,assignment_scores=match_handwriting(anchors_by_class,anchors,handwriting)
+    from ink_presence import has_ink
+    matches={key:box for key,box in matches.items() if has_ink(rectify_detection(source,box,float(handwriting_config.get('crop_padding',.15)))[0])}
     if debug_pages:
         save_image(form_dir / "01_anchor_detections.png", draw_detection_overlay(source, anchors_by_class, anchors))
         save_image(form_dir / "02_handwriting_detections.png", draw_handwriting_overlay(source, handwriting))
@@ -881,6 +945,12 @@ def process_form(
             shift,_=checkbox_translation(image,registration_template,local_corners(detection,relative))
             detection=replace(detection,center_x=detection.center_x+shift[0],center_y=detection.center_y+shift[1])
         return rectify(image,detection,relative)
+    def observed_checkbox(anchor,relative):
+        if geometry is not None:
+            region,witness,method=geometry.region(anchor,relative,checkbox=True)
+            return (*rectify(source,region,[0.,0.,1.,1.]),witness,method)
+        crop,corners=checkbox_crop_at(checkbox_source,checkbox_anchors[anchor['class_id']],relative)
+        return crop,corners,1.,'legacy_relative'
     for anchor in anchors:
         class_id = int(anchor["class_id"])
         field_id = anchor["field_id"]
@@ -910,7 +980,7 @@ def process_form(
         if field_type == "boolean":
             boolean_source=checkbox_source if standardization_mode=="template_homography" else source
             boolean_anchor=checkbox_anchors.get(class_id,detected_anchor) if standardization_mode=="template_homography" else detected_anchor
-            checkbox_crop, checkbox_corners = checkbox_crop_at(boolean_source, boolean_anchor, anchor["relative_crop"])
+            checkbox_crop, checkbox_corners, witness, method = observed_checkbox(anchor,anchor['relative_crop'])
             save_image(crop_path, checkbox_crop)
             row.update(crop_width=int(checkbox_crop.shape[1]), crop_height=int(checkbox_crop.shape[0]), crop_corners=checkbox_corners.tolist())
             ratio = ink_ratio(checkbox_crop, True)
@@ -918,9 +988,13 @@ def process_form(
             spread = horizontal_ink_spread(checkbox_crop)
             black_mark = ratio >= 0.01 and (spread >= 0.7 or ratio < 0.06)
             probability = checkbox_classifier.probability(checkbox_crop) if checkbox_classifier else None
+            from checkbox_mark_evidence import has_visible_pixels
+            observable=has_visible_pixels(checkbox_crop)
             checked = probability >= checkbox_classifier.threshold if checkbox_classifier else blue_ratio >= 0.001 or black_mark
             value = str(checked).lower()
             confidence = float(max(probability, 1.0 - probability)) if probability is not None else checkbox_confidence(max(ratio, blue_ratio), 0.01)
+            confidence=min(confidence,witness)
+            if not observable:value,confidence='',0.
             row.update(
                 value=value,
                 field_confidence=confidence,
@@ -929,6 +1003,8 @@ def process_form(
                 horizontal_ink_spread=spread,
                 checkbox_probability=probability,
                 ink_threshold=0.01,
+                localization=method,
+                observable=observable,
             )
         elif field_type in {"single_choice", "multiple_choice"}:
             row.update(crop_width=int(search_crop.shape[1]), crop_height=int(search_crop.shape[0]), crop_corners=search_corners.tolist())
@@ -937,6 +1013,7 @@ def process_form(
             option_full_scores: dict[str, float] = {}
             option_details: list[dict[str, Any]] = []
             choice_crops: list[tuple[str, np.ndarray, bool, str]] = []
+            unobserved_options=False
             handwriting_option = next(
                 (option for option in anchor.get("options", []) if option.get("handwriting_presence", False)),
                 None,
@@ -949,12 +1026,15 @@ def process_form(
             choice_source = checkbox_source if use_registered else source
             checkbox_anchor = checkbox_anchors.get(class_id, detected_anchor) if use_registered else detected_anchor
             for option in evaluated_options:
-                option_crop, option_corners = checkbox_crop_at(choice_source, checkbox_anchor, option["relative_crop"])
+                option_crop, option_corners, witness, method = observed_checkbox(anchor,option['relative_crop'])
                 option_path = form_dir / "crops" / f"{class_id:02d}_{field_id}__{option['id']}.png"
                 save_image(option_path, option_crop)
                 option_threshold = float(option.get("ink_threshold", minimum_ink))
                 ratio = ink_ratio(option_crop, bool(option.get("trim_border", True)))
                 probability = checkbox_classifier.probability(option_crop) if checkbox_classifier else None
+                from checkbox_mark_evidence import has_visible_pixels
+                observable=has_visible_pixels(option_crop)
+                if not observable:probability=0.;unobserved_options=True
                 option_scores[option["id"]] = ratio
                 option_blue_scores[option["id"]] = blue_ink_ratio(option_crop)
                 option_full_scores[option["id"]] = ink_ratio(option_crop, False)
@@ -966,6 +1046,7 @@ def process_form(
                         "threshold": option_threshold,
                         "selection_mode": "checkbox_ink",
                         "selected": selected_option,
+                        "observable": observable,
                         "checkbox_probability": probability,
                         "crop_path": str(option_path.relative_to(output_dir)),
                         "crop_corners": option_corners.tolist(),
@@ -1043,6 +1124,7 @@ def process_form(
             )
             if selected_by_handwriting:
                 option_confidence = matches[field_id].confidence
+            if unobserved_options:option_confidence=0.
             if choice_crops:
                 selected_ids = {option["id"] for option in selected}
                 save_choice_crop_sheet(
@@ -1130,6 +1212,7 @@ def process_form(
         "image": str(image_path),
         "source_size": {"width": source.shape[1], "height": source.shape[0]},
         "standardization_mode": standardization_mode,
+        "canonical_offset": list(canonical_offset),
         "anchor_detector_output_shape": list(anchor_shape),
         "handwriting_detector_output_shape": list(handwriting_shape),
         "accepted_anchor_count": observed_anchor_count,

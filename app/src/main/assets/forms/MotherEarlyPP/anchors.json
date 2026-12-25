@@ -2116,6 +2116,76 @@
         0.3950896109348974,
         0.7747162762345977
       ]
+    },
+    {
+      "class_id": 34,
+      "field_id": "complications_present",
+      "field_type": "boolean",
+      "relative_crop": [
+        -0.7960181832313538,
+        2.312201976776123,
+        -0.5169366002082825,
+        3.0082855224609375
+      ],
+      "canonical_anchor": [
+        0.356311240803466,
+        0.4408787327848536,
+        0.40267169213149395,
+        0.45402251143689043
+      ],
+      "ocr_route": "auto",
+      "source_key": "complications_present",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "allowed_text": [
+          "true",
+          "false",
+          "1",
+          "0",
+          "oui",
+          "non",
+          "نعم",
+          "لا"
+        ]
+      },
+      "label_evidence": "layout_reference_only; TODO: dedicated printed-label training class"
+    },
+    {
+      "class_id": 8,
+      "field_id": "medications_taken",
+      "field_type": "boolean",
+      "relative_crop": [
+        0.9842486381530762,
+        -4.508936882019043,
+        1.1925138235092163,
+        -3.814718008041382
+      ],
+      "canonical_anchor": [
+        0.25479978201567827,
+        0.630736225309243,
+        0.3198271659115995,
+        0.6439153103899062
+      ],
+      "ocr_route": "auto",
+      "source_key": "medications_taken",
+      "schema_rule": {
+        "type": "boolean",
+        "allow_blank": true,
+        "raw_text_preserved": true,
+        "allowed_text": [
+          "true",
+          "false",
+          "1",
+          "0",
+          "oui",
+          "non",
+          "نعم",
+          "لا"
+        ]
+      },
+      "label_evidence": "layout_reference_only; TODO: dedicated printed-label training class"
     }
   ],
   "detector_class_count": 44

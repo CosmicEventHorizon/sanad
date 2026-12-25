@@ -39,3 +39,26 @@ to 97. All 30 visible row and nine column label classes were recovered. The curr
 page crop still removes the header; OCR/date errors remain. No phone latency or
 production accuracy claim is made. Canonical schema, Room version and host API stay
 unchanged. Model binaries are distributed through the immutable OTA manifest.
+
+## Non-clipping page canvas
+
+Template alignment is estimated/scored in canonical space, then the original
+photo is rendered into a canvas containing both the canonical rectangle and all
+projected source corners. Output dimensions can exceed 1654×2339. Canonical field
+references receive the same translation as the pixels, including synthesized
+anchors and local checkbox/text geometry. They are not scaled. Rotation retries
+compose their source rotation into the reported homography before this fit.
+
+Android PageWarpCanvas and Python preserving_canvas share the same 4096-side /
+8-megapixel output budget and horizon/finite-coordinate guards. An unsafe
+transform uses the existing page/deskew fallback; the input is never rejected.
+Anchor registration also preserves source bounds. Deskew expands its canvas and
+only uniformly reduces oversized outputs. Extra margins may remain when page
+borders are uncertain; visible form pixels take priority over a tight crop.
+
+The MotherHistory camera replay retains the previously clipped bottom line in a
+2139×2741 output with canonical offset (112,131). This fixes page clipping;
+remaining curved-table assignment and OCR errors are separate. Regression checks
+cover footer pixels, frame corners, canonical-coordinate shifts, oversized/invalid
+warps, and 24 independent organizer perspective/borderless cases across eight
+forms. No detector or OCR model training is part of this change.

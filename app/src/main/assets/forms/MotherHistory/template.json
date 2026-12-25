@@ -28,7 +28,7 @@
           "table": "MotherHistory",
           "column": "cin",
           "required": true,
-          "capture_supported": false,
+          "capture_supported": true,
           "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
           "label_en": "National identity number (CIN)"
         },
@@ -62,7 +62,7 @@
           "table": "MotherHistory",
           "column": "address",
           "required": false,
-          "capture_supported": false,
+          "capture_supported": true,
           "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
           "label_en": "Address"
         },
@@ -74,7 +74,7 @@
           "table": "MotherHistory",
           "column": "phone",
           "required": false,
-          "capture_supported": false,
+          "capture_supported": true,
           "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
           "label_en": "Telephone"
         },
@@ -86,7 +86,7 @@
           "table": "MotherHistory",
           "column": "spouse_name",
           "required": false,
-          "capture_supported": false,
+          "capture_supported": true,
           "capture_todo": "TODO(capture): no validated detector/checkbox crop; leave blank for manual review.",
           "label_en": "Spouse’s name"
         },

@@ -17,6 +17,30 @@ CANONICAL_CORNERS = np.float32(
 )
 
 
+def preserving_canvas(matrix, width, height, minimum_width=CANONICAL_WIDTH, minimum_height=CANONICAL_HEIGHT):
+    """Translate a safe warp into a canvas containing every visible source pixel.
+
+    Canonical coordinates move by the returned offset; they are never rescaled.
+    A horizon crossing or excessive allocation declines this transform, not the photo.
+    """
+    matrix = np.asarray(matrix, dtype=np.float64)
+    corners = np.float64([[0, 0, 1], [width-1, 0, 1], [width-1, height-1, 1], [0, height-1, 1]])
+    projected = corners @ matrix.T
+    denominators = projected[:, 2]
+    if not np.isfinite(projected).all() or np.any(np.abs(denominators) < 1e-6) or np.any(denominators * denominators[0] <= 0):
+        return None
+    xy = projected[:, :2] / denominators[:, None]
+    left = min(0, math.floor(float(xy[:, 0].min())))
+    top = min(0, math.floor(float(xy[:, 1].min())))
+    right = max(minimum_width-1, math.ceil(float(xy[:, 0].max())))
+    bottom = max(minimum_height-1, math.ceil(float(xy[:, 1].max())))
+    out_width, out_height = right-left+1, bottom-top+1
+    if out_width > 4096 or out_height > 4096 or out_width*out_height > 8_000_000:
+        return None
+    shift = np.float64([[1, 0, -left], [0, 1, -top], [0, 0, 1]])
+    return shift @ matrix, (out_width, out_height), (-left, -top)
+
+
 def normalize_illumination(image: np.ndarray) -> np.ndarray:
     """Match Android: correct only Lab luminance and retain ink chroma."""
     lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
@@ -177,7 +201,15 @@ def deskew(image: np.ndarray) -> np.ndarray:
         return image
     center = (image.shape[1] / 2, image.shape[0] / 2)
     matrix = cv2.getRotationMatrix2D(center, angle, 1.0)
-    return cv2.warpAffine(image, matrix, (image.shape[1], image.shape[0]), borderValue=(255, 255, 255))
+    transform = np.vstack((matrix, [0, 0, 1]))
+    # Deskew must not clip a footer either. Unlike template geometry, a rotation
+    # can be safely reduced uniformly if its bounding canvas exceeds the budget.
+    corners = transform_points(np.float32([[0,0],[image.shape[1]-1,0],[image.shape[1]-1,image.shape[0]-1],[0,image.shape[0]-1]]), transform)
+    low = np.floor(corners.min(axis=0)); high = np.ceil(corners.max(axis=0))
+    size = high-low+1
+    scale = min(1., 4096/max(size), math.sqrt(8_000_000/np.prod(size)))
+    fit = np.float64([[scale,0,-low[0]*scale],[0,scale,-low[1]*scale],[0,0,1]]) @ transform
+    return cv2.warpPerspective(image, fit, tuple(np.ceil(size*scale).astype(int)), borderValue=(255,255,255))
 
 
 def standardize_initial(image: np.ndarray) -> tuple[np.ndarray, str]:
@@ -189,7 +221,7 @@ def standardize_initial(image: np.ndarray) -> tuple[np.ndarray, str]:
     return normalize_illumination(deskew(image)), "deskew_only"
 
 
-def register_from_template(
+def _register_template_canonical(
     image: np.ndarray,
     canonical_template: np.ndarray,
     *,
@@ -214,14 +246,14 @@ def register_from_template(
             np.float64([[0,-1,height-1],[1,0,0],[0,0,1]])]
         candidates=[] if current is None else [(template_alignment_score(current[0],canonical_template),current,np.eye(3))]
         for quarter,rotation in enumerate(rotations,1):
-            result=register_from_template(np.ascontiguousarray(np.rot90(image,quarter)),canonical_template,
+            result=_register_template_canonical(np.ascontiguousarray(np.rot90(image,quarter)),canonical_template,
                 minimum_inliers=minimum_inliers,return_matrix=True,refine=refine,
                 sift_refinement=sift_refinement,retry_orientation=False)
             if result is not None:
                 candidates.append((template_alignment_score(result[0],canonical_template),result,rotation))
         # Smooth only feature images to suppress fine camera/screen grids.
         # The chosen homography still samples the original ink pixels once.
-        result=register_from_template(image,canonical_template,minimum_inliers=minimum_inliers,
+        result=_register_template_canonical(image,canonical_template,minimum_inliers=minimum_inliers,
             return_matrix=True,refine=refine,sift_refinement=sift_refinement,
             retry_orientation=False,feature_blur=.6)
         if result is not None:
@@ -272,7 +304,7 @@ def register_from_template(
         # A coarse match can concentrate on the upper part of a photo, leaving
         # a projective error near the lower fields. Match again after coarse
         # alignment, then compose the transforms and sample the original once.
-        fine=register_from_template(normalize_illumination(registered),canonical_template,
+        fine=_register_template_canonical(normalize_illumination(registered),canonical_template,
             minimum_inliers=minimum_inliers,return_matrix=True,refine=False,retry_orientation=False)
         if fine is not None and fine[2]>=max(30,inliers):
             correction=fine[3]
@@ -299,6 +331,25 @@ def register_from_template(
     if retry_orientation and template_alignment_score(result[0],canonical_template)<.30:
         return retry_quarters((*result,matrix))
     return (*result, matrix) if return_matrix else result
+
+
+def register_from_template(image, canonical_template, *, return_matrix=False, return_geometry=False, **options):
+    """Estimate in canonical space, then render the original into a non-clipping canvas."""
+    raw = _register_template_canonical(image, canonical_template, return_matrix=True, **options)
+    if raw is None:
+        return None
+    fitted = preserving_canvas(raw[3], image.shape[1], image.shape[0])
+    if fitted is None:
+        return None
+    matrix, size, offset = fitted
+    registered = cv2.warpPerspective(image, matrix, size, flags=cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_CONSTANT, borderValue=(255,255,255))
+    result = (normalize_illumination(registered), raw[1], raw[2])
+    if return_matrix:
+        result += (matrix,)
+    if return_geometry:
+        result += (offset,)
+    return result
 
 
 def template_alignment_score(source,canonical_template):
@@ -344,6 +395,7 @@ def register_from_anchors(
     image: np.ndarray,
     source_points: np.ndarray,
     target_points: np.ndarray,
+    return_geometry: bool = False,
 ) -> tuple[np.ndarray, str] | None:
     if len(source_points) < 2:
         return None
@@ -356,5 +408,10 @@ def register_from_anchors(
         mode = "anchor_similarity"
     if matrix is None:
         return None
-    registered = cv2.warpPerspective(image, matrix, (CANONICAL_WIDTH, CANONICAL_HEIGHT), borderValue=(255, 255, 255))
-    return normalize_illumination(registered), mode
+    fitted = preserving_canvas(matrix, image.shape[1], image.shape[0])
+    if fitted is None:
+        return None
+    matrix,size,offset = fitted
+    registered = cv2.warpPerspective(image, matrix, size, borderValue=(255, 255, 255))
+    result=(normalize_illumination(registered), mode)
+    return result+(offset,) if return_geometry else result

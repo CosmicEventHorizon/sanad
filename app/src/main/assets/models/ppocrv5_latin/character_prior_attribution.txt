@@ -1,0 +1,6 @@
+Vocabulary: wordfreq by Robyn Speer and contributors, https://github.com/rspeer/wordfreq . Data CC-BY-SA-4.0, https://creativecommons.org/licenses/by-sa/4.0/ . Renderings and transcriptions derived from this vocabulary are CC-BY-SA-4.0. Font assets supplied with local organizer dataset. No Drive evaluation inputs used.
+
+The open character prior also uses the source-disjoint OCR training transcriptions. It contains character-context counts, not a closed list of field values. Evaluation photos and their transcriptions are excluded.
+
+French adaptation: gold training transcriptions from Teklia/RIMES-2011-line, MIT, official training split only. https://huggingface.co/datasets/Teklia/RIMES-2011-line
+The open character prior scores arbitrary text and is not a field-answer dictionary.

@@ -1,0 +1,505 @@
+{
+  "release": "1.11.0",
+  "scope": "Small evaluation cohort; never used for training; no production accuracy guarantee",
+  "phone": "S200 Plus",
+  "form_measurements": {
+    "Pregnancy": {
+      "ms": 17927,
+      "cohort": "camera",
+      "groups": {
+        "nonblank_text": {
+          "correct": 90,
+          "total": 106,
+          "accuracy": 0.8490566037735849
+        },
+        "blank_text": {
+          "correct": 176,
+          "total": 176,
+          "accuracy": 1.0
+        },
+        "choice_or_printed": {
+          "correct": 11,
+          "total": 11,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "MotherHistory": {
+      "ms": 13000,
+      "cohort": "camera",
+      "groups": {
+        "nonblank_text": {
+          "correct": 27,
+          "total": 38,
+          "accuracy": 0.7105263157894737
+        },
+        "checkbox": {
+          "correct": 9,
+          "total": 9,
+          "accuracy": 1.0
+        },
+        "blank_text": {
+          "correct": 36,
+          "total": 36,
+          "accuracy": 1.0
+        },
+        "choice_or_printed": {
+          "correct": 9,
+          "total": 9,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "RecordDetails": {
+      "ms": 4714,
+      "cohort": "camera_decoded_pixels",
+      "groups": {
+        "nonblank_text": {
+          "correct": 2,
+          "total": 5,
+          "accuracy": 0.4
+        },
+        "choice_or_printed": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "checkbox": {
+          "correct": 9,
+          "total": 9,
+          "accuracy": 1.0
+        },
+        "blank_text": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "Delivery": {
+      "ms": 4596,
+      "cohort": "camera_decoded_pixels",
+      "groups": {
+        "nonblank_text": {
+          "correct": 3,
+          "total": 6,
+          "accuracy": 0.5
+        },
+        "choice_or_printed": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "blank_text": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        },
+        "checkbox": {
+          "correct": 12,
+          "total": 12,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "NeonateLatePN": {
+      "ms": 5235,
+      "cohort": "camera_decoded_pixels",
+      "groups": {
+        "nonblank_text": {
+          "correct": 10,
+          "total": 12,
+          "accuracy": 0.8333333333333334
+        },
+        "checkbox": {
+          "correct": 26,
+          "total": 26,
+          "accuracy": 1.0
+        },
+        "choice_or_printed": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "blank_text": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "NeonateEarlyPN": {
+      "ms": 4192,
+      "cohort": "camera_decoded_pixels",
+      "groups": {
+        "nonblank_text": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "blank_text": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0
+        },
+        "checkbox": {
+          "correct": 26,
+          "total": 26,
+          "accuracy": 1.0
+        },
+        "choice_or_printed": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "MotherLatePP": {
+      "ms": 4059,
+      "cohort": "camera_decoded_pixels",
+      "groups": {
+        "choice_or_printed": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "nonblank_text": {
+          "correct": 7,
+          "total": 7,
+          "accuracy": 1.0
+        },
+        "checkbox": {
+          "correct": 29,
+          "total": 29,
+          "accuracy": 1.0
+        },
+        "blank_text": {
+          "correct": 5,
+          "total": 5,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "MotherEarlyPP": {
+      "ms": 3720,
+      "cohort": "camera_decoded_pixels",
+      "groups": {
+        "choice_or_printed": {
+          "correct": 2,
+          "total": 2,
+          "accuracy": 1.0
+        },
+        "blank_text": {
+          "correct": 13,
+          "total": 13,
+          "accuracy": 1.0
+        },
+        "checkbox": {
+          "correct": 29,
+          "total": 29,
+          "accuracy": 1.0
+        },
+        "nonblank_text": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "rotation_cases": [
+    {
+      "form": "Pregnancy",
+      "rotation": 0,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 17927
+    },
+    {
+      "form": "MotherHistory",
+      "rotation": 0,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 13000
+    },
+    {
+      "form": "RecordDetails",
+      "rotation": 0,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4714
+    },
+    {
+      "form": "Delivery",
+      "rotation": 0,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4596
+    },
+    {
+      "form": "NeonateLatePN",
+      "rotation": 0,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 5235
+    },
+    {
+      "form": "NeonateEarlyPN",
+      "rotation": 0,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4192
+    },
+    {
+      "form": "MotherLatePP",
+      "rotation": 0,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4059
+    },
+    {
+      "form": "MotherEarlyPP",
+      "rotation": 0,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 3720
+    },
+    {
+      "form": "Pregnancy",
+      "rotation": 90,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 17838
+    },
+    {
+      "form": "MotherHistory",
+      "rotation": 90,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 12626
+    },
+    {
+      "form": "RecordDetails",
+      "rotation": 90,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4776
+    },
+    {
+      "form": "Delivery",
+      "rotation": 90,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4660
+    },
+    {
+      "form": "NeonateLatePN",
+      "rotation": 90,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 5188
+    },
+    {
+      "form": "NeonateEarlyPN",
+      "rotation": 90,
+      "input_crops_identical": false,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4119
+    },
+    {
+      "form": "MotherLatePP",
+      "rotation": 90,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4055
+    },
+    {
+      "form": "MotherEarlyPP",
+      "rotation": 90,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 3761
+    },
+    {
+      "form": "Pregnancy",
+      "rotation": 180,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 17795
+    },
+    {
+      "form": "MotherHistory",
+      "rotation": 180,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 12639
+    },
+    {
+      "form": "RecordDetails",
+      "rotation": 180,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4717
+    },
+    {
+      "form": "Delivery",
+      "rotation": 180,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4638
+    },
+    {
+      "form": "NeonateLatePN",
+      "rotation": 180,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 5165
+    },
+    {
+      "form": "NeonateEarlyPN",
+      "rotation": 180,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4172
+    },
+    {
+      "form": "MotherLatePP",
+      "rotation": 180,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4171
+    },
+    {
+      "form": "MotherEarlyPP",
+      "rotation": 180,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 3876
+    },
+    {
+      "form": "Pregnancy",
+      "rotation": 270,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 17975
+    },
+    {
+      "form": "MotherHistory",
+      "rotation": 270,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 12744
+    },
+    {
+      "form": "RecordDetails",
+      "rotation": 270,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4756
+    },
+    {
+      "form": "Delivery",
+      "rotation": 270,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4665
+    },
+    {
+      "form": "NeonateLatePN",
+      "rotation": 270,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 5175
+    },
+    {
+      "form": "NeonateEarlyPN",
+      "rotation": 270,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4277
+    },
+    {
+      "form": "MotherLatePP",
+      "rotation": 270,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 4122
+    },
+    {
+      "form": "MotherEarlyPP",
+      "rotation": 270,
+      "input_crops_identical": true,
+      "fields_identical": true,
+      "differing_fields": [],
+      "ms": 3838
+    }
+  ],
+  "all_rotations_same_field_values": true,
+  "all_rotations_under_30_seconds": true,
+  "maximum_phone_ms": 17975,
+  "sampled_peak_process_pss_kib": 1066452,
+  "memory_scope": "Earlier candidate27, identical selected primary models and architecture; sampled largest two forms only",
+  "python_tests": 66,
+  "ota_builder_tests": 6,
+  "jvm_tests": {
+    "app": {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0
+    },
+    "runtime": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "selected_models": {
+    "latin": "latin_clean_pilot",
+    "numeric": "numeric_digits_pilot",
+    "latin_secondary": "pylaia_word_pilot_int8",
+    "rejected_after_camera_gate": "numeric_digits_blends: correct Delivery 40 became 4",
+    "rejected_source_ensembles": [
+      "numeric_probability_ensemble_v2",
+      "latin_probability_ensemble_v2"
+    ]
+  },
+  "exact_published_assets_match_phone_candidate": true,
+  "manifest_sha256": "aefb2405a0d28a69d15af69b78174929059e94418ebbb1100fc3bf937bedbf7f",
+  "limitations": [
+    "Written field accuracy remains below near-perfect, especially names, dates, crossed-out writing and unit-like suffixes",
+    "Two original JPEGs; six lossless Android-equivalent decoded fixtures",
+    "Review confidence is uncalibrated",
+    "Arabic routes retained; camera accuracy cohort is Latin, so no Arabic camera accuracy claim"
+  ]
+}

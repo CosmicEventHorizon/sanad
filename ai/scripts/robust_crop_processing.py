@@ -6,6 +6,25 @@ import cv2
 import numpy as np
 
 
+def recolor_handwriting(image: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Training-only paper/pen variation, preserving source stroke opacity."""
+    pixels=image.astype(np.float32)
+    if np.median(np.max(pixels,axis=2)-np.min(pixels,axis=2))>8:return image
+    gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY).astype(np.float32)
+    paper=float(np.percentile(gray,90));ink=float(np.percentile(gray,1))
+    if paper<120 or paper-ink<20:return image
+    opacity=np.clip((paper-gray)/max(60.,paper-ink),0.,1.)
+    papers=np.float32([[247,247,247],[230,210,245],[235,225,250],[235,244,249]])
+    background=np.clip(papers[int(rng.integers(len(papers)))]+rng.uniform(-8,8,3),0,255)
+    if rng.random()<.6:pen=np.float32([rng.uniform(135,195),rng.uniform(25,105),rng.uniform(10,85)])
+    else:pen=np.full(3,rng.uniform(15,95),np.float32)
+    layer=np.broadcast_to(background,image.shape).copy()
+    if rng.random()<.2:
+        y=int(rng.uniform(.8,1.05)*image.shape[0])
+        cv2.line(layer,(0,y),(image.shape[1]-1,y),tuple(float(v) for v in np.full(3,rng.uniform(65,145))),int(rng.integers(1,3)))
+    return np.clip(layer*(1-opacity[:,:,None])+pen*opacity[:,:,None],0,255).astype(np.uint8)
+
+
 def rotate_expanded(image: np.ndarray, angle: float, return_matrix: bool = False):
     h, w = image.shape[:2]
     matrix = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1)
@@ -108,7 +127,7 @@ def tight_crop(image: np.ndarray) -> np.ndarray:
 
 
 def preprocess_crop(image: np.ndarray, mode: str) -> np.ndarray:
-    if mode == 'raw':
+    if mode in {'raw','none'}:
         return image
     if mode == 'tight':
         return tight_crop(image)

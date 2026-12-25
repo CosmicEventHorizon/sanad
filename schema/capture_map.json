@@ -66,7 +66,17 @@
         ]
       }
     ],
-    "parturient_name": [],
+    "parturient_name": [
+      {
+        "class_id": 12,
+        "relative_crop": [
+          -3.1509708279491866,
+          4.5531762888588485,
+          7.869083420967195,
+          6.161175626844674
+        ]
+      }
+    ],
     "high_risk_pregnancy": [
       {
         "class_id": 4,
@@ -190,7 +200,17 @@
         ]
       }
     ],
-    "cin": [],
+    "cin": [
+      {
+        "class_id": 2,
+        "relative_crop": [
+          0.5521814063929443,
+          -2.327487243819147,
+          3.695837973226251,
+          -0.740560832147538
+        ]
+      }
+    ],
     "education_level": [
       {
         "class_id": 1,
@@ -213,9 +233,39 @@
         ]
       }
     ],
-    "address": [],
-    "phone": [],
-    "spouse_name": [],
+    "address": [
+      {
+        "class_id": 1,
+        "relative_crop": [
+          0.5226888470548234,
+          1.5555291898391403,
+          2.488764053370934,
+          3.119993698815335
+        ]
+      }
+    ],
+    "phone": [
+      {
+        "class_id": 5,
+        "relative_crop": [
+          0.5509562118340418,
+          -4.569048538654904,
+          2.6480795762807148,
+          -3.0018322777577993
+        ]
+      }
+    ],
+    "spouse_name": [
+      {
+        "class_id": 20,
+        "relative_crop": [
+          -0.5140920605038546,
+          -7.975531476983702,
+          2.046945745417257,
+          -6.045516044758389
+        ]
+      }
+    ],
     "spouse_occupation": [
       {
         "class_id": 3,
@@ -4302,7 +4352,17 @@
     ]
   },
   "Delivery": {
-    "patient_name": [],
+    "patient_name": [
+      {
+        "class_id": 16,
+        "relative_crop": [
+          -4.410474141295998,
+          -6.594293956581272,
+          1.5732308325834783,
+          -5.210837842536462
+        ]
+      }
+    ],
     "delivery_setting": [
       {
         "class_id": 13,
@@ -4877,7 +4937,17 @@
         ]
       }
     ],
-    "complications_present": [],
+    "complications_present": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          -0.7960181832313538,
+          2.312201976776123,
+          -0.5169366002082825,
+          3.0082855224609375
+        ]
+      }
+    ],
     "complications_hemorrhage": [
       {
         "class_id": 36,
@@ -4955,7 +5025,17 @@
         ]
       }
     ],
-    "medications_taken": [],
+    "medications_taken": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          0.9842486381530762,
+          -4.508936882019043,
+          1.1925138235092163,
+          -3.814718008041382
+        ]
+      }
+    ],
     "iron_prescribed": [
       {
         "class_id": 7,
@@ -5810,7 +5890,17 @@
         ]
       }
     ],
-    "complications_present": [],
+    "complications_present": [
+      {
+        "class_id": 34,
+        "relative_crop": [
+          -0.8006652593612671,
+          2.288266658782959,
+          -0.5090295076370239,
+          2.9770874977111816
+        ]
+      }
+    ],
     "complications_hemorrhage": [
       {
         "class_id": 36,
@@ -5888,7 +5978,17 @@
         ]
       }
     ],
-    "medications_taken": [],
+    "medications_taken": [
+      {
+        "class_id": 8,
+        "relative_crop": [
+          0.9962963461875916,
+          -4.452254295349121,
+          1.1950286626815796,
+          -3.736164093017578
+        ]
+      }
+    ],
     "iron_prescribed": [
       {
         "class_id": 7,

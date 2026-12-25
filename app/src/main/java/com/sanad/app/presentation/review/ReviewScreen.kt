@@ -128,7 +128,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                     FormFieldGroupPanel(group,draft.formFields,draft.lowConfidenceKeys,labels,expanded==group.id,{
                         expanded=if(expanded==group.id)null else group.id
                         if(expanded!=null)scope.launch { list.animateScrollToItem(index+1) }
-                    },revealKey=draft.formFields.keys.firstOrNull { state.error?.contains(it)==true },collapseToken=collapseToken) { key ->
+                    },collapseToken=collapseToken) { key ->
                         val value=draft.formFields[key].orEmpty()
                         if(types[key]=="BOOLEAN") {
                             Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically) {

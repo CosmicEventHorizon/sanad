@@ -1,0 +1,210 @@
+{
+  "policy": "Strictly preserve all digit runs; coherent Latin text only; fixed .95/.85/.1 confidence gates",
+  "reports": {
+    "val": {
+      "passed": true,
+      "metrics": {
+        "primary": {
+          "edits": 1423,
+          "characters": 8520,
+          "samples": 1152,
+          "cer": 0.167018779342723
+        },
+        "primary/organizer": {
+          "edits": 248,
+          "characters": 2142,
+          "samples": 288,
+          "cer": 0.1157796451914099
+        },
+        "primary/raw": {
+          "edits": 288,
+          "characters": 2840,
+          "samples": 384,
+          "cer": 0.10140845070422536
+        },
+        "secondary": {
+          "edits": 1404,
+          "characters": 8520,
+          "samples": 1152,
+          "cer": 0.1647887323943662
+        },
+        "secondary/organizer": {
+          "edits": 248,
+          "characters": 2142,
+          "samples": 288,
+          "cer": 0.1157796451914099
+        },
+        "secondary/raw": {
+          "edits": 275,
+          "characters": 2840,
+          "samples": 384,
+          "cer": 0.09683098591549295
+        },
+        "primary/camera": {
+          "edits": 572,
+          "characters": 2840,
+          "samples": 384,
+          "cer": 0.20140845070422536
+        },
+        "secondary/camera": {
+          "edits": 566,
+          "characters": 2840,
+          "samples": 384,
+          "cer": 0.19929577464788734
+        },
+        "primary/ink_camera": {
+          "edits": 563,
+          "characters": 2840,
+          "samples": 384,
+          "cer": 0.19823943661971832
+        },
+        "secondary/ink_camera": {
+          "edits": 563,
+          "characters": 2840,
+          "samples": 384,
+          "cer": 0.19823943661971832
+        },
+        "primary/real": {
+          "edits": 421,
+          "characters": 1443,
+          "samples": 288,
+          "cer": 0.29175329175329173
+        },
+        "secondary/real": {
+          "edits": 421,
+          "characters": 1443,
+          "samples": 288,
+          "cer": 0.29175329175329173
+        },
+        "primary/french": {
+          "edits": 605,
+          "characters": 3432,
+          "samples": 288,
+          "cer": 0.1762820512820513
+        },
+        "secondary/french": {
+          "edits": 602,
+          "characters": 3432,
+          "samples": 288,
+          "cer": 0.1754079254079254
+        },
+        "primary/real_french": {
+          "edits": 149,
+          "characters": 1503,
+          "samples": 288,
+          "cer": 0.09913506320691949
+        },
+        "secondary/real_french": {
+          "edits": 133,
+          "characters": 1503,
+          "samples": 288,
+          "cer": 0.08848968729208251
+        }
+      },
+      "changes": 17
+    },
+    "test": {
+      "passed": true,
+      "metrics": {
+        "primary": {
+          "edits": 1398,
+          "characters": 8565,
+          "samples": 1152,
+          "cer": 0.16322241681260946
+        },
+        "primary/organizer": {
+          "edits": 395,
+          "characters": 2538,
+          "samples": 288,
+          "cer": 0.15563435776201734
+        },
+        "primary/raw": {
+          "edits": 241,
+          "characters": 2855,
+          "samples": 384,
+          "cer": 0.08441330998248686
+        },
+        "secondary": {
+          "edits": 1371,
+          "characters": 8565,
+          "samples": 1152,
+          "cer": 0.16007005253940457
+        },
+        "secondary/organizer": {
+          "edits": 395,
+          "characters": 2538,
+          "samples": 288,
+          "cer": 0.15563435776201734
+        },
+        "secondary/raw": {
+          "edits": 228,
+          "characters": 2855,
+          "samples": 384,
+          "cer": 0.07985989492119089
+        },
+        "primary/camera": {
+          "edits": 556,
+          "characters": 2855,
+          "samples": 384,
+          "cer": 0.19474605954465848
+        },
+        "secondary/camera": {
+          "edits": 555,
+          "characters": 2855,
+          "samples": 384,
+          "cer": 0.19439579684763572
+        },
+        "primary/ink_camera": {
+          "edits": 601,
+          "characters": 2855,
+          "samples": 384,
+          "cer": 0.210507880910683
+        },
+        "secondary/ink_camera": {
+          "edits": 588,
+          "characters": 2855,
+          "samples": 384,
+          "cer": 0.20595446584938704
+        },
+        "primary/real": {
+          "edits": 359,
+          "characters": 1179,
+          "samples": 288,
+          "cer": 0.3044953350296862
+        },
+        "secondary/real": {
+          "edits": 359,
+          "characters": 1179,
+          "samples": 288,
+          "cer": 0.3044953350296862
+        },
+        "primary/french": {
+          "edits": 518,
+          "characters": 3387,
+          "samples": 288,
+          "cer": 0.15293770298198997
+        },
+        "secondary/french": {
+          "edits": 518,
+          "characters": 3387,
+          "samples": 288,
+          "cer": 0.15293770298198997
+        },
+        "primary/real_french": {
+          "edits": 126,
+          "characters": 1461,
+          "samples": 288,
+          "cer": 0.08624229979466119
+        },
+        "secondary/real_french": {
+          "edits": 99,
+          "characters": 1461,
+          "samples": 288,
+          "cer": 0.06776180698151951
+        }
+      },
+      "changes": 15
+    }
+  },
+  "drive_testdata_used": false
+}

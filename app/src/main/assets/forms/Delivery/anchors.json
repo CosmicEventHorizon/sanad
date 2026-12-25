@@ -1348,6 +1348,31 @@
         0.7497462061653881,
         0.8157914273091383
       ]
+    },
+    {
+      "class_id": 16,
+      "field_id": "patient_name",
+      "field_type": "text",
+      "relative_crop": [
+        -4.410474141295998,
+        -6.594293956581272,
+        1.5732308325834783,
+        -5.210837842536462
+      ],
+      "canonical_anchor": [
+        0.3779906326210564,
+        0.17541390081517977,
+        0.43413807758539813,
+        0.1887584258755668
+      ],
+      "ocr_route": "auto",
+      "source_key": "patient_name",
+      "schema_rule": {
+        "type": "string",
+        "allow_blank": true,
+        "raw_text_preserved": true
+      },
+      "label_evidence": "layout_reference_only; TODO: dedicated printed-label training class"
     }
   ],
   "detector_class_count": 32
