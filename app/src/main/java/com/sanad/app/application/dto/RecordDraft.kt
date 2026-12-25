@@ -2,7 +2,7 @@ package com.sanad.app.application.dto
 import com.sanad.app.domain.model.ProcessedForm
 import com.sanad.app.domain.schema.FormType
 /** Transient review state, split into typed relational rows when saved. */
-data class RecordDraft(val cin: String = "", val firstName: String = "", val lastName: String = "", val dateOfBirth: String = "", val formFields: Map<String,String> = emptyMap(), val formType: String = FormType.RecordDetails.name, val sourceImageUri: String? = null, val lowConfidenceKeys: Set<String> = emptySet(), val additionalImageUris: List<String> = emptyList(), val selectedPatientId: String? = null) {
+data class RecordDraft(val cin: String = "", val firstName: String = "", val lastName: String = "", val dateOfBirth: String = "", val formFields: Map<String,String> = emptyMap(), val formType: String = FormType.RecordDetails.name, val sourceImageUri: String? = null, val lowConfidenceKeys: Set<String> = emptySet(), val additionalImageUris: List<String> = emptyList(), val selectedPatientId: String? = null, val formTypeNeedsReview: Boolean = false, val pageAlignmentNeedsReview: Boolean = false) {
     companion object {
         fun from(form: ProcessedForm) = RecordDraft(
             cin=form.fields.firstOrNull { it.key=="cin" }?.value.orEmpty(),
@@ -10,8 +10,8 @@ data class RecordDraft(val cin: String = "", val firstName: String = "", val las
             // handwritten name. These can be supplied explicitly during review.
             // Every schema field stays available when a detector misses a label or crop.
             formFields=com.sanad.app.domain.schema.SchemaFields.types.getValue(form.formType).keys.associateWith { "" }+form.fields.associate { it.key to it.value },formType=form.formType,sourceImageUri=form.sourceImageUri,
-            lowConfidenceKeys=form.fields.filter { it.confidence<.8f }.mapTo(mutableSetOf()) { it.key }+
-                com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(form.formType,form.fields.associate { it.key to it.value }).keys,
+            lowConfidenceKeys=com.sanad.app.infrastructure.ocr.FieldReviewPolicy.flaggedKeys(form.formType,form.fields),
+            formTypeNeedsReview=form.formTypeNeedsReview,pageAlignmentNeedsReview=form.pageAlignmentNeedsReview,
         )
     }
     fun forPatient(patient: com.sanad.app.domain.model.SessionPatient) = copy(

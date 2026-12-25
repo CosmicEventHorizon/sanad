@@ -11,6 +11,7 @@ import android.graphics.Paint
 import android.net.Uri
 import androidx.exifinterface.media.ExifInterface
 import com.sanad.app.domain.model.RecognizedField
+import com.sanad.app.domain.model.FormProcessingResult
 import com.sanad.app.domain.service.IFormProcessingService
 import com.sanad.app.infrastructure.ocr.dayone.MobileGrammar
 import ai.onnxruntime.OnnxTensor
@@ -67,6 +68,9 @@ class OnDeviceFormProcessingService(
     }
 
     override suspend fun process(imageUri: String, formType: String): List<RecognizedField> =
+        processWithEvidence(imageUri,formType).fields
+
+    override suspend fun processWithEvidence(imageUri: String, formType: String): FormProcessingResult =
         withContext(Dispatchers.Default) {
             processingMutex.withLock {
             var stageStarted=android.os.SystemClock.elapsedRealtime()
@@ -315,11 +319,6 @@ class OnDeviceFormProcessingService(
                     else -> RecognizedField(anchor.fieldId, "", detection.confidence * 0.25f)
                 }
                 recognized
-            }.let { fields ->
-                // A clear OCR reading does not establish which inferred cell owns it.
-                if(initial.mode !in setOf(StandardizationMode.TEMPLATE_HOMOGRAPHY,StandardizationMode.ANCHOR_HOMOGRAPHY))fields.map { field->
-                    field.copy(confidence=min(field.confidence,min(.55f,initial.confidence)))
-                } else fields
             }.let { applyExplicitBloodPressure(it, recognizedText, configuration) }.let { captured ->
                 val byKey = captured.associateBy { it.key }
                 configuration.fields.map { field ->
@@ -328,7 +327,12 @@ class OnDeviceFormProcessingService(
                     if (field.fixedValue != null) RecognizedField(field.key, field.fixedValue, 1f)
                     else byKey[field.key] ?: RecognizedField(field.key, "", 0f)
                 }
-            }.also { mark("checkboxes_values") }
+            }.also { mark("checkboxes_values") }.let { fields->
+                // Page uncertainty belongs to the whole scan. Preserve each
+                // field's own evidence instead of lowering every field's score.
+                FormProcessingResult(fields,initial.mode !in setOf(
+                    StandardizationMode.TEMPLATE_HOMOGRAPHY,StandardizationMode.ANCHOR_HOMOGRAPHY))
+            }
             } finally {
                 registered?.bitmap?.takeIf { it !== source }?.recycle()
                 source.recycle()

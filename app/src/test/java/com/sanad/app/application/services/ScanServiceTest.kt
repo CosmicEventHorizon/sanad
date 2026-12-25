@@ -9,7 +9,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ScanServiceTest {
-    @Test fun `uncertain form classification caps confident OCR without discarding its values`() = runTest {
+    @Test fun `uncertain form and page are scan warnings without lowering every field score`() = runTest {
         val service=ScanService(
             object:IFormClassificationService {
                 override suspend fun classify(imageUri:String):String=error("Use evidence-bearing result")
@@ -19,12 +19,20 @@ class ScanServiceTest {
             object:IFieldExtractionService { override suspend fun extract(rawText:String,formType:String)=error("Use the processing pipeline") },
             object:com.sanad.app.domain.service.IFormProcessingService {
                 override suspend fun process(imageUri:String,formType:String)=listOf(RecognizedField("age_years","29",.99f))
+                override suspend fun processWithEvidence(imageUri:String,formType:String)=
+                    com.sanad.app.domain.model.FormProcessingResult(process(imageUri,formType),true)
             },
         )
         val result=service.process("file://form.jpg")
         assertEquals("MotherHistory",result.formType)
         assertEquals("29",result.fields.single().value)
-        assertEquals(.5f,result.fields.single().confidence,0f)
+        assertEquals(.99f,result.fields.single().confidence,0f)
+        assertEquals(true,result.formTypeNeedsReview)
+        assertEquals(true,result.pageAlignmentNeedsReview)
+        val draft=com.sanad.app.application.dto.RecordDraft.from(result)
+        assertEquals(emptySet<String>(),draft.lowConfidenceKeys)
+        assertEquals(true,draft.formTypeNeedsReview)
+        assertEquals(true,draft.pageAlignmentNeedsReview)
     }
 
     @Test

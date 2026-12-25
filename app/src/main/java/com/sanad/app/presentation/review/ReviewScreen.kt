@@ -91,6 +91,15 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
             val scope=rememberCoroutineScope()
             val focus=LocalFocusManager.current
             var collapseToken by rememberSaveable(draft.sourceImageUri,draft.formType) { mutableStateOf(0) }
+            if(draft.formTypeNeedsReview || draft.pageAlignmentNeedsReview) {
+                Surface(color=WarmAmber.copy(alpha=.12f),shape=RoundedCornerShape(12.dp),
+                    modifier=Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=8.dp).testTag("scan-review-notice")) {
+                    Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                        if(draft.formTypeNeedsReview)Text(stringResource(R.string.review_form_type_uncertain),style=MaterialTheme.typography.bodyMedium)
+                        if(draft.pageAlignmentNeedsReview)Text(stringResource(R.string.review_page_alignment_uncertain),style=MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End) {
                 TextButton(onClick={ focus.clearFocus();expanded=null;collapseToken++;scope.launch { list.animateScrollToItem(0) } },modifier=Modifier.testTag("collapse-all")) { Text(stringResource(R.string.collapse_all)) }
             }
@@ -180,7 +189,7 @@ private fun ReviewField(
     captureSupported: Boolean = true,
     issues: List<String> = emptyList(),
 ) {
-    val flagged = key in draft.lowConfidenceKeys
+    val flagged = value.isNotBlank() && key in draft.lowConfidenceKeys
     val displayLabel=labelText ?: stringResource(label)
     Column(Modifier.fillMaxWidth().padding(bottom = 14.dp)) {
         Text(displayLabel,style=MaterialTheme.typography.bodyLarge,fontWeight=FontWeight.SemiBold,

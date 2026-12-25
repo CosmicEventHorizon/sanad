@@ -58,7 +58,7 @@ fun FormFieldGroupPanel(
     val keys=group.allKeys
     val filled=keys.count { !values[it].isNullOrBlank() }
     // Unanswered optional cells are not counted as low-confidence readings. They remain
-    // visible/editable inside the section, including their original confidence highlighting.
+    // visible/editable inside the section without warning highlighting.
     val uncertain=keys.count { it in flags && !values[it].isNullOrBlank() }
     val title=group.number?.let { stringResource(group.title,it) } ?: stringResource(group.title)
     val yes=stringResource(R.string.review_yes);val no=stringResource(R.string.review_no)

@@ -47,7 +47,16 @@ class ReviewViewModel(
         val sourceFlags=originalDraft?.lowConfidenceKeys.orEmpty()-editedKeys-
             (if(patientSession!=null)setOf("cin","first_name","last_name","date_of_birth") else emptySet())
         val validationFlags=com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(updated.formType,updated.formFields).keys
-        _state.value=_state.value.copy(draft=updated.copy(lowConfidenceKeys=sourceFlags+validationFlags),error=null)
+        val nonblankFlags=(sourceFlags+validationFlags).filterTo(mutableSetOf()) { key->
+            when(key) {
+                "cin" -> updated.cin
+                "first_name" -> updated.firstName
+                "last_name" -> updated.lastName
+                "date_of_birth" -> updated.dateOfBirth
+                else -> updated.formFields[key].orEmpty()
+            }.isNotBlank()
+        }
+        _state.value=_state.value.copy(draft=updated.copy(lowConfidenceKeys=nonblankFlags),error=null)
     }
 
     fun save() {

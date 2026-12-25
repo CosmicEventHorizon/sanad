@@ -38,5 +38,7 @@ class FieldReviewEditingTest {
         vm.update(key,"270 ");assertTrue(key in vm.state.value.draft!!.lowConfidenceKeys)
         vm.update(key,"270000");assertFalse(key in vm.state.value.draft!!.lowConfidenceKeys)
         assertEquals("270000",vm.state.value.draft!!.formFields[key])
+        vm.update(key,"");assertFalse(key in vm.state.value.draft!!.lowConfidenceKeys)
+        vm.update(key,"   ");assertFalse(key in vm.state.value.draft!!.lowConfidenceKeys)
     }
 }

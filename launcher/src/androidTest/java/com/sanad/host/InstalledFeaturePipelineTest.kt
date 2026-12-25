@@ -222,7 +222,17 @@ class InstalledFeaturePipelineTest {
                 .getConstructor(Context::class.java).newInstance(loaded.context)
             val diagnostics=if(args.getString("diagnostics")=="true")File(loaded.context.cacheDir,"diagnostics/$expected$suffix") else null
             if(diagnostics!=null)processor.javaClass.getMethod("setDiagnosticDirectory",String::class.java).invoke(processor,diagnostics.absolutePath)
-            val fields=try { invoke(processor,"process",uri,form) as List<*> } finally {
+            val supportsEvidence=processor.javaClass.methods.any { it.name=="processWithEvidence" }
+            var pageNeedsReview=false
+            val fields=try {
+                if(supportsEvidence) {
+                    val outcome=checkNotNull(invoke(processor,"processWithEvidence",uri,form))
+                    pageNeedsReview=outcome.javaClass.getMethod("getPageAlignmentNeedsReview").invoke(outcome) as Boolean
+                    val raw=outcome.javaClass.getMethod("getFields").invoke(outcome) as List<*>
+                    val validation=loaded.context.classLoader.loadClass("com.sanad.app.infrastructure.ocr.FormFieldValidation")
+                    validation.getMethod("adjust",String::class.java,List::class.java).invoke(validation.getField("INSTANCE").get(null),form,raw) as List<*>
+                } else invoke(processor,"process",uri,form) as List<*>
+            } finally {
                 (processor as? AutoCloseable)?.close();sampling.set(false);sampler?.join(1000)
             }
             val elapsed=SystemClock.elapsedRealtime()-began
@@ -233,9 +243,23 @@ class InstalledFeaturePipelineTest {
                 val key=field.javaClass.getMethod("getKey").invoke(field) as String
                 val classificationConfidence=classification?.optDouble("confidence",1.0)?.toFloat() ?: 1f
                 val cap=if(classification?.optBoolean("needs_review",false)==true)minOf(.5f,classificationConfidence) else classificationConfidence
+                val confidence=field.javaClass.getMethod("getConfidence").invoke(field) as Float
                 values.put(key,JSONObject().put("value",field.javaClass.getMethod("getValue").invoke(field))
-                    .put("confidence",minOf(field.javaClass.getMethod("getConfidence").invoke(field) as Float,cap)))
+                    .put("confidence",if(supportsEvidence)confidence else minOf(confidence,cap)))
             }
+            val review=if(args.getString("review_analysis")=="true") {
+                val type=loaded.context.classLoader.loadClass("com.sanad.app.domain.model.ProcessedForm")
+                val processed=type.constructors.single { it.parameterCount==5 }.newInstance(form,uri,fields,
+                    classification?.optBoolean("needs_review",false)==true,pageNeedsReview)
+                val draftType=loaded.context.classLoader.loadClass("com.sanad.app.application.dto.RecordDraft")
+                val companion=draftType.getField("Companion").get(null)
+                val draft=companion.javaClass.getMethod("from",type).invoke(companion,processed)
+                @Suppress("UNCHECKED_CAST")
+                val flags=draft.javaClass.getMethod("getLowConfidenceKeys").invoke(draft) as Set<String>
+                JSONObject().put("flagged_fields",JSONArray(flags.toList()))
+                    .put("form_type_needs_review",draft.javaClass.getMethod("getFormTypeNeedsReview").invoke(draft))
+                    .put("page_alignment_needs_review",pageNeedsReview)
+            } else JSONObject.NULL
             val cropHashes=JSONObject()
             diagnostics?.let { directory->directory.walkTopDown().filter { it.isFile && it.extension=="png" }
                 .forEach { file->cropHashes.put(file.relativeTo(directory).invariantSeparatorsPath,OtaStore.sha256(file)) } }
@@ -245,6 +269,7 @@ class InstalledFeaturePipelineTest {
                 .put("rotation_degrees",rotation)
                 .put("geometry",geometry ?: JSONObject.NULL)
                 .put("classification",classification ?: JSONObject.NULL)
+                .put("review",review)
                 .put("sampled_peak_process_pss_kib",if(sampler!=null)peakPss.get() else JSONObject.NULL)
                 .put("input_crops_sha256",cropHashes)
                 .put("classification_ms",classified-began).put("elapsed_ms",elapsed).put("under_30_seconds",elapsed<30000).put("fields",values))

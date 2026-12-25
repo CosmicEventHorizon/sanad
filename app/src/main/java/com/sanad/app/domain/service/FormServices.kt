@@ -20,6 +20,8 @@ interface IFieldExtractionService {
 /** Processes a captured form image end-to-end using the form's configured assets. */
 interface IFormProcessingService {
     suspend fun process(imageUri: String, formType: String): List<RecognizedField>
+    suspend fun processWithEvidence(imageUri: String, formType: String): com.sanad.app.domain.model.FormProcessingResult =
+        com.sanad.app.domain.model.FormProcessingResult(process(imageUri,formType))
 }
 
 interface IConfidenceScoringService {

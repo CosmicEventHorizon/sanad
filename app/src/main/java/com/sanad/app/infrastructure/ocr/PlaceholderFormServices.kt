@@ -28,6 +28,6 @@ class PlaceholderFieldExtractionService : IFieldExtractionService {
     }
 }
 
-class ConfidenceScoringService(private val threshold: Float = 0.8f) : IConfidenceScoringService {
+class ConfidenceScoringService(private val threshold: Float = FieldReviewPolicy.TEXT_THRESHOLD) : IConfidenceScoringService {
     override fun needsReview(confidence: Float) = confidence < threshold
 }

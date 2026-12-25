@@ -159,4 +159,6 @@
     <string name="review_unusual_value">Valeur inhabituelle — vérifiez l’original. La valeur est conservée.</string>
     <string name="review_pressure_order">Vérifiez l’original : la tension systolique doit dépasser la tension diastolique.</string>
     <string name="review_parity_order">Vérifiez l’original : le nombre d’accouchements dépasse le nombre de grossesses.</string>
+    <string name="review_form_type_uncertain">Vérifiez le type de fiche indiqué ci-dessus.</string>
+    <string name="review_page_alignment_uncertain">L’alignement de la page est incertain. Vérifiez que les valeurs correspondent aux bons champs.</string>
 </resources>

@@ -163,4 +163,6 @@
     <string name="review_unusual_value">Unusual value — check the original. The value has been kept.</string>
     <string name="review_pressure_order">Check the original: systolic pressure should be greater than diastolic pressure.</string>
     <string name="review_parity_order">Check the original: deliveries exceed the total number of pregnancies.</string>
+    <string name="review_form_type_uncertain">Check the form type shown above.</string>
+    <string name="review_page_alignment_uncertain">Page alignment is uncertain. Check that values belong to the right fields.</string>
 </resources>

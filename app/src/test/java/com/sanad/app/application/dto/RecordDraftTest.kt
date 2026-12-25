@@ -4,7 +4,7 @@ import org.junit.Assert.*
 import org.junit.Test
 class RecordDraftTest {
     @Test fun formNumberIsNeverUsedAsPatientIdentity() {
-        val draft=RecordDraft.from(ProcessedForm("RecordDetails","fixture://form",listOf(RecognizedField("form_number","12345",.9f),RecognizedField("parturient_name","Combined handwritten name",.4f))))
+        val draft=RecordDraft.from(ProcessedForm("RecordDetails","fixture://form",listOf(RecognizedField("form_number","12345",.9f),RecognizedField("parturient_name","Combined handwritten name",.2f))))
         assertEquals("",draft.cin);assertEquals("",draft.firstName);assertEquals("",draft.lastName)
         assertEquals("12345",draft.formFields["form_number"]);assertTrue("parturient_name" in draft.lowConfidenceKeys)
     }

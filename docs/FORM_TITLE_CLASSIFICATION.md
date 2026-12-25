@@ -33,9 +33,10 @@ even when the whole-image classifier has a strong preference. A weak title that
 disagrees without changing the selected form is explicitly reported as disagreement.
 
 `classifyWithEvidence()` returns the chosen form plus review/confidence metadata.
-ScanService caps field confidence at 0.5 when classification needs review, so a
-strong OCR score cannot conceal uncertainty about the selected form layout. The
-combined score is a review heuristic, not a calibrated probability. The existing
+ScanService carries classification uncertainty as a scan-level review notice.
+It preserves field confidence independently instead of flagging every field for
+the same form-type ambiguity. The combined score is a review heuristic, not a
+calibrated probability. The existing
 service sequence, database schema, French display titles, and model-by-model
 memory lifecycle remain in place.
 

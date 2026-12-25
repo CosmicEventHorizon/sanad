@@ -17,4 +17,11 @@ data class ProcessedForm(
     val formType: String,
     val sourceImageUri: String,
     val fields: List<RecognizedField>,
+    val formTypeNeedsReview: Boolean = false,
+    val pageAlignmentNeedsReview: Boolean = false,
+)
+
+data class FormProcessingResult(
+    val fields: List<RecognizedField>,
+    val pageAlignmentNeedsReview: Boolean = false,
 )
