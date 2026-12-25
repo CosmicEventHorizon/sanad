@@ -127,7 +127,7 @@
     <string name="review_screening">Résultats du dépistage</string>
     <string name="review_blood_tests">Analyses sanguines</string>
     <string name="review_treatment_examiner">Traitement et examinateur</string>
-    <string name="review_filled_count">%1$d sur %2$d renseignés</string>
+    <string name="review_filled_count">%1$d/%2$d renseignés</string>
     <string name="review_attention_count">%1$d à vérifier</string>
     <string name="review_cin_required">CIN obligatoire</string>
     <string name="review_expanded">Développé</string>
@@ -145,7 +145,7 @@
     <string name="session_date_error">Saisissez une date de naissance valide, par exemple 1995-06-24.</string>
     <string name="session_start_error">Impossible de commencer la session. Veuillez réessayer.</string>
     <string name="session_cin_mismatch">Le CIN lu sur la fiche diffère de celui de la patiente sélectionnée. Vérifiez l’image avant d’enregistrer.</string>
-    <string name="last_synced_at">Dernière synchronisation le %1$s</string>
+    <string name="last_synced_at">Synchronisé le %1$s</string>
     <string name="not_synced_yet">Pas encore synchronisé</string>
     <string name="collapse_all">Tout réduire</string>
     <string name="view_saved_patients">Voir les patients enregistrés</string>
@@ -154,18 +154,20 @@
     <string name="no_saved_patients">Aucun patient enregistré sur cet appareil.</string>
     <string name="open_patient">Ouvrir le dossier patient</string>
     <string name="no_patient_forms">Aucune fiche enregistrée pour ce patient.</string>
-    <string name="review_manual_capture">La capture automatique de ce champ n’est pas encore disponible. Saisissez-le manuellement.</string>
-    <string name="review_invalid_value">Vérifiez l’original : nombre, date, unité ou option invalide.</string>
-    <string name="review_unusual_value">Valeur inhabituelle — vérifiez l’original. La valeur est conservée.</string>
-    <string name="review_pressure_order">Vérifiez l’original : la tension systolique doit dépasser la tension diastolique.</string>
-    <string name="review_parity_order">Vérifiez l’original : le nombre d’accouchements dépasse le nombre de grossesses.</string>
+    <string name="review_unusual_value">Valeur inhabituelle</string>
     <string name="review_form_type_uncertain">Vérifiez le type de fiche indiqué ci-dessus.</string>
     <string name="review_page_alignment_uncertain">L’alignement de la page est incertain. Vérifiez que les valeurs correspondent aux bons champs.</string>
     <string name="date_day">Jour</string>
     <string name="date_month">Mois</string>
     <string name="date_year">Année</string>
-    <string name="date_component_missing">Manquant</string>
-    <string name="date_component_invalid">Invalide</string>
-    <string name="date_year_invalid">Quatre chiffres</string>
     <string name="original_reading">Lecture OCR originale</string>
+    <string name="patient_dossier">Dossier patient</string>
+    <string name="form_list_title">Fiches enregistrées</string>
+    <string name="form_data">Données de la fiche</string>
+    <string name="original_document">Document original</string>
+    <string name="view_scan">Afficher l’image</string>
+    <string name="patient_first_name">Prénom</string>
+    <string name="patient_last_name">Nom</string>
+    <string name="record_reviewed">Vérifiée</string>
+    <plurals name="form_count"><item quantity="one">%d fiche</item><item quantity="other">%d fiches</item></plurals>
 </resources>

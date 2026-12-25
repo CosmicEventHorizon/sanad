@@ -60,10 +60,8 @@ import com.sanad.app.presentation.components.ScreenHeader
 import com.sanad.app.presentation.components.FrenchFormTitles
 import com.sanad.app.presentation.components.SectionTitle
 import com.sanad.app.presentation.components.formFieldLabels
-import com.sanad.app.presentation.components.formFieldPresentation
 import com.sanad.app.presentation.components.ParsedDateField
 import com.sanad.app.presentation.components.ParsedFieldHeader
-import com.sanad.app.infrastructure.ocr.FormFieldValidation
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -76,7 +74,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
     LaunchedEffect(state.savedRecordId) { state.savedRecordId?.let(onSaved) }
     val draft = state.draft
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding()) {
-        Surface(shadowElevation = 1.dp) {
+        Surface {
             if(draft==null)ScreenHeader(R.string.review_title,onBack)
             else ScreenHeader(FrenchFormTitles.forForm(draft.formType),onBack)
         }
@@ -86,8 +84,6 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
             }
         } else {
             val labels=formFieldLabels(draft.formType)
-            val presentation=formFieldPresentation(draft.formType)
-            val issues=remember(draft.formType,draft.formFields) { FormFieldValidation.issues(draft.formType,draft.formFields) }
             val types=com.sanad.app.domain.schema.SchemaFields.types[draft.formType].orEmpty()
             val groups=remember(draft.formType,draft.formFields.keys) { FormFieldGroups.build(draft.formType,draft.formFields.keys) }
             var expanded by rememberSaveable(draft.sourceImageUri,draft.formType) { mutableStateOf<String?>(if(state.patientLocked)null else "patient") }
@@ -117,7 +113,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                     }
                 }
             }
-            LazyColumn(Modifier.weight(1f).padding(horizontal=20.dp).testTag("review-list"),state=list,contentPadding=androidx.compose.foundation.layout.PaddingValues(vertical=16.dp)) {
+            LazyColumn(Modifier.weight(1f).testTag("review-list"),state=list,contentPadding=androidx.compose.foundation.layout.PaddingValues(vertical=0.dp)) {
                 item(key="patient") {
                     val patientValues=listOf(draft.cin,draft.firstName,draft.lastName,draft.dateOfBirth)
                     val patientName=listOf(draft.firstName,draft.lastName).filter { it.isNotBlank() }.joinToString(" ").ifBlank { draft.cin }
@@ -159,8 +155,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                         else ReviewField(key,value,R.string.form_type,draft,viewModel::update,
                             labelText=labels[key] ?: readableFieldLabel(key),
                             keyboardType=when(types[key]) { "INTEGER"->KeyboardType.Number;"REAL"->KeyboardType.Decimal;else->KeyboardType.Text },
-                            hint=presentation[key]?.hint.orEmpty(),
-                            captureSupported=presentation[key]?.captureSupported ?: true,issues=issues[key].orEmpty(),onCommit=viewModel::normalize)
+                            onCommit=viewModel::normalize)
                     }
                 }
             }
@@ -171,7 +166,7 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                     onClick = viewModel::save,
                     enabled = !state.saving,
                     modifier = Modifier.fillMaxWidth().padding(20.dp).height(56.dp).navigationBarsPadding(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(5.dp),
                 ) {
                     if (state.saving) CircularProgressIndicator(Modifier.height(22.dp), strokeWidth = 2.dp, color = Color.White)
                     else Text(stringResource(R.string.save_record))
@@ -192,9 +187,6 @@ private fun ReviewField(
     keyboardType: KeyboardType = KeyboardType.Text,
     minLines: Int = 1,
     labelText: String? = null,
-    hint: String = "",
-    captureSupported: Boolean = true,
-    issues: List<String> = emptyList(),
     onCommit: (String)->Unit = {},
 ) {
     val flagged = value.isNotBlank() && key in draft.lowConfidenceKeys
@@ -207,7 +199,7 @@ private fun ReviewField(
             onValueChange = { onValue(key, it) },
             modifier = Modifier.fillMaxWidth().semantics { contentDescription=displayLabel }.testTag("review-field-$key")
                 .onFocusChanged { state->val lost=wasFocused && !state.isFocused;wasFocused=state.isFocused;if(lost)onCommit(key) },
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(5.dp),
             minLines = minLines,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             colors = if (flagged) OutlinedTextFieldDefaults.colors(
@@ -216,19 +208,10 @@ private fun ReviewField(
                 focusedLabelColor = MaterialTheme.colorScheme.onSurface,
             ) else OutlinedTextFieldDefaults.colors(),
         )
-        if(hint.isNotBlank())Text(hint,style=MaterialTheme.typography.bodySmall,modifier=Modifier.padding(top=5.dp),color=MaterialTheme.colorScheme.onSurfaceVariant)
-        if(!captureSupported && value.isBlank())Text(stringResource(R.string.review_manual_capture),style=MaterialTheme.typography.bodySmall,modifier=Modifier.padding(top=5.dp),color=MaterialTheme.colorScheme.onSurfaceVariant)
         if (flagged) {
             Row(Modifier.padding(start = 4.dp, top = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Icon(Icons.Rounded.WarningAmber, null, tint = WarmAmber, modifier = Modifier.height(16.dp))
-                val message=when {
-                    issues.any { it=="SYSTOLIC_NOT_GREATER_THAN_DIASTOLIC" } -> R.string.review_pressure_order
-                    issues.any { it=="PARITY_EXCEEDS_GRAVIDITY" } -> R.string.review_parity_order
-                    issues.any { it.startsWith("INVALID") || it=="INTEGER_REQUIRED" || it=="UNKNOWN_OR_WRONG_UNIT" } -> R.string.review_invalid_value
-                    issues.any { it.startsWith("OUTSIDE") } -> R.string.review_unusual_value
-                    else -> R.string.needs_review
-                }
-                Text(stringResource(message), style = MaterialTheme.typography.labelLarge, color = Color(0xFF8B5B00))
+                Text(stringResource(R.string.review_unusual_value), style = MaterialTheme.typography.labelLarge, color = Color(0xFF8B5B00))
             }
         }
     }

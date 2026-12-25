@@ -80,6 +80,13 @@ class OtaFeatureInstrumentedTest {
         val (context,store)=CandidateOtaValidation.prepare(host,
             checkNotNull(args.getString("candidate")),checkNotNull(args.getString("certificate_sha256")))
         val loaded=FeatureLoader(context,store).load(checkNotNull(store.active()))
+        if(args.getString("redesign")=="true") {
+            val scans=File(host.filesDir,"scans")
+            scans.walkTopDown().filter { it.isFile }.forEach { original->
+                val copy=File(context.filesDir,"scans/"+original.relativeTo(scans).invariantSeparatorsPath)
+                copy.parentFile!!.mkdirs();original.copyTo(copy,overwrite=true)
+            }
+        }
         if(args.getString("value_only_review")=="true") {
             val field=loaded.context.classLoader.loadClass("com.sanad.app.domain.model.RecognizedField")
             val constructor=field.getConstructor(String::class.java,String::class.java,Float::class.javaPrimitiveType)
@@ -109,6 +116,43 @@ class OtaFeatureInstrumentedTest {
                 activity.setContent { loaded.entry.Content(loaded.context) }
             }
             compose.onNodeWithContentDescription("Day1").assertIsDisplayed()
+            if(args.getString("redesign")=="true") {
+                fun capture(name:String) {
+                    val path=File(host.getExternalFilesDir(null),"ui-redesign-$name.png")
+                    path.outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+                }
+                fun prefix(tag:String)=SemanticsMatcher("tag prefix $tag") {
+                    it.config.contains(SemanticsProperties.TestTag) && it.config[SemanticsProperties.TestTag].startsWith(tag) &&
+                        it.config[SemanticsProperties.TestTag]!="saved-patient-search"
+                }
+                compose.onNodeWithTag("patient-entry-date_of_birth.day").performScrollTo().assertExists()
+                compose.onNodeWithTag("patient-entry-date_of_birth.month").assertExists()
+                compose.onNodeWithTag("patient-entry-date_of_birth.year").assertExists()
+                capture("entry")
+                compose.onNodeWithTag("saved-patients").performClick()
+                compose.waitUntil(10000) { compose.onAllNodes(prefix("saved-patient-")).fetchSemanticsNodes().isNotEmpty() }
+                compose.onAllNodes(prefix("saved-patient-")).onFirst().performClick()
+                compose.waitUntil(10000) { compose.onAllNodesWithTag("patient-folder-RecordDetails").fetchSemanticsNodes().isNotEmpty() }
+                compose.onNodeWithTag("patient-scan").assertIsDisplayed()
+                compose.onNodeWithTag("patient-upload").assertIsDisplayed()
+                compose.onNodeWithTag("patient-folder-RecordDetails").performClick()
+                capture("dossier")
+                compose.waitUntil(10000) { compose.onAllNodes(prefix("patient-form-")).fetchSemanticsNodes().isNotEmpty() }
+                compose.onAllNodes(prefix("patient-form-")).onFirst().performClick()
+                compose.waitUntil(10000) { compose.onAllNodesWithTag("saved-scan-0").fetchSemanticsNodes().isNotEmpty() }
+                capture("record")
+                compose.onNodeWithTag("review-group-identification").performScrollTo().performClick()
+                capture("fields")
+                compose.onNodeWithTag("collapse-all").performScrollTo().performClick()
+                compose.onNodeWithTag("saved-scan-0").performScrollTo().performClick()
+                compose.waitUntil(10000) { compose.onAllNodesWithTag("scan-image-viewport").fetchSemanticsNodes().isNotEmpty() }
+                compose.onNodeWithTag("scan-image-viewport").performTouchInput {
+                    pinch(Offset(centerX-40,centerY),Offset(centerX-140,centerY),Offset(centerX+40,centerY),Offset(centerX+140,centerY),500)
+                }
+                assertNotEquals("Zoom 100%",compose.onNodeWithTag("scan-image-viewport").fetchSemanticsNode().config[SemanticsProperties.StateDescription])
+                compose.onNodeWithTag("scan-image-close").performClick()
+                instrumentation.sendStatus(0,android.os.Bundle().apply { putString("stream","SANAD_REDESIGN=passed\n") })
+            }
             if(args.getString("post_read_parsing")=="true") {
                 val parser=loaded.context.classLoader.loadClass("com.sanad.app.infrastructure.ocr.PostReadParser")
                 val instance=parser.getField("INSTANCE").get(null)

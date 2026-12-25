@@ -131,7 +131,7 @@
     <string name="review_screening">Screening results</string>
     <string name="review_blood_tests">Blood tests</string>
     <string name="review_treatment_examiner">Treatment and examiner</string>
-    <string name="review_filled_count">%1$d of %2$d filled</string>
+    <string name="review_filled_count">%1$d/%2$d filled</string>
     <string name="review_attention_count">%1$d to review</string>
     <string name="review_cin_required">CIN required</string>
     <string name="review_expanded">Expanded</string>
@@ -158,18 +158,17 @@
     <string name="no_saved_patients">No patients saved on this device yet.</string>
     <string name="open_patient">Open patient</string>
     <string name="no_patient_forms">No saved forms for this patient yet.</string>
-    <string name="review_manual_capture">Automatic capture is not available for this field yet. Enter it manually.</string>
-    <string name="review_invalid_value">Check the original: invalid number, date, unit or option.</string>
-    <string name="review_unusual_value">Unusual value — check the original. The value has been kept.</string>
-    <string name="review_pressure_order">Check the original: systolic pressure should be greater than diastolic pressure.</string>
-    <string name="review_parity_order">Check the original: deliveries exceed the total number of pregnancies.</string>
+    <string name="review_unusual_value">Unusual value</string>
     <string name="review_form_type_uncertain">Check the form type shown above.</string>
     <string name="review_page_alignment_uncertain">Page alignment is uncertain. Check that values belong to the right fields.</string>
     <string name="date_day">Day</string>
     <string name="date_month">Month</string>
     <string name="date_year">Year</string>
-    <string name="date_component_missing">Missing</string>
-    <string name="date_component_invalid">Invalid</string>
-    <string name="date_year_invalid">Use four digits</string>
     <string name="original_reading">Original OCR reading</string>
+    <string name="patient_dossier">Patient file</string>
+    <string name="form_list_title">Saved forms</string>
+    <string name="form_data">Form data</string>
+    <string name="original_document">Original document</string>
+    <string name="view_scan">View image</string>
+    <plurals name="form_count"><item quantity="one">%d form</item><item quantity="other">%d forms</item></plurals>
 </resources>

@@ -25,7 +25,7 @@ import com.sanad.app.presentation.theme.WarmAmber
 fun ParsedFieldHeader(label:String,original:String="",value:String="") {
     var showOriginal by remember(original) { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-        Text(label,style=MaterialTheme.typography.bodyLarge,fontWeight=FontWeight.SemiBold,
+        Text(label,style=MaterialTheme.typography.bodyMedium,fontWeight=FontWeight.Normal,
             modifier=Modifier.weight(1f).padding(bottom=7.dp))
         if(original.isNotBlank() && original!=value)IconButton(onClick={showOriginal=true},modifier=Modifier.size(36.dp)) {
             Icon(Icons.Outlined.Info,stringResource(R.string.original_reading),Modifier.size(18.dp))
@@ -39,7 +39,7 @@ fun ParsedFieldHeader(label:String,original:String="",value:String="") {
 @Composable
 fun ParsedDateField(
     id:String,label:String,parts:DateParts,onChange:(DatePart,String)->Unit,
-    modifier:Modifier=Modifier,enabled:Boolean=true,original:String="",hint:String="",
+    modifier:Modifier=Modifier,enabled:Boolean=true,original:String="",
 ) {
     val problems=parts.problems()
     Column(modifier.fillMaxWidth().padding(bottom=14.dp).testTag(id)) {
@@ -57,14 +57,9 @@ fun ParsedDateField(
                             .semantics { contentDescription="$label: $name" },
                         colors=OutlinedTextFieldDefaults.colors(errorBorderColor=WarmAmber,errorCursorColor=WarmAmber,
                             errorSupportingTextColor=MaterialTheme.colorScheme.onSurfaceVariant))
-                    if(problem!=null)Text(stringResource(when {
-                        problem==DatePartProblem.MISSING -> R.string.date_component_missing
-                        part==DatePart.YEAR -> R.string.date_year_invalid
-                        else -> R.string.date_component_invalid
-                    }),style=MaterialTheme.typography.labelSmall,color=WarmAmber,modifier=Modifier.padding(top=4.dp))
+                    if(problem!=null)Text(stringResource(R.string.review_unusual_value),style=MaterialTheme.typography.labelSmall,color=WarmAmber,modifier=Modifier.padding(top=4.dp))
                 }
             }
         }
-        if(hint.isNotBlank())Text(hint,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(top=5.dp))
     }
 }

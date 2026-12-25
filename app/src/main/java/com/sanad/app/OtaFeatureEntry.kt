@@ -7,6 +7,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
@@ -59,13 +61,16 @@ class OtaFeatureEntry : FeatureEntry {
     }
     @Composable
     override fun Content(context: Context) {
+        val activityResults=checkNotNull(LocalActivityResultRegistryOwner.current)
+        val backDispatcher=checkNotNull(LocalOnBackPressedDispatcherOwner.current)
         val owner = remember(context) { object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() } }
         DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
         val container = remember(context) { AppContainer(context) }
         DisposableEffect(container) { onDispose { container.close() } }
         val factory = remember(container) { SanadViewModelFactory(container) }
         CompositionLocalProvider(LocalContext provides context, LocalConfiguration provides context.resources.configuration,
-            LocalViewModelStoreOwner provides owner) {
+            LocalViewModelStoreOwner provides owner,LocalActivityResultRegistryOwner provides activityResults,
+            LocalOnBackPressedDispatcherOwner provides backDispatcher) {
             SanadTheme { SanadNavigation(factory) }
         }
     }

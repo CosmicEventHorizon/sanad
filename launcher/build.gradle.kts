@@ -10,8 +10,8 @@ android {
         applicationId = "com.sanad.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 15
-        versionName = "1.12.0"
+        versionCode = 20
+        versionName = "1.14.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }

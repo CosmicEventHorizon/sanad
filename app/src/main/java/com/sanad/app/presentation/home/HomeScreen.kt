@@ -6,6 +6,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.PeopleOutline
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,6 +25,8 @@ import com.sanad.app.presentation.components.SanadBrand
 import com.sanad.app.presentation.components.LastSyncBadge
 import com.sanad.app.presentation.patients.PatientSessionViewModel
 import com.sanad.app.presentation.components.ParsedDateField
+import com.sanad.app.presentation.components.ActionFooter
+import com.sanad.app.presentation.components.ParsedFieldHeader
 
 @Composable
 fun HomeScreen(viewModel: PatientSessionViewModel,onOpened: ()->Unit,onSavedPatients: ()->Unit) {
@@ -34,30 +40,32 @@ fun HomeScreen(viewModel: PatientSessionViewModel,onOpened: ()->Unit,onSavedPati
         }
     }
     Column(Modifier.fillMaxSize().imePadding()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal=20.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
+            SanadBrand(compact=true);LanguageToggle()
+        }
+        HorizontalDivider()
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp)) {
-            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
-                SanadBrand(compact=true);LanguageToggle()
-            }
-            Spacer(Modifier.height(16.dp))
             LastSyncBadge(lastSync)
-            OutlinedButton(onClick=onSavedPatients,modifier=Modifier.fillMaxWidth().padding(top=16.dp,bottom=20.dp).testTag("saved-patients")) {
-                Text(stringResource(R.string.view_saved_patients))
-            }
+            Spacer(Modifier.height(12.dp))
             Text(stringResource(R.string.patient_details),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.padding(bottom=16.dp))
             listOf("cin" to R.string.patient_cin,"first_name" to R.string.patient_first_name,"last_name" to R.string.patient_last_name,"date_of_birth" to R.string.date_of_birth).forEach { (key,label) ->
                 val value=when(key) { "cin"->entry.cin;"first_name"->entry.firstName;"last_name"->entry.lastName;else->entry.dateOfBirth }
                 if(key=="date_of_birth")ParsedDateField("patient-entry-$key",stringResource(label),entry.date,
                     { part,text->viewModel.updateDatePart(part,text) },enabled=!entry.busy)
-                else OutlinedTextField(value,{ viewModel.update(key,it) },label={ Text(stringResource(label)+(if(key=="cin")" *" else "")) },singleLine=true,enabled=!entry.busy,
-                    modifier=Modifier.fillMaxWidth().padding(bottom=12.dp).testTag("patient-entry-$key"))
+                else Column(Modifier.padding(bottom=14.dp)) {
+                    ParsedFieldHeader(stringResource(label)+(if(key=="cin")" *" else ""))
+                    OutlinedTextField(value,{ viewModel.update(key,it) },singleLine=true,enabled=!entry.busy,
+                        modifier=Modifier.fillMaxWidth().testTag("patient-entry-$key"),shape=RoundedCornerShape(5.dp))
+                }
             }
         }
-        Surface(shadowElevation=6.dp) {
-            Column {
+        ActionFooter {
             entry.error?.let { Text(stringResource(it),color=MaterialTheme.colorScheme.error,modifier=Modifier.padding(horizontal=20.dp,vertical=8.dp).testTag("patient-entry-error")) }
-            Button(onClick={ viewModel.begin(onOpened) },enabled=!entry.busy,modifier=Modifier.fillMaxWidth().padding(20.dp).navigationBarsPadding().height(56.dp).testTag("patient-begin")) {
+            Button(onClick={ viewModel.begin(onOpened) },enabled=!entry.busy,modifier=Modifier.fillMaxWidth().height(50.dp).testTag("patient-begin"),shape=RoundedCornerShape(5.dp)) {
                 if(entry.busy)CircularProgressIndicator(Modifier.size(20.dp),strokeWidth=2.dp) else Text(stringResource(R.string.open_patient))
             }
+            OutlinedButton(onClick=onSavedPatients,modifier=Modifier.fillMaxWidth().height(50.dp).testTag("saved-patients"),shape=RoundedCornerShape(5.dp),border=BorderStroke(1.dp,MaterialTheme.colorScheme.outline)) {
+                Icon(Icons.Outlined.PeopleOutline,null,Modifier.size(20.dp));Spacer(Modifier.width(10.dp));Text(stringResource(R.string.view_saved_patients))
             }
         }
     }
@@ -66,16 +74,15 @@ fun HomeScreen(viewModel: PatientSessionViewModel,onOpened: ()->Unit,onSavedPati
 @Composable
 private fun LanguageToggle() {
     val current = AppCompatDelegate.getApplicationLocales().get(0)?.language ?: java.util.Locale.getDefault().language
-    Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
-        Row(Modifier.padding(3.dp)) {
-            listOf("en" to R.string.english, "fr" to R.string.french).forEach { (code, label) ->
-                val active = current == code
-                Surface(
-                    modifier = Modifier.clickable { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code)) },
-                    color = if (active) MaterialTheme.colorScheme.surface else Color.Transparent,
-                    shape = RoundedCornerShape(9.dp),
-                    tonalElevation = if (active) 2.dp else 0.dp,
-                ) { Text(stringResource(label), style = MaterialTheme.typography.labelLarge, color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) }
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick={expanded=true}) {
+            Text(if(current=="fr")"FR" else "EN",color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(Icons.Rounded.ExpandMore,null,Modifier.size(18.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        DropdownMenu(expanded,{expanded=false}) {
+            listOf("en" to R.string.english,"fr" to R.string.french).forEach { (code,label)->
+                DropdownMenuItem(text={Text(stringResource(label))},onClick={expanded=false;AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(code))})
             }
         }
     }

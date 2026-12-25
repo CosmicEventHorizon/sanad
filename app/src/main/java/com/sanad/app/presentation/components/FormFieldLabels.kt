@@ -5,12 +5,12 @@ import androidx.compose.ui.platform.LocalContext
 import com.sanad.runtime.OtaAssets
 import org.json.JSONObject
 
-data class FieldPresentation(val label: String, val hint: String, val captureSupported: Boolean)
+data class FieldPresentation(val label: String)
 
 @Composable
 fun formFieldPresentation(formType: String): Map<String,FieldPresentation> {
     val context=LocalContext.current
-    val french=androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language=="fr"
+    val french=currentUiLocale().language=="fr"
     return remember(context,formType,french) {
         runCatching {
             val sections=OtaAssets(context).open("forms/$formType/template.json").bufferedReader().use { JSONObject(it.readText()) }.getJSONArray("sections")
@@ -19,8 +19,7 @@ fun formFieldPresentation(formType: String): Map<String,FieldPresentation> {
                     val fields=sections.getJSONObject(section).getJSONArray("fields")
                     for(index in 0 until fields.length()) {
                         val field=fields.getJSONObject(index);val key=field.getString("id")
-                        put(key,FieldPresentation(readableFieldLabel(key,field.optString(if(french)"label" else "label_en",field.optString("label",key))),
-                            field.optString(if(french)"input_hint" else "input_hint_en",""),field.optBoolean("capture_supported",true)))
+                        put(key,FieldPresentation(readableFieldLabel(key,field.optString(if(french)"label" else "label_en",field.optString("label",key)))))
                     }
                 }
             }

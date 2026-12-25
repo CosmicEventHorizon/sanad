@@ -4,6 +4,17 @@ package com.sanad.app.presentation.components
  * Canonical table/form identifiers remain internal to storage, routing and model assets.
  */
 object FrenchFormTitles {
+    fun folder(formType:String):String=when(formType) {
+        "RecordDetails"->"Identification du dossier"
+        "MotherHistory"->"Antécédents maternels"
+        "Pregnancy"->"Grossesse actuelle"
+        "Delivery"->"Accouchement"
+        "MotherEarlyPP"->"Post-partum précoce — mère"
+        "NeonateEarlyPN"->"Suivi néonatal précoce"
+        "MotherLatePP"->"Post-partum tardif — mère"
+        "NeonateLatePN"->"Suivi néonatal tardif"
+        else->forForm(formType)
+    }
     fun forForm(formType: String): String = when(formType) {
         "RecordDetails" -> "FICHE DE SURVEILLANCE DE LA GROSSESSE ET DU POST-PARTUM"
         "MotherHistory" -> "IDENTIFICATION ET ANTÉCÉDENTS"

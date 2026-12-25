@@ -14,6 +14,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sanad.app.R
 import com.sanad.app.presentation.components.ScreenHeader
+import com.sanad.app.presentation.components.PatientIdentity
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronRight
 
 @Composable
 fun SavedPatientsScreen(viewModel: PatientSessionViewModel,onBack: ()->Unit,onOpened: ()->Unit) {
@@ -28,12 +31,10 @@ fun SavedPatientsScreen(viewModel: PatientSessionViewModel,onBack: ()->Unit,onOp
         LazyColumn(Modifier.weight(1f).padding(horizontal=20.dp)) {
             if(rows.isEmpty())item { Text(stringResource(if(patients.isEmpty())R.string.no_saved_patients else R.string.no_results),modifier=Modifier.padding(vertical=20.dp)) }
             items(rows,key={ it.id }) { patient ->
-                OutlinedCard(Modifier.fillMaxWidth().padding(bottom=10.dp).clickable(enabled=!state.busy) { viewModel.openSaved(patient.id,onOpened) }.testTag("saved-patient-${patient.cin}")) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(patient.fullName.ifBlank { patient.cin },style=MaterialTheme.typography.titleMedium)
-                        Text("${stringResource(R.string.patient_cin)}: ${patient.cin}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                PatientIdentity(patient.fullName,patient.cin,modifier=Modifier.clickable(enabled=!state.busy) { viewModel.openSaved(patient.id,onOpened) }.testTag("saved-patient-${patient.cin}")) {
+                    Icon(Icons.Rounded.ChevronRight,null,tint=MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                HorizontalDivider()
             }
         }
     }

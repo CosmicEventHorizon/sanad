@@ -13,6 +13,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.OpenInFull
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.sanad.app.R
 import com.sanad.app.infrastructure.persistence.images.AndroidRecordImageStore
 import kotlinx.coroutines.Dispatchers
@@ -23,10 +28,16 @@ fun RecordImagesSection(references: List<String>?, onOpenImage: (String)->Unit) 
     if(references.isNullOrEmpty())return
     val context=LocalContext.current
     val store=remember(context) { AndroidRecordImageStore(context) }
-    Text(stringResource(R.string.scanned_images),style=MaterialTheme.typography.titleLarge)
     references.forEachIndexed { index, reference ->
-        ScanImage(store,reference,480,Modifier.fillMaxWidth().height(230.dp).padding(vertical=8.dp)
-            .testTag("saved-scan-$index").clickable { onOpenImage(reference) })
+        Row(Modifier.fillMaxWidth().clickable { onOpenImage(reference) }.padding(20.dp).testTag("saved-scan-$index"),
+            verticalAlignment=androidx.compose.ui.Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+            ScanImage(store,reference,240,Modifier.width(48.dp).height(64.dp).clip(RoundedCornerShape(4.dp)).background(MaterialTheme.colorScheme.surfaceVariant))
+            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(5.dp)) {
+                Text(stringResource(R.string.original_document),style=MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.view_scan),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.primary)
+            }
+            Icon(Icons.Rounded.OpenInFull,null,Modifier.size(22.dp),tint=MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 private data class Preview(val image: Bitmap?)

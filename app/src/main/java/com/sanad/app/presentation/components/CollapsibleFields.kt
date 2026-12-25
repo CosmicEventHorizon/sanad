@@ -6,6 +6,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -24,20 +25,23 @@ import com.sanad.app.presentation.theme.WarmAmber
 @Composable
 fun CollapsibleFieldCard(
     id: String, title: String, summary: String, expanded: Boolean, onToggle: ()->Unit,
-    preview: String = "", attention: String? = null, content: @Composable ColumnScope.()->Unit,
+    preview: String = "", attention: String? = null, complete:Boolean=false,content: @Composable ColumnScope.()->Unit,
 ) {
     val focus=LocalFocusManager.current
     val state=stringResource(if(expanded) R.string.review_expanded else R.string.review_collapsed)
-    OutlinedCard(Modifier.fillMaxWidth().padding(bottom=10.dp)) {
+    Column(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().testTag("review-group-$id")
                 .semantics(mergeDescendants=true) { stateDescription=state }
-                .clickable(role=Role.Button) { focus.clearFocus();onToggle() }.padding(16.dp),
+                .clickable(role=Role.Button) { focus.clearFocus();onToggle() }.padding(horizontal=20.dp,vertical=18.dp),
             verticalAlignment=Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
                 Text(title,style=MaterialTheme.typography.titleMedium)
-                Text(summary,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+                    if(complete)Icon(Icons.Outlined.CheckCircle,null,Modifier.size(16.dp),tint=MaterialTheme.colorScheme.primary)
+                    Text(summary,style=MaterialTheme.typography.bodySmall,color=if(complete)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 if(attention!=null)Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)) {
                     Icon(Icons.Rounded.WarningAmber,null,Modifier.size(16.dp),tint=WarmAmber)
                     Text(attention,style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.onSurface)
@@ -46,7 +50,10 @@ fun CollapsibleFieldCard(
             }
             Icon(if(expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,null,Modifier.padding(start=8.dp))
         }
-        if(expanded)Column(Modifier.padding(start=16.dp,end=16.dp,bottom=8.dp),content=content)
+        if(expanded)Surface(color=MaterialTheme.colorScheme.surfaceVariant.copy(alpha=.55f)) {
+            Column(Modifier.fillMaxWidth().padding(start=20.dp,end=20.dp,top=12.dp,bottom=8.dp),content=content)
+        }
+        HorizontalDivider()
     }
 }
 
@@ -67,7 +74,7 @@ fun FormFieldGroupPanel(
         "${labels[key] ?: readableFieldLabel(key)}: $value"
     }
     CollapsibleFieldCard(group.id,title,stringResource(R.string.review_filled_count,filled,keys.size),expanded,onToggle,
-        preview=preview,attention=if(uncertain>0)stringResource(R.string.review_attention_count,uncertain) else null) {
+        preview=preview,attention=if(uncertain>0)stringResource(R.string.review_attention_count,uncertain) else null,complete=filled==keys.size && keys.isNotEmpty()) {
         if(group.children.isEmpty())group.keys.forEach { field(it) }
         else {
             // This state exists only while the parent is open. Closing the parent
