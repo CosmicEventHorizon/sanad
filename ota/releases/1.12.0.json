@@ -1,0 +1,705 @@
+{
+  "schema": 1,
+  "release": "1.12.0",
+  "sequence": 13,
+  "min_host_api": 1,
+  "max_host_api": 1,
+  "files": [
+    {
+      "path": "feature.apk",
+      "sha256": "12ef3e5e66d5a851c5e0af86baeea930b2ed3924f80b8c1c743cca244ec3f7d3",
+      "bytes": 13209216,
+      "drive_id": "17o8zH5SMVH0wmDWOBE6T7eV5Xj9KSKWI"
+    },
+    {
+      "path": "forms/Delivery/anchors.json",
+      "sha256": "86f0429603bba51c1cc6fb8344dda8205ab1466c0aea251b7a7e66c119dc3f80",
+      "bytes": 37135,
+      "drive_id": "1uUvStkXrcv67ubsZ3DMDguRXbzrPY5FW"
+    },
+    {
+      "path": "forms/Delivery/dayone_anchors.onnx",
+      "sha256": "dd55c593f474d0ccf6018d81b666c522b9454480a674fe9ebecdbc7aea82775c",
+      "bytes": 11162987,
+      "drive_id": "1boj8ZLkCuzUdZVpw_tE01SzVR1En8BW9"
+    },
+    {
+      "path": "forms/Delivery/grammar.json",
+      "sha256": "cf0a0a6f56be06a8386523d8eefccc23df1e5d2267f0fcce77583767dc0b4a54",
+      "bytes": 17047,
+      "drive_id": "1vjySAxxTHHZn4hgvtAC2gzG9sYzaRt06"
+    },
+    {
+      "path": "forms/Delivery/registration_template.jpg",
+      "sha256": "a8cc797bd67610a3bf22e78cdca217212cf7d213aa39688965d3a8a39ff8ed12",
+      "bytes": 308802,
+      "drive_id": "1l3qa0GXyqKiAgzcUpGTN0atGNOoYwy1z"
+    },
+    {
+      "path": "forms/Delivery/spec.json",
+      "sha256": "cdf44e22a8d051cb6b07709d334015c61b684afdeb4d70cada7123742d05ce0e",
+      "bytes": 1938,
+      "drive_id": "1l53Iezk06-9pPEpnAdJwA99ZrT6fWKR1"
+    },
+    {
+      "path": "forms/Delivery/structure.json",
+      "sha256": "66894a25684c4a25f4744e84b3fa04f5db3c1b7e1a7aa371ed616ff058f4f825",
+      "bytes": 4336,
+      "drive_id": "1_bqKFlG-6AkVUgcEb4S6jcYc4HC9OGdx"
+    },
+    {
+      "path": "forms/Delivery/template.json",
+      "sha256": "62be41855d7fdd86b7d84e177ed1b1590f96d72cdf2a5317adf3e81e73fa4882",
+      "bytes": 11630,
+      "drive_id": "1m1h8P7EGQgQFc9fv03FqgSZCJpgbFocN"
+    },
+    {
+      "path": "forms/MotherEarlyPP/anchors.json",
+      "sha256": "680f417d8030c1e56b83e10c5c4e8a9fa6a3fdecd1dedf1bcba4dfdd3c072571",
+      "bytes": 58930,
+      "drive_id": "18bmUGcFqoXcXhUhYn8GBUo-H6y0eS32W"
+    },
+    {
+      "path": "forms/MotherEarlyPP/dayone_anchors.onnx",
+      "sha256": "608a2935f618fdc8c8e5b34ec0109519d530c84a675ea5d25560239e4f43ffa2",
+      "bytes": 11172676,
+      "drive_id": "1GdxVy2jk9jJhWw8XyLmpsASUtC2XLDVW"
+    },
+    {
+      "path": "forms/MotherEarlyPP/grammar.json",
+      "sha256": "9b83d95e84e5d26cae1dd6e343eecd40fd58326b414fc36c0fce553c0094363a",
+      "bytes": 27834,
+      "drive_id": "1ofvw1OHgLAfI7h3l_LHXwSoq--5h8IJG"
+    },
+    {
+      "path": "forms/MotherEarlyPP/registration_template.jpg",
+      "sha256": "59f17b0653971066793ff012c2987a4fea17f2f3d4877d21a29df04e07352c81",
+      "bytes": 348701,
+      "drive_id": "18Dg-UXHosTdpafOUKbTKt2-2_tgn8qYa"
+    },
+    {
+      "path": "forms/MotherEarlyPP/spec.json",
+      "sha256": "1efe9082b1203068bd031aa10dbcd4ac900f6300ed453467849dc5cb8c79a657",
+      "bytes": 1973,
+      "drive_id": "1cchSmNpmNSHd8xnWKrR_DWpUeIq6HoFS"
+    },
+    {
+      "path": "forms/MotherEarlyPP/structure.json",
+      "sha256": "99d8eb7120c01b455e1ba6dd74468a7fd72d6f10b57e779882038b2c9681bb28",
+      "bytes": 7211,
+      "drive_id": "1RzE50HxZ14NUrzsR723rHWY70FV0yDhl"
+    },
+    {
+      "path": "forms/MotherEarlyPP/template.json",
+      "sha256": "caef49efc3a220e98812f3d92b65dca726af0858dbf4cb0503723ed1d90a7c43",
+      "bytes": 18270,
+      "drive_id": "1avmq4bI0GsNxn6qJXJjK1tVvU0M4ZhtR"
+    },
+    {
+      "path": "forms/MotherHistory/anchors.json",
+      "sha256": "4ae8c3cef927a99375c061937d898c533de3006ba88169a0cf47e833c9073957",
+      "bytes": 121103,
+      "drive_id": "1gU0iJLBmr_S4JbSxuTzAL1oWBg6AYDfr"
+    },
+    {
+      "path": "forms/MotherHistory/dayone_anchors.onnx",
+      "sha256": "c9fe54fec5f70b0a259314c1e09d1895905915e941ff3fed790ab294b6bd187f",
+      "bytes": 11177149,
+      "drive_id": "1nGkcTO7EUdGE5CjSGYqyAJI_tKFbhoRL"
+    },
+    {
+      "path": "forms/MotherHistory/grammar.json",
+      "sha256": "2a4eecb77b2c687ca27a59bbf1a449cfa714049fdd1b802168426fad57688a9e",
+      "bytes": 69797,
+      "drive_id": "13Wylp5ExEr4R8iyJSsH4PcP6itciCaci"
+    },
+    {
+      "path": "forms/MotherHistory/registration_template.jpg",
+      "sha256": "d00520a848e5adeeb69d96dbe1199e30d74b5dcdfbcdbca9aecb5f36a5c5210e",
+      "bytes": 442197,
+      "drive_id": "1wb9VQQxl-xmlr-acVAc14f0bZjJWbbTY"
+    },
+    {
+      "path": "forms/MotherHistory/spec.json",
+      "sha256": "0c9279118ef9165cedad89f718c7baae21867e4901ee9876301e1fd1301bed0f",
+      "bytes": 1973,
+      "drive_id": "17VzXt5HEBS_uvGbLawA2Fl5YpGVT9puy"
+    },
+    {
+      "path": "forms/MotherHistory/structure.json",
+      "sha256": "e5d8887dd9b9a003984c339afc32bd6f2bebfdccf5d2f1a18cc37972431b2843",
+      "bytes": 17764,
+      "drive_id": "1PErhIEPOh3rNKWES7IRD0fq8NfwZJupY"
+    },
+    {
+      "path": "forms/MotherHistory/template.json",
+      "sha256": "7c6421e3266541bd89d92537406cc202106adf83186ce2348bc09a5fdb01b3ae",
+      "bytes": 40031,
+      "drive_id": "17GUdURws9Bc-1OiSvjkBmycwQYSUS-Rx"
+    },
+    {
+      "path": "forms/MotherLatePP/anchors.json",
+      "sha256": "c69c61696b1f755c0f212d002f51c9f5ab1e048ffbf653b1bce12aa89351f3e3",
+      "bytes": 58938,
+      "drive_id": "1P1Mv-8dyZQPIN_5xHeIv3Q8nCCub2uBZ"
+    },
+    {
+      "path": "forms/MotherLatePP/dayone_anchors.onnx",
+      "sha256": "df21539c162da0c259e38512985236404b86f7d991b97c32b14d2a7cac2012fc",
+      "bytes": 11172675,
+      "drive_id": "11LDeaLkWlh3sKImfPO6nVSAC_j9rUUZE"
+    },
+    {
+      "path": "forms/MotherLatePP/grammar.json",
+      "sha256": "22df3796b7c8b07d3875352dfbd60161d0cf46fbf4dcdeb17a72bfdeb24920da",
+      "bytes": 27837,
+      "drive_id": "1ADIi7gbIrNK7rBQD5XDffgaADdEj3zOG"
+    },
+    {
+      "path": "forms/MotherLatePP/registration_template.jpg",
+      "sha256": "0442c4aca2e557e379326cbea3057beb02439ff5560fe878182a06b85d8b4e24",
+      "bytes": 352024,
+      "drive_id": "136JbO0AIfMY6DsjO66sKkuBb974QzVpn"
+    },
+    {
+      "path": "forms/MotherLatePP/spec.json",
+      "sha256": "fa3b67f7d0612ac7541b784b2ba30a63b279b9a46b02e9ac18e8174d2c0d706e",
+      "bytes": 1966,
+      "drive_id": "1y3HUuO_giILZDn4KFTptIKfRlOjgppd2"
+    },
+    {
+      "path": "forms/MotherLatePP/structure.json",
+      "sha256": "dfc1594e0a8abb633939e0b8e63aaa6740a95489573b28ce465c464af38b20e2",
+      "bytes": 7211,
+      "drive_id": "1CTrzD98Y0tTuGCpDa-gHWvabDLy4VYeH"
+    },
+    {
+      "path": "forms/MotherLatePP/template.json",
+      "sha256": "8c6dd43493d68148d19fff8578e1ff1bff18d5830e73ef148a5464bc7bb4b695",
+      "bytes": 18229,
+      "drive_id": "1-7mRnGbhPYkzw9eoHKM61RliCw_VYEPM"
+    },
+    {
+      "path": "forms/NeonateEarlyPN/anchors.json",
+      "sha256": "f73eb90321a145bda5f77eede74a779adbdea2dbce5a3fd0e2bf4a6f54e39c1a",
+      "bytes": 56160,
+      "drive_id": "14PjO-Rmqp8QKDVA4mWlZoNtxSt7OzMYj"
+    },
+    {
+      "path": "forms/NeonateEarlyPN/dayone_anchors.onnx",
+      "sha256": "79a5ed2ee98c5728958680860278416fc298ee7b487d11555413a3563d48ea3a",
+      "bytes": 11173622,
+      "drive_id": "1vOwqeKriHQ_J7xw3EiI7HnH6gtJFthzA"
+    },
+    {
+      "path": "forms/NeonateEarlyPN/grammar.json",
+      "sha256": "42387d6a2f8775acab65beefb6bec6b468979019f8ff30145d3a2c2734c0ed48",
+      "bytes": 27715,
+      "drive_id": "1rn1J8HfXIaXm7m0ymYNJ8AKfRw06LoVr"
+    },
+    {
+      "path": "forms/NeonateEarlyPN/registration_template.jpg",
+      "sha256": "0345c302896ddddf5863e82c2cab6048330cab5e56d8c2537251bfa0b2ef4a48",
+      "bytes": 386980,
+      "drive_id": "1VkXOh5SrK6RCGFOVNtv5pXwRX7Js4M-_"
+    },
+    {
+      "path": "forms/NeonateEarlyPN/spec.json",
+      "sha256": "44bd8003cd9f8f12681a1e431127c6404d59545553f733efe3df9da6edaf3c16",
+      "bytes": 1980,
+      "drive_id": "17FBoQlO9hlPANy0_Y7XFLN2-NjT5_3Wk"
+    },
+    {
+      "path": "forms/NeonateEarlyPN/structure.json",
+      "sha256": "f50ecba16db765905d446604b8bf4cae3b6ce908fde7801539bc47c7502c03ac",
+      "bytes": 5609,
+      "drive_id": "1K5w6MeJbdss_k-GNl6iD7od33ZtG0C40"
+    },
+    {
+      "path": "forms/NeonateEarlyPN/template.json",
+      "sha256": "ac443655c38c3e5e476043fc96745b34306fe3a8144f177d05df802a8e80fdb0",
+      "bytes": 17929,
+      "drive_id": "16x9ZcQU1HfodPgQzKq8wDQiQAwlIfuUz"
+    },
+    {
+      "path": "forms/NeonateLatePN/anchors.json",
+      "sha256": "f6da2e183d99ca493c2018dc88f9184cada937ccbd330987fc3738908e6f42bd",
+      "bytes": 55848,
+      "drive_id": "1CBnVIoxX8lLKzc7mT2M9kmD-nrY1jNxq"
+    },
+    {
+      "path": "forms/NeonateLatePN/dayone_anchors.onnx",
+      "sha256": "d0b042599b3b6e191ba0e243c99fc347cb4d7bb39292a03b4e33078a4740c1d3",
+      "bytes": 11171982,
+      "drive_id": "1yGXGq8gfXsv3su8jfnkiMiqpTrwGOZPx"
+    },
+    {
+      "path": "forms/NeonateLatePN/grammar.json",
+      "sha256": "42387d6a2f8775acab65beefb6bec6b468979019f8ff30145d3a2c2734c0ed48",
+      "bytes": 27715,
+      "drive_id": "1rn1J8HfXIaXm7m0ymYNJ8AKfRw06LoVr"
+    },
+    {
+      "path": "forms/NeonateLatePN/registration_template.jpg",
+      "sha256": "acc968f65ed62be3de5e5b08a6708bce95834c47e59e182ebc898d1cb5e6b94d",
+      "bytes": 390159,
+      "drive_id": "1wPoIT2aPBJDDrAA8uMTSg5LYO3HXg-u0"
+    },
+    {
+      "path": "forms/NeonateLatePN/spec.json",
+      "sha256": "eb916c2588aa673741377fb614c35fdd7d966999bda91d643bfd28cc03e74ebd",
+      "bytes": 1973,
+      "drive_id": "1SnYYMgNWyaa7y5oUSY72n0BZFeNf5Dae"
+    },
+    {
+      "path": "forms/NeonateLatePN/structure.json",
+      "sha256": "18c3321178e4ed8fe05005b2ca9c3cfeb51c45e61d3c4f0bd07fcaa3e0c1ae9d",
+      "bytes": 5605,
+      "drive_id": "1Y799417EcFTgfyLSm-xxx03AkU0SnZXs"
+    },
+    {
+      "path": "forms/NeonateLatePN/template.json",
+      "sha256": "56148fe3d89df58ab551f587b2d1070addf8a2dee98b01a5e8a2c37b1ed82a82",
+      "bytes": 17883,
+      "drive_id": "1kjvSBbWLOJvJJI1f4eAz4XDQHdORzAJA"
+    },
+    {
+      "path": "forms/Pregnancy/anchors.json",
+      "sha256": "44659325de1615689308ca0295a1fa82484fe8a74a59ae2cd262b8481de33474",
+      "bytes": 373997,
+      "drive_id": "1PyoW4rA2GTaxLBNmfG3f7t-Immws2HZg"
+    },
+    {
+      "path": "forms/Pregnancy/dayone_anchors.onnx",
+      "sha256": "58683c846b0a3f1b0b35ed74c9042fa2ac20c5ec2bdb4e2579ce619c76d9b4dd",
+      "bytes": 11177693,
+      "drive_id": "1sXuYoujh_ffpQU6S94DKc9STBs8tJvoX"
+    },
+    {
+      "path": "forms/Pregnancy/grammar.json",
+      "sha256": "108cf5c8bcf57a30f16bde92c1ed3d51375a452ad1a94d719a4f074ca58452cc",
+      "bytes": 223274,
+      "drive_id": "1WWH02ywDybyBMKKCBVzm32IkEsSWCBWv"
+    },
+    {
+      "path": "forms/Pregnancy/registration_template.jpg",
+      "sha256": "7b8dc3a20376dd0ae90c745b3447f47d5c5b55b3eb75f2ceb41faf462f6a1588",
+      "bytes": 449872,
+      "drive_id": "14m65OsxoAOw9fJ4YJl54jAJDsG0S2QRa"
+    },
+    {
+      "path": "forms/Pregnancy/spec.json",
+      "sha256": "e78a5eaeb925634b5d7e19db965ebe3f807156ba08b15ac2c958f11b10921a3f",
+      "bytes": 1945,
+      "drive_id": "157MNpG2f_bNIwyRwDl1Ep6LKDcjs-Ygt"
+    },
+    {
+      "path": "forms/Pregnancy/structure.json",
+      "sha256": "e47a1723dbf2c8a7ab0658893d6de45487e732c595c11c4ca5b99793363898f8",
+      "bytes": 64651,
+      "drive_id": "1CpczAWcE5aFWqbUQS4eqnAdpMBtkdbwJ"
+    },
+    {
+      "path": "forms/Pregnancy/template.json",
+      "sha256": "d262a044411bad15f382bedced406b6e2c596e693581f9d99a620fe4d49677e3",
+      "bytes": 115879,
+      "drive_id": "1GlHzvC2loky7Q9CwWf3ltEjWWhH6qtx8"
+    },
+    {
+      "path": "forms/RecordDetails/anchors.json",
+      "sha256": "261192893c5844f6ade7b7e00434df98db2ae11354ac634e2805cd4c9f854847",
+      "bytes": 22128,
+      "drive_id": "1OP6GBXtI7CBFqseSdNi7nzNKelLp4BWH"
+    },
+    {
+      "path": "forms/RecordDetails/anchors.onnx",
+      "sha256": "0b642e981094094370381ff5be0eef65fe239c248a9960edc255cb8fb1916132",
+      "bytes": 10968356,
+      "drive_id": "1irw5sXOITrm4p7oxtRVivlPsyTyssaKL"
+    },
+    {
+      "path": "forms/RecordDetails/dayone_anchors.onnx",
+      "sha256": "e3d9e852f854af2b3bb196f2c493b3c4fde425d39e4499998f296597154ab6d9",
+      "bytes": 11153997,
+      "drive_id": "1Uzel-MhtZKzXiZCZOP8sw8LznAHhcpzt"
+    },
+    {
+      "path": "forms/RecordDetails/grammar.json",
+      "sha256": "5bb9d5bb4b283fcc4f5ff4a72c67aeece521d106a9aa10adb4c43ac000da1b46",
+      "bytes": 8970,
+      "drive_id": "1Orl0HdSGoyt-RFN0IfR0MVcRfU_rwhdW"
+    },
+    {
+      "path": "forms/RecordDetails/registration_template.jpg",
+      "sha256": "cdcbc7f6e2564521a7f8df19e0ae10e0de2ccde1865e874bca91ef712e221e45",
+      "bytes": 219971,
+      "drive_id": "123GHV7w6_2M0g3snEkb8QBMnW8dgXuGy"
+    },
+    {
+      "path": "forms/RecordDetails/spec.json",
+      "sha256": "81a6b833e6152e48181216f99ac784c5b90cbe1956616bdf4fc9d18e56b9d822",
+      "bytes": 1973,
+      "drive_id": "1eNiusws9xhcbko8Edjn5ZTIR2Zt6fl_3"
+    },
+    {
+      "path": "forms/RecordDetails/structure.json",
+      "sha256": "b2a7cb6216b0761a8111c4effc1358e46f65eb5e1912a9cf3ba8ba862b70cac8",
+      "bytes": 2898,
+      "drive_id": "1_4v1lkWNw9oZTNbLhfc7rJ3Xj44H_X5r"
+    },
+    {
+      "path": "forms/RecordDetails/template.json",
+      "sha256": "bb1a109b7a377ffa6740665d51775180e9ae38e337bd904b5645ba97a7fe7354",
+      "bytes": 7179,
+      "drive_id": "14c5t8GVeO_CH3R_rHx2wIPppnigC7wxW"
+    },
+    {
+      "path": "models/checkbox_camera.onnx",
+      "sha256": "6911d33350c33408e3ec76edeeb39d97664f900c4ca8f0082b74e430ff4957c5",
+      "bytes": 45905,
+      "drive_id": "1CImzzlAOMlOjrZGZUi5CrceC00vVCeQg"
+    },
+    {
+      "path": "models/checkbox_linear.json",
+      "sha256": "c3e931cd0affcc17e85813bf67811c8e9c07eedd16d4eff0ad9c8bcff25841c4",
+      "bytes": 249,
+      "drive_id": "1M9h739zXnKEsnv_7u4fk1oHVdneepstt"
+    },
+    {
+      "path": "models/database_schema.json",
+      "sha256": "a504c3196e997c7e2c83f475594e9eb4b1b71c37fe1d9a8bb05bade197190a99",
+      "bytes": 57853,
+      "drive_id": "1pST7D0mxBVRg1EpSZbMVCazzMQs0cZD-"
+    },
+    {
+      "path": "models/dayone/arabic/reader.json",
+      "sha256": "28a3e42f3b2f142e92b5507ddbbcdfe624349613933547fb84a1aed95c1f5903",
+      "bytes": 775114,
+      "drive_id": "179GGLuYnihYuloSXhPH2R-kr4_e7Q3X9"
+    },
+    {
+      "path": "models/dayone/date/reader.json",
+      "sha256": "88aaf2497f2eb81897cbf33aab21973a243f787788a9e5a5c143e142b60913de",
+      "bytes": 760108,
+      "drive_id": "1LSNOAx5skrJVX5Yv9ACni14w3iaIeAc4"
+    },
+    {
+      "path": "models/dayone/form_routing.json",
+      "sha256": "c97b324b78c7dcee611c3d70a0488fd7917ef8cdf8fe5c36df276f6d47e8874b",
+      "bytes": 235,
+      "drive_id": "1fp-bAcK_5C0y3vI6_onzbLqC8crD7h_R"
+    },
+    {
+      "path": "models/dayone/forms.json",
+      "sha256": "38a1ec37faefe0445ce1ff37a86d8c8fc0c1d27859dec6edf0bb7e35eda3986a",
+      "bytes": 283,
+      "drive_id": "1NRIvPk54jKxISNiudihUJu8I-RLNRftn"
+    },
+    {
+      "path": "models/dayone/forms.onnx",
+      "sha256": "5121e97eca61453b3a0499aaf66b18102900a2719549c5452f47fcf11bc0d4d4",
+      "bytes": 6113839,
+      "drive_id": "1XLbiaEiUTk9x9IXdH_FS8Kt9WIHVm4QA"
+    },
+    {
+      "path": "models/dayone/handwriting.json",
+      "sha256": "d6f30b18c9355011818b4e5f5436481789108e0fb200aa27a3fa53bc53c79f11",
+      "bytes": 167,
+      "drive_id": "1frS8SPRDMGwO_dyNaebvQ8rDf8fQOEcj"
+    },
+    {
+      "path": "models/dayone/handwriting.onnx",
+      "sha256": "0b68b938705edb1dc50fc14e843cc73441534d8ef33a08e78f49ec112e4ed385",
+      "bytes": 10840783,
+      "drive_id": "1D7Wf5SqOiur0UX-NGLSQBQz0lcxkQsob"
+    },
+    {
+      "path": "models/dayone/latin/reader.json",
+      "sha256": "9972ce6517794fed38e82299bf670ff1d72bddd4a01345f0da3a558dc79565e5",
+      "bytes": 760097,
+      "drive_id": "18sIZHo9KMonSs4BKwlTKkY2OGzC0tl73"
+    },
+    {
+      "path": "models/dayone/numeric/reader.json",
+      "sha256": "2d3cc31a1ee4472f2362f1e00c474bd5a69aec08eda89db2b55a2fb66bbfcd22",
+      "bytes": 760111,
+      "drive_id": "1L54rfrESmcW6J-vlakPga1oxm9bN7LIp"
+    },
+    {
+      "path": "models/dayone/script.json",
+      "sha256": "523d4116b5ec3637142a1125f6b63a4516c5bcd3d50c17aa87d0ee31b2779bf4",
+      "bytes": 151,
+      "drive_id": "1uTUZRFwOAgadwPr25Os53SFgNLR6kinu"
+    },
+    {
+      "path": "models/dayone/script.onnx",
+      "sha256": "26cc972181281361c4ae380698a5ff1dfea5a1c897c797bc2ab192d0c3a8f62e",
+      "bytes": 6089237,
+      "drive_id": "1g1HZwWczz6AyO-tKOvuLHw2lmqzQ_lj8"
+    },
+    {
+      "path": "models/dayone/weights_manifest.json",
+      "sha256": "d0a6bf157653219d7ce2e151fe32fe412bab8660bc2cd93a2260fe4a993230d4",
+      "bytes": 1216,
+      "drive_id": "1d-a4y9rAd5jjl--hm6dTpV-f5_WFhFLy"
+    },
+    {
+      "path": "models/document_orientation.onnx",
+      "sha256": "96e898f047a0e460ba0652e9afb8c874e53872821cfd7a3fec53a5ab62df92f0",
+      "bytes": 6783057,
+      "drive_id": "1UTYAIh_DwJ5sDsrkPFW-0Ew3UcoCTKxo"
+    },
+    {
+      "path": "models/form_title_detector.json",
+      "sha256": "69877512657e711840a8b6335278337c8eb04110340a262e8e38d70691c3ebf6",
+      "bytes": 361,
+      "drive_id": "1imzesPpZLdu2e5NWz1Ol1GnlXwTquVS4"
+    },
+    {
+      "path": "models/form_title_detector.onnx",
+      "sha256": "0717851374b54b6022712693af1db410bec54044c839515c779aa3464615d279",
+      "bytes": 10992570,
+      "drive_id": "1OEs5cPTetcVEMQtSkFSlaRZtBLPVHoQa"
+    },
+    {
+      "path": "models/form_title_fusion.json",
+      "sha256": "aee4df2cde90927a314417ccbe0e9cc765ae94dba697b3fa25305d7b5182d2ad",
+      "bytes": 1558,
+      "drive_id": "1JGDYYUdLG3wNAs0U0FEzTrRGDnUgQ-sj"
+    },
+    {
+      "path": "models/form_title_ocr/input_configuration.json",
+      "sha256": "4a46bbe01fd8915f58eb5e88c45ed19d053cc6bc599d9658e78c79e9fd168228",
+      "bytes": 139,
+      "drive_id": "1jWm668XaRJBcvZijBJARTCxMh0NmDSKj"
+    },
+    {
+      "path": "models/form_title_ocr/ppocrv6_dict.txt",
+      "sha256": "ccbcc45730b3fbbd9050c5bc74db6a99067141ef1035e3d14889a84a6b9b1aff",
+      "bytes": 2616,
+      "drive_id": "1_viE5SGiPwovUU0nTbxlgkIkRO3eBBOr"
+    },
+    {
+      "path": "models/form_title_ocr/recognizer.onnx",
+      "sha256": "f02a06e3b977228e884e789677b13532d948cea353610dbaf8174110c3b4f2fa",
+      "bytes": 8058635,
+      "drive_id": "1K32yqZSoDKtEJyDWFJ-ghFppmR02zzTb"
+    },
+    {
+      "path": "models/handwriting.onnx",
+      "sha256": "b10f4162330db53c19e443a3355f827ad5e91e97bf579e4fd6af509755dcabfa",
+      "bytes": 11137726,
+      "drive_id": "1UYPEqhAfn-1PNRhxNT3uC5ip8OM5nm1A"
+    },
+    {
+      "path": "models/ppocrv5_arabic/input_configuration.json",
+      "sha256": "74a27b26e6728cb690b00f7237f738e3d9d1a16b914e6e28137c7612d324f36b",
+      "bytes": 94,
+      "drive_id": "1BQbQtbRMBJ0gvxM8Izn_ZHxS-SDPBu-M"
+    },
+    {
+      "path": "models/ppocrv5_arabic/ppocrv6_dict.txt",
+      "sha256": "7f92f7dbb9b75a4787a83bfb4f6d14a8ab515525130c9d40a9036f61cf6999e9",
+      "bytes": 2369,
+      "drive_id": "1quUl8wGne40r-Os6VFMjmQCcmuuqf-Gg"
+    },
+    {
+      "path": "models/ppocrv5_arabic/recognizer.onnx",
+      "sha256": "bd18d6d6c7777c0e12aa79657923fae2f6c8e62074acf88f5bdfc4da43901ad0",
+      "bytes": 8015559,
+      "drive_id": "1Wns19vbkfBJXmYE69H7-HlCGYdeVRhge"
+    },
+    {
+      "path": "models/ppocrv5_arabic_handwriting/input_configuration.json",
+      "sha256": "74a27b26e6728cb690b00f7237f738e3d9d1a16b914e6e28137c7612d324f36b",
+      "bytes": 94,
+      "drive_id": "1BQbQtbRMBJ0gvxM8Izn_ZHxS-SDPBu-M"
+    },
+    {
+      "path": "models/ppocrv5_arabic_handwriting/ppocrv6_dict.txt",
+      "sha256": "7f92f7dbb9b75a4787a83bfb4f6d14a8ab515525130c9d40a9036f61cf6999e9",
+      "bytes": 2369,
+      "drive_id": "1quUl8wGne40r-Os6VFMjmQCcmuuqf-Gg"
+    },
+    {
+      "path": "models/ppocrv5_arabic_handwriting/recognizer.onnx",
+      "sha256": "bd18d6d6c7777c0e12aa79657923fae2f6c8e62074acf88f5bdfc4da43901ad0",
+      "bytes": 8015559,
+      "drive_id": "1Wns19vbkfBJXmYE69H7-HlCGYdeVRhge"
+    },
+    {
+      "path": "models/ppocrv5_arabic_numeric/input_configuration.json",
+      "sha256": "d4d1faf6513284609e958dcb1308bbed5abea77c4b9e529a4389e70ce936c90f",
+      "bytes": 544,
+      "drive_id": "1fSmUGiDhPfDBtODaNC_jABQWeRFa2Li1"
+    },
+    {
+      "path": "models/ppocrv5_arabic_numeric/ppocrv6_dict.txt",
+      "sha256": "7f92f7dbb9b75a4787a83bfb4f6d14a8ab515525130c9d40a9036f61cf6999e9",
+      "bytes": 2369,
+      "drive_id": "1quUl8wGne40r-Os6VFMjmQCcmuuqf-Gg"
+    },
+    {
+      "path": "models/ppocrv5_arabic_numeric/recognizer.onnx",
+      "sha256": "7acb17c99c15e0fa5b6449bebf556a96082c0dc3138d225c36352bc747b04746",
+      "bytes": 8015559,
+      "drive_id": "1H0oj9g4-1day0GqcfeC2okEVtdRVYxAE"
+    },
+    {
+      "path": "models/ppocrv5_latin/character_prior.json",
+      "sha256": "a8fcf16497bc343a39c52c17d3d80efafa1fb3c47216a6f89265b17edfca7de1",
+      "bytes": 1385830,
+      "drive_id": "1F4sa_rbcPDnt7gR227sB25YKHYEuVDz_"
+    },
+    {
+      "path": "models/ppocrv5_latin/character_prior_attribution.txt",
+      "sha256": "25560b62239649b1bbd98c8f873e168b23bf1dadbe10e404de5005e677f924c7",
+      "bytes": 789,
+      "drive_id": "1j4X_KB_L9pXJXYMGl6Kf-D0uoUd7wNCQ"
+    },
+    {
+      "path": "models/ppocrv5_latin/input_configuration.json",
+      "sha256": "74a27b26e6728cb690b00f7237f738e3d9d1a16b914e6e28137c7612d324f36b",
+      "bytes": 94,
+      "drive_id": "1BQbQtbRMBJ0gvxM8Izn_ZHxS-SDPBu-M"
+    },
+    {
+      "path": "models/ppocrv5_latin/ppocrv6_dict.txt",
+      "sha256": "ccbcc45730b3fbbd9050c5bc74db6a99067141ef1035e3d14889a84a6b9b1aff",
+      "bytes": 2616,
+      "drive_id": "1_viE5SGiPwovUU0nTbxlgkIkRO3eBBOr"
+    },
+    {
+      "path": "models/ppocrv5_latin/recognizer.onnx",
+      "sha256": "6a2add74038e6515ae07b647ad5a16f54b13226f68be6737de678f84f6ec6d02",
+      "bytes": 8058635,
+      "drive_id": "1LInefgqVLnAZYv-e-3dGuAuWEZ4kgDHR"
+    },
+    {
+      "path": "models/ppocrv5_numeric/input_configuration.json",
+      "sha256": "74a27b26e6728cb690b00f7237f738e3d9d1a16b914e6e28137c7612d324f36b",
+      "bytes": 94,
+      "drive_id": "1BQbQtbRMBJ0gvxM8Izn_ZHxS-SDPBu-M"
+    },
+    {
+      "path": "models/ppocrv5_numeric/ppocrv6_dict.txt",
+      "sha256": "ccbcc45730b3fbbd9050c5bc74db6a99067141ef1035e3d14889a84a6b9b1aff",
+      "bytes": 2616,
+      "drive_id": "1_viE5SGiPwovUU0nTbxlgkIkRO3eBBOr"
+    },
+    {
+      "path": "models/ppocrv5_numeric/recognizer.onnx",
+      "sha256": "8cf4ca46b3ce84bf27fdddd95566185a9c3a114839cfec4997972a361794730f",
+      "bytes": 8058635,
+      "drive_id": "1-zaD-l2XwGtnew55koFGcY-ahJ0UbhXX"
+    },
+    {
+      "path": "models/ppocrv6/ppocrv6_dict.txt",
+      "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "bytes": 74947,
+      "drive_id": "1_50W57gZqXLuaztcBFyUqbC-1p908STm"
+    },
+    {
+      "path": "models/ppocrv6/recognizer.onnx",
+      "sha256": "d26aadc7fa64575a8cd5e6d7ad0d5e0d806b6518bfae10aacdf7103575631397",
+      "bytes": 76549644,
+      "drive_id": "1ZHjY4DM_zcjTGvJdxSSFgfHeHi4Dwx5g"
+    },
+    {
+      "path": "models/pylaia_french_handwriting/LICENSE.txt",
+      "sha256": "b215e4e58bdacf7c578b2cee96bfdd0e204375ca80861555f204c37f78f04a9d",
+      "bytes": 1072,
+      "drive_id": "1TXla7Je6l1k-vnqQvCdtgsPlQPjJNo07"
+    },
+    {
+      "path": "models/pylaia_french_handwriting/UPSTREAM_MODEL_CARD.txt",
+      "sha256": "1378695bd756232909fd2668310ad6d8c3ee314e05698c15b747660623ab2ba4",
+      "bytes": 1751,
+      "drive_id": "11TILzsfmSrF0rh1Opz9jq0x2RuLHcwQ4"
+    },
+    {
+      "path": "models/pylaia_french_handwriting/input_configuration.json",
+      "sha256": "bfe0ca290aed99287869472202e0bec5739b0e53cd3f5a35e266b27aeffa9d5d",
+      "bytes": 468,
+      "drive_id": "13VkK5dlQdktu8R_ScEsm-YAPLX_jV5Iz"
+    },
+    {
+      "path": "models/pylaia_french_handwriting/ppocrv6_dict.txt",
+      "sha256": "c421605e7e775e7c0b4b9af3391086dcb8e3f34492eb3098bc159d7d635dd27e",
+      "bytes": 217,
+      "drive_id": "1jMxJmd_7A-vCq6_fcnRI-cxgtMfMqBoQ"
+    },
+    {
+      "path": "models/pylaia_french_handwriting/recognizer.onnx",
+      "sha256": "01eebcff149d2772e763cfeb7e0002068133d8ff256705c041deab02c62319f5",
+      "bytes": 5494917,
+      "drive_id": "1ZC9OeiVEtlZu84hFrT5j117UNA1GRDRH"
+    },
+    {
+      "path": "models/pylaia_french_handwriting/secondary_qualification.json",
+      "sha256": "2d1dc68ee84652a0155450df552ded79a4a3319c683fb42d3308e078ed74bf7d",
+      "bytes": 5361,
+      "drive_id": "1RweSlum6W8k9ma7dM1DtfWfnZDiilN1F"
+    },
+    {
+      "path": "models/structure_outline.onnx",
+      "sha256": "2d36d91de40727eed8c0d4a37367779d611366f9216282656a68339f009da419",
+      "bytes": 11365409,
+      "drive_id": "172on-gsA4BieuLXCpCtlCANebknkQuma"
+    },
+    {
+      "path": "models/supabase.json",
+      "sha256": "b9275a0c625b95607edca00c7fa2b766c1649aebaf1a939cc700a1ecd66a9d1d",
+      "bytes": 127,
+      "drive_id": "1Ud14a2HAl75oBP-dNXhQ2Eprg_vEbztk"
+    },
+    {
+      "path": "models/dayone/latin/encoder.onnx",
+      "sha256": "da1893485a0785646147642992fd52801b2b25bd3873fad225ec89a49069cc62",
+      "bytes": 344369151,
+      "drive_id": "10m9nqJDQmrYEStqacv9F2hhOFnUdAVUn"
+    },
+    {
+      "path": "models/dayone/latin/decoder.int8.onnx",
+      "sha256": "37acc741e891c1433f9428eeb111488aafc2cf45a96e03acf647233f130ab590",
+      "bytes": 457353413,
+      "drive_id": "1Ws0geXKM1AUfBoO-GvGbdToOKhHpoab-"
+    },
+    {
+      "path": "models/dayone/arabic/encoder.int8.onnx",
+      "sha256": "ebdac8714690ee30ac09b012d4204216d2e416117c9d085ad1e81a51b4907885",
+      "bytes": 81967504,
+      "drive_id": "1scA_RQFtHNRmFcy-XWzpdVs0e3GQNiZ5"
+    },
+    {
+      "path": "models/dayone/arabic/decoder.int8.onnx",
+      "sha256": "f34dd6c0a41f77dcdfb4cf857c87b4cc525ddb4064cbadecfbba3eb8c58f853c",
+      "bytes": 338934970,
+      "drive_id": "1FWYuMW-JtRGxB521_gBAOg-NvQcTPmiY"
+    },
+    {
+      "path": "models/dayone/numeric/encoder.onnx",
+      "sha256": "1f9ff9fa8a45cafdb6f9325c8f7ae7df8d8e6563cb4f745e71cf5ae0c4022edc",
+      "bytes": 344369151,
+      "drive_id": "1kcOEHHSuWTowoCbEA3qSwemrKyMjNfh3"
+    },
+    {
+      "path": "models/dayone/numeric/decoder.int8.onnx",
+      "sha256": "04f57c4a9ef864edb5ebf6e78dc86b2cf0cac92d3fa01cccb400a092b77d09e5",
+      "bytes": 457353413,
+      "drive_id": "1dG3-Vr29HGsOiabm5Y7t3aEdvm0bHtBY"
+    },
+    {
+      "path": "models/dayone/date/encoder.onnx",
+      "sha256": "a8c7b9e8c97df3a57d53e9c9ed443d1a81c4e9ac7131be5b941cccf40315f6a7",
+      "bytes": 344369151,
+      "drive_id": "1wotjEbJuVCLQBXkkcbE85cbgm4J_RjHL"
+    },
+    {
+      "path": "models/dayone/date/decoder.int8.onnx",
+      "sha256": "0150ae159b0bd7ee02be480be2f78f6885f6429f2b13059f7b2f0f02986276ed",
+      "bytes": 457353413,
+      "drive_id": "1ZmJp3jM3wg0GkGChhd3BHyPJHsNtJ_Nw"
+    }
+  ]
+}

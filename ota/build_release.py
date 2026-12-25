@@ -40,6 +40,8 @@ def assign_drive_folders(plan, release):
             folder = f"models/{parts[1]}/{kind}"
         elif name.endswith("_dict.txt"):
             folder = "models/shared/ocr/dictionaries"
+        elif name in {"form_title_detector.onnx", "form_title_detector.json"}:
+            folder = "models/shared/detectors"
         elif name in {"forms.onnx", "forms.json", "form_routing.json", "script.onnx", "script.json", "document_orientation.onnx"}:
             folder = "models/shared/classifiers"
         elif name in {"handwriting.onnx", "handwriting.json", "checkbox_linear.json"}:

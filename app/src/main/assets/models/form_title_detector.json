@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "model": "models/form_title_detector.onnx",
+  "class_name": "form_title",
+  "input_size": 1024,
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "maximum_detections": 2,
+  "ocr_directory": "models/form_title_ocr",
+  "maximum_ocr_lines": 3,
+  "maximum_crop_side": 2048,
+  "maximum_crop_pixels": 512000,
+  "budget_ms": 3500
+}

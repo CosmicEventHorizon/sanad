@@ -14,11 +14,16 @@ class ScanService(
 ) {
     suspend fun process(imageUri: String): ProcessedForm {
         require(imageUri.isNotBlank()) { "An image is required" }
-        val formType = classificationService.classify(imageUri)
+        val classification = classificationService.classifyWithEvidence(imageUri)
+        val formType = classification.formType
+        fun review(fields: List<com.sanad.app.domain.model.RecognizedField>): List<com.sanad.app.domain.model.RecognizedField> {
+            val cap=if(classification.needsReview) minOf(.5f,classification.confidence) else classification.confidence
+            return fields.map { it.copy(confidence=minOf(it.confidence,cap)) }
+        }
         formProcessingService?.let {
-            return ProcessedForm(formType, imageUri, com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,it.process(imageUri, formType)))
+            return ProcessedForm(formType, imageUri, review(com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,it.process(imageUri, formType))))
         }
         val rawText = recognitionService.recognizeText(imageUri)
-        return ProcessedForm(formType, imageUri, com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,extractionService.extract(rawText, formType)))
+        return ProcessedForm(formType, imageUri, review(com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,extractionService.extract(rawText, formType))))
     }
 }

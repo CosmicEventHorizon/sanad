@@ -23,7 +23,7 @@ def main():
     def source_hashes():
         names=['diagnose_android_pipeline.py','document_standardization.py','dayone_ocr.py','form_configured_ocr.py','dayone_field_parsing.py',
                'structure_geometry.py','handwritten_marks.py','checkbox_mark_evidence.py','numeric_ctc_constraint.py','ocr_text_lines.py','camera_audit_trace.py',
-               'ink_presence.py','pressure_pair_crop.py','pylaia_crop_processing.py','ocr_ink_view.py','latin_handwriting_policy.py','robust_crop_processing.py','ctc_prefix_decode.py','character_language_model.py','dayone_unit_grammar.py','benchmark_mobile_ocr.py','sparse_label_geometry.py']
+               'ink_presence.py','pressure_pair_crop.py','pylaia_crop_processing.py','ocr_ink_view.py','latin_handwriting_policy.py','robust_crop_processing.py','ctc_prefix_decode.py','character_language_model.py','dayone_unit_grammar.py','benchmark_mobile_ocr.py','sparse_label_geometry.py','form_title_evidence.py','form_title_classifier.py']
         paths=[ROOT/'ai/scripts'/name for name in names]+[ROOT/'app/src/main/java/com/sanad/app/infrastructure/ocr/FormOcrConfig.kt']
         return {str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
     source_before=source_hashes()

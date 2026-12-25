@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "minimum_detection_confidence": 0.35,
+  "minimum_ocr_confidence": 0.60,
+  "minimum_token_similarity": 0.80,
+  "minimum_identity_similarity": 0.85,
+  "prior_floor": 0.02,
+  "evidence_weight": 3.0,
+  "relative_support_minimum": 0.75,
+  "supported_likelihood": 0.98,
+  "unsupported_likelihood": 0.06,
+  "families": [
+    {
+      "id": "surveillance",
+      "keyword_groups": [["surveillance", "grossesse"]],
+      "forms": [{"id": "RecordDetails"}]
+    },
+    {
+      "id": "history",
+      "keyword_groups": [["identification", "antecedents"]],
+      "forms": [{"id": "MotherHistory"}]
+    },
+    {
+      "id": "pregnancy",
+      "keyword_groups": [["grossesse", "actuelle"]],
+      "forms": [{"id": "Pregnancy"}]
+    },
+    {
+      "id": "delivery",
+      "keyword_groups": [["deroulement", "accouchement"]],
+      "excluded_tokens": ["anterieurs", "anterieur"],
+      "forms": [{"id": "Delivery"}]
+    },
+    {
+      "id": "postpartum",
+      "keyword_groups": [["consultation", "post", "partum"], ["consultation", "postpartum"], ["consultation", "postnatale"]],
+      "phases": {"early": ["precoce"], "late": ["tardif", "tardive"]},
+      "roles": {"mother": ["mere"], "neonate": ["nouveau", "nouveaune", "neonate"]},
+      "forms": [
+        {"id": "MotherEarlyPP", "phase": "early", "role": "mother"},
+        {"id": "NeonateEarlyPN", "phase": "early", "role": "neonate"},
+        {"id": "MotherLatePP", "phase": "late", "role": "mother"},
+        {"id": "NeonateLatePN", "phase": "late", "role": "neonate"}
+      ]
+    }
+  ]
+}

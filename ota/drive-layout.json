@@ -76,6 +76,9 @@
     "releases/1.11.0/features": "1c9eyzC8XfKRSPWH-bD3pSWPiMbUbG_5b",
     "models/shared/ocr/pylaia_french_handwriting": "1EpATuVAkK7hZVxRAj9aY9TcPg5Mqndrx",
     "releases/1.11.1": "1Ym2H_P4ksL4sR6Sn68FD0ijaZo7UEC3H",
-    "releases/1.11.1/features": "1NH2bwZK1UD7NTOtP90SzrEJ7ZScfT_08"
+    "releases/1.11.1/features": "1NH2bwZK1UD7NTOtP90SzrEJ7ZScfT_08",
+    "releases/1.12.0": "1PI3uOJ6Y8n08PANH3nNrXtEfL8womNMV",
+    "releases/1.12.0/features": "1f6M-Eo3TFIxN9Pgie3ckVpwRUzzkLjOO",
+    "models/shared/ocr/form_title_ocr": "1sHUXheGuAOEfvHco8U9-_FwxWzZF4ViO"
   }
 }

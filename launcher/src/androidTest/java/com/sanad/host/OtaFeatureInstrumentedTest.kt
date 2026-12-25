@@ -33,11 +33,28 @@ import org.junit.runner.RunWith
 class OtaFeatureInstrumentedTest {
     @get:Rule val permissions = GrantPermissionRule.grant(android.Manifest.permission.POST_NOTIFICATIONS)
     @get:Rule val compose = createEmptyComposeRule()
+    // Kotlin's internal accessor suffix differs between the installed release
+    // host and the debug instrumentation APK. Resolve these test hooks by name.
+    @Suppress("UNCHECKED_CAST")
+    private fun idleDownloads() {
+        val getter=OtaDownloads.javaClass.methods.single { it.name.startsWith("getMutable") }
+        (getter.invoke(OtaDownloads) as kotlinx.coroutines.flow.MutableStateFlow<DownloadState>).value=DownloadState.Idle
+    }
+    private fun setPreparer(value: suspend (OtaStore,(UpdateProgress)->Unit)->OtaManifest) {
+        val companion=OtaDownloadService.Companion
+        companion.javaClass.methods.single { it.name.startsWith("setPreparer") }.invoke(companion,value)
+    }
+    @Suppress("UNCHECKED_CAST")
+    private fun restorePreparer() {
+        val companion=OtaDownloadService.Companion
+        val original=companion.javaClass.methods.single { it.name.startsWith("getProductionPreparer") }.invoke(companion)
+        setPreparer(original as suspend (OtaStore,(UpdateProgress)->Unit)->OtaManifest)
+    }
     @Before fun holdDownloadsDuringUiTests() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         context.getSharedPreferences("ota_download", 0).edit().putBoolean("paused", false).apply()
-        OtaDownloads.mutable.value = DownloadState.Idle
-        OtaDownloadService.preparer = { _, callback ->
+        idleDownloads()
+        setPreparer { _, callback ->
             callback(UpdateProgress("Checking for updates…"))
             awaitCancellation()
         }
@@ -45,14 +62,42 @@ class OtaFeatureInstrumentedTest {
     @After fun stopTestDownloader() {
         InstrumentationRegistry.getInstrumentation().targetContext.stopService(Intent(InstrumentationRegistry.getInstrumentation().targetContext, OtaDownloadService::class.java))
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
-        OtaDownloadService.preparer = OtaDownloadService.productionPreparer
-        OtaDownloads.mutable.value = DownloadState.Idle
+        restorePreparer()
+        idleDownloads()
     }
 
     @Test fun missingReleaseKeepsAllFeaturesBehindSetup() {
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.onNodeWithText("Preparing your app").assertIsDisplayed()
             compose.onNodeWithText("Scan a form").assertDoesNotExist()
+        }
+    }
+
+    @Test fun candidateDay1BrandRendersThroughTheInstalledHost() {
+        val instrumentation=InstrumentationRegistry.getInstrumentation()
+        val host=instrumentation.targetContext
+        val args=InstrumentationRegistry.getArguments()
+        val (context,store)=CandidateOtaValidation.prepare(host,
+            checkNotNull(args.getString("candidate")),checkNotNull(args.getString("certificate_sha256")))
+        val loaded=FeatureLoader(context,store).load(checkNotNull(store.active()))
+        val artwork=loaded.context.resources.getIdentifier("day1_mark","drawable","com.sanad.app")
+        assertTrue("Downloaded feature must resolve its Day1 artwork",artwork!=0)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario->
+            scenario.onActivity { activity->
+                activity.setShowWhenLocked(true)
+                activity.setTurnScreenOn(true)
+                activity.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                activity.setContent { loaded.entry.Content(loaded.context) }
+            }
+            compose.onNodeWithContentDescription("Day1").assertIsDisplayed()
+            val screenshot=File(host.getExternalFilesDir(null),"day1-brand.png")
+            compose.onRoot().captureToImage().asAndroidBitmap().let { bitmap->
+                screenshot.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }
+            }
+            instrumentation.sendStatus(0,android.os.Bundle().apply {
+                putString("stream","SANAD_BRAND_SCREENSHOT="+screenshot.absolutePath+"\n")
+            })
+            store.healthy()
         }
     }
 

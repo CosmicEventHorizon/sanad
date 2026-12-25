@@ -10,6 +10,11 @@ import kotlin.math.exp
 internal class DayOneClassifier(context: Context, private val environment: OrtEnvironment, name: String, private val size: Int) : AutoCloseable {
     private val session = AssetOnnxSessionLoader(context, environment).load("models/dayone/$name.onnx")
     fun predict(bitmap: Bitmap): Pair<Int, Float> {
+        val probabilities = predictScores(bitmap)
+        val index = probabilities.indices.maxBy { probabilities[it] }
+        return index to probabilities[index]
+    }
+    fun predictScores(bitmap: Bitmap): FloatArray {
         val input = MobileImages.fitAntialiased(bitmap, size, size, android.graphics.Color.WHITE)
         val pixels = MobileImages.tensor(input, size, size, doubleArrayOf(.485,.456,.406), doubleArrayOf(.229,.224,.225))
         if (input !== bitmap) input.recycle()
@@ -19,7 +24,7 @@ internal class DayOneClassifier(context: Context, private val environment: OrtEn
                 val values = FloatArray(buffer.remaining()).also(buffer::get)
                 val best = values.indices.maxBy { values[it] }
                 val denominator = values.sumOf { exp((it-values[best]).toDouble()) }
-                return best to (1.0/denominator).toFloat()
+                return FloatArray(values.size) { (exp((values[it]-values[best]).toDouble())/denominator).toFloat() }
             }
         }
     }

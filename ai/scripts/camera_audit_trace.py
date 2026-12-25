@@ -116,13 +116,24 @@ class TracedOCR(FormConfiguredOCR):
 def main():
     cv2.setNumThreads(2)
     inputs=json.loads((OUT/'input-manifest.json').read_text());classes=json.loads((ASSETS/'models/dayone/form_routing.json').read_text())['classes']
-    orientation=DocumentOrientation(ASSETS/'models/document_orientation.onnx');classifier=Classifier(ASSETS/'models/dayone/forms.onnx',320)
+    title_classifier=None;orientation=None;classifier=None
+    if (ASSETS/'models/form_title_detector.onnx').exists():
+        from form_title_classifier import TitleFormClassifier
+        title_classifier=TitleFormClassifier(ASSETS)
+    else:
+        orientation=DocumentOrientation(ASSETS/'models/document_orientation.onnx');classifier=Classifier(ASSETS/'models/dayone/forms.onnx',320)
     routing=[]
     for item,expected in zip(inputs,EXPECTED):
-        image=android_load(Path(item['local']),2048);quarter,score=orientation.predict(image);index,confidence=classifier.predict(np.ascontiguousarray(np.rot90(image,quarter)))
-        row=dict(image=item['name'],expected=expected,predicted=classes[index],classification_confidence=confidence,orientation_quarter_ccw=quarter,orientation_score=score)
+        image=android_load(Path(item['local']),2048)
+        if title_classifier is not None:
+            evidence=title_classifier.classify(image,OUT/expected/'classification')
+            row=dict(image=item['name'],expected=expected,predicted=evidence['form'],classification_confidence=evidence['confidence'],
+                     orientation_quarter_ccw=evidence['orientation_quarter_ccw'],orientation_score=evidence['orientation_confidence'],classification=evidence)
+        else:
+            quarter,score=orientation.predict(image);index,confidence=classifier.predict(np.ascontiguousarray(np.rot90(image,quarter)))
+            row=dict(image=item['name'],expected=expected,predicted=classes[index],classification_confidence=confidence,orientation_quarter_ccw=quarter,orientation_score=score)
         routing.append(row);log(stage='classification',**row)
-    del orientation,classifier;gc.collect();(OUT/'routing.json').write_text(json.dumps(routing,indent=2))
+    del orientation,classifier,title_classifier;gc.collect();(OUT/'routing.json').write_text(json.dumps(routing,indent=2))
     reports=[]
     for item,route in zip(inputs,routing):
         expected=route['expected'];form=route['predicted'];folder=OUT/expected;folder.mkdir(exist_ok=True)

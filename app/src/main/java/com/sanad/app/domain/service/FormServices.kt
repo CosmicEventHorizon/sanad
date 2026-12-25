@@ -5,6 +5,8 @@ import com.sanad.app.domain.model.RecognizedField
 
 interface IFormClassificationService {
     suspend fun classify(imageUri: String): String
+    suspend fun classifyWithEvidence(imageUri: String): com.sanad.app.domain.model.FormClassification =
+        com.sanad.app.domain.model.FormClassification(classify(imageUri))
 }
 
 interface IFormRecognitionService {

@@ -23,7 +23,10 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import java.text.DateFormat
 import java.util.Date
-import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -36,14 +39,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sanad.app.R
-import com.sanad.app.presentation.theme.SanadTeal
 
 @Composable
 fun SanadBrand(modifier: Modifier = Modifier, compact: Boolean = false) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(Modifier.size(if (compact) 36.dp else 44.dp).background(SanadTeal, RoundedCornerShape(13.dp)), contentAlignment = Alignment.Center) {
-            Icon(Icons.Rounded.HealthAndSafety, null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(if (compact) 22.dp else 27.dp))
-        }
+        Image(painterResource(R.drawable.day1_mark), contentDescription = "Day1",
+            modifier = Modifier.size(if (compact) 48.dp else 56.dp).clip(RoundedCornerShape(12.dp)),
+            contentScale = ContentScale.Fit)
         Column {
             Text("SANAD", style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
         }

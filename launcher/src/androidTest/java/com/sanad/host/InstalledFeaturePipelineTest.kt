@@ -201,8 +201,23 @@ class InstalledFeaturePipelineTest {
             val uri=Uri.fromFile(image).toString();val began=SystemClock.elapsedRealtime()
             val classifier=loaded.context.classLoader.loadClass("com.sanad.app.infrastructure.ocr.OnDeviceFormClassificationService")
                 .getConstructor(Context::class.java).newInstance(loaded.context)
+            val classificationDiagnostics=if(args.getString("diagnostics")=="true")File(loaded.context.cacheDir,"diagnostics/$expected${suffix}_classification") else null
+            classificationDiagnostics?.let { directory->classifier.javaClass.methods.firstOrNull { it.name=="setDiagnosticDirectory" && it.parameterCount==1 }
+                ?.invoke(classifier,directory.absolutePath) }
             val form=invoke(classifier,"classify",uri) as String
             val classified=SystemClock.elapsedRealtime()
+            val classification=classifier.javaClass.methods.firstOrNull { it.name=="getClassificationDiagnostic" && it.parameterCount==0 }
+                ?.let { JSONObject(it.invoke(classifier) as String) }
+            if(args.getString("classification_only")=="true") {
+                sampling.set(false);sampler?.join(1000)
+                pages.put(JSONObject().put("expected_form",expected).put("form",form).put("cohort",cohort)
+                    .put("rotation_degrees",rotation).put("classification",classification ?: JSONObject.NULL)
+                    .put("classification_ms",classified-began).put("elapsed_ms",classified-began)
+                    .put("fields",JSONObject()))
+                destination.writeText(report.put("complete",false).toString(2))
+                image.delete()
+                continue
+            }
             val processor=loaded.context.classLoader.loadClass("com.sanad.app.infrastructure.ocr.OnDeviceFormProcessingService")
                 .getConstructor(Context::class.java).newInstance(loaded.context)
             val diagnostics=if(args.getString("diagnostics")=="true")File(loaded.context.cacheDir,"diagnostics/$expected$suffix") else null
@@ -216,15 +231,20 @@ class InstalledFeaturePipelineTest {
             val values=JSONObject()
             for(field in fields.filterNotNull()) {
                 val key=field.javaClass.getMethod("getKey").invoke(field) as String
+                val classificationConfidence=classification?.optDouble("confidence",1.0)?.toFloat() ?: 1f
+                val cap=if(classification?.optBoolean("needs_review",false)==true)minOf(.5f,classificationConfidence) else classificationConfidence
                 values.put(key,JSONObject().put("value",field.javaClass.getMethod("getValue").invoke(field))
-                    .put("confidence",field.javaClass.getMethod("getConfidence").invoke(field)))
+                    .put("confidence",minOf(field.javaClass.getMethod("getConfidence").invoke(field) as Float,cap)))
             }
             val cropHashes=JSONObject()
             diagnostics?.let { directory->directory.walkTopDown().filter { it.isFile && it.extension=="png" }
                 .forEach { file->cropHashes.put(file.relativeTo(directory).invariantSeparatorsPath,OtaStore.sha256(file)) } }
+            classificationDiagnostics?.let { directory->directory.walkTopDown().filter { it.isFile && it.extension=="png" }
+                .forEach { file->cropHashes.put("classification/"+file.relativeTo(directory).invariantSeparatorsPath,OtaStore.sha256(file)) } }
             pages.put(JSONObject().put("expected_form",expected).put("form",form).put("cohort",if(rotation==0)cohort else "camera_decoded_rotation")
                 .put("rotation_degrees",rotation)
                 .put("geometry",geometry ?: JSONObject.NULL)
+                .put("classification",classification ?: JSONObject.NULL)
                 .put("sampled_peak_process_pss_kib",if(sampler!=null)peakPss.get() else JSONObject.NULL)
                 .put("input_crops_sha256",cropHashes)
                 .put("classification_ms",classified-began).put("elapsed_ms",elapsed).put("under_30_seconds",elapsed<30000).put("fields",values))

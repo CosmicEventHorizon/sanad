@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <application android:allowBackup="false" android:icon="@drawable/ic_launcher" android:label="Sanad"
+    <application android:allowBackup="false" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:label="Sanad"
         android:theme="@style/Theme.SanadHost" android:supportsRtl="true" android:usesCleartextTraffic="false">
         <service android:name=".OtaDownloadService" android:exported="false"
             android:foregroundServiceType="dataSync" android:stopWithTask="false" />

@@ -9,6 +9,24 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ScanServiceTest {
+    @Test fun `uncertain form classification caps confident OCR without discarding its values`() = runTest {
+        val service=ScanService(
+            object:IFormClassificationService {
+                override suspend fun classify(imageUri:String):String=error("Use evidence-bearing result")
+                override suspend fun classifyWithEvidence(imageUri:String)=com.sanad.app.domain.model.FormClassification("MotherHistory",.99f,true)
+            },
+            object:IFormRecognitionService { override suspend fun recognizeText(imageUri:String)=error("Use the processing pipeline") },
+            object:IFieldExtractionService { override suspend fun extract(rawText:String,formType:String)=error("Use the processing pipeline") },
+            object:com.sanad.app.domain.service.IFormProcessingService {
+                override suspend fun process(imageUri:String,formType:String)=listOf(RecognizedField("age_years","29",.99f))
+            },
+        )
+        val result=service.process("file://form.jpg")
+        assertEquals("MotherHistory",result.formType)
+        assertEquals("29",result.fields.single().value)
+        assertEquals(.5f,result.fields.single().confidence,0f)
+    }
+
     @Test
     fun `process orchestrates classification recognition and extraction`() = runTest {
         val service = ScanService(

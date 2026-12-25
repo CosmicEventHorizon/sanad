@@ -26,13 +26,16 @@ def session(path):
 class Classifier:
     def __init__(self, path, size): self.session=session(path);self.size=size
     def predict(self, crop):
+        probability=self.predict_scores(crop)
+        index=int(probability.argmax());return index,float(probability[index])
+    def predict_scores(self, crop):
         image=Image.fromarray(cv2.cvtColor(crop,cv2.COLOR_BGR2RGB))
         image=ImageOps.pad(image,(self.size,self.size),method=Image.Resampling.BILINEAR,color='white')
         pixels=np.asarray(image,dtype=np.float32)/255
         pixels=(pixels-np.array([.485,.456,.406],np.float32))/np.array([.229,.224,.225],np.float32)
         logits=self.session.run(None,{self.session.get_inputs()[0].name:pixels.transpose(2,0,1)[None]})[0].reshape(-1)
         probability=np.exp(logits-logits.max());probability/=probability.sum()
-        index=int(probability.argmax());return index,float(probability[index])
+        return probability
 
 class DayOneOCR:
     def __init__(self, assets, pack=None, script_override='auto'):
