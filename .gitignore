@@ -1,3 +1,19 @@
+# Only Android source, build tooling and repository documentation are published.
+# Other root files and folders remain local.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/app/
+!/launcher/
+!/runtime/
+!/gradle/
+!/settings.gradle.kts
+!/build.gradle.kts
+!/gradle.properties
+!/gradlew
+!/gradlew.bat
+
 *.iml
 /.gradle/
 /.kotlin/
