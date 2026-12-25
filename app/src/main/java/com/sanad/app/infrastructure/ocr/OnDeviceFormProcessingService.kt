@@ -311,7 +311,7 @@ class OnDeviceFormProcessingService(
                                 onSuccess = {
                                     val parsed = parseOcr(anchor, it, configuration)
                                     val localizationConfidence = min(detection.confidence, handwritingDetection.confidence)
-                                    RecognizedField(anchor.fieldId, parsed.text, localizationConfidence * parsed.confidence)
+                                    RecognizedField(anchor.fieldId, parsed.text, localizationConfidence * parsed.confidence,it.unconstrainedText ?: it.text)
                                 },
                                 onFailure = { RecognizedField(anchor.fieldId, "", 0f) },
                             )
@@ -438,7 +438,7 @@ class OnDeviceFormProcessingService(
             if (parsed.values.any { it.confidence <= .3f }) continue
             if (parsed.any { (field,value) -> field.fieldId != anchor.fieldId && updated[field.fieldId]?.value?.let { it.isNotBlank() && it != value.text } == true }) continue
             val confidence = updated[anchor.fieldId]?.confidence ?: result.confidence
-            parsed.forEach { (field,value) -> updated[field.fieldId] = RecognizedField(field.fieldId,value.text,minOf(confidence,value.confidence)) }
+            parsed.forEach { (field,value) -> updated[field.fieldId] = RecognizedField(field.fieldId,value.text,minOf(confidence,value.confidence),result.text) }
         }
         return fields.map { updated.getValue(it.key) }
     }
@@ -492,7 +492,8 @@ class OnDeviceFormProcessingService(
                                 val issues=configuration.grammar.parse(field.sourceKey,text,1.0).getJSONArray("issues")
                                 !FormOcrConfig.needsSpecialist((0 until issues.length()).map(issues::getString))
                             },useLatinPrior=route=="latin",useNumericBeam=route in setOf("numeric","date"),
-                                horizontalScale=if(route in setOf("numeric","date") && reader.directory==FormOcrConfig.FAST_NUMERIC_DIRECTORY)FormOcrConfig.LATIN_NUMERIC_HORIZONTAL_SCALE else 1.0)
+                                horizontalScale=if(route in setOf("numeric","date") && reader.directory==FormOcrConfig.FAST_NUMERIC_DIRECTORY)FormOcrConfig.LATIN_NUMERIC_HORIZONTAL_SCALE else 1.0,
+                                fieldGrammar=CtcFieldGrammar(configuration.grammar,field.sourceKey))
                             readTextLines(crop,route) { pixels->
                                 val original=readFast(pixels)
                                 if(route=="numeric" && reader.directory==FormOcrConfig.FAST_NUMERIC_DIRECTORY && field.sourceKey.endsWith("bp_mmhg") &&
@@ -591,7 +592,8 @@ class OnDeviceFormProcessingService(
                             if(reads>=FormOcrConfig.MAX_LATIN_HANDWRITING_CROPS || android.os.SystemClock.elapsedRealtime()-started>=FormOcrConfig.LATIN_HANDWRITING_BUDGET_MS)break
                             reads++
                             parts.add(fastRecognizer.recognize(line,FormOcrConfig.LATIN_HANDWRITING_DIRECTORY,useLatinPrior=true,
-                                diagnosticView={ view->diagnosticCrop(view,"ocr",field.fieldId+"_latin_handwriting_"+index) }))
+                                diagnosticView={ view->diagnosticCrop(view,"ocr",field.fieldId+"_latin_handwriting_"+index) },
+                                fieldGrammar=CtcFieldGrammar(configuration.grammar,field.sourceKey)))
                         }
                         if(parts.size==lines.size) {
                             val candidate=PpOcrResult(parts.joinToString(" ") { it.text }.trim(),parts.minOf { it.confidence })
@@ -613,7 +615,8 @@ class OnDeviceFormProcessingService(
         val lines=OcrTextLines.split(crop)
         return try {
             val results=lines.map(read)
-            PpOcrResult(results.joinToString(" ") { it.text }.trim(),results.minOf { it.confidence })
+            PpOcrResult(results.joinToString(" ") { it.text }.trim(),results.minOf { it.confidence },
+                results.joinToString(" ") { it.unconstrainedText ?: it.text }.trim())
         } finally { lines.filter { it!==crop }.forEach(Bitmap::recycle) }
     }
 

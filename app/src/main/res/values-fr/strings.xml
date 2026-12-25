@@ -161,4 +161,11 @@
     <string name="review_parity_order">Vérifiez l’original : le nombre d’accouchements dépasse le nombre de grossesses.</string>
     <string name="review_form_type_uncertain">Vérifiez le type de fiche indiqué ci-dessus.</string>
     <string name="review_page_alignment_uncertain">L’alignement de la page est incertain. Vérifiez que les valeurs correspondent aux bons champs.</string>
+    <string name="date_day">Jour</string>
+    <string name="date_month">Mois</string>
+    <string name="date_year">Année</string>
+    <string name="date_component_missing">Manquant</string>
+    <string name="date_component_invalid">Invalide</string>
+    <string name="date_year_invalid">Quatre chiffres</string>
+    <string name="original_reading">Lecture OCR originale</string>
 </resources>

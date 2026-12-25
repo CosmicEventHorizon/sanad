@@ -9,8 +9,9 @@ import com.sanad.app.infrastructure.persistence.repository.FieldValues
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.util.UUID
+import com.sanad.app.infrastructure.ocr.PostReadParser
 
-data class PatientEntryState(val cin: String = "",val firstName: String = "",val lastName: String = "",val dateOfBirth: String = "",val busy: Boolean = false,val error: Int? = null)
+data class PatientEntryState(val cin: String = "",val firstName: String = "",val lastName: String = "",val dateOfBirth: String = "",val busy: Boolean = false,val error: Int? = null,val date:DateParts=DateParts())
 class PatientSessionViewModel(
     private val sessions: PatientSessionService,private val patients: PatientService,private val workflow: ScanWorkflowService,
     records: RecordService,val lastSyncedAt: StateFlow<Long?> = MutableStateFlow(null),
@@ -28,9 +29,16 @@ class PatientSessionViewModel(
             "cin"->old.copy(cin=value,error=null)
             "first_name"->old.copy(firstName=value,error=null)
             "last_name"->old.copy(lastName=value,error=null)
-            "date_of_birth"->old.copy(dateOfBirth=value,error=null)
+            "date_of_birth"->old.copy(dateOfBirth=value,date=PostReadParser.date(value),error=null)
             else->old
         } }
+    }
+    fun updateDatePart(part:DatePart,value:String) {
+        if(mutable.value.busy)return
+        mutable.update { old->
+            val date=old.date.with(part,PostReadParser.digits(value.trim()))
+            old.copy(date=date,dateOfBirth=date.value(),error=null)
+        }
     }
     fun begin(onOpened: ()->Unit = {}) {
         if(mutable.value.busy)return
@@ -40,8 +48,8 @@ class PatientSessionViewModel(
         viewModelScope.launch {
             try {
                 val existing=patients.findByCin(draft.cin.trim())
-                val first=draft.firstName.trim().ifBlank { existing?.firstName.orEmpty() }
-                val last=draft.lastName.trim().ifBlank { existing?.lastName.orEmpty() }
+                val first=PostReadParser.name(draft.firstName).ifBlank { existing?.firstName.orEmpty() }
+                val last=PostReadParser.name(draft.lastName).ifBlank { existing?.lastName.orEmpty() }
                 if(first.isBlank() && last.isBlank()) { mutable.update { it.copy(error=R.string.session_name_error) };return@launch }
                 val rawDate=draft.dateOfBirth.trim().ifBlank { existing?.dateOfBirth.orEmpty() }
                 val date=runCatching { FieldValues(mapOf("date_of_birth" to rawDate)).date("date_of_birth").orEmpty() }.getOrElse {

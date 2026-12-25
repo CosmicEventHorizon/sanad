@@ -1,0 +1,104 @@
+package com.sanad.app.infrastructure.ocr
+
+import com.sanad.app.infrastructure.ocr.dayone.MobileGrammar
+import java.util.Locale
+
+/** Syntax/character constraints only. Plausibility and warnings run after parsing. */
+class CtcFieldGrammar(private val grammar:MobileGrammar,private val key:String) {
+    private val rule=grammar.ruleFor(key)
+    private val type=rule.getString("type")
+    val date=type=="date"
+    val numeric=type in setOf("integer","double","date")
+    private val person=type=="string" && key.substringAfterLast('.') in setOf(
+        "patient_name","parturient_name","spouse_name","first_name","last_name","patient_name_as_written","parturient_name_as_written")
+    private val units=rule.optJSONObject("unit_aliases")?.keys()?.asSequence()?.map(MobileGrammar::unit)?.toSet().orEmpty()
+    private val unitFixes=rule.optJSONObject("unit_policy")?.optJSONObject("ocr_substitutions")?.keys()?.asSequence()
+        ?.map(MobileGrammar::unit)?.toSet().orEmpty()
+    private val choices:Set<String> = when(type) {
+        "boolean" -> setOf("true","false","yes","no","oui","non","1","0","checked","unchecked","x","نعم","لا")
+        "enum","array" -> {
+            val allowed=if(type=="array")rule.getJSONObject("items").getJSONArray("values") else rule.getJSONArray("values")
+            val canonical=(0 until allowed.length()).map { allowed.getString(it) }.toSet()
+            val aliases=grammar.aliases()
+            canonical+aliases?.keys()?.asSequence()?.filter { aliases.getString(it) in canonical }?.toSet().orEmpty()
+        }
+        else -> emptySet()
+    }.map(::foldChoice).toSet()
+    private val monthLetters="januaryjanvierfebruaryfevrierfebvrmarchmarsaprilavrilmaymaijunejuinjulyjuilletaugustaoutseptemberseptembreoctoberoctobrenovembernovembredecemberdecembreينايرفبرايرمارسأبريلم ايويونيويوليوأغسطسسبتمبرأكتوبرنوفمبرديسمبر"
+    private val alphabet=when {
+        type=="date" -> (grammar.ocrAlphabet(key).orEmpty()+monthLetters+monthLetters.uppercase(Locale.ROOT)).toSet()
+        numeric -> grammar.ocrAlphabet(key).orEmpty().toSet()
+        choices.isNotEmpty() -> (choices.joinToString("")+choices.joinToString("").uppercase(Locale.ROOT)+"_ ").toSet()
+        else -> null
+    }
+    private fun foldChoice(text:String)=MobileGrammar.fold(text.replace('_',' '))
+    fun allows(token:String):Boolean = token.isNotEmpty() && token.all { char->
+        when {
+            char=='\uFFFD' || Character.isISOControl(char) -> false
+            person -> char.isLetter() || Character.getType(char).toInt() in setOf(Character.NON_SPACING_MARK.toInt(),Character.COMBINING_SPACING_MARK.toInt()) || char in " -.'’"
+            alphabet!=null -> char in alphabet
+            else -> true
+        }
+    }
+    fun prefix(raw:String):Boolean {
+        val text=MobileGrammar.normalize(raw)
+        if(text.isEmpty())return true
+        if(choices.isNotEmpty()) {
+            val folded=foldChoice(text)
+            return choices.any { it.startsWith(folded) || (ArabicCtcDecoding.containsArabicLetters(folded) && it.endsWith(folded)) }
+        }
+        if(date)return datePrefix(text)
+        if(numeric) {
+            if(text in setOf("+","-",".",","))return true
+            val first=Regex("^[+-]?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]*)").find(text)
+            if(first==null)return ArabicCtcDecoding.containsArabicLetters(text) && units.any { it.startsWith(MobileGrammar.unit(text)) || it.endsWith(MobileGrammar.unit(text)) }
+            var rest=text.substring(first.range.last+1).trim()
+            if(key.endsWith("bp_mmhg") && rest.startsWith('/')) {
+                rest=rest.drop(1).trim()
+                if(rest.isEmpty())return true
+                val second=Regex("^[+-]?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]*)").find(rest) ?: return false
+                rest=rest.substring(second.range.last+1).trim()
+            }
+            return rest.isEmpty() || units.any { it.startsWith(MobileGrammar.unit(rest)) }
+        }
+        return text.length<=rule.optInt("max_length",500) && (!person || allows(text))
+    }
+    fun complete(raw:String):Boolean {
+        val text=MobileGrammar.normalize(raw)
+        if(text.isEmpty() || !allows(text))return false
+        if(type=="date") {
+            // Calendar checks and missing date components belong to final validation.
+            if(Regex("(?:[0-9]{1,2}|[0-9]{4}|[0-9]{8})").matches(text))return true
+            if(Regex("(?:[0-9]{1,2}[/.-][0-9]{1,2}(?:[/.-](?:[0-9]{2}|[0-9]{4}))?|[0-9]{4}[/.-][0-9]{1,2}(?:[/.-][0-9]{1,2})?)").matches(text.replace(" ","")))return true
+            return MobileGrammar.parseDate(text)!=null || (text.any(Char::isLetter) && PostReadParser.date(text).let { it.day.toIntOrNull()!=null && it.month.toIntOrNull()!=null })
+        }
+        val parsed=grammar.parse(key,text,1.0)
+        val issues=parsed.getJSONArray("issues")
+        return (0 until issues.length()).all { issues.getString(it) in setOf(
+            "OUTSIDE_OCR_SANITY_RANGE","OUTSIDE_TRANSCRIPTION_REVIEW_RANGE","INTEGER_REQUIRED") }
+    }
+    private fun datePrefix(text:String):Boolean {
+        val compact=text.replace(" ","")
+        if(compact.all(Char::isDigit))return compact.length<=8
+        if(compact.all { it.isDigit() || it in "/.-" }) {
+            val p=compact.split(Regex("[/.-]"))
+            if(p.size !in 2..3 || p[0].length !in setOf(1,2,4))return false
+            return p[1].length<=2 && (p.size<3 || p[2].length<=if(p[0].length==4)2 else 4)
+        }
+        val named=Regex("^[0-9]{1,2}\\s*([\\p{L}\\p{M}.]+)(?:\\s*[0-9]{0,4})?$").matchEntire(text) ?: return false
+        val month=MobileGrammar.fold(named.groupValues[1]).trimEnd('.')
+        return MONTHS.any { it.startsWith(month) }
+    }
+    private companion object {
+        val MONTHS=("january janvier jan february fevrier feb fev fevr march mars mar april avril apr avr may mai june juin jun july juillet jul juil august aout aug september septembre sep sept october octobre oct november novembre nov december decembre dec يناير فبراير مارس ابريل مايو يونيو يوليو اغسطس سبتمبر اكتوبر نوفمبر ديسمبر").split(' ')
+    }
+    fun numericLiteralSlot(visual:String,offset:Int):Boolean {
+        if(!numeric)return false
+        // Unit suffix digits (e.g. x10^9/L or a misread kg suffix) are not value digits.
+        for(i in visual.indices)if(visual[i].isLetter()) {
+            val suffix=MobileGrammar.unit(visual.substring(i))
+            if(suffix in units || suffix in unitFixes)return offset<i
+        }
+        return true
+    }
+}

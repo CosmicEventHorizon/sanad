@@ -13,8 +13,8 @@ android {
         applicationId = "com.sanad.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "1.12.2"
+        versionCode = 18
+        versionName = "1.13.0"
         testInstrumentationRunner = "com.sanad.app.OtaTestRunner"
         vectorDrawables.useSupportLibrary = true
     }

@@ -12,7 +12,9 @@ public final class MobileGrammar {
     public MobileGrammar(JSONObject config)throws Exception{this.config=config;rules=config.getJSONObject("rules");}
     public static String normalize(String raw){StringBuilder s=new StringBuilder();for(char c:Normalizer.normalize(raw,Normalizer.Form.NFKC).toCharArray()){int d=Character.digit(c,10);s.append(d>=0?(char)('0'+d):c);}return s.toString().replace('٫','.').replace("٬","").replace("\u200f","").replace("\u200e","").trim().replaceAll("\\s+"," ");}
     public static String fold(String raw){return Normalizer.normalize(normalize(raw).toLowerCase(Locale.ROOT),Normalizer.Form.NFKD).replaceAll("\\p{M}","");}
-    private static String unit(String raw){return normalize(raw).toLowerCase(Locale.ROOT).replaceAll("[ .]+$","").replaceAll("\\s+","").replace('μ','u').replace('µ','u').replace('×','x').replace('⁄','/');}
+    public static String unit(String raw){return normalize(raw).toLowerCase(Locale.ROOT).replaceAll("[ .]+$","").replaceAll("\\s+","").replace('μ','u').replace('µ','u').replace('×','x').replace('⁄','/');}
+    public JSONObject ruleFor(String key)throws JSONException{JSONObject r=rules.optJSONObject(key);return r!=null?r:rules.getJSONObject(key.replaceAll("\\[\\d+\\]","[]"));}
+    public JSONObject aliases(){return config.optJSONObject("aliases");}
     public static final double ACCEPT_CONFIDENCE=.70;
     public static JSONObject field(Object value,double confidence)throws JSONException{return review(new JSONObject().put("value",value==null?JSONObject.NULL:value).put("status","NEEDS_REVIEW").put("confidence",Double.isFinite(confidence)?Math.max(0,Math.min(1,confidence)):0).put("issues",new JSONArray()).put("confidence_calibrated",false));}
     public static JSONObject review(JSONObject field)throws JSONException{

@@ -8,6 +8,17 @@ import org.junit.Assert.*
 import org.junit.Test
 import com.sanad.app.domain.service.IRecordImageStore
 class RecordServiceTest {
+    @Test fun partialDatesNeverBecomeInventedYearsOrTriggerImageWrites() = runTest {
+        val records=FakeRecords();val images=FakeImages();val service=RecordService(records,PatientService(FakePatients()),images)
+        val draft=RecordDraft(cin="AB12",formType="NeonateEarlyPN",sourceImageUri="content://camera/one",
+            formFields=mapOf("consultation_date" to "24/05","weight_g" to "2.6 kg"))
+        try { service.saveVerified(draft);fail("Partial dates need their actual year") }
+        catch(e:IllegalArgumentException) { assertTrue(e.message.orEmpty().contains("consultation_date")) }
+        assertNull(records.saved);assertTrue(images.sources.isEmpty())
+        service.saveVerified(draft.copy(formFields=draft.formFields+("consultation_date" to "24/05/2026")))
+        assertEquals("2026-05-24",records.saved?.fields?.get("consultation_date"))
+        assertEquals("2600",records.saved?.fields?.get("weight_g"))
+    }
     @Test fun malformedNumbersAreRejectedButConfirmedOutliersRemainSaveable() = runTest {
         val records=FakeRecords();val service=RecordService(records,PatientService(FakePatients()))
         val key="PregnancyVisit[0].platelets_per_ul"

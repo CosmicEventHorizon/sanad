@@ -25,7 +25,8 @@ object FormFieldValidation {
         val result=values.filterKeys { it in com.sanad.app.domain.schema.SchemaFields.types[form].orEmpty() }
             .mapValues { (key,value) -> check(form,key,value).issues }.filterValues { it.isNotEmpty() }.toMutableMap()
         fun flag(key: String, issue: String) { result[key]=result[key].orEmpty()+issue }
-        fun number(key: String)=values[key]?.let(MobileGrammar::normalize)?.replace(',','.')?.toDoubleOrNull()?.takeIf { it.isFinite() }
+        fun number(key: String)=values[key]?.let { check(form,key,it).value }?.let(MobileGrammar::normalize)
+            ?.replace(',','.')?.toDoubleOrNull()?.takeIf { it.isFinite() }
         for(key in values.keys.filter { it.endsWith("systolic_bp_mmhg") }) {
             val other=key.removeSuffix("systolic_bp_mmhg")+"diastolic_bp_mmhg"
             val systolic=number(key);val diastolic=number(other)

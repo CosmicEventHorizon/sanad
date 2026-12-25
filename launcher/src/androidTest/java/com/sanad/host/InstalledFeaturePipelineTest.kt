@@ -229,8 +229,11 @@ class InstalledFeaturePipelineTest {
                     val outcome=checkNotNull(invoke(processor,"processWithEvidence",uri,form))
                     pageNeedsReview=outcome.javaClass.getMethod("getPageAlignmentNeedsReview").invoke(outcome) as Boolean
                     val raw=outcome.javaClass.getMethod("getFields").invoke(outcome) as List<*>
+                    val parser=runCatching { loaded.context.classLoader.loadClass("com.sanad.app.infrastructure.ocr.PostReadParser") }.getOrNull()
+                    val parsed=parser?.getMethod("fields",String::class.java,List::class.java)
+                        ?.invoke(parser.getField("INSTANCE").get(null),form,raw) as? List<*> ?: raw
                     val validation=loaded.context.classLoader.loadClass("com.sanad.app.infrastructure.ocr.FormFieldValidation")
-                    validation.getMethod("adjust",String::class.java,List::class.java).invoke(validation.getField("INSTANCE").get(null),form,raw) as List<*>
+                    validation.getMethod("adjust",String::class.java,List::class.java).invoke(validation.getField("INSTANCE").get(null),form,parsed) as List<*>
                 } else invoke(processor,"process",uri,form) as List<*>
             } finally {
                 (processor as? AutoCloseable)?.close();sampling.set(false);sampler?.join(1000)
@@ -245,6 +248,7 @@ class InstalledFeaturePipelineTest {
                 val cap=if(classification?.optBoolean("needs_review",false)==true)minOf(.5f,classificationConfidence) else classificationConfidence
                 val confidence=field.javaClass.getMethod("getConfidence").invoke(field) as Float
                 values.put(key,JSONObject().put("value",field.javaClass.getMethod("getValue").invoke(field))
+                    .put("raw_value",field.javaClass.methods.firstOrNull { it.name=="getRawValue" }?.invoke(field))
                     .put("confidence",if(supportsEvidence)confidence else minOf(confidence,cap)))
             }
             val review=if(args.getString("review_analysis")=="true") {

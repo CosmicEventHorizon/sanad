@@ -8,6 +8,8 @@ import com.sanad.app.application.services.ScanWorkflowService
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import com.sanad.app.domain.model.DatePart
+import com.sanad.app.infrastructure.ocr.PostReadParser
 
 data class ReviewUiState(
     val draft: RecordDraft? = null,
@@ -28,7 +30,8 @@ class ReviewViewModel(
     private val _state = MutableStateFlow(ReviewUiState(
         draft=originalDraft?.let { draft -> patientSession?.patient?.let(draft::forPatient) ?: draft },
         patientLocked=patientSession!=null,
-        patientCinMismatch=patientSession!=null && !originalDraft?.cin.isNullOrBlank() && originalDraft?.cin!=patientSession.patient.cin,
+        patientCinMismatch=patientSession!=null && !originalDraft?.cin.isNullOrBlank() &&
+            PostReadParser.identifier(originalDraft!!.cin)!=PostReadParser.identifier(patientSession.patient.cin),
     ))
     val state = _state.asStateFlow()
 
@@ -44,7 +47,8 @@ class ReviewViewModel(
         }
         // Every field warning is derived from current values. Correcting one
         // side of a contradiction must also clear the other side's old warning.
-        val validationFlags=com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(updated.formType,updated.formFields).keys
+        val parsedFields=updated.formFields.mapValues { (field,text)->PostReadParser.normalize(updated.formType,field,text) }
+        val validationFlags=com.sanad.app.infrastructure.ocr.FormFieldValidation.issues(updated.formType,parsedFields).keys
         val nonblankFlags=validationFlags.filterTo(mutableSetOf()) { key->
             when(key) {
                 "cin" -> updated.cin
@@ -55,6 +59,23 @@ class ReviewViewModel(
             }.isNotBlank()
         }
         _state.value=_state.value.copy(draft=updated.copy(lowConfidenceKeys=nonblankFlags),error=null)
+    }
+
+    fun updateDatePart(key:String,part:DatePart,value:String) {
+        val draft=_state.value.draft ?: return
+        if(patientSession!=null && key=="date_of_birth")return
+        val date=draft.date(key).with(part,PostReadParser.digits(value.trim()))
+        update(key,date.value())
+        val current=_state.value.draft ?: return
+        _state.value=_state.value.copy(draft=current.copy(dates=current.dates+(key to date)))
+    }
+
+    fun normalize(key:String) {
+        val draft=_state.value.draft ?: return
+        if(patientSession!=null && key in setOf("cin","first_name","last_name","date_of_birth"))return
+        val value=when(key) { "cin"->draft.cin;"first_name"->draft.firstName;"last_name"->draft.lastName;"date_of_birth"->draft.dateOfBirth;else->draft.formFields[key].orEmpty() }
+        val parsed=PostReadParser.normalize(draft.formType,key,value)
+        if(parsed!=value)update(key,parsed)
     }
 
     fun save() {

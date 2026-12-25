@@ -3,6 +3,7 @@ package com.sanad.app.presentation.review
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,11 +61,14 @@ import com.sanad.app.presentation.components.FrenchFormTitles
 import com.sanad.app.presentation.components.SectionTitle
 import com.sanad.app.presentation.components.formFieldLabels
 import com.sanad.app.presentation.components.formFieldPresentation
+import com.sanad.app.presentation.components.ParsedDateField
+import com.sanad.app.presentation.components.ParsedFieldHeader
 import com.sanad.app.infrastructure.ocr.FormFieldValidation
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import com.sanad.app.presentation.theme.WarmAmber
+import androidx.compose.ui.focus.onFocusChanged
 
 @Composable
 fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (String) -> Unit) {
@@ -126,10 +130,11 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                             Text("${stringResource(R.string.patient_cin)}: ${draft.cin}",modifier=Modifier.padding(vertical=8.dp))
                             if(draft.dateOfBirth.isNotBlank())Text("${stringResource(R.string.date_of_birth)}: ${draft.dateOfBirth}")
                         } else {
-                        ReviewField("cin",draft.cin,R.string.patient_cin,draft,viewModel::update)
-                        ReviewField("first_name",draft.firstName,R.string.patient_first_name,draft,viewModel::update)
-                        ReviewField("last_name",draft.lastName,R.string.patient_last_name,draft,viewModel::update)
-                        ReviewField("date_of_birth",draft.dateOfBirth,R.string.date_of_birth,draft,viewModel::update)
+                        ReviewField("cin",draft.cin,R.string.patient_cin,draft,viewModel::update,onCommit=viewModel::normalize)
+                        ReviewField("first_name",draft.firstName,R.string.patient_first_name,draft,viewModel::update,onCommit=viewModel::normalize)
+                        ReviewField("last_name",draft.lastName,R.string.patient_last_name,draft,viewModel::update,onCommit=viewModel::normalize)
+                        ParsedDateField("review-field-date_of_birth",stringResource(R.string.date_of_birth),draft.date("date_of_birth"),
+                            { part,text->viewModel.updateDatePart("date_of_birth",part,text) })
                         }
                     }
                 }
@@ -149,11 +154,13 @@ fun ReviewScreen(viewModel: ReviewViewModel, onBack: () -> Unit, onSaved: (Strin
                                 Text(labels[key] ?: readableFieldLabel(key),modifier=Modifier.weight(1f))
                                 if(key in draft.lowConfidenceKeys && value.isNotBlank())Icon(Icons.Rounded.WarningAmber,stringResource(R.string.needs_review),Modifier.height(18.dp),tint=WarmAmber)
                             }
-                        } else ReviewField(key,value,R.string.form_type,draft,viewModel::update,
+                        } else if(types[key]=="DATE")ParsedDateField("review-field-$key",labels[key] ?: readableFieldLabel(key),draft.date(key),
+                            { part,text->viewModel.updateDatePart(key,part,text) },original=draft.originalReadings[key].orEmpty())
+                        else ReviewField(key,value,R.string.form_type,draft,viewModel::update,
                             labelText=labels[key] ?: readableFieldLabel(key),
                             keyboardType=when(types[key]) { "INTEGER"->KeyboardType.Number;"REAL"->KeyboardType.Decimal;else->KeyboardType.Text },
                             hint=presentation[key]?.hint.orEmpty(),
-                            captureSupported=presentation[key]?.captureSupported ?: true,issues=issues[key].orEmpty())
+                            captureSupported=presentation[key]?.captureSupported ?: true,issues=issues[key].orEmpty(),onCommit=viewModel::normalize)
                     }
                 }
             }
@@ -188,16 +195,18 @@ private fun ReviewField(
     hint: String = "",
     captureSupported: Boolean = true,
     issues: List<String> = emptyList(),
+    onCommit: (String)->Unit = {},
 ) {
     val flagged = value.isNotBlank() && key in draft.lowConfidenceKeys
     val displayLabel=labelText ?: stringResource(label)
+    var wasFocused by remember(key) { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(bottom = 14.dp)) {
-        Text(displayLabel,style=MaterialTheme.typography.bodyLarge,fontWeight=FontWeight.SemiBold,
-            modifier=Modifier.padding(bottom=7.dp).testTag("review-label-$key"))
+        Box(Modifier.testTag("review-label-$key")) { ParsedFieldHeader(displayLabel,draft.originalReadings[key].orEmpty(),value) }
         OutlinedTextField(
             value = value,
             onValueChange = { onValue(key, it) },
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription=displayLabel }.testTag("review-field-$key"),
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription=displayLabel }.testTag("review-field-$key")
+                .onFocusChanged { state->val lost=wasFocused && !state.isFocused;wasFocused=state.isFocused;if(lost)onCommit(key) },
             shape = RoundedCornerShape(14.dp),
             minLines = minLines,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),

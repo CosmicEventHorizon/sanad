@@ -109,6 +109,24 @@ class OtaFeatureInstrumentedTest {
                 activity.setContent { loaded.entry.Content(loaded.context) }
             }
             compose.onNodeWithContentDescription("Day1").assertIsDisplayed()
+            if(args.getString("post_read_parsing")=="true") {
+                val parser=loaded.context.classLoader.loadClass("com.sanad.app.infrastructure.ocr.PostReadParser")
+                val instance=parser.getField("INSTANCE").get(null)
+                val normalize=parser.getMethod("normalize",String::class.java,String::class.java,String::class.java)
+                assertEquals("2600",normalize.invoke(instance,"NeonateEarlyPN","weight_g","2.6 kg"))
+                assertEquals("24/05",normalize.invoke(instance,"NeonateEarlyPN","consultation_date","24/05"))
+                val root="patient-entry-date_of_birth"
+                fun component(part:String)=compose.onNodeWithTag("$root.$part")
+                fun error(part:String)=component(part).fetchSemanticsNode().config.contains(SemanticsProperties.Error)
+                component("day").performScrollTo().performTextInput("24")
+                component("month").performScrollTo().performTextInput("05")
+                assertFalse(error("day"));assertFalse(error("month"));assertTrue(error("year"))
+                component("year").performScrollTo().performTextInput("2026")
+                assertFalse(error("day"));assertFalse(error("month"));assertFalse(error("year"))
+                component("year").performTextClearance()
+                assertFalse(error("day"));assertFalse(error("month"));assertTrue(error("year"))
+                instrumentation.sendStatus(0,android.os.Bundle().apply { putString("stream","SANAD_POST_READ_PARSING=passed\n") })
+            }
             val screenshot=File(host.getExternalFilesDir(null),"day1-brand.png")
             compose.onRoot().captureToImage().asAndroidBitmap().let { bitmap->
                 screenshot.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it) }

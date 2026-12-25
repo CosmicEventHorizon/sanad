@@ -51,7 +51,7 @@ class OnDevicePpOcrRecognizer(
             metadata?.optInt("minimum_width",8) ?: 8,metadata?.optDouble("padding_value",0.0)?.toFloat() ?: 0f,metadata?.optString("preprocessing")=="pylaia_ink")
     }
 
-    fun recognize(bitmap: Bitmap, modelDirectory: String, numericAlphabet: String? = null, validNumeric: ((String)->Boolean)? = null, useLatinPrior: Boolean=false,useNumericBeam: Boolean=false,horizontalScale: Double=1.0,diagnosticView:((Bitmap)->Unit)?=null): PpOcrResult {
+    fun recognize(bitmap: Bitmap, modelDirectory: String, numericAlphabet: String? = null, validNumeric: ((String)->Boolean)? = null, useLatinPrior: Boolean=false,useNumericBeam: Boolean=false,horizontalScale: Double=1.0,diagnosticView:((Bitmap)->Unit)?=null,fieldGrammar:CtcFieldGrammar?=null): PpOcrResult {
         val session = sessions.getOrPut(modelDirectory) {
             sessionLoader.load("$modelDirectory/recognizer.onnx")
         }
@@ -114,12 +114,18 @@ class OnDevicePpOcrRecognizer(
                     confidence = OcrReaderRouting.confidenceForText(decoded,
                         if (emitted == 0) 0f else (confidenceSum / emitted).coerceIn(0f, 1f)),
                 )
+                val logical:(String)->String=if(FormOcrConfig.isArabicDirectory(modelDirectory))ArabicCtcDecoding::logicalOrder else { text->text }
+                if(fieldGrammar!=null && !fieldGrammar.complete(raw.text)) {
+                    return FieldCtcDecoder.alternative(raw,values,timeSteps,dictionary,fieldGrammar,logical) ?: raw
+                }
                 if(useLatinPrior && modelDirectory in setOf(FormOcrConfig.FAST_LATIN_DIRECTORY,FormOcrConfig.LATIN_HANDWRITING_DIRECTORY)) {
                     val decoder=latinDecoder ?: OtaAssets(context).open("${FormOcrConfig.FAST_LATIN_DIRECTORY}/character_prior.json").bufferedReader().use { LatinCtcDecoder(JSONObject(it.readText())) }.also { latinDecoder=it }
                     return decoder.decode(values,timeSteps,dictionary,raw)
                 }
-                val logical:(String)->String=if(FormOcrConfig.isArabicDirectory(modelDirectory))ArabicCtcDecoding::logicalOrder else { text->text }
                 val initial=if(useNumericBeam)pathDecoder.decode(values,timeSteps,dictionary,raw,weight=0.0,preserveNumbers=false,transform=logical) else raw
+                // A format-valid outlier must reach final validation unchanged by
+                // range checks. The legacy numeric constraint uses plausibility.
+                if(fieldGrammar!=null)return if(fieldGrammar.complete(initial.text))initial else raw
                 return if(numericAlphabet!=null && validNumeric!=null)
                     NumericCtcConstraint.alternative(initial,values,timeSteps,dictionary,numericAlphabet,transform=logical,valid=validNumeric) ?: initial
                     else initial

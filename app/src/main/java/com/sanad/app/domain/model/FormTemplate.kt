@@ -7,10 +7,11 @@ data class FormTemplate(
     val fieldKeys: List<String>,
 )
 
-data class RecognizedField(
+data class RecognizedField @JvmOverloads constructor(
     val key: String,
     val value: String,
     val confidence: Float,
+    val rawValue: String = value,
 )
 
 data class ProcessedForm(

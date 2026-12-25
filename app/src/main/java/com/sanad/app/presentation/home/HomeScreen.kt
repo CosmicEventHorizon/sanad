@@ -20,6 +20,7 @@ import com.sanad.app.R
 import com.sanad.app.presentation.components.SanadBrand
 import com.sanad.app.presentation.components.LastSyncBadge
 import com.sanad.app.presentation.patients.PatientSessionViewModel
+import com.sanad.app.presentation.components.ParsedDateField
 
 @Composable
 fun HomeScreen(viewModel: PatientSessionViewModel,onOpened: ()->Unit,onSavedPatients: ()->Unit) {
@@ -45,7 +46,9 @@ fun HomeScreen(viewModel: PatientSessionViewModel,onOpened: ()->Unit,onSavedPati
             Text(stringResource(R.string.patient_details),style=MaterialTheme.typography.headlineSmall,modifier=Modifier.padding(bottom=16.dp))
             listOf("cin" to R.string.patient_cin,"first_name" to R.string.patient_first_name,"last_name" to R.string.patient_last_name,"date_of_birth" to R.string.date_of_birth).forEach { (key,label) ->
                 val value=when(key) { "cin"->entry.cin;"first_name"->entry.firstName;"last_name"->entry.lastName;else->entry.dateOfBirth }
-                OutlinedTextField(value,{ viewModel.update(key,it) },label={ Text(stringResource(label)+(if(key=="cin")" *" else "")) },singleLine=true,enabled=!entry.busy,
+                if(key=="date_of_birth")ParsedDateField("patient-entry-$key",stringResource(label),entry.date,
+                    { part,text->viewModel.updateDatePart(part,text) },enabled=!entry.busy)
+                else OutlinedTextField(value,{ viewModel.update(key,it) },label={ Text(stringResource(label)+(if(key=="cin")" *" else "")) },singleLine=true,enabled=!entry.busy,
                     modifier=Modifier.fillMaxWidth().padding(bottom=12.dp).testTag("patient-entry-$key"))
             }
         }

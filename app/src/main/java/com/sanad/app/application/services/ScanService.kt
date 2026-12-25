@@ -19,12 +19,14 @@ class ScanService(
         formProcessingService?.let {
             val result=it.processWithEvidence(imageUri,formType)
             return ProcessedForm(formType,imageUri,
-                com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,result.fields),
+                com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,
+                    com.sanad.app.infrastructure.ocr.PostReadParser.fields(formType,result.fields)),
                 formTypeNeedsReview=classification.needsReview,pageAlignmentNeedsReview=result.pageAlignmentNeedsReview)
         }
         val rawText = recognitionService.recognizeText(imageUri)
         return ProcessedForm(formType,imageUri,
-            com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,extractionService.extract(rawText,formType)),
+            com.sanad.app.infrastructure.ocr.FormFieldValidation.adjust(formType,
+                com.sanad.app.infrastructure.ocr.PostReadParser.fields(formType,extractionService.extract(rawText,formType))),
             formTypeNeedsReview=classification.needsReview)
     }
 }
