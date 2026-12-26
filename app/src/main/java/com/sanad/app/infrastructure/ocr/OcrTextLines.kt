@@ -84,7 +84,12 @@ internal object OcrTextLines {
         }
     }
 
-    fun split(crop: Bitmap): List<Bitmap> {
+    fun split(crop: Bitmap): List<Bitmap> = split(crop,false)
+
+    fun split(crop: Bitmap,singleLine:Boolean): List<Bitmap> {
+        // Detected line geometry is stronger evidence than horizontal ink bands:
+        // a tilted sentence can occupy two bands while remaining a single line.
+        if(singleLine)return listOf(crop)
         val pixels=IntArray(crop.width*crop.height);crop.getPixels(pixels,0,crop.width,0,0,crop.width,crop.height)
         val light=pixels.map { .299*Color.red(it)+.587*Color.green(it)+.114*Color.blue(it) }.sorted()
         val position=(light.size-1)*.85;val lower=position.toInt();val upper=kotlin.math.ceil(position).toInt()

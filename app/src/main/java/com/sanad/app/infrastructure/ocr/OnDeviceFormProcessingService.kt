@@ -155,7 +155,7 @@ class OnDeviceFormProcessingService(
             val structureObservations=configuration.structureDetector?.let { detector->
                 try { runObbModel(source,detector,2) } finally { sessions.remove(detector.modelPath)?.close() }
             }.orEmpty()
-            val structureGeometry=if(canonicalRegistered && configuration.structureLayoutPath!=null) {
+            val structureGeometry=if(configuration.structureLayoutPath!=null) {
                 val references=configuration.anchors.mapNotNull { a->a.canonicalAnchor?.let { c->a.classId to OrientedBox(
                     (c[0]+c[2])*827f+initial.canonicalOffsetX,(c[1]+c[3])*1169.5f+initial.canonicalOffsetY,
                     (c[2]-c[0])*1654f,(c[3]-c[1])*2339f,0f,1f,a.classId)
@@ -163,10 +163,20 @@ class OnDeviceFormProcessingService(
                 StructureGeometry(OtaAssets(context).readJson(configuration.structureLayoutPath),structureObservations,references,observedAnchors,
                     initial.canonicalOffsetX,initial.canonicalOffsetY,if(initial.mode==StandardizationMode.ANCHOR_SIMILARITY)initial.confidence else 1f)
             } else null
+            if(structureGeometry?.hasEvidence==true) {
+                anchors=anchors.toMutableMap().apply {
+                    configuration.anchors.forEach { anchor ->
+                        if(!containsKey(anchor.classId))anchor.canonicalAnchor?.let { canonical->
+                            put(anchor.classId,structureGeometry.anchor(canonical).copy(classId=anchor.classId))
+                        }
+                    }
+                }
+            }
             geometryDiagnostic=JSONObject().put("mode",initial.mode.name).put("registration_confidence",initial.confidence)
                 .put("observed_labels",observedAnchors.size).put("inferred_labels",anchors.size-observedAnchors.size)
                 .put("outline_detector_ran",configuration.structureDetector!=null).put("outlines",structureObservations.size)
-                .put("observed_checkboxes",structureObservations.count { it.classId==0 }).put("observed_cells",structureObservations.count { it.classId==1 }).toString()
+                .put("observed_checkboxes",structureObservations.count { it.classId==0 }).put("observed_cells",structureObservations.count { it.classId==1 })
+                .put("table_geometry",structureGeometry?.diagnostic() ?: JSONObject.NULL).toString()
             fun locate(anchor:Anchor,relative:FloatArray,checkbox:Boolean=false,expandForInk:Boolean=false):StructureGeometry.Located? {
                 anchor.canonicalAnchor?.let { canonical->structureGeometry?.let { return it.region(canonical,relative,checkbox,expandForInk) } }
                 val observed=observedAnchors[anchor.classId] ?: return null
@@ -211,27 +221,61 @@ class OnDeviceFormProcessingService(
                 sessions.remove(configuration.handwritingDetector.modelPath)?.close()
             }
             val handwritingMatches = HandwritingFieldMatcher.match(handwritingFields, handwriting).toMutableMap()
+            val singleLineFields=mutableSetOf<String>()
+            diagnosticDirectory?.let { directory ->
+                fun box(b:OrientedBox)=JSONObject().put("cx",b.centerX).put("cy",b.centerY).put("width",b.width)
+                    .put("height",b.height).put("angle",b.angle).put("confidence",b.confidence)
+                diagnosticCrop(source,"upstream","standardized")
+                val regions=org.json.JSONArray()
+                handwritingFields.forEach { field->
+                    val anchor=configuration.anchors.first { it.fieldId==field.fieldId }
+                    val search=anchor.canonicalAnchor?.let { structureGeometry?.region(it,textCrop(anchor),expandForInk=true)?.box } ?: field.anchor
+                    regions.put(JSONObject().put("field",field.fieldId).put("strict",box(field.anchor)).put("search",box(search))
+                        .put("neural",handwritingMatches[field.fieldId]?.let(::box) ?: JSONObject.NULL))
+                }
+                java.io.File(directory,"localization.json").writeText(JSONObject().put("fields",regions)
+                    .put("handwriting",org.json.JSONArray(handwriting.map(::box)))
+                    .put("labels",org.json.JSONArray(observedAnchors.values.map(::box))).toString())
+            }
             if(structureGeometry!=null) {
                 val neuralMatches=handwritingMatches.toMap()
                 val eligible=configuration.anchors.filter { it.type in TEXT_FIELD_TYPES }.map(Anchor::fieldId).toSet()
                 handwritingFields.filter { it.fieldId in eligible }.forEach { field->
                     val anchor=configuration.anchors.first { it.fieldId==field.fieldId }
-                    val region=anchor.canonicalAnchor?.let { structureGeometry.region(it,textCrop(anchor),expandForInk=true).box } ?: field.anchor
-                    val crop=rectify(source,region,UNIT_CROP)
-                    val ink=try { StructureGeometry.coloredHandwriting(crop,region,field.anchor,handwritingFields.map { it.anchor },checkboxRegions,neuralMatches[field.fieldId],observedAnchors.values.filter { it.confidence>=.5f }) } finally { crop.recycle() }
+                    val strict=anchor.canonicalAnchor?.let { structureGeometry.region(it,textCrop(anchor)) }
+                    val witness=neuralMatches[field.fieldId]
+                    val freeText=!field.numeric && strict?.method?.startsWith("indexed_")!=true && witness!=null && witness.confidence>=.3f &&
+                        field.anchor.height<=max(70f,witness.height*2.2f)
+                    var region=anchor.canonicalAnchor?.let { structureGeometry.region(it,textCrop(anchor),expandForInk=true).box } ?: field.anchor
+                    var ink:OrientedBox?=null
+                    for(attempt in 0..2) {
+                        val crop=rectify(source,region,UNIT_CROP)
+                        val found=try { StructureGeometry.coloredHandwriting(crop,region,field.anchor,handwritingFields.map { it.anchor },checkboxRegions,
+                            neuralMatches[field.fieldId],observedAnchors.values.filter { it.confidence>=.5f },completeLine=freeText) } finally { crop.recycle() }
+                        if(found!=null)ink=found
+                        if(!freeText || found==null || !FreeTextLineGeometry.touchesBoundary(found,region))break
+                        region=region.copy(width=region.width*1.5f,height=region.height*1.25f)
+                    }
                     if(ink!=null)handwritingMatches[field.fieldId]=ink
+                    if(freeText && ink!=null)singleLineFields+=field.fieldId
                 }
             }
-            handwritingMatches.entries.removeAll { (_,box)->
+            handwritingMatches.entries.removeAll { (key,box)->
                 val crop=rectifyDetection(source,box,configuration.handwritingCropPadding)
-                try { !InkPresence.hasInk(crop) } finally { crop.recycle() }
+                try {
+                    val anchor=configuration.anchors.firstOrNull { it.fieldId==key }
+                    val cell=anchor?.let { locate(it,textCrop(it)) }
+                    val tableCell=cell?.method?.startsWith("indexed_")==true
+                    !InkPresence.hasInk(crop) || tableCell && !InkPresence.hasInteriorStroke(crop)
+                } finally { crop.recycle() }
             }
             mark("handwriting_matching")
+            geometryDiagnostic=JSONObject(geometryDiagnostic).put("single_line_fields",org.json.JSONArray(singleLineFields.toList())).toString()
             rawData.geometry(source.width,source.height,JSONObject(geometryDiagnostic),JSONObject().also { boxes ->
                 handwritingMatches.forEach { (key,box)->boxes.put(key,JSONObject().put("center_x",box.centerX).put("center_y",box.centerY)
                     .put("width",box.width).put("height",box.height).put("angle",box.angle).put("padding",configuration.handwritingCropPadding)) }
             })
-            val recognizedText = recognizeTextFields(source, configuration, handwritingMatches,rawData)
+            val recognizedText = recognizeTextFields(source, configuration, handwritingMatches,rawData,singleLineFields)
             mark("ocr")
             val templateRegistered = canonicalRegistered
             val registered = if (templateRegistered) null else registerFormForCheckboxes(source, observedAnchors, configuration.anchors)
@@ -450,7 +494,7 @@ class OnDeviceFormProcessingService(
         return fields.map { updated.getValue(it.key) }
     }
 
-    private fun recognizeTextFields(source: Bitmap, configuration: Configuration, matches: Map<String, OrientedBox>,rawData:RawRecordData): Map<String, PpOcrResult> {
+    private fun recognizeTextFields(source: Bitmap, configuration: Configuration, matches: Map<String, OrientedBox>,rawData:RawRecordData,singleLineFields:Set<String>): Map<String, PpOcrResult> {
         val pressurePairCache=mutableMapOf<String,PpOcrResult?>()
         val fields = configuration.anchors.filter { it.type in TEXT_FIELD_TYPES && matches.containsKey(it.fieldId) }
         val routes = mutableMapOf<String, List<String>>()
@@ -486,7 +530,7 @@ class OnDeviceFormProcessingService(
                         FormOcrConfig.Engine.DAYONE -> {
                             if (fastRecognizerDelegate.isInitialized()) fastRecognizer.close()
                             activeFastDirectory = null
-                            readTextLines(crop, route) { pixels -> handwritingRecognizer.recognize(pixels, reader.directory,
+                            readTextLines(crop, route,field.fieldId in singleLineFields) { pixels -> handwritingRecognizer.recognize(pixels, reader.directory,
                                 rawReading={ text,score->rawData.ocr(field.fieldId,route,reader.directory,text,text,score,pixels.width,pixels.height) }) }
                         }
                         FormOcrConfig.Engine.PP_OCR -> {
@@ -512,7 +556,7 @@ class OnDeviceFormProcessingService(
                                 } },rawReading={ greedy,decoded,score ->
                                     rawData.ocr(field.fieldId,route,reader.directory,greedy,decoded,score,pixels.width,pixels.height)
                                 })
-                            readTextLines(crop,route) { pixels->
+                            readTextLines(crop,route,field.fieldId in singleLineFields) { pixels->
                                 val original=readFast(pixels)
                                 if(route=="numeric" && reader.directory==FormOcrConfig.FAST_NUMERIC_DIRECTORY && field.sourceKey.endsWith("bp_mmhg") &&
                                     PRESSURE_PAIR.matchEntire(MobileGrammar.normalize(original.text))==null) {
@@ -607,7 +651,7 @@ class OnDeviceFormProcessingService(
                 for(field in eligible) {
                     if(reads>=FormOcrConfig.MAX_LATIN_HANDWRITING_CROPS || android.os.SystemClock.elapsedRealtime()-started>=FormOcrConfig.LATIN_HANDWRITING_BUDGET_MS)break
                     val crop=rectifyDetection(source,matches.getValue(field.fieldId),configuration.handwritingCropPadding)
-                    val lines=OcrTextLines.split(crop)
+                    val lines=OcrTextLines.split(crop,field.fieldId in singleLineFields)
                     try {
                         val parts=mutableListOf<PpOcrResult>()
                         for((index,line) in lines.withIndex()) {
@@ -633,9 +677,9 @@ class OnDeviceFormProcessingService(
         }
     }
 
-    private fun readTextLines(crop: Bitmap, route: String, read: (Bitmap)->PpOcrResult): PpOcrResult {
+    private fun readTextLines(crop: Bitmap, route: String,singleLine:Boolean, read: (Bitmap)->PpOcrResult): PpOcrResult {
         if(route !in setOf("latin","arabic")) return read(crop)
-        val lines=OcrTextLines.split(crop)
+        val lines=OcrTextLines.split(crop,singleLine)
         return try {
             val results=lines.map(read)
             PpOcrResult(results.joinToString(" ") { it.text }.trim(),results.minOf { it.confidence },

@@ -9,6 +9,32 @@ import kotlin.math.*
 
 /** Stroke evidence prevents paper texture and dotted rules reaching word OCR. */
 internal object InkPresence {
+    /** A table's outline or photographed halftone fill can look like writing.
+     * Require strokes after removing that texture. */
+    fun hasInteriorStroke(image:Bitmap):Boolean {
+        val w=image.width;val h=image.height
+        if(min(w,h)<7)return hasInk(image)
+        val pixels=IntArray(w*h);image.getPixels(pixels,0,w,0,0,w,h)
+        if(pixels.count { Color.blue(it)-Color.red(it)>30 && Color.blue(it)-Color.green(it)>15 && Color.red(it)<230 }>=max(3.0,w*h*.0002))return true
+        val gray=Mat(h,w,CvType.CV_8U);val smooth=Mat();val background=Mat();val mask=Mat(h,w,CvType.CV_8U)
+        val labels=Mat();val stats=Mat();val centers=Mat();val kernel=Mat.ones(15,15,CvType.CV_8U)
+        try {
+            gray.put(0,0,ByteArray(pixels.size) { i->
+                (.299*Color.red(pixels[i])+.587*Color.green(pixels[i])+.114*Color.blue(pixels[i])).roundToInt().toByte()
+            })
+            Imgproc.GaussianBlur(gray,smooth,org.opencv.core.Size(7.0,7.0),0.0)
+            Imgproc.morphologyEx(smooth,background,Imgproc.MORPH_CLOSE,kernel)
+            val a=ByteArray(pixels.size);val b=ByteArray(pixels.size);smooth.get(0,0,a);background.get(0,0,b)
+            val mx=max(1,(w*.15f).toInt());val my=max(1,(h*.15f).toInt())
+            mask.put(0,0,ByteArray(pixels.size) { i->
+                if(i%w in mx until w-mx && i/w in my until h-my && (b[i].toInt() and 255)-(a[i].toInt() and 255)>35)1 else 0
+            })
+            val count=Imgproc.connectedComponentsWithStats(mask,labels,stats,centers)
+            return (1 until count).any { i->stats.get(i,Imgproc.CC_STAT_AREA)[0]>=max(12.0,w*h*.002) &&
+                stats.get(i,Imgproc.CC_STAT_HEIGHT)[0]>=4 && stats.get(i,Imgproc.CC_STAT_WIDTH)[0]>=2 }
+        } finally { kernel.release();centers.release();stats.release();labels.release();mask.release();background.release();smooth.release();gray.release() }
+    }
+
     fun hasInk(image: Bitmap): Boolean {
         val h=image.height;val w=image.width
         if(min(h,w)<3)return false
